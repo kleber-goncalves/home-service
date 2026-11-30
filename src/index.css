@@ -7241,6 +7241,8 @@ summary:focus-visible {
     justify-content: space-between;
     gap: 24px;
     margin-bottom: 26px;
+    background: linear-gradient(180deg, #97dcffc8 0%, #fafdea 100%);
+    padding: 27px 27px 15px;
 }
 .professional-dashboard-page-heading .section-eyebrow {
     display: block;
@@ -7291,7 +7293,6 @@ summary:focus-visible {
     display: grid;
     min-width: 0;
     padding: 17px 17px 15px;
-    background: linear-gradient(180deg, #97dcffc8 0%, #fafdea 100%);
     border: 1px solid #e7ebef;
     border-radius: 15px;
     height: fit-content;
@@ -8044,7 +8045,6 @@ summary:focus-visible {
     grid-column: span 7;
 }
 .pro-dashboard-chart-header {
-    background: linear-gradient(180deg, #97dcffc8 0%, #fafdea 100%);
 
     padding: 20px 21px ;
 }
