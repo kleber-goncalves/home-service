@@ -2,10 +2,10 @@
 
 **Projeto:** Conecta Local (repositório `home-service`)  
 **Natureza:** projeto acadêmico de desenvolvimento web  
-**Versão do documento:** 1.2  
-**Data de consolidação:** 24 de novembro de 2026  
-**Base técnica analisada:** branch `dev` no commit `d16278c5b6df6df370645b18a05dfb5ea0effe08`; principais entregas recentes: PRs #28/#29 (catálogo e imagens), #32 (edição de perfil), #33 (foto de perfil) e #34 (alteração de e-mail). A branch `main` permanece no commit `49354a46863d5a5eb36ce32e450b975d4087fe3b`.  
-**Ambiente de demonstração:** Vercel Preview — `https://home-service-git-dev-kleber-goncalves-s-projects.vercel.app` (deployment verificado em 24/11/2026: `dpl_AfNaMm1WqRFJa3jhhwXhfkgwPUTv`, `READY`).
+**Versão do documento:** 1.3  
+**Data de consolidação:** 30 de novembro de 2026  
+**Base técnica analisada:** branch `dev` no commit `1fb6875fe18935c6def209b1a15d9c6b2ec4d15a`; entregas posteriores às PRs #28–#34 incluem a evolução visual das PRs #38–#48, o dashboard das PRs #49–#52, os gerenciadores de imagem das PRs #53–#56 e a modal de serviços da PR #57. A branch `main` permanece no commit `49354a46863d5a5eb36ce32e450b975d4087fe3b`.  
+**Ambiente de demonstração:** Vercel Preview — `https://home-service-git-dev-kleber-goncalves-s-projects.vercel.app` (deployment verificado em 30/11/2026: `dpl_DYbjsM9akcGBf3FGiFXVtTJcih8A`, `READY`).
 
 > **Finalidade:** apresentar como o Conecta Local atende às oito etapas solicitadas na atividade integradora: investigação, dados, APS, LOO, PI, segurança, testes e viabilidade. O documento diferencia funcionalidades implementadas, decisões de projeto, evidências existentes e atividades ainda pendentes.
 
@@ -17,7 +17,7 @@ O **Conecta Local** é uma plataforma web regional proposta para aproximar pesso
 
 A análise da branch `dev` confirma uma aplicação pública com homepage, catálogo de serviços, páginas de categorias e detalhes, galeria de imagens, cadastro e login demonstrativos, gerenciamento de sessão, edição do perfil, foto de perfil, alteração demonstrativa de e-mail, ciclo de vida dos serviços e associação de cada serviço a uma ou mais cidades. A arquitetura utiliza React/Vite no navegador, uma Vercel Function como gateway HTTP, Google Apps Script como autoridade de negócio, Google Sheets como armazenamento e Google Drive para imagens.
 
-O projeto também possui implementação de orientação a objetos, controles de segurança, testes automatizados e documentação técnica. Em novembro de 2026, o responsável confirmou validações manuais de serviços, cobertura por cidades, imagens no Drive, foto de perfil e alteração de e-mail no Preview de `dev`. A interface está funcional, mas em 24/11/2026 o responsável identificou que sua aparência ainda é genérica; o próximo trabalho é o redesign visual/UX, planejado em `docs/PLANO_REDESIGN_INTERFACE.md`. Entretanto, **a necessidade específica do município ainda não foi comprovada por pesquisa de campo**. Os números públicos apresentados neste relatório dão contexto, mas não substituem a coleta local.
+O projeto também possui implementação de orientação a objetos, controles de segurança, testes automatizados e documentação técnica. Além do núcleo funcional, a branch `dev` recebeu melhorias na interface pública e autenticação (PRs #38–#48), dashboard profissional com indicadores e gráficos (PRs #49–#52), editor/gestão de imagens (PRs #53–#56) e formulário de serviço em modal (PR #57). O responsável confirmou manualmente que criação e edição de serviços pela modal passaram no Preview. Em 30/11/2026 foi iniciada a auditoria e consolidação da identidade visual existente, registrada em `docs/AUDITORIA_VISUAL_PERFORMANCE_ACESSIBILIDADE.md`. A necessidade específica do município **ainda não foi comprovada por pesquisa de campo**; números públicos dão contexto, mas não substituem a coleta local.
 
 ### Situação das oito etapas
 
@@ -27,12 +27,12 @@ O projeto também possui implementação de orientação a objetos, controles de
 | 2. Dados | Parcial | Indicadores públicos contextualizam o tema; faltam dados primários de Capelinha. |
 | 3. APS — Análise e Projeto de Sistemas | Desenvolvida e implementada no protótipo | Requisitos, regras, modelagem, arquitetura e jornadas principais documentadas e exercitadas. |
 | 4. LOO — Linguagem Orientada a Objetos | Implementada | Classes `Usuario`, `Profissional` e `Servico`, herança e testes automatizados. |
-| 5. PI — Programação/Projeto de Interface | Implementada funcionalmente; redesign visual planejado | Homepage, catálogo, categorias, detalhes, galeria e área autenticada estão integrados. O responsável considera o visual genérico; a melhoria de identidade e consistência é a próxima frente. |
+| 5. PI — Programação/Projeto de Interface | Implementada funcionalmente; consolidação visual em andamento | Homepage, catálogo, categorias, detalhes, galeria, autenticação e dashboard profissional estão integrados. As PRs #38–#57 ampliaram a interface; a auditoria estática e a consolidação de tokens foram iniciadas, mas a homologação visual em múltiplos viewports e a medição de Web Vitals permanecem pendentes. |
 | 6. Segurança | Implementada em nível de protótipo | Argon2id, sessão, CSRF, HMAC, replay, validação de origem, autorização, proteção de imagens e auditoria; sem aprovação para produção. |
 | 7. Testes | CI aprovada e validações manuais específicas confirmadas | Testes automatizados passaram e o responsável confirmou diversos fluxos no Preview. Isso não equivale a auditoria independente, teste de carga ou homologação visual completa. |
 | 8. Viabilidade | Análise preliminar | Custos da demonstração são baixos; operação comercial exigiria revisão de infraestrutura, custos, privacidade e segurança. |
 
-**Estado técnico de referência em 24/11/2026:** branch `dev` no commit `d16278c5b6df6df370645b18a05dfb5ea0effe08`; Preview READY no deployment `dpl_AfNaMm1WqRFJa3jhhwXhfkgwPUTv`. Production (`main`) permanece no commit `49354a46863d5a5eb36ce32e450b975d4087fe3b`.
+**Estado técnico de referência em 30/11/2026:** branch `dev` no commit `1fb6875fe18935c6def209b1a15d9c6b2ec4d15a`; Preview READY no deployment `dpl_DYbjsM9akcGBf3FGiFXVtTJcih8A`. Production (`main`) permanece no commit `49354a46863d5a5eb36ce32e450b975d4087fe3b`.
 
 **Critério de leitura:** “implementado” significa que há código integrado. Não significa, por si só, que todos os fluxos foram novamente testados em ambiente real, que houve auditoria independente ou que o sistema esteja liberado para produção.
 
@@ -547,4 +547,4 @@ A principal lacuna acadêmica agora é **validar a hipótese do problema com mor
 
 ---
 
-**Nota de atualização:** versão 1.2 consolidada em 24/11/2026, com base na branch `dev` no commit `d16278c5b6df6df370645b18a05dfb5ea0effe08`. O relatório registra as entregas posteriores das PRs #28, #29 e #32–#34, além da necessidade de redesign visual identificada pelo responsável. A seção de testes diferencia evidências automatizadas de validações manuais relatadas. A pesquisa comunitária permanece pendente e a interface ainda não foi redesenhada.
+**Nota de atualização:** versão 1.3 consolidada em 30/11/2026, com base na branch `dev` no commit `1fb6875fe18935c6def209b1a15d9c6b2ec4d15a`. Foram incorporadas as entregas das PRs #38–#57 e o início da auditoria/consolidação da interface. A confirmação manual da PR #57 está limitada aos cenários de criação e edição informados pelo responsável. Não foram inventados resultados de Lighthouse, Web Vitals ou testes visuais por viewport. A pesquisa comunitária permanece pendente.

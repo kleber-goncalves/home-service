@@ -1,6 +1,6 @@
 # Roteiro de evolução acadêmica — Conecta Local
 
-> **Atualizado em:** 24/11/2026  
+> **Atualizado em:** 30/11/2026  
 > **Finalidade:** organizar as próximas etapas do projeto de estudos, priorizando aprendizado técnico e conclusão coerente da demonstração. Este roteiro não é um plano de operação comercial nem uma lista de requisitos obrigatórios para Production.
 
 ## 1. Ponto de partida
@@ -16,7 +16,7 @@ O núcleo demonstrativo já está implementado na branch `dev`:
 - Controles de gateway, HMAC, Argon2id, comparação de hashes e validações de entrada.
 - Classes de domínio `Usuario`, `Profissional` e `Servico`.
 
-Em 20/11/2026, o responsável confirmou que repetiu o fluxo funcional no Preview atualizado de `dev` e que a demonstração está funcionando. Depois disso, foram integradas as jornadas de conta e perfil (PRs #30–#34), além do catálogo público (PRs #28 e #29). Em 24/11/2026, `dev` está no commit `d16278c5b6df6df370645b18a05dfb5ea0effe08` e o Preview está READY no deployment `dpl_AfNaMm1WqRFJa3jhhwXhfkgwPUTv`. A POC-04 continua desabilitada e independente do login principal.
+Em 20/11/2026, o responsável confirmou que repetiu o fluxo funcional no Preview atualizado de `dev`. Depois disso, foram integradas as jornadas de conta/perfil, catálogo público, redesign parcial da homepage/categorias/catálogo/autenticação e o dashboard profissional. As PRs #53–#57 concluíram o editor de imagens, cards de gestão, correções da entrega de imagens e formulário modal. Em 30/11/2026, a base `dev` está no commit `1fb6875fe18935c6def209b1a15d9c6b2ec4d15a`, com Preview READY no deployment `dpl_DYbjsM9akcGBf3FGiFXVtTJcih8A`. O responsável confirmou criação e edição de serviços pela modal. A POC-04 continua desabilitada e independente do login principal.
 
 **Limite fixo do projeto nesta fase:** usar somente dados fictícios, manter o backend restrito ao Preview e preservar `main` como vitrine pública.
 
@@ -211,9 +211,10 @@ Não reabrir esta etapa sem um bug reproduzível ou mudança de requisito.
 
 ### Etapa 6 — Redesign visual e experiência da interface
 
-**Status: próxima etapa aprovada; ainda não iniciada.** O responsável identificou que a interface está funcional, porém visualmente genérica. O objetivo é dar ao Conecta Local uma identidade visual reconhecível, melhorar hierarquia, composição e consistência e elevar a qualidade percebida sem adicionar funcionalidades desnecessárias.
+**Status: em andamento — auditoria técnica inicial, code splitting e consolidação de tokens iniciados em 30/11/2026.** As PRs #38–#57 já entregaram mudanças visuais relevantes em homepage, navegação, autenticação, catálogo, categorias e dashboard. A prioridade agora é consolidar essas entregas com o `DESIGN_SYSTEM.md`, validar todas as páginas e corrigir apenas inconsistências comprovadas, sem refazer componentes que já estejam bons.
 
 **Plano de trabalho:** `docs/PLANO_REDESIGN_INTERFACE.md`.
+**Auditoria inicial:** `docs/AUDITORIA_VISUAL_PERFORMANCE_ACESSIBILIDADE.md`. A leitura de código identificou bundle inicial único, assets PNG decorativos de aproximadamente 1,89 MiB, CSS com breakpoints distribuídos e oportunidades de padronização semântica. LCP/INP/CLS e a validação visual real por viewport permanecem pendentes.
 
 **Escopo previsto:**
 - Auditar visualmente as páginas públicas e a área autenticada em desktop e mobile.
@@ -271,9 +272,10 @@ Reavaliar somente quando houver exigência acadêmica explícita ou uma necessid
 
 ## 6. Ordem prática recomendada
 
-1. **Agora:** iniciar a Etapa 6 — redesign visual e experiência da interface — seguindo `docs/PLANO_REDESIGN_INTERFACE.md`. Começar pelo diagnóstico visual e pela exploração de direção de arte; não alterar código em larga escala antes de definir a linguagem visual.
-2. **Depois:** retomar a Etapa 7 — pesquisa comunitária — somente após a orientação do professor do curso Técnico em Informática e confirmação do procedimento aplicável. A coleta permanece pendente.
-3. **Na preparação da entrega:** revisar acessibilidade, responsividade, roteiro de demonstração e relatório acadêmico, registrando apenas funcionalidades e resultados efetivamente concluídos.
+1. **Agora:** concluir a Etapa 6 — auditoria de todas as páginas, validação visual em navegador, medição de Core Web Vitals, otimização das imagens decorativas e consolidação gradual do Design System. Não refazer componentes que já estejam consistentes.
+2. **Em paralelo:** manter atualizados `AI_CONTEXT.md`, `README.md`, este roadmap, o plano de redesign, o Design System, o protótipo demonstrativo e o relatório acadêmico.
+3. **Depois:** retomar a Etapa 7 — pesquisa comunitária — somente após a orientação do professor do curso Técnico em Informática e confirmação do procedimento aplicável. A coleta permanece pendente.
+4. **Na preparação da entrega:** revisar acessibilidade, responsividade, roteiro de demonstração e relatório acadêmico, registrando apenas funcionalidades e resultados efetivamente concluídos.
 
 A Etapa 5 (catálogo público) está integrada pelas PRs #28 e #29; não reiniciá-la como nova funcionalidade. Seus critérios de navegação e apresentação ainda podem ser reavaliados durante o redesign. Trabalhar uma etapa por branch/PR, sempre partindo de `dev`. Integrar somente depois das verificações pertinentes. Não alterar `main` sem uma decisão explícita de publicação.
 

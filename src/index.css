@@ -1,13 +1,12 @@
-@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap");
 @import "tailwindcss";
 
 @theme {
     --font-sans: "Plus Jakarta Sans", sans-serif;
     --color-brand-50: #eff6ff;
     --color-brand-100: #dbeafe;
-    --color-brand-500: #2563eb;
-    --color-brand-600: #1d4ed8;
-    --color-brand-700: #1e40af;
+    --color-brand-500: #1558d6;
+    --color-brand-600: #0f49b7;
+    --color-brand-700: #0e3474;
     --color-navy-900: #102849;
 }
 
@@ -20,12 +19,29 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     scroll-behavior: smooth;
-    --brand: #1558d6;
-    --brand500: #eff6ff;
-    --brand-dark: #0e3474;
-    --navy: #102849;
-    --ink: #172b49;
-    --muted: #64748b;
+    /* Semantic visual tokens. Local chart, status and illustration colors remain contextual. */
+    --color-brand-primary: #1558d6;
+    --color-brand-hover: #0f49b7;
+    --color-brand-strong: #0e3474;
+    --color-brand-soft: #eff6ff;
+    --color-brand-border: #bfd2f2;
+    --color-text-primary: #172b49;
+    --color-text-strong: #102849;
+    --color-text-muted: #64748b;
+    --color-surface: #ffffff;
+    --color-surface-muted: #f6f7f7;
+    --color-border: #e1e9f3;
+    --color-focus: #74a9ff;
+    --radius-card: 17px;
+    --radius-control: 11px;
+
+    /* Backward-compatible aliases used by existing page styles. */
+    --brand: var(--color-brand-primary);
+    --brand500: var(--color-brand-soft);
+    --brand-dark: var(--color-brand-strong);
+    --navy: var(--color-text-strong);
+    --ink: var(--color-text-primary);
+    --muted: var(--color-text-muted);
 }
 * {
     box-sizing: border-box;
@@ -64,8 +80,10 @@ img {
 button:focus-visible,
 a:focus-visible,
 input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
 summary:focus-visible {
-    outline: 3px solid #74a9ff;
+    outline: 3px solid var(--color-focus);
     outline-offset: 3px;
 }
 ::selection {
@@ -86,6 +104,17 @@ summary:focus-visible {
 .skip-link:focus {
     transform: translateY(0);
 }
+.route-loading {
+    display: grid;
+    min-height: 55vh;
+    place-items: center;
+    padding: 32px 20px;
+    color: var(--muted);
+    font-size: 0.92rem;
+    font-weight: 650;
+    text-align: center;
+}
+
 .sr-only {
     position: absolute;
     width: 1px;
@@ -235,7 +264,8 @@ summary:focus-visible {
     opacity: 1;
 }
 .ui-input:focus-visible {
-    outline: 0;
+    outline: 3px solid var(--color-focus);
+    outline-offset: 2px;
 }
 .ui-card {
     overflow: hidden;
@@ -8849,4 +8879,12 @@ summary:focus-visible {
         min-height: 230px;
         padding: 22px 18px;
     }
+}
+
+
+/* Keep keyboard focus visible on native controls with page-specific focus resets. */
+.auth-demo-card select:focus-visible,
+.demo-auth-textarea:focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 3px;
 }

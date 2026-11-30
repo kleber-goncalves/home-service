@@ -1,8 +1,8 @@
 # Área pública e área do profissional — protótipo funcional
 
-> **Estado de referência:** 24/11/2026.
-> **Branch de integração:** `dev`, commit `d16278c5b6df6df370645b18a05dfb5ea0effe08`.
-> **Preview:** https://home-service-git-dev-kleber-goncalves-s-projects.vercel.app/ (deployment `dpl_AfNaMm1WqRFJa3jhhwXhfkgwPUTv`, READY).
+> **Estado de referência:** 30/11/2026.
+> **Branch de integração:** `dev`, commit `1fb6875fe18935c6def209b1a15d9c6b2ec4d15a`.
+> **Preview:** https://home-service-git-dev-kleber-goncalves-s-projects.vercel.app/ (deployment `dpl_DYbjsM9akcGBf3FGiFXVtTJcih8A`, READY).
 > **Persistência:** Google Sheets e Google Drive por Vercel Functions + Google Apps Script, no Preview restrito à branch `dev`.
 
 ## Fluxos disponíveis
@@ -27,6 +27,8 @@
 7. Associação de um ou mais municípios por serviço.
 8. Upload, substituição e remoção de até cinco imagens por serviço, conforme as regras de elegibilidade.
 9. Solicitação de alteração de e-mail com reautenticação e confirmação demonstrativa; após a confirmação, as sessões anteriores são revogadas e é necessário entrar novamente.
+10. Dashboard profissional com resumo dos serviços, distribuição por categoria/cidade e gráficos interativos; os indicadores representam dados de gestão da conta, não audiência.
+11. Criação e edição de serviços em modal reutilizável. O responsável confirmou manualmente que os dois fluxos principais passaram no Preview.
 
 ## Onde estão as partes
 
@@ -48,7 +50,7 @@
 - A pesquisa com a comunidade ainda não foi aplicada; depende da orientação do professor/orientador.
 - O protótipo não foi aprovado para produção ou escala comercial.
 - A POC-04 continua independente do login principal e desabilitada.
-- A interface está funcional, mas o responsável considera o design visual genérico. O próximo trabalho será o redesign, conforme `docs/PLANO_REDESIGN_INTERFACE.md`; ainda não há direção visual aprovada.
+- A identidade visual existente está registrada em `DESIGN_SYSTEM.md`. A frente atual é consolidar os padrões e auditar todas as páginas, conforme `docs/PLANO_REDESIGN_INTERFACE.md` e `docs/AUDITORIA_VISUAL_PERFORMANCE_ACESSIBILIDADE.md`; evitar uma reformulação ampla sem achado concreto.
 
 ## Roteiro de apresentação
 

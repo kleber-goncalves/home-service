@@ -2,6 +2,18 @@
 
 > Documento de continuidade do projeto. Leia antes de sugerir ou realizar alterações. Reúne propósito, decisões, arquitetura planejada, estado implementado, regras de manutenção e limitações. A seção de snapshot ao final é atualizada pelo GitHub Actions.
 
+## Atualização vigente — auditoria e consolidação (2026-11-30)
+
+- Base verificada: branch `dev`, commit `1fb6875fe18935c6def209b1a15d9c6b2ec4d15a`; Preview `dpl_DYbjsM9akcGBf3FGiFXVtTJcih8A`, estado `READY`, URL https://home-service-git-dev-kleber-goncalves-s-projects.vercel.app.
+- A PR #57 foi integrada à `dev`. O responsável confirmou manualmente que criação e edição de serviços pela modal passaram; não inferir que todos os cenários de foco, descarte, erro e viewport foram cobertos por essa confirmação.
+- As PRs #38–#48 ampliaram a apresentação pública, navegação e autenticação; #49–#52 evoluíram o dashboard e gráficos; #53–#57 evoluíram imagens, gestão de serviços e formulário modal.
+- A auditoria estática inicial foi registrada em `docs/AUDITORIA_VISUAL_PERFORMANCE_ACESSIBILIDADE.md`. Encontrou bundle inicial único, imagens decorativas pesadas no Hero, CSS extenso e breakpoints fragmentados; LCP/INP/CLS e validação visual por viewport ainda exigem navegador real.
+- A revisão técnica iniciou divisão por rota e carregamento sob demanda do dashboard, antecipação da conexão da fonte e tokens semânticos de cor/foco. Conferir os resultados do build no branch e atualizar este registro depois da integração.
+- `DESIGN_SYSTEM.md` permanece a referência da linguagem visual atual. A orientação vigente é consolidar o que já está implementado e corrigir inconsistências específicas, sem iniciar outro redesign amplo nem substituir componentes que já estejam consistentes.
+- Próximas verificações: build/CI e novo Preview da branch; matriz visual em 320, 360, 390, 768, 1024 e 1440 px; otimização dos PNGs do Hero; teclado/leitor de tela; medição real de Core Web Vitals.
+- `main` permanece em `49354a46863d5a5eb36ce32e450b975d4087fe3b`; não habilitar backend ou promover para Production sem decisão explícita.
+- O projeto segue acadêmico, com dados fictícios. A POC-04 permanece desabilitada e isolada.
+
 
 ## Atualização — gráficos animados na área profissional (27/11/2026)
 
@@ -13,7 +25,7 @@
 - A coleta de visualizações do perfil/serviço e cliques de contato segue como etapa backend separada; não misturar métricas de engajamento com os atuais indicadores de gestão.
 - A integração permanece em branch de feature → PR para dev. Autenticação e validação integrada devem ocorrer somente no deployment fixo de dev. main não deve ser alterada sem autorização explícita.
 
-## Atualização vigente — 2026-11-24
+## Registro histórico — atualização de 2026-11-24
 
 ### Situação atual e próxima frente — verificada em 24/11/2026
 
