@@ -7290,11 +7290,11 @@ summary:focus-visible {
     position: relative;
     display: grid;
     min-width: 0;
-    gap: 6px;
     padding: 17px 17px 15px;
-    background: #fff;
+    background: linear-gradient(180deg, #97dcffc8 0%, #fafdea 100%);
     border: 1px solid #e7ebef;
     border-radius: 15px;
+    height: fit-content;
 }
 .professional-dashboard-kpi-icon {
     display: grid;
@@ -7308,12 +7308,12 @@ summary:focus-visible {
 }
 .professional-dashboard-kpi-label {
     color: #6b7888;
-    font-size: 0.65rem;
+    font-size: 1.34rem;
     font-weight: 750;
 }
 .professional-dashboard-kpi strong {
     color: var(--navy);
-    font-size: 1.85rem;
+    font-size: 2.85rem;
     font-weight: 850;
     letter-spacing: -0.06em;
     line-height: 1.1;
@@ -7321,7 +7321,7 @@ summary:focus-visible {
 }
 .professional-dashboard-kpi small {
     color: #8995a3;
-    font-size: 0.59rem;
+    font-size: 0.79rem;
     line-height: 1.45;
 }
 .professional-dashboard-data-source {

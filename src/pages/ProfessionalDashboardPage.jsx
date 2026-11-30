@@ -358,32 +358,32 @@ export default function ProfessionalDashboardPage({
                         <section className="professional-dashboard-overview" aria-label="Resumo da atividade profissional">
                             <div className="professional-dashboard-kpis">
                                 <article className="professional-dashboard-kpi">
-                                    <span className="professional-dashboard-kpi-icon"><BriefcaseBusiness size={17} aria-hidden="true" /></span>
+
                                     <span className="professional-dashboard-kpi-label">Serviços cadastrados</span>
                                     <strong>{serviceList.length}</strong>
                                     <small>Registros vinculados à sua conta</small>
-                                    <span className="professional-dashboard-data-source">Dado real</span>
+
                                 </article>
                                 <article className="professional-dashboard-kpi">
-                                    <span className="professional-dashboard-kpi-icon"><Check size={17} aria-hidden="true" /></span>
+
                                     <span className="professional-dashboard-kpi-label">Publicados</span>
                                     <strong>{activeServices}</strong>
                                     <small>Visíveis na vitrine pública</small>
-                                    <span className="professional-dashboard-data-source">Dado real</span>
+
                                 </article>
                                 <article className="professional-dashboard-kpi">
-                                    <span className="professional-dashboard-kpi-icon"><Wrench size={17} aria-hidden="true" /></span>
+
                                     <span className="professional-dashboard-kpi-label">Em pausa</span>
                                     <strong>{pausedServices}</strong>
                                     <small>Podem ser reativados</small>
-                                    <span className="professional-dashboard-data-source">Dado real</span>
+
                                 </article>
                                 <article className="professional-dashboard-kpi">
-                                    <span className="professional-dashboard-kpi-icon"><MapPin size={17} aria-hidden="true" /></span>
+
                                     <span className="professional-dashboard-kpi-label">Cidades atendidas</span>
                                     <strong>{analytics.cityCount}</strong>
                                     <small>Localidades associadas aos serviços</small>
-                                    <span className="professional-dashboard-data-source">Dado real</span>
+
                                 </article>
                             </div>
 
