@@ -437,9 +437,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 6452c0f864407cf4096209b56d38536d8fff8b30
-- **Data do commit:** 2026-11-30T15:11:26-03:00
-- **Mensagem do commit:** style(ui): atualizar estilo de botão com gradiente e remover ícones desnecessários
+- **Commit de referência:** 85f36f920e2ed8661c37c927cbce0d2510d9b3df
+- **Data do commit:** 2026-11-30T15:21:32-03:00
+- **Mensagem do commit:** style(css): ajustar formatação e espaçamento em várias seções do CSS
 - **Branch desta execução:** dev
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 15
@@ -588,13 +588,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| 85f36f9 | 2026-11-30 | style(css): ajustar formatação e espaçamento em várias seções do CSS |
+| 5052ac1 | 2026-11-30 | docs(ai-context): atualizar snapshot automaticamente |
 | 6452c0f | 2026-11-30 | style(ui): atualizar estilo de botão com gradiente e remover ícones desnecessários |
 | ad71a75 | 2026-11-30 | docs(ai-context): atualizar snapshot automaticamente |
 | 60bc7af | 2026-11-30 | Merge pull request #58 from kleber-goncalves/chore/auditoria-consolidacao-visual |
 | 96bf924 | 2026-11-30 | docs(ai-context): atualizar snapshot automaticamente |
 | 5cf4678 | 2026-11-30 | perf(ui): dividir rotas e consolidar base visual |
 | 1fb6875 | 2026-11-27 | docs(ai-context): atualizar snapshot automaticamente |
-| 538875f | 2026-11-27 | Merge pull request #57 from kleber-goncalves/feat/service-form-dialog |
-| 607cfca | 2026-11-27 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
