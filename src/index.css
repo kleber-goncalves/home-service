@@ -7294,7 +7294,6 @@ summary:focus-visible {
     display: grid;
     min-width: 0;
     background: #fff;
-    padding: 17px 17px 15px;
     border: 1px solid #e7ebef;
     border-radius: 15px;
     height: fit-content;
@@ -7800,7 +7799,6 @@ summary:focus-visible {
         gap: 9px;
     }
     .professional-dashboard-kpi {
-        padding: 13px 12px;
         border-radius: 12px;
     }
     .professional-dashboard-kpi strong {
@@ -8066,8 +8064,10 @@ summary:focus-visible {
     grid-column: span 7;
 }
 .pro-dashboard-chart-header {
-
-    padding: 20px 21px ;
+    background: #e1e1e1;
+    padding: 23px 25px;
+    margin: 7px 7px 0;
+    border-radius: 12px 12px 0 0;
 }
 .pro-dashboard-chart-header > div {
     min-width: 0;
@@ -8155,6 +8155,10 @@ summary:focus-visible {
 }
 @media (max-width: 480px) {
     .pro-dashboard-chart-header {
+        background: #e1e1e1;
+    padding: 23px 25px;
+    margin: 7px 7px 0;
+    border-radius: 12px 12px 0 0;
         padding: 17px 15px ;
     }
     .pro-dashboard-chart-content {
@@ -8275,6 +8279,10 @@ summary:focus-visible {
 }
 
 .pro-dashboard-chart-header {
+    background: #e1e1e1;
+    padding: 23px 25px;
+    margin: 7px 7px 0;
+    border-radius: 12px 12px 0 0;
     padding: 23px 25px ;
 }
 
@@ -8339,6 +8347,10 @@ summary:focus-visible {
     }
 
     .pro-dashboard-chart-header {
+        background: #e1e1e1;
+    padding: 23px 25px;
+    margin: 7px 7px 0;
+    border-radius: 12px 12px 0 0;
         padding: 20px 19px ;
     }
 
