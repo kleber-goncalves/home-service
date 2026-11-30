@@ -6,7 +6,7 @@ O projeto tem finalidade acadêmica e busca demonstrar investigação de problem
 
 **Contexto acadêmico:** o Conecta Local está sendo desenvolvido no âmbito de um curso Técnico em Informática. Ele não é o Projeto Integrador do curso de Análise e Desenvolvimento de Sistemas da Uniube.
 
-## Estado atual — 24/11/2026
+## Estado atual — 30/11/2026
 
 A branch `dev` contém a demonstração acadêmica funcional do Conecta Local. As principais entregas integradas incluem:
 
@@ -18,17 +18,21 @@ A branch `dev` contém a demonstração acadêmica funcional do Conecta Local. A
 - **PR #32 — edição do perfil:** alteração dos dados permitidos do profissional, com autorização no backend.
 - **PR #33 — foto de perfil:** upload, substituição, remoção e entrega por gateway, com arquivo privado no Drive.
 - **PR #34 — alteração de e-mail:** reautenticação, confirmação demonstrativa e revogação das sessões antigas. O fluxo não envia e-mail real.
+- **PRs #38–#48 — evolução da interface pública:** exemplos identificados, resumo do catálogo, cards, FAQ, rodapé, header/navegação, autenticação, categorias e catálogo.
+- **PRs #49–#52 — área profissional:** dashboard, indicadores e gráficos interativos baseados nos dados reais dos serviços.
+- **PRs #53–#57 — gestão profissional:** editor de imagens, cartões de serviços, correções do gateway de imagens e formulário de criação/edição em modal. O responsável confirmou manualmente que criação e edição pela modal passaram.
 
 **Estado operacional verificado em 24/11/2026:**
 
-- Branch de integração: `dev`, commit `d16278c5b6df6df370645b18a05dfb5ea0effe08`.
+- Branch de integração: `dev`, commit `1fb6875fe18935c6def209b1a15d9c6b2ec4d15a`.
 - Preview: [abrir demonstração](https://home-service-git-dev-kleber-goncalves-s-projects.vercel.app/).
-- Deployment Vercel: `dpl_AfNaMm1WqRFJa3jhhwXhfkgwPUTv`, estado `READY`, associado ao commit atual de `dev`.
-- Production (`main`) permanece no commit `49354a46863d5a5eb36ce32e450b975d4087fe3b`; não foi alterada nesta etapa.
+- Deployment Vercel: `dpl_DYbjsM9akcGBf3FGiFXVtTJcih8A`, estado `READY`, associado ao commit atual de `dev`.
+- PR #57 foi validada manualmente pelo responsável nos cenários de criação e edição em modal.
+- Production (`main`) permanece no commit `49354a46863d5a5eb36ce32e450b975d4087fe3b`; não foi alterada.
 
-**Próxima frente aprovada: redesign visual e de experiência da interface.** O responsável considera que a interface atual está funcional, mas visualmente genérica. O próximo trabalho será revisar a identidade visual, hierarquia, tipografia, composição, cartões, navegação e consistência entre as páginas públicas e a área do profissional. O escopo e a ordem estão em [Plano de redesign da interface](docs/PLANO_REDESIGN_INTERFACE.md). A direção visual ainda deverá ser definida antes de alterações de código; não foram escolhidas cores, fontes ou referências definitivas.
+**Frente atual: auditoria e consolidação visual.** As PRs #38–#57 já trouxeram mudanças visuais relevantes; não vamos iniciar outro redesign amplo. O trabalho é comparar todas as páginas com o [Design System](DESIGN_SYSTEM.md), corrigir inconsistências comprovadas e preservar os componentes que já funcionam. A auditoria técnica inicial está em [Auditoria de interface, performance, acessibilidade e responsividade](docs/AUDITORIA_VISUAL_PERFORMANCE_ACESSIBILIDADE.md).
 
-O catálogo está funcionalmente integrado e a entrega de imagens foi validada manualmente no Preview. A revisão visual ampla das páginas e a confirmação de todos os critérios de navegação/responsividade permanecem como trabalho da próxima frente, sem presumir que cada item tenha sido testado manualmente.
+A leitura estática identificou oportunidades de code splitting, otimização dos PNGs do Hero e revisão dos tokens/breakpoints. A divisão por rota, o carregamento sob demanda do dashboard e os tokens semânticos centrais foram iniciados nesta frente. As medições Lighthouse/Core Web Vitals e a homologação visual por viewport ainda precisam ser executadas em navegador real.
 
 O projeto é acadêmico, usa somente dados fictícios e não deve receber credenciais ou dados pessoais reais. Não é serviço comercial, marketplace transacional ou aplicação aprovada para produção.
 

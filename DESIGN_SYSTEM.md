@@ -1,9 +1,9 @@
 # Design System — Conecta Local
 
-> **Status:** fotografia da identidade visual atualmente implementada  
-> **Levantamento:** 26/11/2026  
-> **Branch de referência:** `dev`  
-> **Commit de referência:** `eaa3bd2fc3c95663aea9b135f8f9b34f0710c044`
+> **Status:** fotografia da identidade implementada com tokens semânticos centrais em consolidação  
+> **Levantamento:** 30/11/2026  
+> **Base técnica:** `dev`, commit `1fb6875fe18935c6def209b1a15d9c6b2ec4d15a`  
+> **Ambiente:** Preview `READY`, deployment `dpl_DYbjsM9akcGBf3FGiFXVtTJcih8A`
 
 ## 1. Objetivo e escopo
 
@@ -40,9 +40,9 @@ O bloco `@theme` de `src/index.css` declara as seguintes cores:
 |---|---|
 | `--color-brand-50` | `#EFF6FF` |
 | `--color-brand-100` | `#DBEAFE` |
-| `--color-brand-500` | `#2563EB` |
-| `--color-brand-600` | `#1D4ED8` |
-| `--color-brand-700` | `#1E40AF` |
+| `--color-brand-500` | `#1558D6` |
+| `--color-brand-600` | `#0F49B7` |
+| `--color-brand-700` | `#0E3474` |
 | `--color-navy-900` | `#102849` |
 
 ### 3.2. Variáveis globais em `:root`
@@ -58,7 +58,28 @@ O mesmo arquivo declara variáveis globais adicionais:
 | `--ink` | `#172B49` | Cor base do texto |
 | `--muted` | `#64748B` | Texto secundário |
 
-### 3.3. Cores locais das seções
+### 3.3. Tokens semânticos centrais — atualização de 30/11/2026
+
+A base global foi consolidada em variáveis semânticas no `:root`, preservando aliases para não exigir uma migração massiva de todos os estilos existentes.
+
+| Token semântico | Valor | Uso |
+|---|---|---|
+| `--color-brand-primary` | `#1558D6` | Ação principal e links |
+| `--color-brand-hover` | `#0F49B7` | Estado de hover/ênfase |
+| `--color-brand-strong` | `#0E3474` | Azul escuro de marca |
+| `--color-brand-soft` | `#EFF6FF` | Superfície azul suave |
+| `--color-brand-border` | `#BFD2F2` | Bordas de controles e superfícies |
+| `--color-text-primary` | `#172B49` | Texto principal |
+| `--color-text-strong` | `#102849` | Títulos e contraste forte |
+| `--color-text-muted` | `#64748B` | Texto secundário |
+| `--color-surface` | `#FFFFFF` | Superfície principal |
+| `--color-surface-muted` | `#F6F7F7` | Fundo secundário |
+| `--color-border` | `#E1E9F3` | Bordas neutras |
+| `--color-focus` | `#74A9FF` | Foco de teclado |
+
+Os aliases `--brand`, `--brand500`, `--brand-dark`, `--navy`, `--ink` e `--muted` continuam disponíveis durante a migração gradual. Cores de status, gráficos, feedback e ilustrações permanecem contextuais; não devem ser forçadas a usar a cor primária.
+
+### 3.4. Cores locais das seções
 
 Além das variáveis globais e do tema Tailwind, existem valores definidos diretamente nos estilos dos componentes:
 
@@ -80,7 +101,7 @@ Gradientes encontrados:
 - Hero e painel de informações por categoria: `linear-gradient(180deg, #97dcffc8 0%, #fafdea 100%)`.
 - Resumo do serviço em destaque: `linear-gradient(180deg, #97dcffc8 0%, #f9ffd3 100%)`.
 
-**Observação do estado atual:** os valores do `@theme`, as variáveis de `:root` e as cores locais coexistem. Este documento os registra separadamente, sem declarar equivalência entre tokens que possuem valores diferentes.
+**Observação do estado atual:** a escala principal do Tailwind e os tokens semânticos de `:root` agora compartilham a mesma base azul/navy. Cores locais de componentes, gráficos, estados e ilustrações ainda coexistem por intenção; sua redução exige revisão visual para não apagar significados.
 
 ## 4. Tipografia
 
@@ -347,7 +368,7 @@ Existem práticas já presentes na interface:
 - Uso de elementos semânticos como `header`, `main`, `section`, `nav`, `footer`, `article`, `figure` e listas.
 - Rótulos e nomes acessíveis em controles e áreas de navegação.
 - Ícones decorativos marcados para serem ignorados por leitores de tela quando apropriado.
-- Estados de foco visível em controles específicos.
+- Estados de foco visível em controles específicos; a revisão de 30/11/2026 reforçou o foco de teclado em campos nativos e campos de formulário do fluxo demonstrativo.
 - Uso de `details/summary` na FAQ.
 - Respeito a `prefers-reduced-motion` nos componentes que possuem movimento.
 
@@ -359,13 +380,13 @@ A identidade visual já apresenta características reconhecíveis, mas ainda est
 
 Aspectos que permanecem como estão nesta fotografia:
 
-- O tema Tailwind, as variáveis globais e as cores locais coexistem.
-- Os raios de borda variam de componente para componente.
-- Os breakpoints são definidos em diferentes blocos e não formam uma escala única.
-- Os containers e espaçamentos usam uma combinação de classes utilitárias e CSS específico.
+- A paleta central agora possui tokens semânticos; cores de status, gráficos, feedback e ilustrações ainda são locais.
+- Os raios de borda variam de componente para componente; os tokens de raio são uma referência inicial, não uma migração completa.
+- Os breakpoints continuam distribuídos por componente. A leitura estática do CSS encontrou 63 blocos `@media` e 21 valores distintos de `max-width`; não foi feita uma unificação em massa.
+- Containers e espaçamentos usam uma combinação de classes utilitárias e CSS específico.
 - Algumas regras responsivas e visuais foram adicionadas em etapas diferentes.
 - Alguns textos da interface ainda aparecem em português e inglês.
-- O uso de cores e tamanhos de fonte ainda não foi centralizado em tokens compartilhados.
+- A escala tipográfica e a escala de espaçamento ainda não estão centralizadas integralmente em tokens compartilhados.
 
 Esses pontos ficam registrados para uma etapa futura de melhoria e refatoração. **Não são alterações incluídas neste documento.**
 
@@ -472,3 +493,12 @@ A área profissional utiliza componentes locais com APIs inspiradas no shadcn/ui
 - Os gráficos devem permanecer legíveis em telas estreitas, incluindo 320 px, com cartões em uma coluna, legendas sem overflow e tooltips que não ocultem os dados essenciais.
 - O código de movimento precisa limpar timelines e estilos aplicados ao trocar de seção ou desmontar o dashboard.
 
+
+
+## 17. Performance e carregamento — revisão de 30/11/2026
+
+- As páginas passaram a usar carregamento por rota com `React.lazy`/`Suspense`; a área do profissional, que importa GSAP e Recharts, também é carregada sob demanda depois da autenticação.
+- A fonte Plus Jakarta Sans é declarada no `<head>` com `preconnect`, em vez de ser descoberta por um `@import` dentro do CSS.
+- O CSS ainda contém breakpoints específicos por componente; a consolidação deve ser progressiva e baseada em validação visual.
+- Os dois PNGs decorativos do Hero somam 1.985.688 bytes no repositório. A conversão para WebP/AVIF e a revisão de prioridade de carregamento permanecem pendentes.
+- A navegação e as páginas precisam de medição em navegador real para registrar LCP, INP e CLS. Tamanho textual de assets e build não substituem Lighthouse/Web Vitals.

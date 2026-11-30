@@ -1,12 +1,13 @@
-import { useEffect, useState } from "react";
-import AuthDemoPage from "@/pages/AuthDemoPage";
-import CategoriesPage from "@/pages/CategoriesPage";
-import HomePage from "@/pages/HomePage";
-import NotFoundPage from "@/pages/NotFoundPage";
-import Poc01Page from "@/pages/Poc01Page";
-import ServiceDetailPage from "@/pages/ServiceDetailPage";
-import ServicesPage from "@/pages/ServicesPage";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { getCurrentRoute } from "@/lib/navigation";
+
+const AuthDemoPage = lazy(() => import("@/pages/AuthDemoPage"));
+const CategoriesPage = lazy(() => import("@/pages/CategoriesPage"));
+const HomePage = lazy(() => import("@/pages/HomePage"));
+const NotFoundPage = lazy(() => import("@/pages/NotFoundPage"));
+const Poc01Page = lazy(() => import("@/pages/Poc01Page"));
+const ServiceDetailPage = lazy(() => import("@/pages/ServiceDetailPage"));
+const ServicesPage = lazy(() => import("@/pages/ServicesPage"));
 
 function decodeRouteSegment(segment) {
     try {
@@ -14,6 +15,14 @@ function decodeRouteSegment(segment) {
     } catch {
         return null;
     }
+}
+
+function RouteLoadingFallback() {
+    return (
+        <main className="route-loading" role="status" aria-live="polite">
+            <span>Carregando página...</span>
+        </main>
+    );
 }
 
 export default function App() {
@@ -30,19 +39,29 @@ export default function App() {
     const currentUrl = new URL(route, window.location.origin);
     const params = currentUrl.searchParams;
     const pathname = currentUrl.pathname.replace(/\/+$/, "") || "/";
+    let page;
 
-    if (params.get("poc") === "01") return <Poc01Page />;
-    if (params.get("auth") === "demo") return <AuthDemoPage initialMode={params.get("mode")} />;
-    if (pathname === "/") return <HomePage />;
-    if (pathname === "/servicos") return <ServicesPage key={route} />;
-    if (pathname === "/categorias") return <CategoriesPage />;
-
-    const serviceMatch = pathname.match(/^\/servicos\/([^/]+)$/);
-    if (serviceMatch) {
-        const serviceId = decodeRouteSegment(serviceMatch[1]);
-        if (!serviceId) return <NotFoundPage />;
-        return <ServiceDetailPage key={serviceId} serviceId={serviceId} />;
+    if (params.get("poc") === "01") {
+        page = <Poc01Page />;
+    } else if (params.get("auth") === "demo") {
+        page = <AuthDemoPage initialMode={params.get("mode")} />;
+    } else if (pathname === "/") {
+        page = <HomePage />;
+    } else if (pathname === "/servicos") {
+        page = <ServicesPage key={route} />;
+    } else if (pathname === "/categorias") {
+        page = <CategoriesPage />;
+    } else {
+        const serviceMatch = pathname.match(/^\/servicos\/([^/]+)$/);
+        if (serviceMatch) {
+            const serviceId = decodeRouteSegment(serviceMatch[1]);
+            page = serviceId
+                ? <ServiceDetailPage key={serviceId} serviceId={serviceId} />
+                : <NotFoundPage />;
+        } else {
+            page = <NotFoundPage />;
+        }
     }
 
-    return <NotFoundPage />;
+    return <Suspense fallback={<RouteLoadingFallback />}>{page}</Suspense>;
 }

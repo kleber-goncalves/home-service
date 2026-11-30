@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import {
     ArrowLeft, ArrowRight, Check, Info, LockKeyhole, Mail, ShieldCheck, UserRound,
 } from "lucide-react";
@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { appRequest } from "@/services/app-api";
 import { useAuth } from "@/hooks/use-auth";
-import ProfessionalDashboardPage from "@/pages/ProfessionalDashboardPage";
+const ProfessionalDashboardPage = lazy(() => import("@/pages/ProfessionalDashboardPage"));
 
 const EMPTY_REGISTER = {
     fullName: "",
@@ -661,6 +661,13 @@ export default function AuthDemoPage({ initialMode = "login" }) {
 
     if (currentUser) {
         return (
+            <Suspense
+                fallback={
+                    <main className="route-loading" role="status" aria-live="polite">
+                        <span>Carregando sua área profissional...</span>
+                    </main>
+                }
+            >
             <ProfessionalDashboardPage
                 currentUser={currentUser}
                 csrfToken={csrfToken}
@@ -707,6 +714,7 @@ export default function AuthDemoPage({ initialMode = "login" }) {
                 refreshServices={refreshServices}
                 logout={logout}
             />
+            </Suspense>
         );
     }
 

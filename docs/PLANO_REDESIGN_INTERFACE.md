@@ -1,9 +1,10 @@
 # Plano de redesign visual e de experiência — Conecta Local
 
-> **Atualizado em:** 24/11/2026
-> **Status:** próxima etapa aprovada pelo responsável; diagnóstico visual e direção de arte ainda não iniciados.
-> **Branch de referência:** `dev`, commit `d16278c5b6df6df370645b18a05dfb5ea0effe08`.
-> **Ambiente de referência:** Vercel Preview de `dev`, deployment `dpl_AfNaMm1WqRFJa3jhhwXhfkgwPUTv` (`READY`).
+> **Atualizado em:** 30/11/2026
+> **Status:** em andamento — auditoria técnica inicial e consolidação da base visual iniciadas; validação visual por viewport e medições de Web Vitals ainda pendentes.
+> **Base revisada:** `dev`, commit `1fb6875fe18935c6def209b1a15d9c6b2ec4d15a`.
+> **Ambiente de referência:** Vercel Preview de `dev`, deployment `dpl_DYbjsM9akcGBf3FGiFXVtTJcih8A` (`READY`).
+> **Referências:** `DESIGN_SYSTEM.md` e `docs/AUDITORIA_VISUAL_PERFORMANCE_ACESSIBILIDADE.md`.
 > **Limites:** dados fictícios; mudanças em branches derivadas de `dev`; sem alterações em `main`/Production.
 
 ## 1. Contexto e problema identificado
@@ -12,7 +13,7 @@ As principais jornadas do Conecta Local já estão implementadas em `dev`: homep
 
 Em 24/11/2026, o responsável avaliou que a interface está funcional, mas possui aparência genérica. Esse feedback passa a ser o motivo desta etapa. O problema é de identidade e qualidade visual/experiência, não uma justificativa automática para adicionar funcionalidades.
 
-**Diagnóstico inicial registrado:** ainda não foi realizada uma auditoria página por página nem foi aprovada uma nova direção visual. Portanto, este documento não escolhe antecipadamente paleta, fontes, estilo de ilustração, fotografia, linguagem de ícones ou layout final.
+**Diagnóstico atualizado em 30/11/2026:** houve auditoria estática do código, assets, rotas e documentação. Não foi realizada captura visual em navegador nem medição Lighthouse; a validação manual por viewport permanece pendente. O responsável orientou usar o `DESIGN_SYSTEM.md` e a identidade já implementada como base, consolidando inconsistências sem escolher uma nova direção visual do zero.
 
 ## 2. Objetivo
 
@@ -71,27 +72,27 @@ A direção final será definida depois de observar o produto atual e discutir r
 - Separar problemas puramente visuais de bugs funcionais.
 - Criar uma lista priorizada por impacto, não uma reescrita geral do frontend.
 
-**Entregável:** diagnóstico visual com exemplos concretos e prioridades.
+**Entregável:** diagnóstico inicial registrado em `docs/AUDITORIA_VISUAL_PERFORMANCE_ACESSIBILIDADE.md`. A inspeção estática já priorizou code splitting, imagens do Hero, tokens e foco de teclado. Capturas de tela e validação real das larguras previstas ainda precisam ser anexadas antes de encerrar esta etapa.
 
-### Etapa 5.2 — Exploração de identidade e direção de arte
+### Etapa 5.2 — Consolidação da identidade existente
 
-- Reunir referências visuais que conversem com o objetivo do Conecta Local.
-- Preparar duas ou três propostas visuais realmente distintas, mostrando como se aplicam à homepage e aos cartões/detalhes.
-- Explicar o raciocínio de tipografia, paleta, imagens, ícones, composição e personalidade de cada proposta.
-- Submeter a direção para escolha do responsável antes de aplicar mudanças amplas no código.
+- Usar a identidade editorial já implementada e documentada em `DESIGN_SYSTEM.md` como referência de trabalho.
+- Preservar Plus Jakarta Sans, azul de ação, navy, superfícies claras, cartões arredondados, fotografia de serviços e rodapé escuro onde já funcionam.
+- Não criar propostas de direção de arte concorrentes nem substituir páginas inteiras apenas para produzir novidade.
+- Corrigir discrepâncias de cor, foco, tipografia, espaçamento, radius e estados somente quando a auditoria demonstrar inconsistência ou prejuízo de uso.
 
-**Entregável:** direção visual escolhida e documentada. Nenhuma paleta, fonte ou referência será considerada aprovada antes dessa decisão.
+**Entregável:** base visual coerente, com decisões semânticas documentadas e componentes existentes preservados.
 
 ### Etapa 5.3 — Sistema visual
 
-Depois da aprovação da direção:
-- Definir tokens de cores e papéis semânticos (texto, fundo, superfície, borda, ação, foco e estados).
-- Definir famílias tipográficas, escala, pesos e line-height.
+Com a identidade existente como referência:
+- Manter tokens de cores e papéis semânticos (texto, fundo, superfície, borda, ação, foco e estados); a base central foi iniciada em 30/11/2026.
+- Manter Plus Jakarta Sans e avançar gradualmente na escala tipográfica, pesos e line-height, sem reescrever todas as páginas em um único ciclo.
 - Definir container, grid, breakpoints, espaçamentos, raios, bordas e elevação.
 - Definir estilos de botões, campos, filtros, cartões, navegação, menus, avisos, skeletons, estados vazios e mensagens.
 - Documentar estados hover, focus, active, disabled, loading, success e error.
 
-**Entregável:** linguagem visual consistente e tokens reutilizáveis, sem criar abstrações desnecessárias.
+**Entregável:** linguagem visual consistente e tokens reutilizáveis, sem criar abstrações desnecessárias. O núcleo de cores e foco foi centralizado; radius, espaçamento, escalas tipográficas e cores locais ainda precisam de consolidação orientada por evidência.
 
 ### Etapa 5.4 — Implementação progressiva
 
@@ -114,6 +115,7 @@ Cada bloco deverá ser revisto no Preview antes de avançar para o seguinte. Com
 - Conferir estados de carregamento, vazio, erro, sucesso e imagens ausentes.
 - Revalidar filtros, parâmetros de URL, galeria, navegação do browser e fluxos de conta/serviços.
 - Executar lint, testes pertinentes e build; registrar separadamente validação automatizada e manual.
+- Medir LCP, INP e CLS em navegador real e registrar dispositivo, viewport, rede e condições do teste; não estimar esses valores a partir do tamanho do bundle.
 - Corrigir regressões antes de encerrar a etapa.
 
 **Entregável:** interface redesenhada e homologada no Preview de `dev`, com documentação e evidências atualizadas.
