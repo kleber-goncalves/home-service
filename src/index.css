@@ -7248,7 +7248,6 @@ summary:focus-visible {
 .professional-dashboard-page-heading .section-eyebrow {
     display: block;
     margin-bottom: 8px;
-    color: #718096;
     font-size: 0.61rem;
     font-weight: 800;
     letter-spacing: 0.12em;
@@ -7264,7 +7263,6 @@ summary:focus-visible {
 .professional-dashboard-page-heading p {
     max-width: 680px;
     margin: 9px 0 0;
-    color: #718096;
     font-size: 0.78rem;
     line-height: 1.65;
 }
@@ -7341,9 +7339,9 @@ summary:focus-visible {
     font-variant-numeric: tabular-nums;
 }
 .professional-dashboard-kpi small {
-    color: #8995a3;
     font-size: 0.79rem;
     line-height: 1.45;
+        padding-top: 8px
 }
 .professional-dashboard-data-source {
     width: fit-content;
@@ -7402,8 +7400,7 @@ summary:focus-visible {
     line-height: 1.55;
 }
 .professional-dashboard-card-eyebrow {
-    color: #97a2ae;
-    font-size: 0.53rem;
+    font-size: 0.63rem;
     font-weight: 850;
     letter-spacing: 0.11em;
 }
@@ -7858,7 +7855,6 @@ summary:focus-visible {
 }
 .ui-card-description {
     margin: 6px 0 0;
-    color: #8995a3;
     font-size: 0.68rem;
     line-height: 1.55;
 }
@@ -8064,7 +8060,7 @@ summary:focus-visible {
     grid-column: span 7;
 }
 .pro-dashboard-chart-header {
-    background: #e1e1e1;
+    background: #f6f6f6;
     padding: 23px 25px;
     margin: 7px 7px 0;
     border-radius: 12px 12px 0 0;
@@ -8085,7 +8081,6 @@ summary:focus-visible {
 .pro-dashboard-chart-footer {
     margin: 0 21px;
     padding: 12px 0 16px;
-    color: #8793a1;
     border-top: 1px solid #edf0f3;
     font-size: 0.61rem;
 }
@@ -8155,7 +8150,7 @@ summary:focus-visible {
 }
 @media (max-width: 480px) {
     .pro-dashboard-chart-header {
-        background: #e1e1e1;
+        background: #f6f6f6;
     padding: 23px 25px;
     margin: 7px 7px 0;
     border-radius: 12px 12px 0 0;
@@ -8279,7 +8274,7 @@ summary:focus-visible {
 }
 
 .pro-dashboard-chart-header {
-    background: #e1e1e1;
+    background: #f6f6f6;
     padding: 23px 25px;
     margin: 7px 7px 0;
     border-radius: 12px 12px 0 0;
@@ -8288,12 +8283,12 @@ summary:focus-visible {
 
 .pro-dashboard-chart-title {
     margin-top: 7px;
-    font-size: 1.02rem;
+    font-size: 2.02rem;
 }
 
 .pro-dashboard-chart-description {
     max-width: 460px;
-    font-size: 0.78rem;
+    font-size: 0.81rem;
     line-height: 1.55;
 }
 
@@ -8347,7 +8342,7 @@ summary:focus-visible {
     }
 
     .pro-dashboard-chart-header {
-        background: #e1e1e1;
+        background: #f6f6f6;
     padding: 23px 25px;
     margin: 7px 7px 0;
     border-radius: 12px 12px 0 0;
