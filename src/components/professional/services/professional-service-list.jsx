@@ -15,7 +15,6 @@ export default function ProfessionalServiceList({
     onEdit,
     onToggle,
     onRemove,
-    onRefresh,
 }) {
     const [activeFilter, setActiveFilter] = useState("all");
     const serviceList = Array.isArray(services) ? services : [];
@@ -35,15 +34,6 @@ export default function ProfessionalServiceList({
                     <strong>{filteredServices.length} serviço{filteredServices.length === 1 ? "" : "s"}</strong>
                     <span>Organize seus anúncios e mantenha as informações atualizadas.</span>
                 </div>
-                <Button
-                    type="button"
-                    variant="outline"
-                    size="sm"
-                    onClick={onRefresh}
-                    disabled={busy}
-                >
-                    Atualizar lista
-                </Button>
             </div>
 
             <ProfessionalServiceFilters
