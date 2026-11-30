@@ -7023,11 +7023,13 @@ summary:focus-visible {
     inset: 0 auto 0 0;
     display: flex;
     width: 258px;
-    height: 100vh;
     flex-direction: column;
     padding: 25px 17px 18px;
     background: #fff;
     border-right: 1px solid #e7ebef;
+    margin: 22px;
+    border-radius: 12px;
+
 }
 .professional-dashboard-brand {
     display: flex;
@@ -7232,7 +7234,7 @@ summary:focus-visible {
 .professional-dashboard-content {
     width: min(100%, 1440px);
     margin: 0 auto;
-    padding: 36px clamp(22px, 4vw, 55px) 25px;
+    padding: 22px clamp(22px, 4vw, 55px) 25px;
     outline: none;
 }
 .professional-dashboard-page-heading {
@@ -7302,7 +7304,7 @@ summary:focus-visible {
     border-radius: 12px 12px 0 0;
     padding: 9px;
     margin: 6px 6px 0;
-    background: #d8d8d8;
+    background: #f6f6f6;
 
 }
 

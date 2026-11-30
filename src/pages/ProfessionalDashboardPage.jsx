@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
-import { ArrowUpRight, BriefcaseBusiness, Check, ChevronRight, Info, LayoutDashboard, LogOut, Mail, MapPin, Menu, Pencil, Plus, RefreshCw, ShieldCheck, UserRound, Wrench, X } from "lucide-react";
+import { ArrowUpRight, BriefcaseBusiness, Check, ChevronRight, Info, LayoutDashboard, LogOut, Mail, MapPin, Pencil, Plus, RefreshCw, ShieldCheck, UserRound, Wrench, X } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
@@ -227,17 +227,7 @@ export default function ProfessionalDashboardPage({ currentUser, csrfToken, serv
             </aside>
 
             <div className="professional-dashboard-main">
-                <header className="professional-dashboard-topbar">
-                    <div className="professional-dashboard-topbar-left">
-                        <button className="professional-dashboard-menu-toggle" type="button" aria-label={mobileMenuOpen ? "Fechar menu" : "Abrir menu"} aria-expanded={mobileMenuOpen} aria-controls="professional-dashboard-navigation" onClick={() => setMobileMenuOpen((open) => !open)}>
-                            {mobileMenuOpen ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
-                        </button>
-                        <span className="professional-dashboard-topbar-label">PAINEL DO PROFISSIONAL</span>
-                    </div>
-                    <span className="professional-dashboard-connected">
-                        <i aria-hidden="true" /> Dados da conta conectados
-                    </span>
-                </header>
+
 
                 <div ref={dashboardContentRef} className="professional-dashboard-content" id="professional-dashboard-content" tabIndex="-1">
                     <div className="professional-dashboard-page-heading">
