@@ -7728,7 +7728,8 @@ summary:focus-visible {
     min-width: 0;
     flex-direction: column;
     padding: 0;
-    background: #fff;
+        background: linear-gradient(180deg, #97dcffc8 0%, #fafdea 100%);
+
     border: 1px solid #e7ebef;
     border-radius: 16px;
     box-shadow: 0 8px 26px rgba(16, 40, 73, 0.035);

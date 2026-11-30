@@ -1,9 +1,8 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import {
-    ArrowUpRight, BriefcaseBusiness, Check, ChevronRight, ImageIcon, Info,
-    LayoutDashboard, LogOut, Mail, MapPin, Menu, Pencil, Plus, ShieldCheck,
-    Tags, UserRound, Wrench, X,
+    ArrowUpRight, BriefcaseBusiness, Check, ChevronRight, Info,
+    LayoutDashboard, LogOut, Mail, MapPin, Menu, Pencil, Plus, ShieldCheck, UserRound, Wrench, X,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -396,7 +395,7 @@ export default function ProfessionalDashboardPage({
                                             <CardTitle className="pro-dashboard-chart-title">Situação dos serviços</CardTitle>
                                             <CardDescription className="pro-dashboard-chart-description">Como seus serviços estão distribuídos por status.</CardDescription>
                                         </div>
-                                        <span className="professional-dashboard-card-icon"><BriefcaseBusiness size={18} aria-hidden="true" /></span>
+
                                     </CardHeader>
                                     <CardContent className="pro-dashboard-chart-content">
                                         <DonutChart
@@ -419,7 +418,7 @@ export default function ProfessionalDashboardPage({
                                             <CardTitle className="pro-dashboard-chart-title">Serviços por categoria</CardTitle>
                                             <CardDescription className="pro-dashboard-chart-description">Categorias com mais serviços vinculados à sua conta.</CardDescription>
                                         </div>
-                                        <span className="professional-dashboard-card-icon"><Tags size={18} aria-hidden="true" /></span>
+
                                     </CardHeader>
                                     <CardContent className="pro-dashboard-chart-content">
                                         <HorizontalBarChart
@@ -437,7 +436,7 @@ export default function ProfessionalDashboardPage({
                                             <CardTitle className="pro-dashboard-chart-title">Cobertura por cidade</CardTitle>
                                             <CardDescription className="pro-dashboard-chart-description">Quantidade de serviços associados a cada localidade.</CardDescription>
                                         </div>
-                                        <span className="professional-dashboard-card-icon"><MapPin size={18} aria-hidden="true" /></span>
+
                                     </CardHeader>
                                     <CardContent className="pro-dashboard-chart-content">
                                         <HorizontalBarChart
@@ -455,7 +454,7 @@ export default function ProfessionalDashboardPage({
                                             <CardTitle className="pro-dashboard-chart-title">Cobertura de imagens</CardTitle>
                                             <CardDescription className="pro-dashboard-chart-description">Serviços que já possuem pelo menos uma imagem ativa.</CardDescription>
                                         </div>
-                                        <span className="professional-dashboard-card-icon"><ImageIcon size={18} aria-hidden="true" /></span>
+
                                     </CardHeader>
                                     <CardContent className="pro-dashboard-chart-content">
                                         <DonutChart
