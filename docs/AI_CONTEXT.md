@@ -437,10 +437,10 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 5cf46782cf0248b15fd4b4c69fd193c7ec109923
-- **Data do commit:** 2026-11-30T14:47:13-03:00
-- **Mensagem do commit:** perf(ui): dividir rotas e consolidar base visual
-- **Branch desta execução:** chore/auditoria-consolidacao-visual
+- **Commit de referência:** 60bc7af34c7d0c812fe20916c61ef65c2d378d2e
+- **Data do commit:** 2026-11-30T14:55:44-03:00
+- **Mensagem do commit:** Merge pull request #58 from kleber-goncalves/chore/auditoria-consolidacao-visual
+- **Branch desta execução:** dev
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 15
 - **Dependências de runtime:** 6
@@ -588,13 +588,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| 60bc7af | 2026-11-30 | Merge pull request #58 from kleber-goncalves/chore/auditoria-consolidacao-visual |
+| 96bf924 | 2026-11-30 | docs(ai-context): atualizar snapshot automaticamente |
 | 5cf4678 | 2026-11-30 | perf(ui): dividir rotas e consolidar base visual |
 | 1fb6875 | 2026-11-27 | docs(ai-context): atualizar snapshot automaticamente |
 | 538875f | 2026-11-27 | Merge pull request #57 from kleber-goncalves/feat/service-form-dialog |
 | 607cfca | 2026-11-27 | docs(ai-context): atualizar snapshot automaticamente |
 | 24e379a | 2026-11-27 | docs(ai-context): atualizar snapshot automaticamente |
 | e834a63 | 2026-11-27 | fix(professional): pass initial service form snapshot to dialog |
-| 9471377 | 2026-11-27 | fix(professional): preserve default city when cancelling service form |
-| bc5ba49 | 2026-11-27 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
