@@ -437,9 +437,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 3852cc5d915a8adb0611e4e6245584667000ec91
-- **Data do commit:** 2026-11-30T15:39:36-03:00
-- **Mensagem do commit:** style(ui): atualizar estilo dos KPIs no painel profissional e remover ícones desnecessários
+- **Commit de referência:** 7a451374f4c31048e32f8a960430d9b02e749d96
+- **Data do commit:** 2026-11-30T16:00:43-03:00
+- **Mensagem do commit:** Merge branch 'dev' of https://github.com/kleber-goncalves/home-service into dev
 - **Branch desta execução:** dev
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 15
@@ -588,13 +588,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| 7a45137 | 2026-11-30 | Merge branch 'dev' of https://github.com/kleber-goncalves/home-service into dev |
+| 0ed4fb9 | 2026-11-30 | style(ui): adicionar gradiente de fundo e padding à seção do painel profissional |
+| 5de82b1 | 2026-11-30 | docs(ai-context): atualizar snapshot automaticamente |
 | 3852cc5 | 2026-11-30 | style(ui): atualizar estilo dos KPIs no painel profissional e remover ícones desnecessários |
 | f7f79af | 2026-11-30 | docs(ai-context): atualizar snapshot automaticamente |
 | 85f36f9 | 2026-11-30 | style(css): ajustar formatação e espaçamento em várias seções do CSS |
 | 5052ac1 | 2026-11-30 | docs(ai-context): atualizar snapshot automaticamente |
 | 6452c0f | 2026-11-30 | style(ui): atualizar estilo de botão com gradiente e remover ícones desnecessários |
-| ad71a75 | 2026-11-30 | docs(ai-context): atualizar snapshot automaticamente |
-| 60bc7af | 2026-11-30 | Merge pull request #58 from kleber-goncalves/chore/auditoria-consolidacao-visual |
-| 96bf924 | 2026-11-30 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
