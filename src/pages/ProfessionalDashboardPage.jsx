@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
-import { ArrowUpRight, BriefcaseBusiness, Check, ChevronRight, Info, LayoutDashboard, LogOut, Mail, MapPin, Menu, Pencil, Plus, ShieldCheck, UserRound, Wrench, X } from "lucide-react";
+import { ArrowUpRight, BriefcaseBusiness, Check, ChevronRight, Info, LayoutDashboard, LogOut, Mail, MapPin, Menu, Pencil, Plus, RefreshCw, ShieldCheck, UserRound, Wrench, X } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
@@ -256,6 +256,16 @@ export default function ProfessionalDashboardPage({ currentUser, csrfToken, serv
                                 </Button>
                             </div>
                         )}
+                        {activeSection === "services" && (
+                            <div className="professional-dashboard-heading-actions">
+                                <Button type="button" onClick={toggleServiceForm} disabled={busy}>
+                                    <Plus size={16} aria-hidden="true" /> Novo serviço
+                                </Button>
+                                <Button type="button" variant="outline" onClick={refreshServices} disabled={busy}>
+                                    <RefreshCw size={15} aria-hidden="true" /> Atualizar lista
+                                </Button>
+                            </div>
+                        )}
                     </div>
 
                     {notice && (
@@ -426,17 +436,7 @@ export default function ProfessionalDashboardPage({ currentUser, csrfToken, serv
                     {activeSection === "services" && (
                         <section className="professional-dashboard-section" aria-label="Gerenciamento dos serviços">
                             <section className="demo-panel demo-services-panel">
-                                <div className="demo-panel-heading">
-                                    <div>
-                                        <span className="section-eyebrow">Gestão de serviços</span>
-                                        <h2>Meus serviços</h2>
-                                    </div>
-                                    <Button type="button" onClick={toggleServiceForm} disabled={busy}>
-                                        <Plus size={17} aria-hidden="true" /> Novo serviço
-                                    </Button>
-                                </div>
-
-                                <ProfessionalServiceList services={services} busy={busy} csrfToken={csrfToken} onServicesChange={setServices} onEdit={startEditingService} onToggle={toggleService} onRemove={removeService} onRefresh={refreshServices} />
+                                <ProfessionalServiceList services={services} busy={busy} csrfToken={csrfToken} onServicesChange={setServices} onEdit={startEditingService} onToggle={toggleService} onRemove={removeService} />
 
                                 <ProfessionalServiceFormDialog open={showServiceForm} catalog={catalog} editingService={editingService} editingServiceId={editingServiceId} serviceForm={newService} initialServiceForm={initialServiceForm} serviceFormError={serviceFormError} busy={busy} onServiceFormChange={updateServiceFormField} onToggleCity={toggleServiceCity} onSubmit={saveService} onClose={cancelServiceForm} />
                             </section>
