@@ -7299,6 +7299,25 @@ summary:focus-visible {
     border-radius: 15px;
     height: fit-content;
 }
+
+.professional-dashboard-kpi-header {
+    
+    border-radius: 12px 12px 0 0;
+    padding: 9px;
+    margin: 6px 6px 0;
+    background: #d8d8d8;
+
+}
+
+.professional-dashboard-kpi-conteudo {
+
+    
+    padding: 5px 17px 15px;
+    display: flex;
+    flex-direction: column;
+
+}
+
 .professional-dashboard-kpi-icon {
     display: grid;
     width: 34px;
