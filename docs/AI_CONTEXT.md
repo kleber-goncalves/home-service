@@ -437,9 +437,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 89abbdc9ee0a2b2c155bba48e7b4e00e2a50b5e2
-- **Data do commit:** 2026-11-30T17:01:47-03:00
-- **Mensagem do commit:** Merge pull request #59 from kleber-goncalves/feat/professional-service-heading-actions
+- **Commit de referência:** 2cf77d5cc57e39d12de4fa73de173fd5648a53a5
+- **Data do commit:** 2026-11-30T17:22:46-03:00
+- **Mensagem do commit:** style(professional): ajustar estilos de borda e espaçamento em cartões de serviço
 - **Branch desta execução:** dev
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 15
@@ -588,13 +588,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| 2cf77d5 | 2026-11-30 | style(professional): ajustar estilos de borda e espaçamento em cartões de serviço |
+| fb49342 | 2026-11-30 | docs(ai-context): atualizar snapshot automaticamente |
 | 89abbdc | 2026-11-30 | Merge pull request #59 from kleber-goncalves/feat/professional-service-heading-actions |
 | 4c29cbb | 2026-11-30 | docs(ai-context): atualizar snapshot automaticamente |
 | 3ae82dd | 2026-11-30 | refactor(professional): remover atualização da lista do bloco interno |
 | 134f5a6 | 2026-11-30 | feat(professional): mover ações para cabeçalho da aba serviços |
 | bf3bc72 | 2026-11-30 | docs(ai-context): atualizar snapshot automaticamente |
 | bf64b3c | 2026-11-30 | Merge branch 'dev' of https://github.com/kleber-goncalves/home-service into dev |
-| df1e76e | 2026-11-30 | style(ui): ajustar cores e tamanhos no painel profissional |
-| 45232ad | 2026-11-30 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
