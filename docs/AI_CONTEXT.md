@@ -437,8 +437,8 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** c7e4b72b225efab39df27bddead7e821de097c17
-- **Data do commit:** 2026-11-30T16:21:47-03:00
+- **Commit de referência:** 81cfaf543daf01b1a1fe18df651958347f9a30b7
+- **Data do commit:** 2026-11-30T16:28:23-03:00
 - **Mensagem do commit:** Merge branch 'dev' of https://github.com/kleber-goncalves/home-service into dev
 - **Branch desta execução:** dev
 - **Projeto declarado:** home-service@0.0.0
@@ -588,13 +588,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| 81cfaf5 | 2026-11-30 | Merge branch 'dev' of https://github.com/kleber-goncalves/home-service into dev |
+| 348f053 | 2026-11-30 | style(ui): ajustar estilos do cabeçalho do painel profissional |
+| 0be1145 | 2026-11-30 | docs(ai-context): atualizar snapshot automaticamente |
 | c7e4b72 | 2026-11-30 | Merge branch 'dev' of https://github.com/kleber-goncalves/home-service into dev |
 | 5a0aa8c | 2026-11-30 | style(ui): adicionar estilos ao cabeçalho e conteúdo do KPI no painel profissional |
 | 8108131 | 2026-11-30 | docs(ai-context): atualizar snapshot automaticamente |
 | 57ab2b4 | 2026-11-30 | Merge branch 'dev' of https://github.com/kleber-goncalves/home-service into dev |
 | f2e4328 | 2026-11-30 | style(ui): adicionar borda e fundo ao painel do dashboard profissional |
-| c4c7a19 | 2026-11-30 | docs(ai-context): atualizar snapshot automaticamente |
-| 7a45137 | 2026-11-30 | Merge branch 'dev' of https://github.com/kleber-goncalves/home-service into dev |
-| 0ed4fb9 | 2026-11-30 | style(ui): adicionar gradiente de fundo e padding à seção do painel profissional |
 
 <!-- END AUTO-GENERATED SECTION -->
