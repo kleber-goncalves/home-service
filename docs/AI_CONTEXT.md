@@ -437,9 +437,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 96f684a8dc38691dea7cc426f87a791b4af13680
-- **Data do commit:** 2026-12-01T12:52:37-03:00
-- **Mensagem do commit:** feat(home): sincronizar revelação por palavra com a rolagem
+- **Commit de referência:** 81051bc755af6cba5c9b4819b5fb642f05ae7f57
+- **Data do commit:** 2026-12-01T12:53:38-03:00
+- **Mensagem do commit:** fix(home): corrigir separação individual das palavras
 - **Branch desta execução:** feat/home-local-text-reveal
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 15
@@ -590,13 +590,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| 81051bc | 2026-12-01 | fix(home): corrigir separação individual das palavras |
+| 1909179 | 2026-12-01 | docs(ai-context): atualizar snapshot automaticamente |
 | 96f684a | 2026-12-01 | feat(home): sincronizar revelação por palavra com a rolagem |
 | a20008a | 2026-12-01 | docs(ai-context): atualizar snapshot automaticamente |
 | 462781a | 2026-12-01 | fix(home): suavizar revelacao e unificar cor do titulo |
 | 3df7e1a | 2026-12-01 | docs(ai-context): atualizar snapshot automaticamente |
 | ed53433 | 2026-12-01 | fix(home): iniciar revelacao no titulo visivel |
 | 7e226e0 | 2026-12-01 | docs(ai-context): atualizar snapshot automaticamente |
-| 5a843a3 | 2026-12-01 | feat(home): adicionar revelacao do titulo por rolagem |
-| 3423871 | 2026-11-30 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
