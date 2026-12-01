@@ -38,18 +38,20 @@ export default function TextRevealByWord({
         );
     }
 
-    let wordIndex = 0;
+    const wordOffsets = wordsByLine.map((_, lineIndex) =>
+        wordsByLine.slice(0, lineIndex).reduce((count, words) => count + words.length, 0),
+    );
 
     return (
         <>
             {wordsByLine.map((words, lineIndex) => (
                 <span className={lineClassName} key={`line-${lineIndex}`}>
                     {words.map((word, index) => {
+                        const wordIndex = wordOffsets[lineIndex] + index;
                         const range = [
                             wordIndex / totalWords,
                             (wordIndex + 1) / totalWords,
                         ];
-                        wordIndex += 1;
 
                         return (
                             <RevealWord
