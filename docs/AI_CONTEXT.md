@@ -448,9 +448,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** bb4745b4d17b563d78fdcf4081e8ebc39025fc8f
-- **Data do commit:** 2026-12-01T14:18:40-03:00
-- **Mensagem do commit:** fix(ui): iniciar entrada do FAQ ao entrar na viewport
+- **Commit de referência:** 302bd53729df746df7b683968ca3fd0c22d4c14d
+- **Data do commit:** 2026-12-01T14:40:00-03:00
+- **Mensagem do commit:** refactor: move entrance animations into reusable components
 - **Branch desta execução:** feat/home-local-text-reveal
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 15
@@ -533,7 +533,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 ### Arquivos JavaScript/JSX em src/
 
 - src/App.jsx
+- src/components/categories/category-card.jsx
 - src/components/home/category-featured-services.jsx
+- src/components/home/faq-item.jsx
 - src/components/home/featured-service-card.jsx
 - src/components/home/hero-search.jsx
 - src/components/home/home-sections.jsx
@@ -556,6 +558,7 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 - src/components/professional/services/professional-service-list.jsx
 - src/components/professional/services/professional-service-utils.js
 - src/components/public/app-link.jsx
+- src/components/public/catalog-state.jsx
 - src/components/public/service-card.jsx
 - src/components/public/service-image.jsx
 - src/components/public/site-footer.jsx
@@ -565,6 +568,7 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 - src/components/ui/chart.jsx
 - src/components/ui/dialog.jsx
 - src/components/ui/input.jsx
+- src/components/ui/scroll-reveal.jsx
 - src/components/ui/slider.jsx
 - src/components/ui/text-reveal.jsx
 - src/contexts/auth-context.js
@@ -573,7 +577,7 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 - src/data/homepage.js
 - src/hooks/use-auth.js
 - src/hooks/use-public-catalog.js
-- src/hooks/use-public-page-entrance.js
+- src/hooks/use-scroll-reveal.js
 - src/lib/navigation.js
 - src/lib/public-catalog.js
 - src/lib/utils.js
@@ -604,13 +608,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| 302bd53 | 2026-12-01 | refactor: move entrance animations into reusable components |
+| 06a8228 | 2026-12-01 | docs(ai-context): atualizar snapshot automaticamente |
 | bb4745b | 2026-12-01 | fix(ui): iniciar entrada do FAQ ao entrar na viewport |
 | 79b7a78 | 2026-12-01 | docs(ai-context): atualizar snapshot automaticamente |
 | 2c1a87e | 2026-12-01 | feat(ui): animar perguntas do FAQ conforme a rolagem |
 | 121e829 | 2026-12-01 | docs(ai-context): atualizar snapshot automaticamente |
 | cf3ec79 | 2026-12-01 | feat(ui): padronizar animações de entrada nas páginas |
 | 0aa4757 | 2026-12-01 | docs(ai-context): atualizar snapshot automaticamente |
-| d2fe79e | 2026-12-01 | docs(home): registrar animação da grade de categoria |
-| be73bce | 2026-12-01 | feat(home): animar entrada dos cards da categoria |
 
 <!-- END AUTO-GENERATED SECTION -->
