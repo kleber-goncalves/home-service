@@ -454,9 +454,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 65d3b43fe76d20c1859efa8a1a3da38f3b2294e7
-- **Data do commit:** 2026-12-01T16:40:39-03:00
-- **Mensagem do commit:** feat(footer): ajustar comportamento de revelação e opções de animação
+- **Commit de referência:** f020cae076f1c1e0e002e3890bd6544dede4afd9
+- **Data do commit:** 2026-12-01T16:44:27-03:00
+- **Mensagem do commit:** fix(footer): make reveal trigger reversible on scroll back
 - **Branch desta execução:** feat/home-local-text-reveal
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 15
@@ -614,13 +614,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| f020cae | 2026-12-01 | fix(footer): make reveal trigger reversible on scroll back |
+| 8b2dcd1 | 2026-12-01 | docs(ai-context): atualizar snapshot automaticamente |
 | 65d3b43 | 2026-12-01 | feat(footer): ajustar comportamento de revelação e opções de animação |
 | 435da7e | 2026-12-01 | docs(footer): clarify sequential reveal behavior |
 | cfd774e | 2026-12-01 | docs(ai-context): atualizar snapshot automaticamente |
 | 9d8c390 | 2026-12-01 | feat(footer): sequence reveals and start headline at 90% |
 | cd7e6cc | 2026-12-01 | docs(ai-context): atualizar snapshot automaticamente |
 | 28f4c69 | 2026-12-01 | fix(scroll-reveal): ajustar opções de animação e comportamento de revelação |
-| c8c773e | 2026-12-01 | docs(ai-context): atualizar snapshot automaticamente |
-| 2fa64e7 | 2026-12-01 | fix(footer): complete headline word reveal progress |
 
 <!-- END AUTO-GENERATED SECTION -->
