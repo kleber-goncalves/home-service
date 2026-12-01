@@ -357,9 +357,12 @@ Padrões encontrados:
 - Imagens de serviço podem ampliar discretamente no hover.
 - Links e botões alteram cor ou superfície no hover.
 - Itens da FAQ mudam a aparência conforme o estado aberto/fechado.
+- O título `home-local-overview-title`, em `src/components/home/local-service-overview.jsx`, revela a opacidade das palavras progressivamente conforme a rolagem da seção, usando GSAP ScrollTrigger.
+- A revelação utiliza o GSAP já presente no projeto; não introduz Framer Motion nem adiciona uma área artificial de rolagem.
+- O efeito é omitido quando `prefers-reduced-motion: reduce` está ativo; nesse caso, o título permanece totalmente legível.
 - Há regras `prefers-reduced-motion: reduce` em componentes que possuem transições ou transformações.
 
-O movimento atual é funcional e sutil; não é utilizado como elemento dominante da composição.
+O movimento permanece funcional e discreto: a rolagem conduz a revelação sem deslocar o layout nem competir com a fotografia e os indicadores.
 
 ## 12. Acessibilidade e semântica visual
 

@@ -4837,7 +4837,7 @@ summary:focus-visible {
     line-height: 1.08;
 }
 
-.home-local-overview-copy h2 span {
+.home-local-overview-copy h2 > .home-local-overview-line {
     color: #a4a8ad;
 }
 
