@@ -448,9 +448,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** af78895a1dddded8cf7fba1c53a8427e802d941b
-- **Data do commit:** 2026-12-01T14:42:00-03:00
-- **Mensagem do commit:** fix: remove stale auth page animation ref
+- **Commit de referência:** 04cc6840a5d6890265024584ba10ea6ae1f43788
+- **Data do commit:** 2026-12-01T15:17:40-03:00
+- **Mensagem do commit:** refactor: ajustar animações de revelação e otimizar componentes
 - **Branch desta execução:** feat/home-local-text-reveal
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 15
@@ -608,13 +608,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| 04cc684 | 2026-12-01 | refactor: ajustar animações de revelação e otimizar componentes |
+| 7ec90da | 2026-12-01 | docs(ai-context): atualizar snapshot automaticamente |
 | af78895 | 2026-12-01 | fix: remove stale auth page animation ref |
 | 37a82e4 | 2026-12-01 | docs(ai-context): atualizar snapshot automaticamente |
 | 302bd53 | 2026-12-01 | refactor: move entrance animations into reusable components |
 | 06a8228 | 2026-12-01 | docs(ai-context): atualizar snapshot automaticamente |
 | bb4745b | 2026-12-01 | fix(ui): iniciar entrada do FAQ ao entrar na viewport |
 | 79b7a78 | 2026-12-01 | docs(ai-context): atualizar snapshot automaticamente |
-| 2c1a87e | 2026-12-01 | feat(ui): animar perguntas do FAQ conforme a rolagem |
-| 121e829 | 2026-12-01 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
