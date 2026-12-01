@@ -724,7 +724,7 @@ export default function AuthDemoPage({ initialMode = "login" }) {
     const isVerify = mode === "verify";
 
     return (
-        <main ref={authPageRef} className="auth-demo-page">
+        <main className="auth-demo-page">
             <div className="auth-demo-shell">
                 <ScrollReveal as="a" className="auth-back-link" href="/" y={10} duration={0.38}>
                     <ArrowLeft size={16} aria-hidden="true" />
