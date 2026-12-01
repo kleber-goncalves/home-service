@@ -437,9 +437,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 43dfe948a12174fd047ce31172c4c1ec3bfc537e
-- **Data do commit:** 2026-12-01T12:54:58-03:00
-- **Mensagem do commit:** fix(home): calcular faixas sem mutação durante renderização
+- **Commit de referência:** e907db69cc1de8aaeb19e1283887b72fa4f7fbf1
+- **Data do commit:** 2026-12-01T13:02:58-03:00
+- **Mensagem do commit:** fix(dependencies): remover duplicata de framer-motion no package.json
 - **Branch desta execução:** feat/home-local-text-reveal
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 15
@@ -590,13 +590,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| e907db6 | 2026-12-01 | fix(dependencies): remover duplicata de framer-motion no package.json |
+| d937339 | 2026-12-01 | docs(ai-context): atualizar snapshot automaticamente |
 | 43dfe94 | 2026-12-01 | fix(home): calcular faixas sem mutação durante renderização |
 | 92d7428 | 2026-12-01 | docs(ai-context): atualizar snapshot automaticamente |
 | 81051bc | 2026-12-01 | fix(home): corrigir separação individual das palavras |
 | 1909179 | 2026-12-01 | docs(ai-context): atualizar snapshot automaticamente |
 | 96f684a | 2026-12-01 | feat(home): sincronizar revelação por palavra com a rolagem |
 | a20008a | 2026-12-01 | docs(ai-context): atualizar snapshot automaticamente |
-| 462781a | 2026-12-01 | fix(home): suavizar revelacao e unificar cor do titulo |
-| 3df7e1a | 2026-12-01 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
