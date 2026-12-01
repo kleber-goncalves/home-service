@@ -26,13 +26,13 @@ const SINGLE_SELECTOR = [
     ".footer-cta",
     ".footer-legal",
     ".auth-register-step",
+    ".faq-item",
 ].join(", ");
 
 const STAGGER_SELECTOR = [
     ".category-featured-tabs",
     ".home-local-overview-metrics",
     ".home-featured-service-grid",
-    ".faq-list",
     ".categories-page-grid",
     ".service-detail-layout",
     ".footer-directory",
