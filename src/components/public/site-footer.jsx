@@ -15,8 +15,8 @@ import TextRevealByWord from "@/components/ui/text-reveal";
 gsap.registerPlugin(ScrollTrigger);
 
 // Start when the footer enters the viewport; "top 2%" can be unreachable on taller desktop viewports.
-const FOOTER_ITEM_REVEAL_START = "top 10%";
-const FOOTER_ITEM_REVEAL_DURATION = 0.20;
+const FOOTER_ITEM_REVEAL_START = "top 72%";
+const FOOTER_ITEM_REVEAL_DURATION = 0.65;
 
 const footerGroups = [
     {
@@ -78,7 +78,7 @@ export default function SiteFooter() {
             // Hide targets before paint; each one is revealed only by its own viewport trigger.
             gsap.set(revealTargets, {
                 autoAlpha: 0,
-                y: 12,
+                y: 22,
             });
 
             revealTargets.forEach((target) => {
@@ -86,7 +86,7 @@ export default function SiteFooter() {
                     autoAlpha: 1,
                     y: 0,
                     duration: FOOTER_ITEM_REVEAL_DURATION,
-                    ease: "power3.out",
+                    ease: "power2.out",
                     scrollTrigger: {
                         // A target cannot reveal siblings that are still below the viewport.
                         trigger: target,
