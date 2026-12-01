@@ -1,5 +1,7 @@
-import { useRef } from "react";
+import { useLayoutEffect, useRef } from "react";
 import { useReducedMotion, useScroll } from "framer-motion";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
     ArrowUpRight,
     BriefcaseBusiness,
@@ -8,10 +10,12 @@ import {
     Layers3,
 } from "lucide-react";
 import AppLink from "@/components/public/app-link";
-import ScrollReveal from "@/components/ui/scroll-reveal";
 import TextRevealByWord from "@/components/ui/text-reveal";
 
+gsap.registerPlugin(ScrollTrigger);
+
 const FOOTER_REVEAL_START = "top 2%";
+const FOOTER_REVEAL_DURATION = 0.34;
 
 const footerGroups = [
     {
@@ -53,20 +57,57 @@ const projectInformation = [
 
 export default function SiteFooter() {
     const footerRef = useRef(null);
+    const headlineRef = useRef(null);
     const prefersReducedMotion = useReducedMotion();
     const { scrollYProgress } = useScroll({
-        target: footerRef,
-        // The footer is the last page section: its bottom cannot scroll above the viewport bottom.
-        // Ending at "end end" lets the final word reach opacity 1 at the page's scroll limit.
-        offset: ["start 97%", "end end"],
+        target: headlineRef,
+        offset: ["start 90%", "end 55%"],
     });
+
+    useLayoutEffect(() => {
+        const footer = footerRef.current;
+
+        if (!footer || prefersReducedMotion) return undefined;
+
+        const revealTargets = Array.from(footer.querySelectorAll("[data-footer-reveal]"));
+
+        if (revealTargets.length === 0) return undefined;
+
+        const context = gsap.context(() => {
+            // Set every target before paint to prevent a visible frame before the timeline starts.
+            gsap.set(revealTargets, {
+                autoAlpha: 0,
+                y: 12,
+            });
+
+            const timeline = gsap.timeline({
+                scrollTrigger: {
+                    trigger: footer,
+                    start: FOOTER_REVEAL_START,
+                    once: true,
+                },
+            });
+
+            // The ">" position starts each item only after the previous item's tween ends.
+            revealTargets.forEach((target) => {
+                timeline.to(target, {
+                    autoAlpha: 1,
+                    y: 0,
+                    duration: FOOTER_REVEAL_DURATION,
+                    ease: "power3.out",
+                }, ">");
+            });
+        }, footer);
+
+        return () => context.revert();
+    }, [prefersReducedMotion]);
 
     return (
         <footer ref={footerRef} className="site-footer">
             <div className="site-footer-panel w-full">
                 <div className="footer-top">
                     <div className="footer-intro">
-                        <ScrollReveal triggerRef={footerRef} start={FOOTER_REVEAL_START} as="div" className="footer-brand-reveal" y={12} duration={0.58} ease="power3.out">
+                        <div className="footer-brand-reveal" data-footer-reveal>
                             <AppLink to="/" className="brand brand--footer" aria-label="Conecta Local — início">
                                 <span className="brand-mark" aria-hidden="true">
                                     <House size={21} />
@@ -75,58 +116,58 @@ export default function SiteFooter() {
                                     Conecta <strong>Local</strong>
                                 </span>
                             </AppLink>
-                        </ScrollReveal>
+                        </div>
 
-                        <h2 className="footer-headline">
+                        <h2 ref={headlineRef} className="footer-headline">
                             <TextRevealByWord progress={scrollYProgress} reducedMotion={prefersReducedMotion} lines={["Encontre serviços locais", "com mais facilidade."]} />
                         </h2>
 
-                        <ScrollReveal triggerRef={footerRef} start={FOOTER_REVEAL_START} as="p" className="footer-description" y={12} duration={0.58} ease="power3.out">
+                        <p className="footer-description" data-footer-reveal>
                             Descubra serviços publicados na sua região e encontre um caminho mais simples para conhecer quem pode ajudar.
-                        </ScrollReveal>
+                        </p>
 
-                        <ScrollReveal triggerRef={footerRef} start={FOOTER_REVEAL_START} as="div" className="footer-project-note" y={14} duration={0.56} ease="power3.out">
+                        <div className="footer-project-note" data-footer-reveal>
                             <span className="footer-project-indicator" aria-hidden="true" />
                             Projeto acadêmico <span aria-hidden="true">·</span> versão demonstrativa
-                        </ScrollReveal>
+                        </div>
                     </div>
 
                     <div className="footer-cta">
-                        <ScrollReveal triggerRef={footerRef} start={FOOTER_REVEAL_START} as="span" className="footer-cta-eyebrow" y={10} duration={0.52} ease="power3.out">
+                        <span className="footer-cta-eyebrow" data-footer-reveal>
                             Comece por aqui
-                        </ScrollReveal>
+                        </span>
 
-                        <ScrollReveal triggerRef={footerRef} start={FOOTER_REVEAL_START} as="h3" y={22} duration={0.98} ease="power2.out">
+                        <h3 data-footer-reveal>
                             O que você precisa hoje?
-                        </ScrollReveal>
+                        </h3>
 
-                        <ScrollReveal triggerRef={footerRef} start={FOOTER_REVEAL_START} as="p" y={22} duration={0.98} ease="power2.out">
+                        <p data-footer-reveal>
                             Explore os serviços disponíveis ou conheça a área demonstrativa destinada aos profissionais.
-                        </ScrollReveal>
+                        </p>
 
-                        <ScrollReveal triggerRef={footerRef} start={FOOTER_REVEAL_START} as="div" className="footer-cta-actions" y={12} duration={0.56} ease="power3.out" staggerChildren stagger={0.09}>
-                            <AppLink to="/servicos" className="footer-action footer-action--primary">
+                        <div className="footer-cta-actions">
+                            <AppLink data-footer-reveal to="/servicos" className="footer-action footer-action--primary">
                                 Explorar serviços
                                 <ArrowUpRight size={17} aria-hidden="true" />
                             </AppLink>
-                            <AppLink to="/?auth=demo&mode=register" className="footer-action footer-action--secondary">
+                            <AppLink data-footer-reveal to="/?auth=demo&mode=register" className="footer-action footer-action--secondary">
                                 Oferecer um serviço
                                 <ArrowUpRight size={17} aria-hidden="true" />
                             </AppLink>
-                        </ScrollReveal>
+                        </div>
                     </div>
                 </div>
 
                 <nav className="footer-directory" aria-label="Links do rodapé">
                     {footerGroups.map((group) => (
                         <div className="footer-nav-column" key={group.title}>
-                            <ScrollReveal triggerRef={footerRef} start={FOOTER_REVEAL_START} as="h3" y={10} duration={0.52} ease="power3.out">
+                            <h3 data-footer-reveal>
                                 {group.title}
-                            </ScrollReveal>
+                            </h3>
 
-                            <ScrollReveal triggerRef={footerRef} start={FOOTER_REVEAL_START} as="ul" y={12} duration={0.56} ease="power3.out" staggerChildren stagger={0.065}>
+                            <ul>
                                 {group.links.map((link) => (
-                                    <li key={link.label}>
+                                    <li data-footer-reveal key={link.label}>
                                         {link.external ? (
                                             <a href={link.href} target="_blank" rel="noreferrer">
                                                 {link.label}
@@ -137,32 +178,32 @@ export default function SiteFooter() {
                                         )}
                                     </li>
                                 ))}
-                            </ScrollReveal>
+                            </ul>
                         </div>
                     ))}
 
                     <div className="footer-nav-column footer-information">
-                        <ScrollReveal triggerRef={footerRef} start={FOOTER_REVEAL_START} as="h3" y={13} duration={0.52}  ease="power3.out">
+                        <h3 data-footer-reveal>
                             Sobre o Conecta Local
-                        </ScrollReveal>
+                        </h3>
 
-                        <ScrollReveal triggerRef={footerRef} start={FOOTER_REVEAL_START} as="ul" y={12} duration={0.56} ease="power3.out" staggerChildren stagger={0.065}>
+                        <ul>
                             {projectInformation.map(({ label, icon: Icon }) => (
-                                <li key={label}>
+                                <li data-footer-reveal key={label}>
                                     <span>
                                         <Icon size={14} aria-hidden="true" />
                                         {label}
                                     </span>
                                 </li>
                             ))}
-                        </ScrollReveal>
+                        </ul>
                     </div>
                 </nav>
 
-                <ScrollReveal triggerRef={footerRef} start={FOOTER_REVEAL_START} as="div" className="footer-legal" y={10} duration={0.56} ease="power3.out" staggerChildren stagger={0.08}>
-                    <span>© {new Date().getFullYear()} Conecta Local.</span>
-                    <span>Feito para aproximar pessoas e serviços da região.</span>
-                </ScrollReveal>
+                <div className="footer-legal">
+                    <span data-footer-reveal>© {new Date().getFullYear()} Conecta Local.</span>
+                    <span data-footer-reveal>Feito para aproximar pessoas e serviços da região.</span>
+                </div>
             </div>
         </footer>
     );
