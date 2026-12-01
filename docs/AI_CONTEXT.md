@@ -437,13 +437,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** f4d93733d1036913a91ec5eff2cc90b124a0d123
-- **Data do commit:** 2026-11-30T17:35:16-03:00
-- **Mensagem do commit:** Merge branch 'dev' of https://github.com/kleber-goncalves/home-service into dev
-- **Branch desta execução:** dev
+- **Commit de referência:** 5a2c2db4000387de0e3c9ca3cc19784656190ccc
+- **Data do commit:** 2026-12-01T13:06:50-03:00
+- **Mensagem do commit:** feat(app): integrar Lenis na rolagem global
+- **Branch desta execução:** feat/global-lenis-smooth-scroll
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 15
-- **Dependências de runtime:** 6
+- **Dependências de runtime:** 7
 - **Dependências de desenvolvimento:** 11
 - **Workflows:** 2
 - **Scripts de automação:** 3
@@ -485,6 +485,7 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 |---|---|
 | gsap | ^3.15.1 |
 | hash-wasm | 4.13.0 |
+| lenis | ^1.3.29 |
 | lucide-react | ^1.61.0 |
 | react | ^19.3.1 |
 | react-dom | ^19.3.1 |
@@ -555,6 +556,7 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 - src/components/ui/slider.jsx
 - src/contexts/auth-context.js
 - src/contexts/auth-provider.jsx
+- src/contexts/smooth-scroll-provider.jsx
 - src/data/homepage.js
 - src/hooks/use-auth.js
 - src/hooks/use-public-catalog.js
@@ -588,13 +590,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| 5a2c2db | 2026-12-01 | feat(app): integrar Lenis na rolagem global |
+| 3423871 | 2026-11-30 | docs(ai-context): atualizar snapshot automaticamente |
 | f4d9373 | 2026-11-30 | Merge branch 'dev' of https://github.com/kleber-goncalves/home-service into dev |
 | b989f06 | 2026-11-30 | style(dashboard): ajustar estilos de margem e padding no painel profissional |
 | a011c98 | 2026-11-30 | docs(ai-context): atualizar snapshot automaticamente |
 | 2cf77d5 | 2026-11-30 | style(professional): ajustar estilos de borda e espaçamento em cartões de serviço |
 | fb49342 | 2026-11-30 | docs(ai-context): atualizar snapshot automaticamente |
 | 89abbdc | 2026-11-30 | Merge pull request #59 from kleber-goncalves/feat/professional-service-heading-actions |
-| 4c29cbb | 2026-11-30 | docs(ai-context): atualizar snapshot automaticamente |
-| 3ae82dd | 2026-11-30 | refactor(professional): remover atualização da lista do bloco interno |
 
 <!-- END AUTO-GENERATED SECTION -->
