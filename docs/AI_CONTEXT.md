@@ -437,9 +437,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** c4fe780d2d45c072b9b845ec149a458e01cf8f08
-- **Data do commit:** 2026-12-01T13:15:11-03:00
-- **Mensagem do commit:** feat(app): integrar Lenis com revelação de texto
+- **Commit de referência:** d1d6a1e591dfadfd0894ef85548ce574db7e8798
+- **Data do commit:** 2026-12-01T13:17:00-03:00
+- **Mensagem do commit:** fix(dependencies): remover duplicata da dependência 'lenis' no package.json e package-lock.json
 - **Branch desta execução:** feat/home-local-text-reveal
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 15
@@ -592,13 +592,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| d1d6a1e | 2026-12-01 | fix(dependencies): remover duplicata da dependência 'lenis' no package.json e package-lock.json |
+| 4fe1104 | 2026-12-01 | docs(ai-context): atualizar snapshot automaticamente |
 | c4fe780 | 2026-12-01 | feat(app): integrar Lenis com revelação de texto |
 | 7755c2b | 2026-12-01 | docs(ai-context): atualizar snapshot automaticamente |
 | e907db6 | 2026-12-01 | fix(dependencies): remover duplicata de framer-motion no package.json |
 | d937339 | 2026-12-01 | docs(ai-context): atualizar snapshot automaticamente |
 | 43dfe94 | 2026-12-01 | fix(home): calcular faixas sem mutação durante renderização |
 | 92d7428 | 2026-12-01 | docs(ai-context): atualizar snapshot automaticamente |
-| 81051bc | 2026-12-01 | fix(home): corrigir separação individual das palavras |
-| 1909179 | 2026-12-01 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
