@@ -451,9 +451,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** d57af97d9acceca0ac65bf6d034641bac4553e78
-- **Data do commit:** 2026-12-01T15:53:20-03:00
-- **Mensagem do commit:** refactor: simplificar componentes de revelação no rodapé
+- **Commit de referência:** 34d7978f5653c004cdaf6f16ca7ea820773d55ef
+- **Data do commit:** 2026-12-01T15:59:48-03:00
+- **Mensagem do commit:** fix(footer): synchronize reveal animations at footer entry
 - **Branch desta execução:** feat/home-local-text-reveal
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 15
@@ -611,13 +611,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| 34d7978 | 2026-12-01 | fix(footer): synchronize reveal animations at footer entry |
+| 9c2b4f4 | 2026-12-01 | docs(ai-context): atualizar snapshot automaticamente |
 | d57af97 | 2026-12-01 | refactor: simplificar componentes de revelação no rodapé |
 | 39e31b8 | 2026-12-01 | docs(ai-context): atualizar snapshot automaticamente |
 | 3779b05 | 2026-12-01 | feat(footer): reveal headline and stagger directory links |
 | 1b4c3de | 2026-12-01 | docs(ai-context): atualizar snapshot automaticamente |
 | 50546a6 | 2026-12-01 | refactor: ajustar animações de revelação e otimizar componentes na página inicial e nos cartões de serviços |
 | 8f9f43b | 2026-12-01 | docs(ai-context): atualizar snapshot automaticamente |
-| f5f4384 | 2026-12-01 | fix: apply reveal state before scroll trigger |
-| 731b79e | 2026-12-01 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
