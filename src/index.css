@@ -4838,7 +4838,8 @@ summary:focus-visible {
 }
 
 .home-local-overview-copy h2 > .home-local-overview-line {
-    color: #a4a8ad;
+    display: block;
+    color: inherit;
 }
 
 .home-local-overview-copy p {

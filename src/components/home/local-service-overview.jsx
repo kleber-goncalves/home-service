@@ -44,8 +44,9 @@ export default function LocalServiceOverview({
                 { opacity: 0.22 },
                 {
                     opacity: 1,
+                    duration: 0.8,
                     ease: "none",
-                    stagger: { each: 0.035 },
+                    stagger: { each: 0.12 },
                     scrollTrigger: {
                         trigger: title,
                         start: "top 75%",
