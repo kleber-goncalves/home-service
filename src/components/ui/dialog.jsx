@@ -18,6 +18,7 @@ export function Dialog({ open, onOpenChange, ariaLabelledBy, children, className
 
     return (
         <dialog
+            data-lenis-prevent
             ref={dialogRef}
             className={cn("ui-dialog", className)}
             aria-labelledby={ariaLabelledBy}

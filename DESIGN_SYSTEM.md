@@ -515,3 +515,16 @@ A área profissional utiliza componentes locais com APIs inspiradas no shadcn/ui
 - O bloco de introdução usa uma faixa de rolagem de 200vh e mantém título e galeria em uma composição sticky de 100svh, para que o texto permaneça visível enquanto as palavras são reveladas.
 - A seção usa `overflow: clip` para preservar o recorte visual sem criar o contêiner de rolagem que impediria o sticky de acompanhar a viewport.
 - `prefers-reduced-motion` exibe o título completo e remove a faixa sticky/scroll adicional.
+
+
+## 18. Rolagem suave global — Lenis (01/12/2026)
+
+- `lenis@1.3.30` é inicializado uma única vez em `src/contexts/smooth-scroll-provider.jsx`, montado no ponto de entrada `src/main.jsx`, acima de `AuthProvider` e `App`. A instância permanece ativa durante a navegação entre todas as páginas públicas, autenticação e painel profissional.
+- A instância usa a rolagem raiz do navegador (`window`), sem criar um contêiner artificial nem mudar a estrutura dos layouts.
+- `autoRaf: false`: o ticker do GSAP conduz `lenis.raf(time * 1000)`; o evento `scroll` do Lenis sincroniza `ScrollTrigger.update`.
+- `anchors: true` mantém âncoras integradas; `stopInertiaOnNavigate: true` interrompe a inércia durante navegação interna.
+- `respectReducedMotion: true` respeita a preferência do sistema. `syncTouch: false` mantém o gesto de toque nativo em celulares; a suavização atua em wheel/trackpad.
+- A folha oficial `lenis/dist/lenis.css` é carregada globalmente. O `scroll-behavior: smooth` global foi removido para evitar mecanismos concorrentes.
+- Rolagens internas em diálogos e áreas limitadas do formulário usam `data-lenis-prevent`, preservando a rolagem nativa dentro desses elementos.
+- Não criar instâncias adicionais do Lenis por página/componente. A limpeza remove o listener do ScrollTrigger, o callback do ticker e destrói a instância.
+- O painel profissional usa a rolagem normal do documento e é atendido pela mesma instância raiz. Se futuramente houver um contêiner de rolagem independente, será necessária integração específica.

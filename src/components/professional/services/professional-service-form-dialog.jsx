@@ -121,7 +121,7 @@ export default function ProfessionalServiceFormDialog({
                         onSubmit={onSubmit}
                         aria-describedby={descriptionId}
                     >
-                        <div className="service-form-dialog__body">
+                        <div className="service-form-dialog__body" data-lenis-prevent>
                             <div className="service-form-dialog__section-heading">
                                 <span>01</span>
                                 <div>
@@ -196,7 +196,7 @@ export default function ProfessionalServiceFormDialog({
 
                             <fieldset className="demo-service-cities">
                                 <legend>Municípios atendidos</legend>
-                                <div className="service-form-dialog__city-options">
+                                <div className="service-form-dialog__city-options" data-lenis-prevent>
                                     {cities.map((city) => (
                                         <label className="demo-service-city-option" key={city.id}>
                                             <input
