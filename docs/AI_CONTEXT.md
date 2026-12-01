@@ -8,6 +8,8 @@
 - `src/components/ui/scroll-reveal.jsx` é um wrapper opcional para blocos de página que ainda não justificam um componente dedicado. Cards reutilizáveis, como `HomeFeaturedServiceCard` e `CategoryCard`, controlam a própria entrada com o hook.
 - FAQ: cada `FAQItem` possui seu próprio ScrollTrigger e inicia quando seu topo alcança o limite inferior da viewport (`start: "top bottom"`); abrir/fechar o elemento nativo `details` continua independente.
 - Cabeçalhos, filtros, métricas, estados de catálogo e áreas do rodapé definem explicitamente suas próprias entradas no componente que os renderiza. A lista de serviços usa a animação interna do card reutilizável.
+- No footer público, cada elemento de introdução e chamada para ação possui entrada local e suave; o título `footer-headline` reutiliza `TextRevealByWord` para revelar as palavras conforme a rolagem.
+- As listas de `footer-directory` animam os itens `li` individualmente com `stagger`; os títulos das colunas e as informações legais também possuem entradas próprias. O efeito respeita `prefers-reduced-motion`.
 - A galeria da apresentação, a composição centro/laterais dos serviços em destaque e o `TextRevealByWord` permanecem como animações especiais próprias; não são substituídos pelo efeito genérico.
 - O hook compartilhado respeita `prefers-reduced-motion`, usa `gsap.context().revert()` no cleanup e não adiciona dependências.
 - `App.jsx` não procura mais elementos por classes CSS nem controla as animações das rotas. A página mantém a responsabilidade sobre seus próprios blocos.

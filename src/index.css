@@ -5590,7 +5590,7 @@ summary:focus-visible {
     line-height: 1.02;
 }
 
-.footer-headline span {
+.footer-headline > span {
     display: block;
 }
 
