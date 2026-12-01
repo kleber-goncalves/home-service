@@ -61,7 +61,7 @@ export default function SiteFooter() {
     const prefersReducedMotion = useReducedMotion();
     const { scrollYProgress } = useScroll({
         target: headlineRef,
-        offset: ["start 90%", "end 55%"],
+        offset: ["start 80%", "end 55%"],
     });
 
     useLayoutEffect(() => {
@@ -84,7 +84,8 @@ export default function SiteFooter() {
                 scrollTrigger: {
                     trigger: footer,
                     start: FOOTER_REVEAL_START,
-                    once: true,
+                    once: false,
+                    toggleActions: "play none none reverse"
                 },
             });
 
