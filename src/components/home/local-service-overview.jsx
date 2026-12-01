@@ -27,18 +27,16 @@ export default function LocalServiceOverview({
     loading = false,
     error = false,
 }) {
-    const introRef = useRef(null);
     const titleRef = useRef(null);
 
     useLayoutEffect(() => {
-        const intro = introRef.current;
         const title = titleRef.current;
         const words = title?.querySelectorAll(".home-local-overview-word");
         const prefersReducedMotion = typeof window !== "undefined"
             && typeof window.matchMedia === "function"
             && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-        if (!intro || !words?.length || prefersReducedMotion) return undefined;
+        if (!title || !words?.length || prefersReducedMotion) return undefined;
 
         const animationContext = gsap.context(() => {
             gsap.fromTo(
@@ -49,15 +47,15 @@ export default function LocalServiceOverview({
                     ease: "none",
                     stagger: { each: 0.035 },
                     scrollTrigger: {
-                        trigger: intro,
-                        start: "top 88%",
-                        end: "bottom 22%",
+                        trigger: title,
+                        start: "top 75%",
+                        end: "top 25%",
                         scrub: 0.35,
                         invalidateOnRefresh: true,
                     },
                 },
             );
-        }, intro);
+        }, title);
 
         return () => animationContext.revert();
     }, []);
@@ -88,7 +86,7 @@ export default function LocalServiceOverview({
     return (
         <section className="home-local-overview" aria-labelledby="home-local-overview-title">
             <div className=" w-full px-4 sm:px-6 lg:px-29">
-                <div className="home-local-overview-intro" ref={introRef}>
+                <div className="home-local-overview-intro">
                     <div className="home-local-overview-copy">
                         <h2 id="home-local-overview-title" ref={titleRef}>
                             {renderRevealWords("Encontre serviços para cuidar da casa e da rotina", "lead")}
