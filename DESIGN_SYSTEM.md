@@ -537,7 +537,7 @@ A área profissional utiliza componentes locais com APIs inspiradas no shadcn/ui
 - O hook `src/hooks/use-public-page-entrance.js` reutiliza o padrão do painel profissional: `autoAlpha` de 0 para 1, deslocamento vertical curto, easing `power2.out` e duração entre 0,42 s e 0,44 s.
 - Blocos e grupos são identificados por seletores das áreas de conteúdo; grupos recebem entrada escalonada de 0,07 s por item.
 - A entrada ocorre ao aproximar o bloco da viewport (`top 88%`) e é executada uma vez. Conteúdo adicionado depois pelo catálogo público e pelas etapas do cadastro é observado sem reiniciar os elementos já animados.
-- Cada `.faq-item` possui seu próprio ScrollTrigger: as perguntas entram individualmente conforme a rolagem, em vez de toda a lista receber um único stagger. A expansão/recolhimento nativo de cada pergunta permanece independente.
+- Cada `.faq-item` possui seu próprio ScrollTrigger com início em `top bottom`: a entrada acontece assim que o topo da pergunta cruza a borda inferior da viewport. As perguntas entram individualmente conforme a rolagem, em vez de toda a lista receber um único stagger. A expansão/recolhimento nativo de cada pergunta permanece independente.
 - Home, Categorias, Serviços, Detalhe do serviço, Página não encontrada, autenticação demonstrativa e rodapé compartilham o hook. O painel profissional mantém sua timeline atual de troca de abas.
 - As animações especiais de `home-local-overview-gallery`, `category-featured-grid` e a revelação palavra por palavra do título não recebem o efeito genérico, evitando conflito entre timelines.
 - `prefers-reduced-motion: reduce` desativa as entradas GSAP; o conteúdo permanece visível e utilizável.

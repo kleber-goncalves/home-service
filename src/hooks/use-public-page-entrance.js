@@ -63,6 +63,7 @@ export default function usePublicPageEntrance(rootRef, enabled = true, refreshKe
                     if (animatedElements.has(element)) return;
 
                     animatedElements.add(element);
+                    const isFaqItem = element.matches(".faq-item");
                     gsap.fromTo(
                         element,
                         { autoAlpha: 0, y: 14 },
@@ -75,7 +76,7 @@ export default function usePublicPageEntrance(rootRef, enabled = true, refreshKe
                                 ? {
                                     scrollTrigger: {
                                         trigger: element,
-                                        start: "top 88%",
+                                        start: isFaqItem ? "top bottom" : "top 88%",
                                         once: true,
                                     },
                                 }
