@@ -453,9 +453,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 385f995fb6e921f5636a32f5ad4380438a8c260d
-- **Data do commit:** 2026-12-01T17:07:26-03:00
-- **Mensagem do commit:** fix(footer): tornar revelacoes individuais perceptiveis
+- **Commit de referência:** 453146ec0d6ca37eb453dcb17ca6950cb7e9d2d6
+- **Data do commit:** 2026-12-01T17:10:19-03:00
+- **Mensagem do commit:** fix(footer): evitar reversao prematura dos itens
 - **Branch desta execução:** feat/home-local-text-reveal
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 15
@@ -613,13 +613,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| 453146e | 2026-12-01 | fix(footer): evitar reversao prematura dos itens |
+| 8f7bc67 | 2026-12-01 | docs(ai-context): atualizar snapshot automaticamente |
 | 385f995 | 2026-12-01 | fix(footer): tornar revelacoes individuais perceptiveis |
 | 5c098ca | 2026-12-01 | docs(ai-context): atualizar snapshot automaticamente |
 | b25a82e | 2026-12-01 | fix(footer): ajustar o início e a duração da revelação dos itens do rodapé |
 | a269bda | 2026-12-01 | docs(ai-context): atualizar snapshot automaticamente |
 | 45024f0 | 2026-12-01 | fix(footer): reveal each item on viewport entry |
 | 9691d81 | 2026-12-01 | docs(ai-context): atualizar snapshot automaticamente |
-| f020cae | 2026-12-01 | fix(footer): make reveal trigger reversible on scroll back |
-| 8b2dcd1 | 2026-12-01 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
