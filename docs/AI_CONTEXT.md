@@ -453,9 +453,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 28f4c690a2398a069668851d0c3010de664a383e
-- **Data do commit:** 2026-12-01T16:17:24-03:00
-- **Mensagem do commit:** fix(scroll-reveal): ajustar opções de animação e comportamento de revelação
+- **Commit de referência:** 9d8c3904a43dc8512e103ac2ef779ff6199827be
+- **Data do commit:** 2026-12-01T16:28:00-03:00
+- **Mensagem do commit:** feat(footer): sequence reveals and start headline at 90%
 - **Branch desta execução:** feat/home-local-text-reveal
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 15
@@ -613,13 +613,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| 9d8c390 | 2026-12-01 | feat(footer): sequence reveals and start headline at 90% |
+| cd7e6cc | 2026-12-01 | docs(ai-context): atualizar snapshot automaticamente |
 | 28f4c69 | 2026-12-01 | fix(scroll-reveal): ajustar opções de animação e comportamento de revelação |
 | c8c773e | 2026-12-01 | docs(ai-context): atualizar snapshot automaticamente |
 | 2fa64e7 | 2026-12-01 | fix(footer): complete headline word reveal progress |
 | 0e8e794 | 2026-12-01 | docs(ai-context): atualizar snapshot automaticamente |
 | 34d7978 | 2026-12-01 | fix(footer): synchronize reveal animations at footer entry |
 | 9c2b4f4 | 2026-12-01 | docs(ai-context): atualizar snapshot automaticamente |
-| d57af97 | 2026-12-01 | refactor: simplificar componentes de revelação no rodapé |
-| 39e31b8 | 2026-12-01 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
