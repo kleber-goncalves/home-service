@@ -21,7 +21,7 @@ export default function TextRevealByWord({
 }) {
     const wordsByLine = lines
         .filter((line) => typeof line === "string" && line.trim())
-        .map((line) => line.trim().split(/\\s+/).filter(Boolean));
+        .map((line) => line.trim().split(/\s+/).filter(Boolean));
     const totalWords = wordsByLine.reduce((total, words) => total + words.length, 0);
 
     if (totalWords === 0) return null;
