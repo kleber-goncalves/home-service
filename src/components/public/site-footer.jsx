@@ -14,7 +14,9 @@ import TextRevealByWord from "@/components/ui/text-reveal";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const FOOTER_REVEAL_START = "top 2%";
+// Start when the footer enters the viewport; "top 2%" can be unreachable on taller desktop viewports.
+const FOOTER_REVEAL_START = "top 90%";
+const FOOTER_REVEAL_END = "max";
 const FOOTER_REVEAL_DURATION = 0.34;
 
 const footerGroups = [
@@ -84,8 +86,11 @@ export default function SiteFooter() {
                 scrollTrigger: {
                     trigger: footer,
                     start: FOOTER_REVEAL_START,
+                    end: FOOTER_REVEAL_END,
                     once: false,
-                    toggleActions: "play none none reverse"
+                    // onEnter: play; onEnterBack/onLeaveBack: reverse.
+                    toggleActions: "play none reverse reverse",
+                    invalidateOnRefresh: true,
                 },
             });
 
