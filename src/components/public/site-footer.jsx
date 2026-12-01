@@ -14,8 +14,8 @@ import TextRevealByWord from "@/components/ui/text-reveal";
 
 gsap.registerPlugin(ScrollTrigger);
 
-// Start when the footer enters the viewport; "top 2%" can be unreachable on taller desktop viewports.
-const FOOTER_ITEM_REVEAL_START = "top 72%";
+// Match the exact point where the footer headline starts its word reveal.
+const FOOTER_HEADLINE_REVEAL_START = "top 90%";
 const FOOTER_ITEM_REVEAL_DURATION = 0.65;
 
 const footerGroups = [
@@ -67,8 +67,9 @@ export default function SiteFooter() {
 
     useLayoutEffect(() => {
         const footer = footerRef.current;
+        const headline = headlineRef.current;
 
-        if (!footer || prefersReducedMotion) return undefined;
+        if (!footer || !headline || prefersReducedMotion) return undefined;
 
         const revealTargets = Array.from(footer.querySelectorAll("[data-footer-reveal]"));
 
@@ -88,9 +89,9 @@ export default function SiteFooter() {
                     duration: FOOTER_ITEM_REVEAL_DURATION,
                     ease: "power2.out",
                     scrollTrigger: {
-                        // A target cannot reveal siblings that are still below the viewport.
-                        trigger: target,
-                        start: FOOTER_ITEM_REVEAL_START,
+                        // All independent item tweens begin exactly when the headline starts revealing words.
+                        trigger: headline,
+                        start: FOOTER_HEADLINE_REVEAL_START,
                         once: false,
                         // Reverse only after the element crosses its start boundary while leaving the active area.
                         // Reversing onEnterBack hides it prematurely while it is still visible.
