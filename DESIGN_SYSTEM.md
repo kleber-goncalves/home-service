@@ -360,6 +360,7 @@ Padrões encontrados:
 - O título `home-local-overview-title`, em `src/components/home/local-service-overview.jsx`, revela a opacidade das palavras progressivamente conforme a rolagem do próprio título, usando GSAP ScrollTrigger. O gatilho começa quando o topo do título alcança 75% da viewport e termina em 25%, evitando iniciar a revelação durante a aproximação à seção.
 - A revelação utiliza o GSAP já presente no projeto; não introduz Framer Motion nem adiciona uma área artificial de rolagem.
 - O efeito é omitido quando `prefers-reduced-motion: reduce` está ativo; nesse caso, o título permanece totalmente legível.
+- A galeria `home-local-overview-gallery`, no mesmo componente, usa GSAP ScrollTrigger para revelar primeiro a imagem central e, em seguida, expandir as imagens laterais a partir do centro até as posições originais. O movimento é executado uma vez quando a galeria entra na viewport e é omitido quando `prefers-reduced-motion: reduce` está ativo.
 - Há regras `prefers-reduced-motion: reduce` em componentes que possuem transições ou transformações.
 
 O movimento permanece funcional e discreto: a rolagem conduz a revelação sem deslocar o layout nem competir com a fotografia e os indicadores.
