@@ -37,7 +37,14 @@ export default function useScrollReveal(targetRef, options = {}) {
         if (Array.isArray(animatedTargets) && animatedTargets.length === 0) return undefined;
 
         const context = gsap.context(() => {
-            gsap.fromTo(animatedTargets, { autoAlpha: 0, y }, {
+            // Apply the hidden starting state before creating the ScrollTrigger.
+            // This prevents a visible frame before the entrance animation starts.
+            gsap.set(animatedTargets, {
+                autoAlpha: 0,
+                y,
+            });
+
+            gsap.to(animatedTargets, {
                 autoAlpha: 1,
                 y: 0,
                 duration,
