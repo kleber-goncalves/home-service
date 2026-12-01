@@ -11,19 +11,7 @@ gsap.registerPlugin(ScrollTrigger);
  * while reusing GSAP setup, reduced-motion handling, and cleanup.
  */
 export default function useScrollReveal(targetRef, options = {}) {
-    const {
-        enabled = true,
-        triggerRef = null,
-        start = "top 88%",
-        y = 14,
-        duration = 0.42,
-        delay = 0,
-        ease = "power2.out",
-        stagger = 0,
-        staggerChildren = false,
-        once = true,
-        refreshKey = "",
-    } = options;
+    const { enabled = true, triggerRef = null, start = "top 88%", y = 14, duration = 0.42, delay = 0, ease = "power2.out", stagger = 0, staggerChildren = false, once = false, refreshKey = "", toggleActions = "play none none reverse" } = options;
     const prefersReducedMotion = useReducedMotion();
 
     useLayoutEffect(() => {
@@ -32,9 +20,7 @@ export default function useScrollReveal(targetRef, options = {}) {
 
         if (!target || !trigger || !enabled || prefersReducedMotion) return undefined;
 
-        const animatedTargets = staggerChildren
-            ? Array.from(target.children).filter((element) => !element.hasAttribute("data-reveal-skip"))
-            : target;
+        const animatedTargets = staggerChildren ? Array.from(target.children).filter((element) => !element.hasAttribute("data-reveal-skip")) : target;
 
         if (Array.isArray(animatedTargets) && animatedTargets.length === 0) return undefined;
 
@@ -57,11 +43,12 @@ export default function useScrollReveal(targetRef, options = {}) {
                     trigger,
                     start,
                     once,
+                    toggleActions: once ? undefined : toggleActions, // <-- AQUI ESTAVA FALTANDO!
                     invalidateOnRefresh: true,
                 },
             });
         }, target);
 
         return () => context.revert();
-    }, [targetRef, triggerRef, enabled, prefersReducedMotion, start, y, duration, delay, ease, stagger, staggerChildren, once, refreshKey]);
+    }, [targetRef, triggerRef, enabled, prefersReducedMotion, start, y, duration, delay, ease, stagger, staggerChildren, once, refreshKey, toggleActions]);
 }

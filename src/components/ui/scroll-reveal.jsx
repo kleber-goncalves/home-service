@@ -19,13 +19,14 @@ export default function ScrollReveal({
     stagger = 0,
     
     staggerChildren = false,
-    once = true,
+    once = false,
     enabled = true,
     refreshKey = "",
+    toggleActions = "play none none reverse",
     ...elementProps
 }) {
     const ref = useRef(null);
-    useScrollReveal(ref, { triggerRef, enabled, start, y, duration, delay, ease, stagger, staggerChildren, once, refreshKey });
+    useScrollReveal(ref, { triggerRef, enabled, start, y, duration, delay, ease, stagger, staggerChildren, once, refreshKey, toggleActions });
 
     return <Element ref={ref} className={className} {...elementProps}>{children}</Element>;
 }

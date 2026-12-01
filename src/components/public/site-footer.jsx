@@ -58,7 +58,7 @@ export default function SiteFooter() {
         target: footerRef,
         // The footer is the last page section: its bottom cannot scroll above the viewport bottom.
         // Ending at "end end" lets the final word reach opacity 1 at the page's scroll limit.
-        offset: ["start 2%", "end end"],
+        offset: ["start 97%", "end end"],
     });
 
     return (
