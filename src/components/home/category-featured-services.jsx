@@ -1,4 +1,7 @@
-import { useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useReducedMotion } from "framer-motion";
 import {
     BriefcaseBusiness,
     Brush,
@@ -14,6 +17,8 @@ import {
 } from "lucide-react";
 import AppLink from "@/components/public/app-link";
 import ServiceImage from "@/components/public/service-image";
+
+gsap.registerPlugin(ScrollTrigger);
 
 function normalizedCategoryName(value) {
     return String(value || "")
@@ -74,7 +79,7 @@ function ServiceFacts({ service, categoryName }) {
     const whatsappUrl = createWhatsappUrl(service.whatsapp, service.title);
 
     return (
-        <aside className="category-featured-card category-featured-facts" aria-label="Informações rápidas do serviço">
+        <aside className="category-featured-card category-featured-facts" data-category-card="side" aria-label="Informações rápidas do serviço">
             <h3>Informações rápidas</h3>
             <div className="category-featured-tags">
                 <span className="category-featured-tag">{categoryName}</span>
@@ -95,7 +100,7 @@ function ServiceSummary({ service }) {
     const serviceHref = service.isDemo ? "/servicos" : `/servicos/${encodeURIComponent(service.id)}`;
 
     return (
-        <aside className="category-featured-card category-featured-summary">
+        <aside className="category-featured-card category-featured-summary" data-category-card="side">
             <h3>{service.title}</h3>
             <p className="category-featured-description">{service.description}</p>
 
@@ -132,12 +137,95 @@ function ServiceSummary({ service }) {
 }
 
 function FeaturedServicePanel({ service, categoryName }) {
+    const gridRef = useRef(null);
+    const prefersReducedMotion = useReducedMotion();
     const image = service.images?.[0] || null;
 
+    useLayoutEffect(() => {
+        const grid = gridRef.current;
+
+        if (!grid || prefersReducedMotion) {
+            return undefined;
+        }
+
+        const centerCard = grid.querySelector('[data-category-card="center"]');
+        const sideCards = Array.from(grid.querySelectorAll('[data-category-card="side"]'));
+
+        if (!centerCard || sideCards.length === 0) {
+            return undefined;
+        }
+
+        const centerBounds = centerCard.getBoundingClientRect();
+        const centerX = centerBounds.left + centerBounds.width / 2;
+        const centerY = centerBounds.top + centerBounds.height / 2;
+        const sideOffsets = sideCards.map((card) => {
+            const bounds = card.getBoundingClientRect();
+
+            return {
+                x: centerX - (bounds.left + bounds.width / 2),
+                y: centerY - (bounds.top + bounds.height / 2),
+            };
+        });
+
+        const context = gsap.context(() => {
+            gsap.set(centerCard, {
+                autoAlpha: 0,
+                scale: 0.86,
+                zIndex: 2,
+                transformOrigin: "50% 50%",
+            });
+
+            sideCards.forEach((card, index) => {
+                gsap.set(card, {
+                    autoAlpha: 0,
+                    scale: 0.84,
+                    x: sideOffsets[index].x,
+                    y: sideOffsets[index].y,
+                    zIndex: 1,
+                    transformOrigin: "50% 50%",
+                });
+            });
+
+            const timeline = gsap.timeline({
+                scrollTrigger: {
+                    trigger: grid,
+                    start: "top 82%",
+                    once: true,
+                },
+            });
+
+            timeline.to(centerCard, {
+                autoAlpha: 1,
+                scale: 1,
+                duration: 0.62,
+                ease: "power3.out",
+            });
+
+            timeline.to(
+                sideCards,
+                {
+                    autoAlpha: 1,
+                    scale: 1,
+                    x: 0,
+                    y: 0,
+                    duration: 0.82,
+                    ease: "power3.out",
+                    stagger: 0.12,
+                },
+                "+=0.1",
+            );
+        }, grid);
+
+        return () => context.revert();
+    }, [service.id, categoryName, prefersReducedMotion]);
+
     return (
-        <div className="category-featured-grid" aria-live="polite">
+        <div ref={gridRef} className="category-featured-grid" aria-live="polite">
             <ServiceFacts service={service} categoryName={categoryName} />
-            <figure className="category-featured-card category-featured-media">
+            <figure
+                className="category-featured-card category-featured-media"
+                data-category-card="center"
+            >
                 <ServiceImage
                     image={image}
                     alt={image ? `Imagem do serviço ${service.title}` : `Imagem indisponível para ${service.title}`}
