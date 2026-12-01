@@ -53,11 +53,12 @@ const projectInformation = [
 
 export default function SiteFooter() {
     const footerRef = useRef(null);
-    const headlineRef = useRef(null);
     const prefersReducedMotion = useReducedMotion();
     const { scrollYProgress } = useScroll({
         target: footerRef,
-        offset: ["start 2%", "end 44%"],
+        // The footer is the last page section: its bottom cannot scroll above the viewport bottom.
+        // Ending at "end end" lets the final word reach opacity 1 at the page's scroll limit.
+        offset: ["start 2%", "end end"],
     });
 
     return (
@@ -76,7 +77,7 @@ export default function SiteFooter() {
                             </AppLink>
                         </ScrollReveal>
 
-                        <h2 ref={headlineRef} className="footer-headline">
+                        <h2 className="footer-headline">
                             <TextRevealByWord progress={scrollYProgress} reducedMotion={prefersReducedMotion} lines={["Encontre serviços locais", "com mais facilidade."]} />
                         </h2>
 
