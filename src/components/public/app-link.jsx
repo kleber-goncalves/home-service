@@ -1,5 +1,6 @@
+import { forwardRef } from "react";
 import { navigateTo } from "@/lib/navigation";
-export default function AppLink({ to, href, onClick, target, children, ...props }) {
+const AppLink = forwardRef(function AppLink({ to, href, onClick, target, children, ...props }, ref) {
     const destination = to || href || "/";
     function handleClick(event) {
         onClick?.(event);
@@ -11,5 +12,7 @@ export default function AppLink({ to, href, onClick, target, children, ...props 
         event.preventDefault();
         navigateTo(url.pathname + url.search + url.hash);
     }
-    return <a href={destination} target={target} onClick={handleClick} {...props}>{children}</a>;
-}
+    return <a ref={ref} href={destination} target={target} onClick={handleClick} {...props}>{children}</a>;
+});
+
+export default AppLink;

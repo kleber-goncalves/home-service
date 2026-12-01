@@ -5,6 +5,8 @@ import SiteFooter from "@/components/public/site-footer";
 import ServiceImage from "@/components/public/service-image";
 import AppLink from "@/components/public/app-link";
 import usePublicCatalog from "@/hooks/use-public-catalog";
+import ScrollReveal from "@/components/ui/scroll-reveal";
+import { CatalogState } from "@/components/public/catalog-state";
 
 function createWhatsappUrl(phone, title) {
     const digits = String(phone || "").replace(/\D/g, "");
@@ -25,15 +27,15 @@ export default function ServiceDetailPage({ serviceId }) {
         <main className="public-page" id="conteudo" tabIndex="-1">
             <section className="public-content-section service-detail-section">
                 <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-                    <AppLink to="/servicos" className="catalog-back-link"><ArrowLeft size={16} aria-hidden="true" /> Voltar para serviços</AppLink>
-                    {catalog.loading ? <div className="catalog-state" role="status">Carregando detalhes do serviço...</div>
-                        : catalog.error && !service ? <div className="catalog-state catalog-state--error" role="alert">Não foi possível carregar este serviço agora. Atualize a página para tentar novamente.</div>
-                            : !service ? <div className="catalog-state">
+                    <ScrollReveal as={AppLink} to="/servicos" className="catalog-back-link"><ArrowLeft size={16} aria-hidden="true" /> Voltar para serviços</ScrollReveal>
+                    {catalog.loading ? <CatalogState role="status">Carregando detalhes do serviço...</CatalogState>
+                        : catalog.error && !service ? <CatalogState className="catalog-state--error" role="alert">Não foi possível carregar este serviço agora. Atualize a página para tentar novamente.</CatalogState>
+                            : !service ? <CatalogState>
                                 <h1>Serviço não encontrado</h1>
                                 <p>Ele pode ter sido pausado, removido ou não estar mais disponível no catálogo público.</p>
                                 <AppLink to="/servicos" className="catalog-service-link">Ver catálogo <ChevronRight size={16} aria-hidden="true" /></AppLink>
-                            </div>
-                                : <div className="service-detail-layout">
+                            </CatalogState>
+                                : <ScrollReveal as="div" className="service-detail-layout">
                                     <section className="service-detail-gallery" aria-label={`Galeria de imagens de ${service.title}`}>
                                         <div className="service-detail-main-image">
                                             <ServiceImage key={activeImage?.url || "no-image"} image={activeImage} alt={`Imagem ${activeIndex + 1} do serviço ${service.title}`} className="service-detail-image" loading="eager" />
@@ -63,7 +65,7 @@ export default function ServiceDetailPage({ serviceId }) {
                                             : <p className="service-contact-unavailable">{service.isDemo ? "Este é um exemplo fictício: não existe profissional real nem canal de contato associado." : "Este serviço ainda não possui um WhatsApp público disponível."}</p>}
                                         <p className="service-detail-note">{service.isDemo ? "Conteúdo demonstrativo com imagem e informações fictícias, sem vínculo com um profissional real." : "As informações exibidas são as informações públicas disponibilizadas pelo profissional."}</p>
                                     </section>
-                                </div>}
+                                </ScrollReveal>}
                 </div>
             </section>
         </main>

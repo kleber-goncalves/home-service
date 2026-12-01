@@ -14,6 +14,8 @@ import {
 } from "lucide-react";
 import AppLink from "@/components/public/app-link";
 import ServiceImage from "@/components/public/service-image";
+import { useRef } from "react";
+import useScrollReveal from "@/hooks/use-scroll-reveal";
 
 function CategoryIcon({ category = "" }) {
     const normalized = String(category)
@@ -34,6 +36,8 @@ function CategoryIcon({ category = "" }) {
 }
 
 export default function HomeFeaturedServiceCard({ service, demoHref = "/servicos" }) {
+    const cardRef = useRef(null);
+    useScrollReveal(cardRef, { y: 18, duration: 0.48, start: "top 90%" });
     const image = service.images?.[0] || null;
     const additionalImages = Math.max(0, (service.images?.length || 0) - 1);
     const serviceHref = service.isDemo
@@ -45,7 +49,7 @@ export default function HomeFeaturedServiceCard({ service, demoHref = "/servicos
     const professionalName = service.professionalName || "Profissional não informado";
 
     return (
-        <article className="home-featured-service-card">
+        <article ref={cardRef} className="home-featured-service-card">
             <div className="home-featured-service-media">
                 <AppLink
                     to={serviceHref}

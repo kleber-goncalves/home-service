@@ -6,6 +6,7 @@ import {
     Layers3,
 } from "lucide-react";
 import AppLink from "@/components/public/app-link";
+import ScrollReveal from "@/components/ui/scroll-reveal";
 
 const footerGroups = [
     {
@@ -50,7 +51,7 @@ export default function SiteFooter() {
         <footer className="site-footer">
             <div className="site-footer-panel w-full">
                 <div className="footer-top">
-                    <div className="footer-intro">
+                    <ScrollReveal as="div" className="footer-intro">
                         <AppLink
                             to="/"
                             className="brand brand--footer"
@@ -78,9 +79,9 @@ export default function SiteFooter() {
                             <span className="footer-project-indicator" aria-hidden="true" />
                             Projeto acadêmico <span aria-hidden="true">·</span> versão demonstrativa
                         </div>
-                    </div>
+                    </ScrollReveal>
 
-                    <div className="footer-cta">
+                    <ScrollReveal as="div" className="footer-cta" delay={0.06}>
                         <span className="footer-cta-eyebrow">Comece por aqui</span>
                         <h3>O que você precisa hoje?</h3>
                         <p>
@@ -101,10 +102,10 @@ export default function SiteFooter() {
                                 <ArrowUpRight size={17} aria-hidden="true" />
                             </AppLink>
                         </div>
-                    </div>
+                    </ScrollReveal>
                 </div>
 
-                <nav className="footer-directory" aria-label="Links do rodapé">
+                <ScrollReveal as="nav" className="footer-directory" aria-label="Links do rodapé" staggerChildren stagger={0.07}>
                     {footerGroups.map((group) => (
                         <div className="footer-nav-column" key={group.title}>
                             <h3>{group.title}</h3>
@@ -138,12 +139,12 @@ export default function SiteFooter() {
                             ))}
                         </ul>
                     </div>
-                </nav>
+                </ScrollReveal>
 
-                <div className="footer-legal">
+                <ScrollReveal as="div" className="footer-legal" delay={0.08}>
                     <span>© {new Date().getFullYear()} Conecta Local.</span>
                     <span>Feito para aproximar pessoas e serviços da região.</span>
-                </div>
+                </ScrollReveal>
             </div>
         </footer>
     );

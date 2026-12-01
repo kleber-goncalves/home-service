@@ -7,6 +7,8 @@ import { Button } from "@/components/ui/button";
 import usePublicCatalog from "@/hooks/use-public-catalog";
 import { filterPublicServices } from "@/lib/public-catalog";
 import { FAQSection } from "@/components/home/home-sections";
+import ScrollReveal from "@/components/ui/scroll-reveal";
+import { CatalogState, CatalogInlineState } from "@/components/public/catalog-state";
 
 function readInitialFilters() {
     const params = new URLSearchParams(window.location.search);
@@ -60,27 +62,27 @@ export default function ServicesPage() {
                 <section className="services-page-hero" aria-labelledby="services-page-title">
                     <div className="w-full px-4 sm:px-6 lg:px-29">
                         <div className="services-page-heading">
-                            <div className="services-page-heading-copy">
+                            <ScrollReveal as="div" className="services-page-heading-copy">
 
                                 <h1 id="services-page-title">
                                     Encontre o serviço certo para cada necessidade.
                                 </h1>
-                            </div>
+                            </ScrollReveal>
 
-                            <div className="services-page-heading-aside">
+                            <ScrollReveal as="div" className="services-page-heading-aside" delay={0.06}>
                                 <p>
                                     Explore serviços publicados e exemplos ilustrativos. Pesquise por
                                     necessidade, escolha uma categoria ou encontre opções em sua região.
                                 </p>
                                
-                            </div>
+                            </ScrollReveal>
                         </div>
                     </div>
                 </section>
 
                 <section className="services-page-content" aria-label="Pesquisar e explorar serviços">
                     <div className=" w-full px-4 sm:px-6 lg:px-29">
-                        <form
+                        <ScrollReveal as="form"
                             className="services-page-filter-panel"
                             role="search"
                             onSubmit={(event) => event.preventDefault()}
@@ -148,9 +150,9 @@ export default function ServicesPage() {
                                     </datalist>
                                 </label>
                             </div>
-                        </form>
+                        </ScrollReveal>
 
-                        <div className="services-page-results-heading">
+                        <ScrollReveal as="div" className="services-page-results-heading" delay={0.04}>
                             <div className="services-page-results-copy">
                               
                                 <h2>
@@ -164,18 +166,18 @@ export default function ServicesPage() {
                                 <Filter size={15} aria-hidden="true" />
                                 Resultados atualizados automaticamente
                             </span>
-                        </div>
+                        </ScrollReveal>
 
                         {catalog.loading ? (
-                            <div className="catalog-state services-page-state" role="status">
+                            <CatalogState className="services-page-state" role="status">
                                 Carregando exemplos e serviços cadastrados...
-                            </div>
+                            </CatalogState>
                         ) : filteredServices.length ? (
                             <>
                                 {catalog.error && (
-                                    <p className="catalog-inline-state catalog-inline-state--error services-page-inline-error" role="status">
+                                    <CatalogInlineState className="catalog-inline-state--error services-page-inline-error">
                                         Não foi possível atualizar os serviços cadastrados. Os exemplos fictícios locais continuam disponíveis.
-                                    </p>
+                                    </CatalogInlineState>
                                 )}
                                 <div className="home-featured-service-grid">
                                     {filteredServices.map((service) => (
@@ -188,7 +190,7 @@ export default function ServicesPage() {
                                 </div>
                             </>
                         ) : (
-                            <div className="catalog-state services-page-state">
+                            <CatalogState className="services-page-state">
                                 <h3>Nenhum serviço corresponde aos filtros.</h3>
                                 <p>
                                     Experimente outra palavra, remova a localidade ou limpe os filtros.
@@ -203,7 +205,7 @@ export default function ServicesPage() {
                                         Limpar filtros
                                     </Button>
                                 )}
-                            </div>
+                            </CatalogState>
                         )}
                     </div>
                 </section>

@@ -4,6 +4,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useReducedMotion, useScroll } from "framer-motion";
 import ServiceImage from "@/components/public/service-image";
 import TextRevealByWord from "@/components/ui/text-reveal";
+import ScrollReveal from "@/components/ui/scroll-reveal";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -178,16 +179,16 @@ export default function LocalServiceOverview({
                     </div>
                 </div>
 
-                <ul className="home-local-overview-metrics" aria-label="Indicadores do catálogo público">
+                <ScrollReveal as="ul" className="home-local-overview-metrics" aria-label="Indicadores do catálogo público" staggerChildren stagger={0.07}>
                     {metrics.map((metric) => (
                         <li className="home-local-overview-metric" key={metric.label}>
                             <strong>{metric.value}</strong>
                             <span>{metric.label}</span>
                         </li>
                     ))}
-                </ul>
+                </ScrollReveal>
 
-                <p className="home-local-overview-note">{error ? "Os exemplos continuam disponíveis; não foi possível atualizar todos os indicadores do catálogo." : "Indicadores calculados com os dados retornados pelo catálogo público. A lista de serviços considera até os 100 registros publicados mais recentes."}</p>
+                <ScrollReveal as="p" className="home-local-overview-note">{error ? "Os exemplos continuam disponíveis; não foi possível atualizar todos os indicadores do catálogo." : "Indicadores calculados com os dados retornados pelo catálogo público. A lista de serviços considera até os 100 registros publicados mais recentes."}</ScrollReveal>
             </div>
         </section>
     );

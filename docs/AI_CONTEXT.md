@@ -2,6 +2,17 @@
 
 > Documento de continuidade do projeto. Leia antes de sugerir ou realizar alterações. Reúne propósito, decisões, arquitetura planejada, estado implementado, regras de manutenção e limitações. A seção de snapshot ao final é atualizada pelo GitHub Actions.
 
+## Atualização — animações locais por componente (2026-12-01)
+
+- A PR #60 substitui o registro global de seletores em `src/hooks/use-public-page-entrance.js` por `src/hooks/use-scroll-reveal.js`, uma infraestrutura compartilhada chamada pelos próprios componentes.
+- `src/components/ui/scroll-reveal.jsx` é um wrapper opcional para blocos de página que ainda não justificam um componente dedicado. Cards reutilizáveis, como `HomeFeaturedServiceCard` e `CategoryCard`, controlam a própria entrada com o hook.
+- FAQ: cada `FAQItem` possui seu próprio ScrollTrigger e inicia quando seu topo alcança o limite inferior da viewport (`start: "top bottom"`); abrir/fechar o elemento nativo `details` continua independente.
+- Cabeçalhos, filtros, métricas, estados de catálogo e áreas do rodapé definem explicitamente suas próprias entradas no componente que os renderiza. A lista de serviços usa a animação interna do card reutilizável.
+- A galeria da apresentação, a composição centro/laterais dos serviços em destaque e o `TextRevealByWord` permanecem como animações especiais próprias; não são substituídos pelo efeito genérico.
+- O hook compartilhado respeita `prefers-reduced-motion`, usa `gsap.context().revert()` no cleanup e não adiciona dependências.
+- `App.jsx` não procura mais elementos por classes CSS nem controla as animações das rotas. A página mantém a responsabilidade sobre seus próprios blocos.
+- Escopo mantido: branch `feat/home-local-text-reveal` → PR #60 → base `dev`. `main` não foi alterada; não fazer merge sem aprovação explícita. Validação visual desktop/mobile continua pendente até confirmação do responsável.
+
 ## Atualização vigente — auditoria e consolidação (2026-11-30)
 
 - Base verificada: branch `dev`, commit `1fb6875fe18935c6def209b1a15d9c6b2ec4d15a`; Preview `dpl_DYbjsM9akcGBf3FGiFXVtTJcih8A`, estado `READY`, URL https://home-service-git-dev-kleber-goncalves-s-projects.vercel.app.

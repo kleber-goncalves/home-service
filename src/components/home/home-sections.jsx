@@ -1,8 +1,10 @@
-import { ArrowRight, ArrowUpRight, Check, House, MapPin, MessageCircle, Minus, Plus, Sparkles, Users, BriefcaseBusiness, CheckCircle2 } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, House, MapPin, MessageCircle, Sparkles, Users, BriefcaseBusiness, CheckCircle2 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { categories, frequentlyAskedQuestions, popularServices } from "@/data/homepage";
+import ScrollReveal from "@/components/ui/scroll-reveal";
+import FAQItem from "@/components/home/faq-item";
 
 function SectionHeading({ eyebrow, title, description, align = "left" }) {
     return (
@@ -222,7 +224,7 @@ export function FAQSection() {
     return (
         <section className="faq-section section-space " id="perguntas" aria-labelledby="faq-title">
             <div className=" grid w-full px-4 sm:px-6 lg:px-29">
-                <div className="faq-intro">
+                <ScrollReveal as="div" className="faq-intro">
                     <div className="faq-illustration" aria-hidden="true">
                         <span className="faq-illustration-bubble">
                             <MessageCircle size={43} strokeWidth={1.7} />
@@ -247,22 +249,11 @@ export function FAQSection() {
                             Acessar o projeto <ArrowUpRight size={14} aria-hidden="true" />
                         </a>
                     </div>
-                </div>
+                </ScrollReveal>
 
                 <div className="faq-list">
                     {frequentlyAskedQuestions.map((item) => (
-                        <details className="faq-item" key={item.question}>
-                            <summary>
-                                <span className="faq-question">{item.question}</span>
-                                <span className="faq-toggle" aria-hidden="true">
-                                    <Plus className="faq-toggle-plus" size={21} strokeWidth={1.9} />
-                                    <Minus className="faq-toggle-minus" size={21} strokeWidth={1.9} />
-                                </span>
-                            </summary>
-                            <div className="faq-answer">
-                                <p>{item.answer}</p>
-                            </div>
-                        </details>
+                        <FAQItem item={item} key={item.question} />
                     ))}
                 </div>
             </div>

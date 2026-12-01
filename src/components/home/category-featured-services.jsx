@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import AppLink from "@/components/public/app-link";
 import ServiceImage from "@/components/public/service-image";
+import ScrollReveal from "@/components/ui/scroll-reveal";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -260,25 +261,25 @@ export default function CategoryFeaturedServices({ categories = [], services = [
     return (
         <section className="category-featured-section" id="servicos-por-categoria" aria-labelledby="category-featured-title">
             <div className=" w-full px-4 sm:px-6 lg:px-29">
-                <div className="category-featured-heading">
+                <ScrollReveal as="div" className="category-featured-heading">
                     <h2 id="category-featured-title">Serviços que você pode encontrar.</h2>
                     <p className="pt-4 font-bold opacity-75 text-lg">Find trusted local experts just around the corner.</p>
                     <div>
                         
                     </div>
-                </div>
+                </ScrollReveal>
 
                 {loading ? (
-                    <p className="category-featured-state" role="status">
+                    <ScrollReveal as="p" className="category-featured-state" role="status">
                         Carregando categorias e serviços...
-                    </p>
+                    </ScrollReveal>
                 ) : error && !categories.length ? (
-                    <p className="category-featured-state" role="alert">
+                    <ScrollReveal as="p" className="category-featured-state" role="alert">
                         Não foi possível carregar as categorias agora.
-                    </p>
+                    </ScrollReveal>
                 ) : categories.length ? (
                     <>
-                        <div className="category-featured-tabs pt-11" role="tablist" aria-label="Categorias de serviços">
+                        <ScrollReveal as="div" className="category-featured-tabs pt-11" role="tablist" aria-label="Categorias de serviços" staggerChildren stagger={0.055} refreshKey={categories.map((category) => category.id).join("|")}>
                             {categories.map((category) => {
                                 const Icon = iconForCategory(category.name);
                                 const isSelected = selectedCategory?.id === category.id;
@@ -290,21 +291,21 @@ export default function CategoryFeaturedServices({ categories = [], services = [
                                     </button>
                                 );
                             })}
-                        </div>
+                        </ScrollReveal>
 
                         <div id="category-featured-panel" className="category-featured-panel" role="tabpanel" aria-labelledby={`category-featured-tab-${selectedCategory.id}`} tabIndex={0}>
                             {featuredService ? (
                                 <FeaturedServicePanel service={featuredService} categoryName={selectedCategory.name} />
                             ) : (
-                                <div className="category-featured-empty">
+                                <ScrollReveal as="div" className="category-featured-empty">
                                     <h3>Ainda não há serviço nem exemplo nesta categoria.</h3>
                                     <p>Quando houver um serviço cadastrado ou um exemplo ilustrativo para esta área, ele aparecerá aqui.</p>
-                                </div>
+                                </ScrollReveal>
                             )}
                         </div>
                     </>
                 ) : (
-                    <p className="category-featured-state">{error ? "Não foi possível carregar as categorias e serviços." : "As categorias serão exibidas aqui quando estiverem disponíveis."}</p>
+                    <ScrollReveal as="p" className="category-featured-state">{error ? "Não foi possível carregar as categorias e serviços." : "As categorias serão exibidas aqui quando estiverem disponíveis."}</ScrollReveal>
                 )}
             </div>
         </section>
