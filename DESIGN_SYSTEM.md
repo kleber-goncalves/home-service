@@ -502,3 +502,16 @@ A área profissional utiliza componentes locais com APIs inspiradas no shadcn/ui
 - O CSS ainda contém breakpoints específicos por componente; a consolidação deve ser progressiva e baseada em validação visual.
 - Os dois PNGs decorativos do Hero somam 1.985.688 bytes no repositório. A conversão para WebP/AVIF e a revisão de prioridade de carregamento permanecem pendentes.
 - A navegação e as páginas precisam de medição em navegador real para registrar LCP, INP e CLS. Tamanho textual de assets e build não substituem Lighthouse/Web Vitals.
+
+
+## 18. Rolagem suave global — Lenis (01/12/2026)
+
+- `lenis@1.3.29` é inicializado uma única vez em `src/contexts/smooth-scroll-provider.jsx`, montado no ponto de entrada `src/main.jsx`, acima de `AuthProvider` e `App`. Assim, a instância permanece ativa durante a navegação entre todas as páginas públicas, autenticação e painel profissional.
+- A instância usa a rolagem raiz do navegador (`window`), sem criar um contêiner artificial nem mudar a estrutura dos layouts.
+- `autoRaf: false`: o `requestAnimationFrame` do Lenis é dirigido pelo ticker do GSAP. `lenis.on("scroll", ScrollTrigger.update)` sincroniza o ScrollTrigger com cada atualização da rolagem.
+- `anchors: true` mantém âncoras integradas; `stopInertiaOnNavigate: true` interrompe a inércia ao navegar por links internos.
+- `respectReducedMotion: true` respeita a preferência do sistema. `syncTouch: false` mantém o gesto de toque nativo em celulares; o Lenis suaviza a rolagem por roda/trackpad sem substituir a resposta tátil do navegador.
+- A folha oficial `lenis/dist/lenis.css` é carregada globalmente. O `scroll-behavior: smooth` global foi removido para evitar dois mecanismos concorrentes de rolagem suave.
+- Rolagens internas em diálogos e áreas limitadas do formulário usam `data-lenis-prevent`, preservando a rolagem nativa dentro desses elementos.
+- Não criar instâncias adicionais do Lenis por página/componente. A limpeza remove o listener do ScrollTrigger, o callback do ticker e destrói a instância.
+- O painel profissional usa a rolagem normal do documento; portanto, também é atendido pela mesma instância raiz. Caso seja criado no futuro um painel com contêiner de rolagem independente, será necessária uma integração específica para esse contêiner.

@@ -18,7 +18,6 @@
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    scroll-behavior: smooth;
     /* Semantic visual tokens. Local chart, status and illustration colors remain contextual. */
     --color-brand-primary: #1558d6;
     --color-brand-hover: #0f49b7;
