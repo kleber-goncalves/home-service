@@ -437,9 +437,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 0b89ec62acc05c8c592aafe1eba32e2de000bd12
-- **Data do commit:** 2026-12-01T13:22:10-03:00
-- **Mensagem do commit:** feat(home): animar expansão da galeria de imagens
+- **Commit de referência:** ca02206ab697fae24e1bb10b44029d79de56ebc4
+- **Data do commit:** 2026-12-01T13:22:29-03:00
+- **Mensagem do commit:** docs(home): registrar animação da galeria
 - **Branch desta execução:** feat/home-local-text-reveal
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 15
@@ -592,13 +592,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| ca02206 | 2026-12-01 | docs(home): registrar animação da galeria |
+| 9a5ef02 | 2026-12-01 | docs(ai-context): atualizar snapshot automaticamente |
 | 0b89ec6 | 2026-12-01 | feat(home): animar expansão da galeria de imagens |
 | 3233438 | 2026-12-01 | docs(ai-context): atualizar snapshot automaticamente |
 | d1d6a1e | 2026-12-01 | fix(dependencies): remover duplicata da dependência 'lenis' no package.json e package-lock.json |
 | 4fe1104 | 2026-12-01 | docs(ai-context): atualizar snapshot automaticamente |
 | c4fe780 | 2026-12-01 | feat(app): integrar Lenis com revelação de texto |
 | 7755c2b | 2026-12-01 | docs(ai-context): atualizar snapshot automaticamente |
-| e907db6 | 2026-12-01 | fix(dependencies): remover duplicata de framer-motion no package.json |
-| d937339 | 2026-12-01 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
