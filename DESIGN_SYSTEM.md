@@ -361,6 +361,7 @@ Padrões encontrados:
 - A revelação utiliza o GSAP já presente no projeto; não introduz Framer Motion nem adiciona uma área artificial de rolagem.
 - O efeito é omitido quando `prefers-reduced-motion: reduce` está ativo; nesse caso, o título permanece totalmente legível.
 - A galeria `home-local-overview-gallery`, no mesmo componente, usa GSAP ScrollTrigger para revelar primeiro a imagem central e, em seguida, expandir as imagens laterais a partir do centro até as posições originais. O movimento é executado uma vez quando a galeria entra na viewport e é omitido quando `prefers-reduced-motion: reduce` está ativo.
+- A grade `category-featured-grid`, em `src/components/home/category-featured-services.jsx`, revela primeiro o card de mídia central; os cards de informações e resumo começam no centro e se expandem até suas posições reais. Os deslocamentos são calculados pelas dimensões atuais do layout, preservando a composição desktop, tablet e mobile. A entrada ocorre uma vez por serviço/categoria exibidos e respeita `prefers-reduced-motion: reduce`.
 - Há regras `prefers-reduced-motion: reduce` em componentes que possuem transições ou transformações.
 
 O movimento permanece funcional e discreto: a rolagem conduz a revelação sem deslocar o layout nem competir com a fotografia e os indicadores.
