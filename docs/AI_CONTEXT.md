@@ -437,9 +437,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 2c1a87e2e29e177051c68ee2b1290b288065b113
-- **Data do commit:** 2026-12-01T14:06:46-03:00
-- **Mensagem do commit:** feat(ui): animar perguntas do FAQ conforme a rolagem
+- **Commit de referência:** bb4745b4d17b563d78fdcf4081e8ebc39025fc8f
+- **Data do commit:** 2026-12-01T14:18:40-03:00
+- **Mensagem do commit:** fix(ui): iniciar entrada do FAQ ao entrar na viewport
 - **Branch desta execução:** feat/home-local-text-reveal
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 15
@@ -593,13 +593,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| bb4745b | 2026-12-01 | fix(ui): iniciar entrada do FAQ ao entrar na viewport |
+| 79b7a78 | 2026-12-01 | docs(ai-context): atualizar snapshot automaticamente |
 | 2c1a87e | 2026-12-01 | feat(ui): animar perguntas do FAQ conforme a rolagem |
 | 121e829 | 2026-12-01 | docs(ai-context): atualizar snapshot automaticamente |
 | cf3ec79 | 2026-12-01 | feat(ui): padronizar animações de entrada nas páginas |
 | 0aa4757 | 2026-12-01 | docs(ai-context): atualizar snapshot automaticamente |
 | d2fe79e | 2026-12-01 | docs(home): registrar animação da grade de categoria |
 | be73bce | 2026-12-01 | feat(home): animar entrada dos cards da categoria |
-| 7a6b677 | 2026-12-01 | docs(ai-context): atualizar snapshot automaticamente |
-| ca02206 | 2026-12-01 | docs(home): registrar animação da galeria |
 
 <!-- END AUTO-GENERATED SECTION -->
