@@ -15,7 +15,6 @@ import TextRevealByWord from "@/components/ui/text-reveal";
 gsap.registerPlugin(ScrollTrigger);
 
 // Match the exact point where the footer headline starts its word reveal.
-const FOOTER_HEADLINE_REVEAL_START = "top 90%";
 const FOOTER_ITEM_REVEAL_DURATION = 0.65;
 
 const footerGroups = [
@@ -62,7 +61,7 @@ export default function SiteFooter() {
     const prefersReducedMotion = useReducedMotion();
     const { scrollYProgress } = useScroll({
         target: headlineRef,
-        offset: ["start 90%", "end 55%"],
+        offset: ["start 70%", "end 55%"],
     });
 
     useLayoutEffect(() => {
@@ -91,7 +90,7 @@ export default function SiteFooter() {
                     scrollTrigger: {
                         // All independent item tweens begin exactly when the headline starts revealing words.
                         trigger: headline,
-                        start: FOOTER_HEADLINE_REVEAL_START,
+                        start: "top -32%",
                         once: false,
                         // Reverse only after the element crosses its start boundary while leaving the active area.
                         // Reversing onEnterBack hides it prematurely while it is still visible.
