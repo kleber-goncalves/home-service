@@ -7,12 +7,13 @@ gsap.registerPlugin(ScrollTrigger);
 
 /**
  * Adds an entrance animation to the element owned by the calling component.
- * Each component chooses its own trigger and motion while sharing the GSAP
- * setup, reduced-motion handling, and cleanup.
+ * The animated target can use its own trigger or a shared external trigger,
+ * while reusing GSAP setup, reduced-motion handling, and cleanup.
  */
 export default function useScrollReveal(targetRef, options = {}) {
     const {
         enabled = true,
+        triggerRef = null,
         start = "top 88%",
         y = 14,
         duration = 0.42,
@@ -27,8 +28,9 @@ export default function useScrollReveal(targetRef, options = {}) {
 
     useLayoutEffect(() => {
         const target = targetRef?.current;
+        const trigger = triggerRef?.current ?? target;
 
-        if (!target || !enabled || prefersReducedMotion) return undefined;
+        if (!target || !trigger || !enabled || prefersReducedMotion) return undefined;
 
         const animatedTargets = staggerChildren
             ? Array.from(target.children).filter((element) => !element.hasAttribute("data-reveal-skip"))
@@ -52,7 +54,7 @@ export default function useScrollReveal(targetRef, options = {}) {
                 ease,
                 stagger,
                 scrollTrigger: {
-                    trigger: target,
+                    trigger,
                     start,
                     once,
                     invalidateOnRefresh: true,
@@ -61,5 +63,5 @@ export default function useScrollReveal(targetRef, options = {}) {
         }, target);
 
         return () => context.revert();
-    }, [targetRef, enabled, prefersReducedMotion, start, y, duration, delay, ease, stagger, staggerChildren, once, refreshKey]);
+    }, [targetRef, triggerRef, enabled, prefersReducedMotion, start, y, duration, delay, ease, stagger, staggerChildren, once, refreshKey]);
 }

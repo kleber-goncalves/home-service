@@ -11,6 +11,8 @@ import AppLink from "@/components/public/app-link";
 import ScrollReveal from "@/components/ui/scroll-reveal";
 import TextRevealByWord from "@/components/ui/text-reveal";
 
+const FOOTER_REVEAL_START = "top 2%";
+
 const footerGroups = [
     {
         title: "Descobrir",
@@ -50,19 +52,20 @@ const projectInformation = [
 ];
 
 export default function SiteFooter() {
+    const footerRef = useRef(null);
     const headlineRef = useRef(null);
     const prefersReducedMotion = useReducedMotion();
     const { scrollYProgress } = useScroll({
-        target: headlineRef,
-        offset: ["start 88%", "end 44%"],
+        target: footerRef,
+        offset: ["start 2%", "end 44%"],
     });
 
     return (
-        <footer className="site-footer">
+        <footer ref={footerRef} className="site-footer">
             <div className="site-footer-panel w-full">
                 <div className="footer-top">
                     <div className="footer-intro">
-                        <ScrollReveal as="div" className="footer-brand-reveal" start="top 90%" y={12} duration={0.58} ease="power3.out">
+                        <ScrollReveal triggerRef={footerRef} start={FOOTER_REVEAL_START} as="div" className="footer-brand-reveal" y={12} duration={0.58} ease="power3.out">
                             <AppLink to="/" className="brand brand--footer" aria-label="Conecta Local — início">
                                 <span className="brand-mark" aria-hidden="true">
                                     <House size={21} />
@@ -77,30 +80,30 @@ export default function SiteFooter() {
                             <TextRevealByWord progress={scrollYProgress} reducedMotion={prefersReducedMotion} lines={["Encontre serviços locais", "com mais facilidade."]} />
                         </h2>
 
-                        <ScrollReveal as="p" className="footer-description" start="top 90%" y={12} duration={0.58} ease="power3.out">
+                        <ScrollReveal triggerRef={footerRef} start={FOOTER_REVEAL_START} as="p" className="footer-description" y={12} duration={0.58} ease="power3.out">
                             Descubra serviços publicados na sua região e encontre um caminho mais simples para conhecer quem pode ajudar.
                         </ScrollReveal>
 
-                        <ScrollReveal as="div" className="footer-project-note" start="top 6%" y={14} duration={0.56} ease="power3.out">
+                        <ScrollReveal triggerRef={footerRef} start={FOOTER_REVEAL_START} as="div" className="footer-project-note" y={14} duration={0.56} ease="power3.out">
                             <span className="footer-project-indicator" aria-hidden="true" />
                             Projeto acadêmico <span aria-hidden="true">·</span> versão demonstrativa
                         </ScrollReveal>
                     </div>
 
                     <div className="footer-cta">
-                        <ScrollReveal as="span" className="footer-cta-eyebrow" start="top 90%" y={10} duration={0.52} ease="power3.out">
+                        <ScrollReveal triggerRef={footerRef} start={FOOTER_REVEAL_START} as="span" className="footer-cta-eyebrow" y={10} duration={0.52} ease="power3.out">
                             Comece por aqui
                         </ScrollReveal>
 
-                        <ScrollReveal as="h3" start="top 2%" y={22} duration={0.98} ease="power2.out">
+                        <ScrollReveal triggerRef={footerRef} start={FOOTER_REVEAL_START} as="h3" y={22} duration={0.98} ease="power2.out">
                             O que você precisa hoje?
                         </ScrollReveal>
 
-                        <ScrollReveal as="p" start="top 2%" y={22} delay="2" duration={0.98} ease="power2.out">
+                        <ScrollReveal triggerRef={footerRef} start={FOOTER_REVEAL_START} as="p" y={22} duration={0.98} ease="power2.out">
                             Explore os serviços disponíveis ou conheça a área demonstrativa destinada aos profissionais.
                         </ScrollReveal>
 
-                        <ScrollReveal as="div" className="footer-cta-actions" start="top 92%" y={12} duration={0.56} ease="power3.out" staggerChildren stagger={0.09}>
+                        <ScrollReveal triggerRef={footerRef} start={FOOTER_REVEAL_START} as="div" className="footer-cta-actions" y={12} duration={0.56} ease="power3.out" staggerChildren stagger={0.09}>
                             <AppLink to="/servicos" className="footer-action footer-action--primary">
                                 Explorar serviços
                                 <ArrowUpRight size={17} aria-hidden="true" />
@@ -116,11 +119,11 @@ export default function SiteFooter() {
                 <nav className="footer-directory" aria-label="Links do rodapé">
                     {footerGroups.map((group) => (
                         <div className="footer-nav-column" key={group.title}>
-                            <ScrollReveal as="h3" start="top 92%" y={10} duration={0.52} ease="power3.out">
+                            <ScrollReveal triggerRef={footerRef} start={FOOTER_REVEAL_START} as="h3" y={10} duration={0.52} ease="power3.out">
                                 {group.title}
                             </ScrollReveal>
 
-                            <ScrollReveal as="ul" start="top 92%" y={12} duration={0.56} ease="power3.out" staggerChildren stagger={0.065}>
+                            <ScrollReveal triggerRef={footerRef} start={FOOTER_REVEAL_START} as="ul" y={12} duration={0.56} ease="power3.out" staggerChildren stagger={0.065}>
                                 {group.links.map((link) => (
                                     <li key={link.label}>
                                         {link.external ? (
@@ -138,11 +141,11 @@ export default function SiteFooter() {
                     ))}
 
                     <div className="footer-nav-column footer-information">
-                        <ScrollReveal as="h3" start="top 2%" y={13} duration={0.52}  ease="power3.out">
+                        <ScrollReveal triggerRef={footerRef} start={FOOTER_REVEAL_START} as="h3" y={13} duration={0.52}  ease="power3.out">
                             Sobre o Conecta Local
                         </ScrollReveal>
 
-                        <ScrollReveal as="ul" start="top 2%" y={12} duration={0.56} ease="power3.out" delay="12" staggerChildren stagger={0.065}>
+                        <ScrollReveal triggerRef={footerRef} start={FOOTER_REVEAL_START} as="ul" y={12} duration={0.56} ease="power3.out" staggerChildren stagger={0.065}>
                             {projectInformation.map(({ label, icon: Icon }) => (
                                 <li key={label}>
                                     <span>
@@ -155,7 +158,7 @@ export default function SiteFooter() {
                     </div>
                 </nav>
 
-                <ScrollReveal as="div" className="footer-legal" start="top 94%" y={10} duration={0.56} ease="power3.out" staggerChildren stagger={0.08}>
+                <ScrollReveal triggerRef={footerRef} start={FOOTER_REVEAL_START} as="div" className="footer-legal" y={10} duration={0.56} ease="power3.out" staggerChildren stagger={0.08}>
                     <span>© {new Date().getFullYear()} Conecta Local.</span>
                     <span>Feito para aproximar pessoas e serviços da região.</span>
                 </ScrollReveal>

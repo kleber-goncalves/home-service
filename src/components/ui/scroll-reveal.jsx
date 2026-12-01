@@ -10,6 +10,7 @@ export default function ScrollReveal({
     as: Element = "div",
     children,
     className = "",
+    triggerRef = null,
     start = "top 88%",
     y = 14,
     duration = 0.42,
@@ -24,7 +25,7 @@ export default function ScrollReveal({
     ...elementProps
 }) {
     const ref = useRef(null);
-    useScrollReveal(ref, { enabled, start, y, duration, delay, ease, stagger, staggerChildren, once, refreshKey });
+    useScrollReveal(ref, { triggerRef, enabled, start, y, duration, delay, ease, stagger, staggerChildren, once, refreshKey });
 
     return <Element ref={ref} className={className} {...elementProps}>{children}</Element>;
 }
