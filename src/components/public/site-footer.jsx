@@ -15,9 +15,8 @@ import TextRevealByWord from "@/components/ui/text-reveal";
 gsap.registerPlugin(ScrollTrigger);
 
 // Start when the footer enters the viewport; "top 2%" can be unreachable on taller desktop viewports.
-const FOOTER_REVEAL_START = "top 90%";
-const FOOTER_REVEAL_END = "max";
-const FOOTER_REVEAL_DURATION = 0.34;
+const FOOTER_ITEM_REVEAL_START = "top 90%";
+const FOOTER_ITEM_REVEAL_DURATION = 0.34;
 
 const footerGroups = [
     {
@@ -63,7 +62,7 @@ export default function SiteFooter() {
     const prefersReducedMotion = useReducedMotion();
     const { scrollYProgress } = useScroll({
         target: headlineRef,
-        offset: ["start 80%", "end 55%"],
+        offset: ["start 90%", "end 55%"],
     });
 
     useLayoutEffect(() => {
@@ -76,32 +75,27 @@ export default function SiteFooter() {
         if (revealTargets.length === 0) return undefined;
 
         const context = gsap.context(() => {
-            // Set every target before paint to prevent a visible frame before the timeline starts.
+            // Hide targets before paint; each one is revealed only by its own viewport trigger.
             gsap.set(revealTargets, {
                 autoAlpha: 0,
                 y: 12,
             });
 
-            const timeline = gsap.timeline({
-                scrollTrigger: {
-                    trigger: footer,
-                    start: FOOTER_REVEAL_START,
-                    end: FOOTER_REVEAL_END,
-                    once: false,
-                    // onEnter: play; onEnterBack/onLeaveBack: reverse.
-                    toggleActions: "play none reverse reverse",
-                    invalidateOnRefresh: true,
-                },
-            });
-
-            // The ">" position starts each item only after the previous item's tween ends.
             revealTargets.forEach((target) => {
-                timeline.to(target, {
+                gsap.to(target, {
                     autoAlpha: 1,
                     y: 0,
-                    duration: FOOTER_REVEAL_DURATION,
+                    duration: FOOTER_ITEM_REVEAL_DURATION,
                     ease: "power3.out",
-                }, ">");
+                    scrollTrigger: {
+                        // A target cannot reveal siblings that are still below the viewport.
+                        trigger: target,
+                        start: FOOTER_ITEM_REVEAL_START,
+                        once: false,
+                        toggleActions: "play none reverse reverse",
+                        invalidateOnRefresh: true,
+                    },
+                });
             });
         }, footer);
 
