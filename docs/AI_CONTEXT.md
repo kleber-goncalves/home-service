@@ -437,13 +437,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** e907db69cc1de8aaeb19e1283887b72fa4f7fbf1
-- **Data do commit:** 2026-12-01T13:02:58-03:00
-- **Mensagem do commit:** fix(dependencies): remover duplicata de framer-motion no package.json
+- **Commit de referência:** c4fe780d2d45c072b9b845ec149a458e01cf8f08
+- **Data do commit:** 2026-12-01T13:15:11-03:00
+- **Mensagem do commit:** feat(app): integrar Lenis com revelação de texto
 - **Branch desta execução:** feat/home-local-text-reveal
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 15
-- **Dependências de runtime:** 7
+- **Dependências de runtime:** 8
 - **Dependências de desenvolvimento:** 11
 - **Workflows:** 2
 - **Scripts de automação:** 3
@@ -486,6 +486,7 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 | framer-motion | ^14.14.0 |
 | gsap | ^3.15.1 |
 | hash-wasm | 4.13.0 |
+| lenis | ^1.3.30 |
 | lucide-react | ^1.61.0 |
 | react | ^19.3.1 |
 | react-dom | ^19.3.1 |
@@ -557,6 +558,7 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 - src/components/ui/text-reveal.jsx
 - src/contexts/auth-context.js
 - src/contexts/auth-provider.jsx
+- src/contexts/smooth-scroll-provider.jsx
 - src/data/homepage.js
 - src/hooks/use-auth.js
 - src/hooks/use-public-catalog.js
@@ -590,13 +592,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| c4fe780 | 2026-12-01 | feat(app): integrar Lenis com revelação de texto |
+| 7755c2b | 2026-12-01 | docs(ai-context): atualizar snapshot automaticamente |
 | e907db6 | 2026-12-01 | fix(dependencies): remover duplicata de framer-motion no package.json |
 | d937339 | 2026-12-01 | docs(ai-context): atualizar snapshot automaticamente |
 | 43dfe94 | 2026-12-01 | fix(home): calcular faixas sem mutação durante renderização |
 | 92d7428 | 2026-12-01 | docs(ai-context): atualizar snapshot automaticamente |
 | 81051bc | 2026-12-01 | fix(home): corrigir separação individual das palavras |
 | 1909179 | 2026-12-01 | docs(ai-context): atualizar snapshot automaticamente |
-| 96f684a | 2026-12-01 | feat(home): sincronizar revelação por palavra com a rolagem |
-| a20008a | 2026-12-01 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
