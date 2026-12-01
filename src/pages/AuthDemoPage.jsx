@@ -1,4 +1,5 @@
-import { lazy, Suspense, useEffect, useMemo, useState } from "react";
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
+import usePublicPageEntrance from "@/hooks/use-public-page-entrance";
 import {
     ArrowLeft, ArrowRight, Check, Info, LockKeyhole, Mail, ShieldCheck, UserRound,
 } from "lucide-react";
@@ -86,6 +87,8 @@ export default function AuthDemoPage({ initialMode = "login" }) {
     const [emailChangeForm, setEmailChangeForm] = useState({ currentPassword: "", newEmail: "" });
     const [pendingEmailChange, setPendingEmailChange] = useState(null);
     const [emailChangeCodeInput, setEmailChangeCodeInput] = useState("");
+    const authPageRef = useRef(null);
+    usePublicPageEntrance(authPageRef, !currentUser);
 
     const activeServices = useMemo(
         () => services.filter((service) => service.status === "published").length,
@@ -647,7 +650,7 @@ export default function AuthDemoPage({ initialMode = "login" }) {
 
     if (pageLoading || authLoading) {
         return (
-            <main className="auth-demo-page">
+            <main ref={authPageRef} className="auth-demo-page">
                 <div className="auth-demo-shell">
                     <div className="auth-demo-card">
                         <span className="section-eyebrow">Conecta Local</span>
@@ -723,7 +726,7 @@ export default function AuthDemoPage({ initialMode = "login" }) {
     const isVerify = mode === "verify";
 
     return (
-        <main className="auth-demo-page">
+        <main ref={authPageRef} className="auth-demo-page">
             <div className="auth-demo-shell">
                 <a className="auth-back-link" href="/">
                     <ArrowLeft size={16} aria-hidden="true" />

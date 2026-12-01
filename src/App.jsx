@@ -1,4 +1,5 @@
-import { lazy, Suspense, useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import usePublicPageEntrance from "@/hooks/use-public-page-entrance";
 import { getCurrentRoute } from "@/lib/navigation";
 
 const AuthDemoPage = lazy(() => import("@/pages/AuthDemoPage"));
@@ -39,6 +40,9 @@ export default function App() {
     const currentUrl = new URL(route, window.location.origin);
     const params = currentUrl.searchParams;
     const pathname = currentUrl.pathname.replace(/\/+$/, "") || "/";
+    const pageEntranceRef = useRef(null);
+    const pageEntranceEnabled = !params.get("auth") && params.get("poc") !== "01";
+    usePublicPageEntrance(pageEntranceRef, pageEntranceEnabled, route);
     let page;
 
     if (params.get("poc") === "01") {
@@ -63,5 +67,9 @@ export default function App() {
         }
     }
 
-    return <Suspense fallback={<RouteLoadingFallback />}>{page}</Suspense>;
+    return (
+        <div ref={pageEntranceRef}>
+            <Suspense fallback={<RouteLoadingFallback />}>{page}</Suspense>
+        </div>
+    );
 }
