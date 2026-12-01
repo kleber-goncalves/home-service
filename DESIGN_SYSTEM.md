@@ -505,3 +505,13 @@ A área profissional utiliza componentes locais com APIs inspiradas no shadcn/ui
 - O CSS ainda contém breakpoints específicos por componente; a consolidação deve ser progressiva e baseada em validação visual.
 - Os dois PNGs decorativos do Hero somam 1.985.688 bytes no repositório. A conversão para WebP/AVIF e a revisão de prioridade de carregamento permanecem pendentes.
 - A navegação e as páginas precisam de medição em navegador real para registrar LCP, INP e CLS. Tamanho textual de assets e build não substituem Lighthouse/Web Vitals.
+
+
+## 11. Homepage — revelação progressiva por palavra (01/12/2026)
+
+- `src/components/ui/text-reveal.jsx` implementa o efeito reutilizável `TextRevealByWord` em React JSX.
+- `framer-motion` fornece `useScroll` e `useTransform`: o progresso da rolagem é dividido igualmente entre todas as palavras, cada uma com a faixa `[i / totalWords, (i + 1) / totalWords]`.
+- Cada palavra tem uma camada de base com opacidade 0,3 e uma camada frontal cuja opacidade acompanha continuamente sua própria faixa de progresso. Não usar `stagger` ou duração baseada em tempo nesse efeito.
+- O bloco de introdução usa uma faixa de rolagem de 200vh e mantém título e galeria em uma composição sticky de 100svh, para que o texto permaneça visível enquanto as palavras são reveladas.
+- A seção usa `overflow: clip` para preservar o recorte visual sem criar o contêiner de rolagem que impediria o sticky de acompanhar a viewport.
+- `prefers-reduced-motion` exibe o título completo e remove a faixa sticky/scroll adicional.

@@ -1,19 +1,7 @@
-import { useLayoutEffect, useRef } from "react";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useRef } from "react";
+import { useReducedMotion, useScroll } from "framer-motion";
 import ServiceImage from "@/components/public/service-image";
-
-gsap.registerPlugin(ScrollTrigger);
-
-function renderRevealWords(text, prefix) {
-    const words = text.trim().split(/\s+/);
-
-    return words.map((word, index) => (
-        <span className="home-local-overview-word" key={`${prefix}-${index}`}>
-            {word}{index < words.length - 1 ? " " : ""}
-        </span>
-    ));
-}
+import TextRevealByWord from "@/components/ui/text-reveal";
 
 function formatCount(value) {
     return new Intl.NumberFormat("pt-BR").format(value);
@@ -27,39 +15,12 @@ export default function LocalServiceOverview({
     loading = false,
     error = false,
 }) {
-    const titleRef = useRef(null);
-
-    useLayoutEffect(() => {
-        const title = titleRef.current;
-        const words = title?.querySelectorAll(".home-local-overview-word");
-        const prefersReducedMotion = typeof window !== "undefined"
-            && typeof window.matchMedia === "function"
-            && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-        if (!title || !words?.length || prefersReducedMotion) return undefined;
-
-        const animationContext = gsap.context(() => {
-            gsap.fromTo(
-                words,
-                { opacity: 0.22 },
-                {
-                    opacity: 1,
-                    duration: 0.8,
-                    ease: "none",
-                    stagger: { each: 0.12 },
-                    scrollTrigger: {
-                        trigger: title,
-                        start: "top 75%",
-                        end: "top 25%",
-                        scrub: 0.35,
-                        invalidateOnRefresh: true,
-                    },
-                },
-            );
-        }, title);
-
-        return () => animationContext.revert();
-    }, []);
+    const introTrackRef = useRef(null);
+    const prefersReducedMotion = useReducedMotion();
+    const { scrollYProgress } = useScroll({
+        target: introTrackRef,
+        offset: ["start start", "end end"],
+    });
 
     const photoServices = [...realServices, ...demoServices]
         .filter((service) => service?.images?.some((image) => image?.url))
@@ -86,26 +47,38 @@ export default function LocalServiceOverview({
 
     return (
         <section className="home-local-overview" aria-labelledby="home-local-overview-title">
-            <div className=" w-full px-4 sm:px-6 lg:px-29">
-                <div className="home-local-overview-intro">
-                    <div className="home-local-overview-copy">
-                        <h2 id="home-local-overview-title" ref={titleRef}>
-                            {renderRevealWords("Encontre serviços para cuidar da casa e da rotina", "lead")}
-                            <span className="home-local-overview-line"> {renderRevealWords("sem complicar o caminho.", "highlight")}</span>
-                            <span className="home-local-overview-line"> {renderRevealWords("Explore categorias, conheça exemplos de demonstração e consulte os serviços publicados no Conecta Local.", "support")}</span>
-                        </h2>
-                    </div>
+            <div className="w-full px-4 sm:px-6 lg:px-29">
+                <div
+                    ref={introTrackRef}
+                    className={`home-local-overview-intro-track${prefersReducedMotion ? " is-static" : ""}`}
+                >
+                    <div className="home-local-overview-intro">
+                        <div className="home-local-overview-copy">
+                            <h2 id="home-local-overview-title">
+                                <TextRevealByWord
+                                    progress={scrollYProgress}
+                                    reducedMotion={prefersReducedMotion}
+                                    lines={[
+                                        "Encontre serviços para cuidar da casa e da rotina",
+                                        "sem complicar o caminho.",
+                                        "Explore categorias, conheça exemplos de demonstração e consulte os serviços publicados no Conecta Local.",
+                                    ]}
+                                    lineClassName="home-local-overview-line"
+                                />
+                            </h2>
+                        </div>
 
-                    <div className="home-local-overview-gallery" role="group" aria-label="Imagens de serviços e exemplos do catálogo">
-                        {photoServices.map((service) => {
-                            const image = service.images.find((item) => item?.url);
+                        <div className="home-local-overview-gallery" role="group" aria-label="Imagens de serviços e exemplos do catálogo">
+                            {photoServices.map((service) => {
+                                const image = service.images.find((item) => item?.url);
 
-                            return (
-                                <figure className="home-local-overview-photo" key={service.id}>
-                                    <ServiceImage image={image} alt={image.alt || `Imagem do serviço: ${service.title}`} loading="lazy" />
-                                </figure>
-                            );
-                        })}
+                                return (
+                                    <figure className="home-local-overview-photo" key={service.id}>
+                                        <ServiceImage image={image} alt={image.alt || `Imagem do serviço: ${service.title}`} loading="lazy" />
+                                    </figure>
+                                );
+                            })}
+                        </div>
                     </div>
                 </div>
 

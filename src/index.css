@@ -4802,16 +4802,35 @@ summary:focus-visible {
 
 /* Resumo público do catálogo local */
 .home-local-overview {
-    overflow: hidden;
+    overflow: clip;
     padding: clamp(58px, 7vw, 94px) 0 clamp(52px, 6vw, 78px);
     background: #f6f7f7;
 }
 
+.home-local-overview-intro-track {
+    position: relative;
+    height: 200vh;
+}
+
+.home-local-overview-intro-track.is-static {
+    height: auto;
+}
+
 .home-local-overview-intro {
+    position: sticky;
+    top: 0;
     display: grid;
+    min-height: 100vh;
+    min-height: 100svh;
     grid-template-columns: minmax(0, 1.55fr) minmax(280px, 0.75fr);
     align-items: center;
+    align-content: center;
     gap: clamp(30px, 6vw, 84px);
+}
+
+.home-local-overview-intro-track.is-static .home-local-overview-intro {
+    position: relative;
+    min-height: 0;
 }
 
 .home-local-overview-copy {
@@ -4835,6 +4854,28 @@ summary:focus-visible {
     font-weight: 850;
     letter-spacing: -0.06em;
     line-height: 1.08;
+}
+
+.text-reveal-word {
+    position: relative;
+    display: inline-block;
+    margin-inline-end: 0.18em;
+    white-space: nowrap;
+}
+
+.text-reveal-word-base {
+    position: absolute;
+    inset: 0;
+    color: inherit;
+    opacity: 0.3;
+    pointer-events: none;
+    user-select: none;
+}
+
+.text-reveal-word-active {
+    position: relative;
+    display: inline-block;
+    color: inherit;
 }
 
 .home-local-overview-copy h2 > .home-local-overview-line {
