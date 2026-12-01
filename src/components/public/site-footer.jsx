@@ -15,8 +15,8 @@ import TextRevealByWord from "@/components/ui/text-reveal";
 gsap.registerPlugin(ScrollTrigger);
 
 // Start when the footer enters the viewport; "top 2%" can be unreachable on taller desktop viewports.
-const FOOTER_ITEM_REVEAL_START = "top 90%";
-const FOOTER_ITEM_REVEAL_DURATION = 0.34;
+const FOOTER_ITEM_REVEAL_START = "top 10%";
+const FOOTER_ITEM_REVEAL_DURATION = 0.20;
 
 const footerGroups = [
     {
