@@ -37,7 +37,7 @@ function CategoryIcon({ category = "" }) {
 
 export default function HomeFeaturedServiceCard({ service, demoHref = "/servicos" }) {
     const cardRef = useRef(null);
-    useScrollReveal(cardRef, { y: 18, duration: 0.48, start: "top 90%" });
+    useScrollReveal(cardRef, { y: 28, duration: 0.98, start: "top 90%" });
     const image = service.images?.[0] || null;
     const additionalImages = Math.max(0, (service.images?.length || 0) - 1);
     const serviceHref = service.isDemo

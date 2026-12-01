@@ -42,21 +42,15 @@ export default function HomePage() {
 
                 <section className="public-home-section public-home-services" id="servicos" aria-labelledby="home-services-title">
                     <div className=" w-full px-4 sm:px-6 lg:px-29">
-                        <ScrollReveal as="div" className="home-featured-services-heading">
+                        <ScrollReveal y="24" start="top 5%" duration="0.92" as="div" className="home-featured-services-heading">
                             <h2 id="home-services-title">Serviços para conhecer</h2>
                             <p>Explore serviços publicados e exemplos ilustrativos do Conecta Local.</p>
                         </ScrollReveal>
 
-                        {!catalog.loading && catalog.error && (
-                            <CatalogInlineState className="catalog-inline-state--error">
-                                Não foi possível atualizar os cadastros reais agora; os exemplos fictícios continuam disponíveis.
-                            </CatalogInlineState>
-                        )}
+                        {!catalog.loading && catalog.error && <CatalogInlineState className="catalog-inline-state--error">Não foi possível atualizar os cadastros reais agora; os exemplos fictícios continuam disponíveis.</CatalogInlineState>}
 
                         {catalog.loading ? (
-                            <CatalogState role="status">
-                                Carregando exemplos e serviços cadastrados...
-                            </CatalogState>
+                            <CatalogState role="status">Carregando exemplos e serviços cadastrados...</CatalogState>
                         ) : featuredServices.length ? (
                             <div className="home-featured-service-grid">
                                 {featuredServices.map((service) => (

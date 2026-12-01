@@ -12,6 +12,7 @@ export function SmoothScrollProvider({ children }) {
             anchors: true,
             stopInertiaOnNavigate: true,
             smoothWheel: true,
+            lerp: 0.075,
             syncTouch: false,
             respectReducedMotion: true,
         });

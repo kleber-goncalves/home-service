@@ -277,7 +277,7 @@ export default function CategoryFeaturedServices({ categories = [], services = [
                     </ScrollReveal>
                 ) : categories.length ? (
                     <>
-                        <ScrollReveal y="24" duration="0.92" as="div" className="category-featured-tabs  pt-11" role="tablist" aria-label="Categorias de serviços" staggerChildren stagger={0.055} refreshKey={categories.map((category) => category.id).join("|")}>
+                        <ScrollReveal y="13" duration="0.92" as="div" className="category-featured-tabs  pt-11" role="tablist" aria-label="Categorias de serviços" staggerChildren stagger={0.055} refreshKey={categories.map((category) => category.id).join("|")}>
                             {categories.map((category) => {
                                 const Icon = iconForCategory(category.name);
                                 const isSelected = selectedCategory?.id === category.id;
