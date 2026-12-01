@@ -437,13 +437,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 462781abdab1354cf636c67602cdc8d3a59a9ef3
-- **Data do commit:** 2026-12-01T12:38:41-03:00
-- **Mensagem do commit:** fix(home): suavizar revelacao e unificar cor do titulo
+- **Commit de referência:** 96f684a8dc38691dea7cc426f87a791b4af13680
+- **Data do commit:** 2026-12-01T12:52:37-03:00
+- **Mensagem do commit:** feat(home): sincronizar revelação por palavra com a rolagem
 - **Branch desta execução:** feat/home-local-text-reveal
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 15
-- **Dependências de runtime:** 6
+- **Dependências de runtime:** 7
 - **Dependências de desenvolvimento:** 11
 - **Workflows:** 2
 - **Scripts de automação:** 3
@@ -483,6 +483,7 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Pacote | Versão declarada |
 |---|---|
+| framer-motion | ^14.14.0 |
 | gsap | ^3.15.1 |
 | hash-wasm | 4.13.0 |
 | lucide-react | ^1.61.0 |
@@ -553,6 +554,7 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 - src/components/ui/dialog.jsx
 - src/components/ui/input.jsx
 - src/components/ui/slider.jsx
+- src/components/ui/text-reveal.jsx
 - src/contexts/auth-context.js
 - src/contexts/auth-provider.jsx
 - src/data/homepage.js
@@ -588,13 +590,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| 96f684a | 2026-12-01 | feat(home): sincronizar revelação por palavra com a rolagem |
+| a20008a | 2026-12-01 | docs(ai-context): atualizar snapshot automaticamente |
 | 462781a | 2026-12-01 | fix(home): suavizar revelacao e unificar cor do titulo |
 | 3df7e1a | 2026-12-01 | docs(ai-context): atualizar snapshot automaticamente |
 | ed53433 | 2026-12-01 | fix(home): iniciar revelacao no titulo visivel |
 | 7e226e0 | 2026-12-01 | docs(ai-context): atualizar snapshot automaticamente |
 | 5a843a3 | 2026-12-01 | feat(home): adicionar revelacao do titulo por rolagem |
 | 3423871 | 2026-11-30 | docs(ai-context): atualizar snapshot automaticamente |
-| f4d9373 | 2026-11-30 | Merge branch 'dev' of https://github.com/kleber-goncalves/home-service into dev |
-| b989f06 | 2026-11-30 | style(dashboard): ajustar estilos de margem e padding no painel profissional |
 
 <!-- END AUTO-GENERATED SECTION -->
