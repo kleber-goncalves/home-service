@@ -437,10 +437,10 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** f4d93733d1036913a91ec5eff2cc90b124a0d123
-- **Data do commit:** 2026-11-30T17:35:16-03:00
-- **Mensagem do commit:** Merge branch 'dev' of https://github.com/kleber-goncalves/home-service into dev
-- **Branch desta execução:** dev
+- **Commit de referência:** 5a843a36482412a7b4b67af783116558b74e218e
+- **Data do commit:** 2026-12-01T12:22:04-03:00
+- **Mensagem do commit:** feat(home): adicionar revelacao do titulo por rolagem
+- **Branch desta execução:** feat/home-local-text-reveal
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 15
 - **Dependências de runtime:** 6
@@ -588,13 +588,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| 5a843a3 | 2026-12-01 | feat(home): adicionar revelacao do titulo por rolagem |
+| 3423871 | 2026-11-30 | docs(ai-context): atualizar snapshot automaticamente |
 | f4d9373 | 2026-11-30 | Merge branch 'dev' of https://github.com/kleber-goncalves/home-service into dev |
 | b989f06 | 2026-11-30 | style(dashboard): ajustar estilos de margem e padding no painel profissional |
 | a011c98 | 2026-11-30 | docs(ai-context): atualizar snapshot automaticamente |
 | 2cf77d5 | 2026-11-30 | style(professional): ajustar estilos de borda e espaçamento em cartões de serviço |
 | fb49342 | 2026-11-30 | docs(ai-context): atualizar snapshot automaticamente |
 | 89abbdc | 2026-11-30 | Merge pull request #59 from kleber-goncalves/feat/professional-service-heading-actions |
-| 4c29cbb | 2026-11-30 | docs(ai-context): atualizar snapshot automaticamente |
-| 3ae82dd | 2026-11-30 | refactor(professional): remover atualização da lista do bloco interno |
 
 <!-- END AUTO-GENERATED SECTION -->
