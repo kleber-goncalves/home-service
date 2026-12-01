@@ -453,9 +453,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** c8a8a0273c9e087859a095b90edd7b8d13ca0c4d
-- **Data do commit:** 2026-12-01T17:27:23-03:00
-- **Mensagem do commit:** fix(footer): ajustar pontos de revelação do cabeçalho e itens
+- **Commit de referência:** fb4d3a4e998f76bcf99eb36da0303f1d09a005a5
+- **Data do commit:** 2026-12-01T17:30:47-03:00
+- **Mensagem do commit:** feat(footer): animar diretorio em etapa posterior
 - **Branch desta execução:** feat/home-local-text-reveal
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 15
@@ -613,13 +613,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| fb4d3a4 | 2026-12-01 | feat(footer): animar diretorio em etapa posterior |
+| bde5456 | 2026-12-01 | docs(ai-context): atualizar snapshot automaticamente |
 | c8a8a02 | 2026-12-01 | fix(footer): ajustar pontos de revelação do cabeçalho e itens |
 | 18babf4 | 2026-12-01 | docs(footer): esclarecer gatilho compartilhado dos itens |
 | ad2e40d | 2026-12-01 | docs(ai-context): atualizar snapshot automaticamente |
 | f4d4b71 | 2026-12-01 | fix(footer): sincronizar itens com inicio do headline |
 | 23a143c | 2026-12-01 | docs(ai-context): atualizar snapshot automaticamente |
 | 453146e | 2026-12-01 | fix(footer): evitar reversao prematura dos itens |
-| 8f7bc67 | 2026-12-01 | docs(ai-context): atualizar snapshot automaticamente |
-| 385f995 | 2026-12-01 | fix(footer): tornar revelacoes individuais perceptiveis |
 
 <!-- END AUTO-GENERATED SECTION -->
