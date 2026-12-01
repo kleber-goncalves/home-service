@@ -14,7 +14,10 @@ import TextRevealByWord from "@/components/ui/text-reveal";
 
 gsap.registerPlugin(ScrollTrigger);
 
-// Match the exact point where the footer headline starts its word reveal.
+// General footer items start after the headline has moved above the viewport.
+const FOOTER_ITEM_REVEAL_START = "top -32%";
+// The directory waits longer than the other footer items before revealing.
+const FOOTER_DIRECTORY_REVEAL_START = "top -60%";
 const FOOTER_ITEM_REVEAL_DURATION = 0.65;
 
 const footerGroups = [
@@ -58,6 +61,7 @@ const projectInformation = [
 export default function SiteFooter() {
     const footerRef = useRef(null);
     const headlineRef = useRef(null);
+    const directoryRef = useRef(null);
     const prefersReducedMotion = useReducedMotion();
     const { scrollYProgress } = useScroll({
         target: headlineRef,
@@ -67,20 +71,30 @@ export default function SiteFooter() {
     useLayoutEffect(() => {
         const footer = footerRef.current;
         const headline = headlineRef.current;
+        const directory = directoryRef.current;
 
-        if (!footer || !headline || prefersReducedMotion) return undefined;
+        if (!footer || !headline || !directory || prefersReducedMotion) return undefined;
 
-        const revealTargets = Array.from(footer.querySelectorAll("[data-footer-reveal]"));
+        // Keep the directory out of the general group so it can use a later trigger.
+        const footerTargets = Array.from(footer.querySelectorAll("[data-footer-reveal]"));
+        const directoryTargets = Array.from(directory.querySelectorAll("[data-footer-reveal]"));
+        const directoryTargetSet = new Set(directoryTargets);
+        const revealTargets = footerTargets.filter((target) => !directoryTargetSet.has(target));
 
-        if (revealTargets.length === 0) return undefined;
+        if (revealTargets.length === 0 && directoryTargets.length === 0) return undefined;
 
         const context = gsap.context(() => {
-            // Hide targets before paint; each one is revealed only by its own viewport trigger.
+            // Both groups start hidden before paint, but each has an independent trigger time.
             gsap.set(revealTargets, {
                 autoAlpha: 0,
                 y: 22,
             });
+            gsap.set(directoryTargets, {
+                autoAlpha: 0,
+                y: 22,
+            });
 
+            // The brand, description, CTA and legal items use the earlier footer trigger.
             revealTargets.forEach((target) => {
                 gsap.to(target, {
                     autoAlpha: 1,
@@ -88,12 +102,26 @@ export default function SiteFooter() {
                     duration: FOOTER_ITEM_REVEAL_DURATION,
                     ease: "power2.out",
                     scrollTrigger: {
-                        // All independent item tweens begin exactly when the headline starts revealing words.
                         trigger: headline,
-                        start: "top -32%",
+                        start: FOOTER_ITEM_REVEAL_START,
                         once: false,
-                        // Reverse only after the element crosses its start boundary while leaving the active area.
-                        // Reversing onEnterBack hides it prematurely while it is still visible.
+                        toggleActions: "play none none reverse",
+                        invalidateOnRefresh: true,
+                    },
+                });
+            });
+
+            // Directory headings and links use the same motion, but start later.
+            directoryTargets.forEach((target) => {
+                gsap.to(target, {
+                    autoAlpha: 1,
+                    y: 0,
+                    duration: FOOTER_ITEM_REVEAL_DURATION,
+                    ease: "power2.out",
+                    scrollTrigger: {
+                        trigger: headline,
+                        start: FOOTER_DIRECTORY_REVEAL_START,
+                        once: false,
                         toggleActions: "play none none reverse",
                         invalidateOnRefresh: true,
                     },
@@ -160,7 +188,7 @@ export default function SiteFooter() {
                     </div>
                 </div>
 
-                <nav className="footer-directory" aria-label="Links do rodapé">
+                <nav ref={directoryRef} className="footer-directory" aria-label="Links do rodapé">
                     {footerGroups.map((group) => (
                         <div className="footer-nav-column" key={group.title}>
                             <h3 data-footer-reveal>
