@@ -10,7 +10,7 @@ export default function HeroSearch({ query, city, onQueryChange, onCityChange, o
 
             <img className="hero-decoration hero-decoration--dish" src="/M%C3%A3o%20segurando%20aspirador%20azul.png" alt="" aria-hidden="true" width={1230} height={1278} loading="eager" decoding="async" draggable={false} />
             <div className="hero-inner mx-auto grid w-full  max-w-9xl px-4 sm:px-6 lg:px-15">
-                <ScrollReveal as="div" className="hero-content  rounded-[46px] ">
+                <ScrollReveal y="24" duration="0.92" as="div" className="hero-content  rounded-[46px] ">
                     <h1 id="hero-title">Uma maneira  simples de contratar com confiança.</h1>
                     <p className="hero-description">Descubra profissionais da sua região, conheça o que eles oferecem e encontre o caminho para entrar em contato.</p>
                     <form className="hero-search-form" role="search" onSubmit={onSubmit}>

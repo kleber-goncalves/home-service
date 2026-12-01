@@ -264,9 +264,7 @@ export default function CategoryFeaturedServices({ categories = [], services = [
                 <ScrollReveal as="div" className="category-featured-heading">
                     <h2 id="category-featured-title">Serviços que você pode encontrar.</h2>
                     <p className="pt-4 font-bold opacity-75 text-lg">Find trusted local experts just around the corner.</p>
-                    <div>
-                        
-                    </div>
+                    <div></div>
                 </ScrollReveal>
 
                 {loading ? (
@@ -279,7 +277,7 @@ export default function CategoryFeaturedServices({ categories = [], services = [
                     </ScrollReveal>
                 ) : categories.length ? (
                     <>
-                        <ScrollReveal as="div" className="category-featured-tabs pt-11" role="tablist" aria-label="Categorias de serviços" staggerChildren stagger={0.055} refreshKey={categories.map((category) => category.id).join("|")}>
+                        <ScrollReveal y="24" duration="0.92" as="div" className="category-featured-tabs  pt-11" role="tablist" aria-label="Categorias de serviços" staggerChildren stagger={0.055} refreshKey={categories.map((category) => category.id).join("|")}>
                             {categories.map((category) => {
                                 const Icon = iconForCategory(category.name);
                                 const isSelected = selectedCategory?.id === category.id;
@@ -305,7 +303,9 @@ export default function CategoryFeaturedServices({ categories = [], services = [
                         </div>
                     </>
                 ) : (
-                    <ScrollReveal as="p" className="category-featured-state">{error ? "Não foi possível carregar as categorias e serviços." : "As categorias serão exibidas aqui quando estiverem disponíveis."}</ScrollReveal>
+                    <ScrollReveal as="p" className="category-featured-state">
+                        {error ? "Não foi possível carregar as categorias e serviços." : "As categorias serão exibidas aqui quando estiverem disponíveis."}
+                    </ScrollReveal>
                 )}
             </div>
         </section>

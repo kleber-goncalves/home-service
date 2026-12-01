@@ -16,6 +16,7 @@ export default function ScrollReveal({
     delay = 0,
     ease = "power2.out",
     stagger = 0,
+    
     staggerChildren = false,
     once = true,
     enabled = true,
