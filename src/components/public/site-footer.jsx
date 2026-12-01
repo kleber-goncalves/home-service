@@ -92,7 +92,9 @@ export default function SiteFooter() {
                         trigger: target,
                         start: FOOTER_ITEM_REVEAL_START,
                         once: false,
-                        toggleActions: "play none reverse reverse",
+                        // Reverse only after the element crosses its start boundary while leaving the active area.
+                        // Reversing onEnterBack hides it prematurely while it is still visible.
+                        toggleActions: "play none none reverse",
                         invalidateOnRefresh: true,
                     },
                 });
