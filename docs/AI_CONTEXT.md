@@ -437,9 +437,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** d2fe79ed3b926c08af51cbc7540ca3052d0cb8e2
-- **Data do commit:** 2026-12-01T13:26:11-03:00
-- **Mensagem do commit:** docs(home): registrar animação da grade de categoria
+- **Commit de referência:** cf3ec79de1f195a70d935bf11d25f07556dcf86e
+- **Data do commit:** 2026-12-01T14:00:35-03:00
+- **Mensagem do commit:** feat(ui): padronizar animações de entrada nas páginas
 - **Branch desta execução:** feat/home-local-text-reveal
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 15
@@ -562,6 +562,7 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 - src/data/homepage.js
 - src/hooks/use-auth.js
 - src/hooks/use-public-catalog.js
+- src/hooks/use-public-page-entrance.js
 - src/lib/navigation.js
 - src/lib/public-catalog.js
 - src/lib/utils.js
@@ -592,13 +593,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| cf3ec79 | 2026-12-01 | feat(ui): padronizar animações de entrada nas páginas |
+| 0aa4757 | 2026-12-01 | docs(ai-context): atualizar snapshot automaticamente |
 | d2fe79e | 2026-12-01 | docs(home): registrar animação da grade de categoria |
 | be73bce | 2026-12-01 | feat(home): animar entrada dos cards da categoria |
 | 7a6b677 | 2026-12-01 | docs(ai-context): atualizar snapshot automaticamente |
 | ca02206 | 2026-12-01 | docs(home): registrar animação da galeria |
 | 9a5ef02 | 2026-12-01 | docs(ai-context): atualizar snapshot automaticamente |
 | 0b89ec6 | 2026-12-01 | feat(home): animar expansão da galeria de imagens |
-| 3233438 | 2026-12-01 | docs(ai-context): atualizar snapshot automaticamente |
-| d1d6a1e | 2026-12-01 | fix(dependencies): remover duplicata da dependência 'lenis' no package.json e package-lock.json |
 
 <!-- END AUTO-GENERATED SECTION -->
