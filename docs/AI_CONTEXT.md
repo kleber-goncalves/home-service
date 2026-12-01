@@ -448,9 +448,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** f5f4384ae8001816adb0c5f652f7868d785d7eb4
-- **Data do commit:** 2026-12-01T15:19:24-03:00
-- **Mensagem do commit:** fix: apply reveal state before scroll trigger
+- **Commit de referência:** 50546a666f3ca346385548cb534f735cde8d17e0
+- **Data do commit:** 2026-12-01T15:36:27-03:00
+- **Mensagem do commit:** refactor: ajustar animações de revelação e otimizar componentes na página inicial e nos cartões de serviços
 - **Branch desta execução:** feat/home-local-text-reveal
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 15
@@ -608,13 +608,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| 50546a6 | 2026-12-01 | refactor: ajustar animações de revelação e otimizar componentes na página inicial e nos cartões de serviços |
+| 8f9f43b | 2026-12-01 | docs(ai-context): atualizar snapshot automaticamente |
 | f5f4384 | 2026-12-01 | fix: apply reveal state before scroll trigger |
 | 731b79e | 2026-12-01 | docs(ai-context): atualizar snapshot automaticamente |
 | 04cc684 | 2026-12-01 | refactor: ajustar animações de revelação e otimizar componentes |
 | 7ec90da | 2026-12-01 | docs(ai-context): atualizar snapshot automaticamente |
 | af78895 | 2026-12-01 | fix: remove stale auth page animation ref |
 | 37a82e4 | 2026-12-01 | docs(ai-context): atualizar snapshot automaticamente |
-| 302bd53 | 2026-12-01 | refactor: move entrance animations into reusable components |
-| 06a8228 | 2026-12-01 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
