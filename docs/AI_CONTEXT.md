@@ -437,9 +437,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 5a2c2db4000387de0e3c9ca3cc19784656190ccc
-- **Data do commit:** 2026-12-01T13:06:50-03:00
-- **Mensagem do commit:** feat(app): integrar Lenis na rolagem global
+- **Commit de referência:** 1914128054133a35ebe11a3e76ff6fd5bcfe212e
+- **Data do commit:** 2026-12-01T13:10:30-03:00
+- **Mensagem do commit:** feat(dependencies): atualizar versão do Lenis para 1.3.30
 - **Branch desta execução:** feat/global-lenis-smooth-scroll
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 15
@@ -485,7 +485,7 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 |---|---|
 | gsap | ^3.15.1 |
 | hash-wasm | 4.13.0 |
-| lenis | ^1.3.29 |
+| lenis | ^1.3.30 |
 | lucide-react | ^1.61.0 |
 | react | ^19.3.1 |
 | react-dom | ^19.3.1 |
@@ -590,13 +590,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| 1914128 | 2026-12-01 | feat(dependencies): atualizar versão do Lenis para 1.3.30 |
+| 7237ff5 | 2026-12-01 | docs(ai-context): atualizar snapshot automaticamente |
 | 5a2c2db | 2026-12-01 | feat(app): integrar Lenis na rolagem global |
 | 3423871 | 2026-11-30 | docs(ai-context): atualizar snapshot automaticamente |
 | f4d9373 | 2026-11-30 | Merge branch 'dev' of https://github.com/kleber-goncalves/home-service into dev |
 | b989f06 | 2026-11-30 | style(dashboard): ajustar estilos de margem e padding no painel profissional |
 | a011c98 | 2026-11-30 | docs(ai-context): atualizar snapshot automaticamente |
 | 2cf77d5 | 2026-11-30 | style(professional): ajustar estilos de borda e espaçamento em cartões de serviço |
-| fb49342 | 2026-11-30 | docs(ai-context): atualizar snapshot automaticamente |
-| 89abbdc | 2026-11-30 | Merge pull request #59 from kleber-goncalves/feat/professional-service-heading-actions |
 
 <!-- END AUTO-GENERATED SECTION -->
