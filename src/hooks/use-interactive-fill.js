@@ -77,11 +77,6 @@ export default function useInteractiveFill({
         setActive(true);
     }, [disabled, setActive, updateFromPointer]);
 
-    const onPointerMove = useCallback((event) => {
-        if (disabled || !pointerActiveRef.current) return;
-        updateFromPointer(event);
-    }, [disabled, updateFromPointer]);
-
     const onPointerLeave = useCallback(() => {
         pointerActiveRef.current = false;
         setActive(focusActiveRef.current);
@@ -131,7 +126,6 @@ export default function useInteractiveFill({
     return {
         ref,
         onPointerEnter,
-        onPointerMove,
         onPointerLeave,
         onPointerDown,
         onPointerUp,
