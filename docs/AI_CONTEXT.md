@@ -487,9 +487,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** a9e7e2e24e2dbaeac5c194ecb708aeae85b165fb
-- **Data do commit:** 2026-12-02T15:47:45-03:00
-- **Mensagem do commit:** perf(ui): simplify radial fill pointer handlers
+- **Commit de referência:** cdbbf145a860cd43d6cc4ea28abb7df9f6dfef47
+- **Data do commit:** 2026-12-02T15:48:01-03:00
+- **Mensagem do commit:** fix(ui): preserve custom pointer move callbacks
 - **Branch desta execução:** feat/motion-interactive-fill
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 16
@@ -655,6 +655,7 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| cdbbf14 | 2026-12-02 | fix(ui): preserve custom pointer move callbacks |
 | a9e7e2e | 2026-12-02 | perf(ui): simplify radial fill pointer handlers |
 | 29a3366 | 2026-12-02 | perf(ui): simplify radial fill pointer handlers |
 | 99b1d09 | 2026-12-02 | perf(ui): keep radial origin stable during pointer movement |
@@ -662,6 +663,5 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 | c4c7059 | 2026-12-02 | feat(ui): configure CTA fill animation |
 | eb15247 | 2026-12-02 | feat(ui): allow per-button fill animation options |
 | 0daacb2 | 2026-12-02 | refactor(ui): animate interactive fill with Motion |
-| 8bda655 | 2026-12-02 | Merge pull request #66 from kleber-goncalves/fix/interactive-fill-visibility |
 
 <!-- END AUTO-GENERATED SECTION -->
