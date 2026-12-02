@@ -30,7 +30,7 @@ export default function useInteractiveFill({ disabled = false } = {}) {
 
         node.style.setProperty("--ui-fill-origin-x", geometry.x + "px");
         node.style.setProperty("--ui-fill-origin-y", geometry.y + "px");
-        node.style.setProperty("--ui-fill-size", geometry.size + "px");
+        node.style.setProperty("--ui-fill-radius", Math.ceil(geometry.size / 2) + "px");
     }, []);
 
     const updateFromPointer = useCallback((event) => {
