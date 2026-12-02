@@ -30,7 +30,6 @@ const InteractiveFillLink = forwardRef(function InteractiveFillLink(
         style,
         onPointerEnter,
         onPointerMove,
-        onPointerMove,
         onPointerLeave,
         onPointerDown,
         onPointerUp,
