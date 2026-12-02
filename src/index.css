@@ -9914,12 +9914,13 @@ summary:focus-visible {
 }
 
 
-/* Mouse-origin fill effect for actionable buttons and CTA links. */
+/* Motion-driven radial fill for reusable buttons and CTA links. */
 .ui-button,
 .ui-interactive-fill-link {
     position: relative;
     isolation: isolate;
     overflow: hidden;
+    transition: color 180ms ease;
 }
 
 .ui-button {
@@ -9987,12 +9988,9 @@ summary:focus-visible {
     inset: 0;
     border-radius: inherit;
     background: var(--ui-fill-background);
-    opacity: 0;
-    clip-path: circle(0 at var(--ui-fill-origin-x, 50%) var(--ui-fill-origin-y, 50%));
-    transition:
-        clip-path 520ms cubic-bezier(0.16, 1, 0.3, 1),
-        opacity 180ms ease;
+    clip-path: circle(0 at 50% 50%);
     pointer-events: none;
+    will-change: clip-path;
 }
 
 .ui-button-content,
@@ -10006,49 +10004,23 @@ summary:focus-visible {
     color: inherit;
 }
 
-.ui-interactive-fill-link[aria-disabled="true"] {
-    cursor: not-allowed;
-    pointer-events: none;
-}
-
-/* The attribute is driven by pointer/focus events; CSS hover is a visual fallback. */
 .ui-button[data-fill-active="true"],
 .ui-interactive-fill-link[data-fill-active="true"] {
     color: var(--ui-fill-foreground);
 }
 
-.ui-button[data-fill-active="true"] > .ui-interactive-fill-position > .ui-interactive-fill-circle,
-.ui-interactive-fill-link[data-fill-active="true"] > .ui-interactive-fill-position > .ui-interactive-fill-circle {
-    opacity: 1;
-    clip-path: circle(var(--ui-fill-radius, 1000px) at var(--ui-fill-origin-x, 50%) var(--ui-fill-origin-y, 50%));
-}
-
-@media (hover: hover) and (pointer: fine) {
-    .ui-button:hover:not(:disabled),
-    .ui-interactive-fill-link:hover:not([aria-disabled="true"]) {
-        color: var(--ui-fill-foreground);
-    }
-
-    .ui-button:hover:not(:disabled) > .ui-interactive-fill-position > .ui-interactive-fill-circle,
-    .ui-interactive-fill-link:hover:not([aria-disabled="true"]) > .ui-interactive-fill-position > .ui-interactive-fill-circle {
-        opacity: 1;
-        clip-path: circle(var(--ui-fill-radius, 1000px) at var(--ui-fill-origin-x, 50%) var(--ui-fill-origin-y, 50%));
-    }
-}
-
-.ui-button:focus-visible:not(:disabled),
-.ui-interactive-fill-link:focus-visible:not([aria-disabled="true"]) {
-    color: var(--ui-fill-foreground);
-}
-
-.ui-button:focus-visible:not(:disabled) > .ui-interactive-fill-position > .ui-interactive-fill-circle,
-.ui-interactive-fill-link:focus-visible:not([aria-disabled="true"]) > .ui-interactive-fill-position > .ui-interactive-fill-circle {
-    opacity: 1;
-    clip-path: circle(var(--ui-fill-radius, 1000px) at var(--ui-fill-origin-x, 50%) var(--ui-fill-origin-y, 50%));
+.ui-interactive-fill-link[aria-disabled="true"] {
+    cursor: not-allowed;
+    pointer-events: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .ui-interactive-fill-circle {
+    .ui-button,
+    .ui-interactive-fill-link {
         transition: none;
+    }
+
+    .ui-interactive-fill-circle {
+        will-change: auto;
     }
 }

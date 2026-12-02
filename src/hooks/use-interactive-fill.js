@@ -1,15 +1,39 @@
 import { useCallback, useEffect, useRef } from "react";
+import { animate } from "framer-motion";
 import { getInteractiveFillGeometry } from "@/lib/interactive-fill";
 
-export default function useInteractiveFill({ disabled = false } = {}) {
+const DEFAULT_EASE = [0.22, 1, 0.36, 1];
+
+export default function useInteractiveFill({
+    disabled = false,
+    duration = 0.55,
+    ease = DEFAULT_EASE,
+} = {}) {
     const nodeRef = useRef(null);
+    const animationRef = useRef(null);
+    const geometryRef = useRef({ x: 0, y: 0, size: 0 });
     const pointerActiveRef = useRef(false);
     const focusActiveRef = useRef(false);
 
     const setActive = useCallback((active) => {
         const node = nodeRef.current;
-        if (node) node.dataset.fillActive = active ? "true" : "false";
-    }, []);
+        const fill = node?.querySelector(".ui-interactive-fill-circle");
+        if (!node || !fill) return;
+
+        node.dataset.fillActive = active ? "true" : "false";
+        animationRef.current?.stop();
+
+        const { x, y, size } = geometryRef.current;
+        const radius = active ? size / 2 : 0;
+        const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+        const safeDuration = reducedMotion ? 0 : Math.max(0, Number(duration) || 0);
+
+        animationRef.current = animate(
+            fill,
+            { clipPath: `circle(${radius}px at ${x}px ${y}px)` },
+            { duration: safeDuration, ease },
+        );
+    }, [duration, ease]);
 
     const ref = useCallback((node) => {
         nodeRef.current = node;
@@ -28,9 +52,9 @@ export default function useInteractiveFill({ disabled = false } = {}) {
             clientY - rect.top,
         );
 
+        geometryRef.current = geometry;
         node.style.setProperty("--ui-fill-origin-x", geometry.x + "px");
         node.style.setProperty("--ui-fill-origin-y", geometry.y + "px");
-        node.style.setProperty("--ui-fill-radius", Math.ceil(geometry.size / 2) + "px");
     }, []);
 
     const updateFromPointer = useCallback((event) => {
@@ -52,11 +76,6 @@ export default function useInteractiveFill({ disabled = false } = {}) {
         updateFromPointer(event);
         setActive(true);
     }, [disabled, setActive, updateFromPointer]);
-
-    const onPointerMove = useCallback((event) => {
-        if (disabled || !pointerActiveRef.current) return;
-        updateFromPointer(event);
-    }, [disabled, updateFromPointer]);
 
     const onPointerLeave = useCallback(() => {
         pointerActiveRef.current = false;
@@ -107,7 +126,6 @@ export default function useInteractiveFill({ disabled = false } = {}) {
     return {
         ref,
         onPointerEnter,
-        onPointerMove,
         onPointerLeave,
         onPointerDown,
         onPointerUp,

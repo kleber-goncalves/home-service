@@ -37,6 +37,11 @@ export const Button = forwardRef(function Button(
         type = "button",
         children,
         disabled = false,
+        fillColor,
+        fillTextColor,
+        fillDuration = 0.55,
+        fillEase,
+        style,
         onPointerEnter,
         onPointerMove,
         onPointerLeave,
@@ -49,20 +54,26 @@ export const Button = forwardRef(function Button(
     },
     forwardedRef,
 ) {
-    const fill = useInteractiveFill({ disabled });
+    const fill = useInteractiveFill({ disabled, duration: fillDuration, ease: fillEase });
     const setMergedRef = useCallback((node) => {
         fill.ref(node);
         assignRef(forwardedRef, node);
     }, [fill.ref, forwardedRef]);
+    const fillStyle = {
+        ...style,
+        ...(fillColor ? { "--ui-fill-background": fillColor } : {}),
+        ...(fillTextColor ? { "--ui-fill-foreground": fillTextColor } : {}),
+    };
 
     return (
         <button
             ref={setMergedRef}
             type={type}
             disabled={disabled}
+            style={fillStyle}
             className={cn("ui-button", variants[variant] ?? variants.primary, sizes[size] ?? sizes.default, className)}
             onPointerEnter={composeEventHandler(onPointerEnter, fill.onPointerEnter)}
-            onPointerMove={composeEventHandler(onPointerMove, fill.onPointerMove)}
+            onPointerMove={onPointerMove}
             onPointerLeave={composeEventHandler(onPointerLeave, fill.onPointerLeave)}
             onPointerDown={composeEventHandler(onPointerDown, fill.onPointerDown)}
             onPointerUp={composeEventHandler(onPointerUp, fill.onPointerUp)}
