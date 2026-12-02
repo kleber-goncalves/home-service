@@ -465,9 +465,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 4a93982c369325aaf117751add177c87e1606f42
-- **Data do commit:** 2026-12-02T14:07:05-03:00
-- **Mensagem do commit:** feat(ui): adicionar skeleton loading contextual ao catalogo publico
+- **Commit de referência:** d2431c79c55b4fb209ee3eb4c27bfee26832e0ae
+- **Data do commit:** 2026-12-02T14:09:03-03:00
+- **Mensagem do commit:** fix(ui): preservar transicao de hover nas imagens
 - **Branch desta execução:** feat/skeleton-loading-public
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 15
@@ -627,13 +627,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| d2431c7 | 2026-12-02 | fix(ui): preservar transicao de hover nas imagens |
+| 1971d72 | 2026-12-02 | docs(ai-context): atualizar snapshot automaticamente |
 | 4a93982 | 2026-12-02 | feat(ui): adicionar skeleton loading contextual ao catalogo publico |
 | 2cf634b | 2026-12-02 | docs(ai-context): atualizar snapshot automaticamente |
 | 7322cad | 2026-12-02 | Merge pull request #60: footer animations and smooth scroll |
 | 16dd72e | 2026-12-01 | docs(footer): alinhar inicio do headline |
 | 34332da | 2026-12-01 | docs(ai-context): atualizar snapshot automaticamente |
 | fb4d3a4 | 2026-12-01 | feat(footer): animar diretorio em etapa posterior |
-| bde5456 | 2026-12-01 | docs(ai-context): atualizar snapshot automaticamente |
-| c8a8a02 | 2026-12-01 | fix(footer): ajustar pontos de revelação do cabeçalho e itens |
 
 <!-- END AUTO-GENERATED SECTION -->
