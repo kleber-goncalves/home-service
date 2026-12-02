@@ -41,11 +41,13 @@ test("Motion controla a expansão e a retração radial sem fallback de hover", 
     assert.match(hook, /import \{ animate \} from "framer-motion"/);
     assert.match(hook, /animate\(/);
     assert.match(hook, /const radius = active \? size \/ 2 : 0/);
-    assert.match(hook, /const animationTarget = fill \?\? node/);
+    assert.match(hook, /animate\(currentRadius, radius, \{/);
+    assert.match(hook, /onUpdate: \(latest\) =>/);
+    assert.match(hook, /setProperty\("--ui-fill-radius", latest \+ "px"\)/);
     assert.match(hook, /prefers-reduced-motion: reduce/);
     assert.match(css, /ui-button\[data-fill-active="true"\]/);
     assert.match(css, /\.ui-interactive-fill-link::before/);
-    assert.match(css, /@property --ui-fill-radius[\s\S]*?syntax: "<length>"[\s\S]*?inherits: true[\s\S]*?initial-value: 0px/);
+    assert.doesNotMatch(css, /@property --ui-fill-radius/);
     assert.doesNotMatch(css, /@media \(hover: hover\) and \(pointer: fine\)/);
     assert.doesNotMatch(css, /transition:\s*clip-path/);
 });

@@ -23,20 +23,30 @@ export default function useInteractiveFill({
         animationRef.current?.stop();
 
         const fill = node.querySelector(".ui-interactive-fill-circle");
-        const animationTarget = fill ?? node;
         const { x, y, size } = geometryRef.current;
         const radius = active ? size / 2 : 0;
         const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
         const safeDuration = reducedMotion ? 0 : Math.max(0, Number(duration) || 0);
-        const keyframes = fill
-            ? { clipPath: "circle(" + radius + "px at " + x + "px " + y + "px)" }
-            : { "--ui-fill-radius": radius + "px" };
 
-        animationRef.current = animate(
-            animationTarget,
-            keyframes,
-            { duration: safeDuration, ease },
-        );
+        if (fill) {
+            animationRef.current = animate(
+                fill,
+                { clipPath: "circle(" + radius + "px at " + x + "px " + y + "px)" },
+                { duration: safeDuration, ease },
+            );
+            return;
+        }
+
+        // AppLink mantém os filhos intactos e desenha o preenchimento em ::before.
+        // O Motion interpola um número real; onUpdate aplica o raio em cada quadro.
+        const currentRadius = Number.parseFloat(node.style.getPropertyValue("--ui-fill-radius")) || 0;
+        animationRef.current = animate(currentRadius, radius, {
+            duration: safeDuration,
+            ease,
+            onUpdate: (latest) => {
+                node.style.setProperty("--ui-fill-radius", latest + "px");
+            },
+        });
     }, [duration, ease]);
 
     const ref = useCallback((node) => {
