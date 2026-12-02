@@ -19,7 +19,7 @@ test("aumenta o diâmetro quando a origem está próxima de um canto", () => {
 test("limita coordenadas à área do botão", () => {
     const result = getInteractiveFillGeometry(100, 40, -12, 58);
 
-    assert.deepEqual(result, { x: 0, y: 40, size: 200 });
+    assert.deepEqual(result, { x: 0, y: 40, size: 216 });
 });
 
 test("usa o centro quando as coordenadas não são números válidos", () => {
