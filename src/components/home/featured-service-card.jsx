@@ -13,6 +13,7 @@ import {
     Zap,
 } from "lucide-react";
 import AppLink from "@/components/public/app-link";
+import InteractiveFillLink from "@/components/ui/interactive-fill-link";
 import ServiceImage from "@/components/public/service-image";
 import { useRef } from "react";
 import useScrollReveal from "@/hooks/use-scroll-reveal";
@@ -115,13 +116,13 @@ export default function HomeFeaturedServiceCard({ service, demoHref = "/servicos
                             </strong>
                         </div>
                     </div>
-                    <AppLink
+                    <InteractiveFillLink
                         to={serviceHref}
                         className="home-featured-service-action"
                     >
                         {service.isDemo ? "Ver catálogo" : "Ver detalhes"}
                         <ArrowUpRight size={16} aria-hidden="true" />
-                    </AppLink>
+                    </InteractiveFillLink>
                 </div>
             </div>
         </article>
