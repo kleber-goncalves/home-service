@@ -9976,38 +9976,23 @@ summary:focus-visible {
 .ui-interactive-fill-position {
     position: absolute;
     z-index: 0;
-    top: 0;
-    left: 0;
-    width: var(--ui-fill-size, 0px);
-    height: var(--ui-fill-size, 0px);
-    overflow: visible;
+    inset: 0;
+    overflow: hidden;
+    border-radius: inherit;
     pointer-events: none;
-    transform: translate3d(var(--ui-fill-origin-x, 50%), var(--ui-fill-origin-y, 50%), 0) translate(-50%, -50%);
 }
 
 .ui-interactive-fill-circle {
-    width: 100%;
-    height: 100%;
-    border-radius: 50%;
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
     background: var(--ui-fill-background);
     opacity: 0;
-    transform: scale(0);
-    transform-origin: center;
+    clip-path: circle(0 at var(--ui-fill-origin-x, 50%) var(--ui-fill-origin-y, 50%));
     transition:
-        transform 500ms cubic-bezier(0.16, 1, 0.3, 1),
+        clip-path 520ms cubic-bezier(0.16, 1, 0.3, 1),
         opacity 180ms ease;
     pointer-events: none;
-}
-
-.ui-button[data-fill-active="true"],
-.ui-interactive-fill-link[data-fill-active="true"] {
-    color: var(--ui-fill-foreground);
-}
-
-.ui-button[data-fill-active="true"] > .ui-interactive-fill-position > .ui-interactive-fill-circle,
-.ui-interactive-fill-link[data-fill-active="true"] > .ui-interactive-fill-position > .ui-interactive-fill-circle {
-    opacity: 1;
-    transform: scale(1);
 }
 
 .ui-button-content,
@@ -10024,6 +10009,42 @@ summary:focus-visible {
 .ui-interactive-fill-link[aria-disabled="true"] {
     cursor: not-allowed;
     pointer-events: none;
+}
+
+/* The attribute is driven by pointer/focus events; CSS hover is a visual fallback. */
+.ui-button[data-fill-active="true"],
+.ui-interactive-fill-link[data-fill-active="true"] {
+    color: var(--ui-fill-foreground);
+}
+
+.ui-button[data-fill-active="true"] > .ui-interactive-fill-position > .ui-interactive-fill-circle,
+.ui-interactive-fill-link[data-fill-active="true"] > .ui-interactive-fill-position > .ui-interactive-fill-circle {
+    opacity: 1;
+    clip-path: circle(var(--ui-fill-radius, 1000px) at var(--ui-fill-origin-x, 50%) var(--ui-fill-origin-y, 50%));
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .ui-button:hover:not(:disabled),
+    .ui-interactive-fill-link:hover:not([aria-disabled="true"]) {
+        color: var(--ui-fill-foreground);
+    }
+
+    .ui-button:hover:not(:disabled) > .ui-interactive-fill-position > .ui-interactive-fill-circle,
+    .ui-interactive-fill-link:hover:not([aria-disabled="true"]) > .ui-interactive-fill-position > .ui-interactive-fill-circle {
+        opacity: 1;
+        clip-path: circle(var(--ui-fill-radius, 1000px) at var(--ui-fill-origin-x, 50%) var(--ui-fill-origin-y, 50%));
+    }
+}
+
+.ui-button:focus-visible:not(:disabled),
+.ui-interactive-fill-link:focus-visible:not([aria-disabled="true"]) {
+    color: var(--ui-fill-foreground);
+}
+
+.ui-button:focus-visible:not(:disabled) > .ui-interactive-fill-position > .ui-interactive-fill-circle,
+.ui-interactive-fill-link:focus-visible:not([aria-disabled="true"]) > .ui-interactive-fill-position > .ui-interactive-fill-circle {
+    opacity: 1;
+    clip-path: circle(var(--ui-fill-radius, 1000px) at var(--ui-fill-origin-x, 50%) var(--ui-fill-origin-y, 50%));
 }
 
 @media (prefers-reduced-motion: reduce) {
