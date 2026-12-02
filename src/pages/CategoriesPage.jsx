@@ -5,6 +5,7 @@ import ScrollReveal from "@/components/ui/scroll-reveal";
 import { CatalogState } from "@/components/public/catalog-state";
 import usePublicCatalog from "@/hooks/use-public-catalog";
 import { FAQSection } from "@/components/home/home-sections";
+import { CategoryCardGridSkeleton } from "@/components/public/catalog-skeletons";
 
 export default function CategoriesPage() {
     const catalog = usePublicCatalog();
@@ -34,9 +35,7 @@ export default function CategoriesPage() {
                 <section className="categories-page-content" aria-label="Categorias disponíveis">
                     <div className="w-full px-4 sm:px-6 lg:px-29">
                         {catalog.loading ? (
-                            <CatalogState className="categories-page-state" role="status">
-                                Carregando categorias e exemplos...
-                            </CatalogState>
+                            <CategoryCardGridSkeleton count={9} />
                         ) : catalog.error && catalog.categories.length === 0 ? (
                             <CatalogState className="catalog-state--error categories-page-state" role="alert">
                                 <h3>Não foi possível carregar as categorias.</h3>

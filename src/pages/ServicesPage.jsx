@@ -9,6 +9,7 @@ import { filterPublicServices } from "@/lib/public-catalog";
 import { FAQSection } from "@/components/home/home-sections";
 import ScrollReveal from "@/components/ui/scroll-reveal";
 import { CatalogState, CatalogInlineState } from "@/components/public/catalog-state";
+import { ServiceCardGridSkeleton } from "@/components/public/catalog-skeletons";
 
 function readInitialFilters() {
     const params = new URLSearchParams(window.location.search);
@@ -169,9 +170,7 @@ export default function ServicesPage() {
                         </ScrollReveal>
 
                         {catalog.loading ? (
-                            <CatalogState className="services-page-state" role="status">
-                                Carregando exemplos e serviços cadastrados...
-                            </CatalogState>
+                            <ServiceCardGridSkeleton count={6} />
                         ) : filteredServices.length ? (
                             <>
                                 {catalog.error && (

@@ -7,6 +7,7 @@ import AppLink from "@/components/public/app-link";
 import usePublicCatalog from "@/hooks/use-public-catalog";
 import ScrollReveal from "@/components/ui/scroll-reveal";
 import { CatalogState } from "@/components/public/catalog-state";
+import { ServiceDetailSkeleton } from "@/components/public/catalog-skeletons";
 
 function createWhatsappUrl(phone, title) {
     const digits = String(phone || "").replace(/\D/g, "");
@@ -28,7 +29,7 @@ export default function ServiceDetailPage({ serviceId }) {
             <section className="public-content-section service-detail-section">
                 <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
                     <ScrollReveal as={AppLink} to="/servicos" className="catalog-back-link"><ArrowLeft size={16} aria-hidden="true" /> Voltar para serviços</ScrollReveal>
-                    {catalog.loading ? <CatalogState role="status">Carregando detalhes do serviço...</CatalogState>
+                    {catalog.loading ? <ServiceDetailSkeleton />
                         : catalog.error && !service ? <CatalogState className="catalog-state--error" role="alert">Não foi possível carregar este serviço agora. Atualize a página para tentar novamente.</CatalogState>
                             : !service ? <CatalogState>
                                 <h1>Serviço não encontrado</h1>

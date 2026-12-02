@@ -2,6 +2,18 @@
 
 > Documento de continuidade do projeto. Leia antes de sugerir ou realizar alterações. Reúne propósito, decisões, arquitetura planejada, estado implementado, regras de manutenção e limitações. A seção de snapshot ao final é atualizada pelo GitHub Actions.
 
+## Atualização — skeleton loading contextual (2026-12-02)
+
+- A branch `feat/skeleton-loading-public` introduz `src/components/ui/skeleton.jsx`, um primitivo reutilizável de shimmer em CSS, sem dependência externa. A animação respeita `prefers-reduced-motion`.
+- `src/components/public/catalog-skeletons.jsx` reúne estruturas visuais correspondentes aos cards públicos, à grade de categorias, à seção de categoria em destaque e ao detalhe de serviço.
+- Home, catálogo de serviços e categorias substituem mensagens genéricas de espera por grades skeleton que preservam proporções e hierarquia dos cards reais. O detalhe do serviço preserva o layout em duas colunas durante a consulta.
+- `CategoryFeaturedServices` e `LocalServiceOverview` exibem skeletons para o painel de destaque, galeria e indicadores enquanto `usePublicCatalog` aguarda `public.services` e `public.catalog`.
+- `ServiceImage` diferencia os estados carregando, carregado e erro por URL da imagem. Exibe skeleton até o evento `load`, mantém o placeholder atual para imagem ausente/erro e reinicia visualmente o estado quando a URL muda. O carregamento dos dados da planilha e o download das imagens permanecem estados independentes.
+- A implementação inicial cobre as páginas públicas. O dashboard profissional e o gerenciamento privado de imagens ficam para uma etapa separada; não há mudança no fluxo de autenticação, Apps Script ou planilha.
+- Não instalar HeroUI nem outras dependências. JavaScript/JSX, React 19, Tailwind 4 e o CSS existente são mantidos.
+- Estados de erro e vazio continuam usando os componentes atuais; skeletons só aparecem durante carregamento. Os skeletons são decorativos para leitores de tela, com regiões sinalizadas por `role="status"` e `aria-busy`.
+- Escopo: branch `feat/skeleton-loading-public` → PR para `dev`. Não alterar `main` nem fazer merge sem aprovação explícita.
+
 ## Atualização — animações locais por componente (2026-12-01)
 
 - A PR #60 substitui o registro global de seletores em `src/hooks/use-public-page-entrance.js` por `src/hooks/use-scroll-reveal.js`, uma infraestrutura compartilhada chamada pelos próprios componentes.
