@@ -487,10 +487,10 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** c3964d81c29853b1a06ce51f5b82db350a6eb729
-- **Data do commit:** 2026-12-02T15:27:25-03:00
-- **Mensagem do commit:** fix(ui): tornar preenchimento radial visível e ampliar CTAs
-- **Branch desta execução:** fix/interactive-fill-visibility
+- **Commit de referência:** 7ce82bbd9d2faee50ea87c5e59c9d55aa05c661b
+- **Data do commit:** 2026-12-02T15:51:24-03:00
+- **Mensagem do commit:** Merge pull request #67 from kleber-goncalves/feat/motion-interactive-fill
+- **Branch desta execução:** dev
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 16
 - **Dependências de runtime:** 8
@@ -655,13 +655,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
-| c3964d8 | 2026-12-02 | fix(ui): tornar preenchimento radial visível e ampliar CTAs |
-| df10305 | 2026-12-02 | fix(ui): tornar preenchimento radial visível e ampliar CTAs |
-| 7429971 | 2026-12-02 | Merge pull request #65 from kleber-goncalves/feat/button-origin-fill |
-| faa11b0 | 2026-12-02 | docs(ai-context): atualizar snapshot automaticamente |
-| 995aef7 | 2026-12-02 | test(ui): corrigir diâmetro esperado no canto |
-| 6fd0b43 | 2026-12-02 | docs(ai-context): atualizar snapshot automaticamente |
-| 4bfa415 | 2026-12-02 | feat(ui): adicionar preenchimento radial aos botões e CTAs |
-| 95a4c7b | 2026-12-02 | docs(ai-context): atualizar snapshot automaticamente |
+| 7ce82bb | 2026-12-02 | Merge pull request #67 from kleber-goncalves/feat/motion-interactive-fill |
+| 5fc02e6 | 2026-12-02 | fix(ui): remove duplicate pointer handler declaration |
+| 25f8dd8 | 2026-12-02 | fix(ui): remove duplicate pointer handler declaration |
+| da84d7b | 2026-12-02 | docs(ui): document Motion fill customization |
+| d59d6a4 | 2026-12-02 | test(ui): cover Motion entry exit and per-instance options |
+| 6ec8ac0 | 2026-12-02 | fix(ui): preserve custom pointer move callbacks |
+| cdbbf14 | 2026-12-02 | fix(ui): preserve custom pointer move callbacks |
+| a9e7e2e | 2026-12-02 | perf(ui): simplify radial fill pointer handlers |
 
 <!-- END AUTO-GENERATED SECTION -->
