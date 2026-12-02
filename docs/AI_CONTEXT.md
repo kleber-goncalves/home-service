@@ -486,8 +486,8 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** b50092c8fe1ff2f22e0aca87b5bbe8db2853d2e2
-- **Data do commit:** 2026-12-02T15:27:31-03:00
+- **Commit de referência:** c3964d81c29853b1a06ce51f5b82db350a6eb729
+- **Data do commit:** 2026-12-02T15:27:25-03:00
 - **Mensagem do commit:** fix(ui): tornar preenchimento radial visível e ampliar CTAs
 - **Branch desta execução:** fix/interactive-fill-visibility
 - **Projeto declarado:** home-service@0.0.0
@@ -654,13 +654,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
-| b50092c | 2026-12-02 | fix(ui): tornar preenchimento radial visível e ampliar CTAs |
-| a5e32e4 | 2026-12-02 | fix(ui): tornar preenchimento radial visível e ampliar CTAs |
-| 59ce826 | 2026-12-02 | fix(ui): tornar preenchimento radial visível e ampliar CTAs |
 | c3964d8 | 2026-12-02 | fix(ui): tornar preenchimento radial visível e ampliar CTAs |
 | df10305 | 2026-12-02 | fix(ui): tornar preenchimento radial visível e ampliar CTAs |
 | 7429971 | 2026-12-02 | Merge pull request #65 from kleber-goncalves/feat/button-origin-fill |
 | faa11b0 | 2026-12-02 | docs(ai-context): atualizar snapshot automaticamente |
 | 995aef7 | 2026-12-02 | test(ui): corrigir diâmetro esperado no canto |
+| 6fd0b43 | 2026-12-02 | docs(ai-context): atualizar snapshot automaticamente |
+| 4bfa415 | 2026-12-02 | feat(ui): adicionar preenchimento radial aos botões e CTAs |
+| 95a4c7b | 2026-12-02 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
