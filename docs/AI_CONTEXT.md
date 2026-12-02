@@ -2,6 +2,22 @@
 
 > Documento de continuidade do projeto. Leia antes de sugerir ou realizar alterações. Reúne propósito, decisões, arquitetura planejada, estado implementado, regras de manutenção e limitações. A seção de snapshot ao final é atualizada pelo GitHub Actions.
 
+## Atualização — animações locais por componente (2026-12-01)
+
+- A PR #60 substitui o registro global de seletores em `src/hooks/use-public-page-entrance.js` por `src/hooks/use-scroll-reveal.js`, uma infraestrutura compartilhada chamada pelos próprios componentes.
+- `src/components/ui/scroll-reveal.jsx` é um wrapper opcional para blocos de página que ainda não justificam um componente dedicado. Cards reutilizáveis, como `HomeFeaturedServiceCard` e `CategoryCard`, controlam a própria entrada com o hook.
+- FAQ: cada `FAQItem` possui seu próprio ScrollTrigger e inicia quando seu topo alcança o limite inferior da viewport (`start: "top bottom"`); abrir/fechar o elemento nativo `details` continua independente.
+- Cabeçalhos, filtros, métricas e estados de catálogo definem suas próprias entradas no componente que os renderiza. A lista de serviços usa a animação interna do card reutilizável.
+- No footer público, o `footer-headline` permanece independente: `TextRevealByWord` começa quando o topo do título alcança 70% da viewport (`offset: ["start 70%", "end 55%"]`) e progride palavra por palavra.
+- No footer público, a marca, descrição, CTA e itens legais são marcados com `data-footer-reveal` e animados por tweens GSAP independentes. Todos usam o `footer-headline` como gatilho (`trigger: headline`) e começam em `FOOTER_ITEM_REVEAL_START = "top -32%"`.
+- O `footer-directory` possui uma animação separada: seus títulos e links continuam como tweens individuais, mas são excluídos do grupo geral e usam `FOOTER_DIRECTORY_REVEAL_START = "top -60%"`, com o mesmo gatilho `footer-headline`. Assim, o diretório começa depois dos demais elementos do footer. Os dois grupos usam duração de 0,65 s, deslocamento vertical de 22 px, `power2.out`, `once: false` e `toggleActions: "play none none reverse"`. Em ambos, a entrada ocorre em `onEnter`, os estados permanecem estáveis em `onLeave` e `onEnterBack`, e a reversão ocorre em `onLeaveBack`, permitindo repetir a sequência ao descer novamente.
+- A configuração de timeline única foi removida. O footer agora possui dois grupos temporais independentes (itens gerais e diretório), cada um com tweens próprios sincronizados ao `footer-headline`, mas com pontos de ativação distintos. A inicialização aplica o estado inicial antes da pintura e respeita `prefers-reduced-motion`; com movimento reduzido, todo o conteúdo permanece visível sem animação.
+- `use-scroll-reveal.js` aceita um `triggerRef` opcional para separar o elemento que dispara o ScrollTrigger do elemento que será animado; sem essa opção, mantém o comportamento atual de usar o próprio alvo como gatilho. Todas as entradas respeitam `prefers-reduced-motion`.
+- A galeria da apresentação, a composição centro/laterais dos serviços em destaque e o `TextRevealByWord` permanecem como animações especiais próprias; não são substituídos pelo efeito genérico.
+- O hook compartilhado respeita `prefers-reduced-motion`, usa `gsap.context().revert()` no cleanup e não adiciona dependências.
+- `App.jsx` não procura mais elementos por classes CSS nem controla as animações das rotas. A página mantém a responsabilidade sobre seus próprios blocos.
+- Escopo mantido: branch `feat/home-local-text-reveal` → PR #60 → base `dev`. `main` não foi alterada; não fazer merge sem aprovação explícita. Validação visual desktop/mobile continua pendente até confirmação do responsável.
+
 ## Atualização vigente — auditoria e consolidação (2026-11-30)
 
 - Base verificada: branch `dev`, commit `1fb6875fe18935c6def209b1a15d9c6b2ec4d15a`; Preview `dpl_DYbjsM9akcGBf3FGiFXVtTJcih8A`, estado `READY`, URL https://home-service-git-dev-kleber-goncalves-s-projects.vercel.app.
@@ -437,13 +453,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** f4d93733d1036913a91ec5eff2cc90b124a0d123
-- **Data do commit:** 2026-11-30T17:35:16-03:00
-- **Mensagem do commit:** Merge branch 'dev' of https://github.com/kleber-goncalves/home-service into dev
-- **Branch desta execução:** dev
+- **Commit de referência:** fb4d3a4e998f76bcf99eb36da0303f1d09a005a5
+- **Data do commit:** 2026-12-01T17:30:47-03:00
+- **Mensagem do commit:** feat(footer): animar diretorio em etapa posterior
+- **Branch desta execução:** feat/home-local-text-reveal
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 15
-- **Dependências de runtime:** 6
+- **Dependências de runtime:** 8
 - **Dependências de desenvolvimento:** 11
 - **Workflows:** 2
 - **Scripts de automação:** 3
@@ -483,8 +499,10 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Pacote | Versão declarada |
 |---|---|
+| framer-motion | ^14.14.0 |
 | gsap | ^3.15.1 |
 | hash-wasm | 4.13.0 |
+| lenis | ^1.3.30 |
 | lucide-react | ^1.61.0 |
 | react | ^19.3.1 |
 | react-dom | ^19.3.1 |
@@ -520,7 +538,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 ### Arquivos JavaScript/JSX em src/
 
 - src/App.jsx
+- src/components/categories/category-card.jsx
 - src/components/home/category-featured-services.jsx
+- src/components/home/faq-item.jsx
 - src/components/home/featured-service-card.jsx
 - src/components/home/hero-search.jsx
 - src/components/home/home-sections.jsx
@@ -543,6 +563,7 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 - src/components/professional/services/professional-service-list.jsx
 - src/components/professional/services/professional-service-utils.js
 - src/components/public/app-link.jsx
+- src/components/public/catalog-state.jsx
 - src/components/public/service-card.jsx
 - src/components/public/service-image.jsx
 - src/components/public/site-footer.jsx
@@ -552,12 +573,16 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 - src/components/ui/chart.jsx
 - src/components/ui/dialog.jsx
 - src/components/ui/input.jsx
+- src/components/ui/scroll-reveal.jsx
 - src/components/ui/slider.jsx
+- src/components/ui/text-reveal.jsx
 - src/contexts/auth-context.js
 - src/contexts/auth-provider.jsx
+- src/contexts/smooth-scroll-provider.jsx
 - src/data/homepage.js
 - src/hooks/use-auth.js
 - src/hooks/use-public-catalog.js
+- src/hooks/use-scroll-reveal.js
 - src/lib/navigation.js
 - src/lib/public-catalog.js
 - src/lib/utils.js
@@ -588,13 +613,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
-| f4d9373 | 2026-11-30 | Merge branch 'dev' of https://github.com/kleber-goncalves/home-service into dev |
-| b989f06 | 2026-11-30 | style(dashboard): ajustar estilos de margem e padding no painel profissional |
-| a011c98 | 2026-11-30 | docs(ai-context): atualizar snapshot automaticamente |
-| 2cf77d5 | 2026-11-30 | style(professional): ajustar estilos de borda e espaçamento em cartões de serviço |
-| fb49342 | 2026-11-30 | docs(ai-context): atualizar snapshot automaticamente |
-| 89abbdc | 2026-11-30 | Merge pull request #59 from kleber-goncalves/feat/professional-service-heading-actions |
-| 4c29cbb | 2026-11-30 | docs(ai-context): atualizar snapshot automaticamente |
-| 3ae82dd | 2026-11-30 | refactor(professional): remover atualização da lista do bloco interno |
+| fb4d3a4 | 2026-12-01 | feat(footer): animar diretorio em etapa posterior |
+| bde5456 | 2026-12-01 | docs(ai-context): atualizar snapshot automaticamente |
+| c8a8a02 | 2026-12-01 | fix(footer): ajustar pontos de revelação do cabeçalho e itens |
+| 18babf4 | 2026-12-01 | docs(footer): esclarecer gatilho compartilhado dos itens |
+| ad2e40d | 2026-12-01 | docs(ai-context): atualizar snapshot automaticamente |
+| f4d4b71 | 2026-12-01 | fix(footer): sincronizar itens com inicio do headline |
+| 23a143c | 2026-12-01 | docs(ai-context): atualizar snapshot automaticamente |
+| 453146e | 2026-12-01 | fix(footer): evitar reversao prematura dos itens |
 
 <!-- END AUTO-GENERATED SECTION -->

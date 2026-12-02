@@ -18,7 +18,6 @@
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    scroll-behavior: smooth;
     /* Semantic visual tokens. Local chart, status and illustration colors remain contextual. */
     --color-brand-primary: #1558d6;
     --color-brand-hover: #0f49b7;
@@ -4802,16 +4801,35 @@ summary:focus-visible {
 
 /* Resumo público do catálogo local */
 .home-local-overview {
-    overflow: hidden;
+    overflow: clip;
     padding: clamp(58px, 7vw, 94px) 0 clamp(52px, 6vw, 78px);
     background: #f6f7f7;
 }
 
+.home-local-overview-intro-track {
+    position: relative;
+    height: 200vh;
+}
+
+.home-local-overview-intro-track.is-static {
+    height: auto;
+}
+
 .home-local-overview-intro {
+    position: sticky;
+    top: 0;
     display: grid;
+    min-height: 100vh;
+    min-height: 100svh;
     grid-template-columns: minmax(0, 1.55fr) minmax(280px, 0.75fr);
     align-items: center;
+    align-content: center;
     gap: clamp(30px, 6vw, 84px);
+}
+
+.home-local-overview-intro-track.is-static .home-local-overview-intro {
+    position: relative;
+    min-height: 0;
 }
 
 .home-local-overview-copy {
@@ -4837,8 +4855,31 @@ summary:focus-visible {
     line-height: 1.08;
 }
 
-.home-local-overview-copy h2 span {
-    color: #a4a8ad;
+.text-reveal-word {
+    position: relative;
+    display: inline-block;
+    margin-inline-end: 0.18em;
+    white-space: nowrap;
+}
+
+.text-reveal-word-base {
+    position: absolute;
+    inset: 0;
+    color: inherit;
+    opacity: 0.3;
+    pointer-events: none;
+    user-select: none;
+}
+
+.text-reveal-word-active {
+    position: relative;
+    display: inline-block;
+    color: inherit;
+}
+
+.home-local-overview-copy h2 > .home-local-overview-line {
+    display: block;
+    color: inherit;
 }
 
 .home-local-overview-copy p {
@@ -5549,7 +5590,7 @@ summary:focus-visible {
     line-height: 1.02;
 }
 
-.footer-headline span {
+.footer-headline > span {
     display: block;
 }
 

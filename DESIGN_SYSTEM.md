@@ -357,9 +357,14 @@ Padrões encontrados:
 - Imagens de serviço podem ampliar discretamente no hover.
 - Links e botões alteram cor ou superfície no hover.
 - Itens da FAQ mudam a aparência conforme o estado aberto/fechado.
+- O título `home-local-overview-title`, em `src/components/home/local-service-overview.jsx`, revela a opacidade das palavras progressivamente conforme a rolagem do próprio título, usando GSAP ScrollTrigger. O gatilho começa quando o topo do título alcança 75% da viewport e termina em 25%, evitando iniciar a revelação durante a aproximação à seção.
+- A revelação utiliza o GSAP já presente no projeto; não introduz Framer Motion nem adiciona uma área artificial de rolagem.
+- O efeito é omitido quando `prefers-reduced-motion: reduce` está ativo; nesse caso, o título permanece totalmente legível.
+- A galeria `home-local-overview-gallery`, no mesmo componente, usa GSAP ScrollTrigger para revelar primeiro a imagem central e, em seguida, expandir as imagens laterais a partir do centro até as posições originais. O movimento é executado uma vez quando a galeria entra na viewport e é omitido quando `prefers-reduced-motion: reduce` está ativo.
+- A grade `category-featured-grid`, em `src/components/home/category-featured-services.jsx`, revela primeiro o card de mídia central; os cards de informações e resumo começam no centro e se expandem até suas posições reais. Os deslocamentos são calculados pelas dimensões atuais do layout, preservando a composição desktop, tablet e mobile. A entrada ocorre uma vez por serviço/categoria exibidos e respeita `prefers-reduced-motion: reduce`.
 - Há regras `prefers-reduced-motion: reduce` em componentes que possuem transições ou transformações.
 
-O movimento atual é funcional e sutil; não é utilizado como elemento dominante da composição.
+O movimento permanece funcional e discreto: a rolagem conduz a revelação sem deslocar o layout nem competir com a fotografia e os indicadores.
 
 ## 12. Acessibilidade e semântica visual
 
@@ -502,3 +507,38 @@ A área profissional utiliza componentes locais com APIs inspiradas no shadcn/ui
 - O CSS ainda contém breakpoints específicos por componente; a consolidação deve ser progressiva e baseada em validação visual.
 - Os dois PNGs decorativos do Hero somam 1.985.688 bytes no repositório. A conversão para WebP/AVIF e a revisão de prioridade de carregamento permanecem pendentes.
 - A navegação e as páginas precisam de medição em navegador real para registrar LCP, INP e CLS. Tamanho textual de assets e build não substituem Lighthouse/Web Vitals.
+
+
+## 11. Homepage — revelação progressiva por palavra (01/12/2026)
+
+- `src/components/ui/text-reveal.jsx` implementa o efeito reutilizável `TextRevealByWord` em React JSX.
+- `framer-motion` fornece `useScroll` e `useTransform`: o progresso da rolagem é dividido igualmente entre todas as palavras, cada uma com a faixa `[i / totalWords, (i + 1) / totalWords]`.
+- Cada palavra tem uma camada de base com opacidade 0,3 e uma camada frontal cuja opacidade acompanha continuamente sua própria faixa de progresso. Não usar `stagger` ou duração baseada em tempo nesse efeito.
+- O bloco de introdução usa uma faixa de rolagem de 200vh e mantém título e galeria em uma composição sticky de 100svh, para que o texto permaneça visível enquanto as palavras são reveladas.
+- A seção usa `overflow: clip` para preservar o recorte visual sem criar o contêiner de rolagem que impediria o sticky de acompanhar a viewport.
+- `prefers-reduced-motion` exibe o título completo e remove a faixa sticky/scroll adicional.
+
+
+## 18. Rolagem suave global — Lenis (01/12/2026)
+
+- `lenis@1.3.30` é inicializado uma única vez em `src/contexts/smooth-scroll-provider.jsx`, montado no ponto de entrada `src/main.jsx`, acima de `AuthProvider` e `App`. A instância permanece ativa durante a navegação entre todas as páginas públicas, autenticação e painel profissional.
+- A instância usa a rolagem raiz do navegador (`window`), sem criar um contêiner artificial nem mudar a estrutura dos layouts.
+- `autoRaf: false`: o ticker do GSAP conduz `lenis.raf(time * 1000)`; o evento `scroll` do Lenis sincroniza `ScrollTrigger.update`.
+- `anchors: true` mantém âncoras integradas; `stopInertiaOnNavigate: true` interrompe a inércia durante navegação interna.
+- `respectReducedMotion: true` respeita a preferência do sistema. `syncTouch: false` mantém o gesto de toque nativo em celulares; a suavização atua em wheel/trackpad.
+- A folha oficial `lenis/dist/lenis.css` é carregada globalmente. O `scroll-behavior: smooth` global foi removido para evitar mecanismos concorrentes.
+- Rolagens internas em diálogos e áreas limitadas do formulário usam `data-lenis-prevent`, preservando a rolagem nativa dentro desses elementos.
+- Não criar instâncias adicionais do Lenis por página/componente. A limpeza remove o listener do ScrollTrigger, o callback do ticker e destrói a instância.
+- O painel profissional usa a rolagem normal do documento e é atendido pela mesma instância raiz. Se futuramente houver um contêiner de rolagem independente, será necessária integração específica.
+
+
+## 19. Animações de entrada das páginas públicas (01/12/2026)
+
+- O hook `src/hooks/use-public-page-entrance.js` reutiliza o padrão do painel profissional: `autoAlpha` de 0 para 1, deslocamento vertical curto, easing `power2.out` e duração entre 0,42 s e 0,44 s.
+- Blocos e grupos são identificados por seletores das áreas de conteúdo; grupos recebem entrada escalonada de 0,07 s por item.
+- A entrada ocorre ao aproximar o bloco da viewport (`top 88%`) e é executada uma vez. Conteúdo adicionado depois pelo catálogo público e pelas etapas do cadastro é observado sem reiniciar os elementos já animados.
+- Cada `.faq-item` possui seu próprio ScrollTrigger com início em `top bottom`: a entrada acontece assim que o topo da pergunta cruza a borda inferior da viewport. As perguntas entram individualmente conforme a rolagem, em vez de toda a lista receber um único stagger. A expansão/recolhimento nativo de cada pergunta permanece independente.
+- Home, Categorias, Serviços, Detalhe do serviço, Página não encontrada, autenticação demonstrativa e rodapé compartilham o hook. O painel profissional mantém sua timeline atual de troca de abas.
+- As animações especiais de `home-local-overview-gallery`, `category-featured-grid` e a revelação palavra por palavra do título não recebem o efeito genérico, evitando conflito entre timelines.
+- `prefers-reduced-motion: reduce` desativa as entradas GSAP; o conteúdo permanece visível e utilizável.
+- Não há nova dependência: o efeito utiliza GSAP e ScrollTrigger já presentes no projeto.

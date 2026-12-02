@@ -10,6 +10,8 @@ import HomeFeaturedServiceCard from "@/components/home/featured-service-card";
 import SiteFooter from "@/components/public/site-footer";
 import usePublicCatalog from "@/hooks/use-public-catalog";
 import { navigateTo } from "@/lib/navigation";
+import ScrollReveal from "@/components/ui/scroll-reveal";
+import { CatalogState, CatalogInlineState } from "@/components/public/catalog-state";
 
 export default function HomePage() {
     const catalog = usePublicCatalog();
@@ -40,21 +42,15 @@ export default function HomePage() {
 
                 <section className="public-home-section public-home-services" id="servicos" aria-labelledby="home-services-title">
                     <div className=" w-full px-4 sm:px-6 lg:px-29">
-                        <div className="home-featured-services-heading">
+                        <ScrollReveal y="24" start="top 5%" duration="0.92" as="div" className="home-featured-services-heading">
                             <h2 id="home-services-title">Serviços para conhecer</h2>
                             <p>Explore serviços publicados e exemplos ilustrativos do Conecta Local.</p>
-                        </div>
+                        </ScrollReveal>
 
-                        {!catalog.loading && catalog.error && (
-                            <p className="catalog-inline-state catalog-inline-state--error" role="status">
-                                Não foi possível atualizar os cadastros reais agora; os exemplos fictícios continuam disponíveis.
-                            </p>
-                        )}
+                        {!catalog.loading && catalog.error && <CatalogInlineState className="catalog-inline-state--error">Não foi possível atualizar os cadastros reais agora; os exemplos fictícios continuam disponíveis.</CatalogInlineState>}
 
                         {catalog.loading ? (
-                            <div className="catalog-state" role="status">
-                                Carregando exemplos e serviços cadastrados...
-                            </div>
+                            <CatalogState role="status">Carregando exemplos e serviços cadastrados...</CatalogState>
                         ) : featuredServices.length ? (
                             <div className="home-featured-service-grid">
                                 {featuredServices.map((service) => (
@@ -68,11 +64,11 @@ export default function HomePage() {
                             </div>
                         )}
 
-                        <div className="home-featured-services-all">
+                        <ScrollReveal as="div" className="home-featured-services-all">
                             <AppLink to="/servicos" className="category-featured-contact">
                                 <p>Ver todos os serviços</p> <ArrowRight size={16} aria-hidden="true" />
                             </AppLink>
-                        </div>
+                        </ScrollReveal>
                     </div>
                 </section>
 

@@ -63,5 +63,7 @@ export default function App() {
         }
     }
 
-    return <Suspense fallback={<RouteLoadingFallback />}>{page}</Suspense>;
+    return (
+        <Suspense fallback={<RouteLoadingFallback />}>{page}</Suspense>
+    );
 }

@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useMemo, useState } from "react";
+import ScrollReveal from "@/components/ui/scroll-reveal";
 import {
     ArrowLeft, ArrowRight, Check, Info, LockKeyhole, Mail, ShieldCheck, UserRound,
 } from "lucide-react";
@@ -725,12 +726,12 @@ export default function AuthDemoPage({ initialMode = "login" }) {
     return (
         <main className="auth-demo-page">
             <div className="auth-demo-shell">
-                <a className="auth-back-link" href="/">
+                <ScrollReveal as="a" className="auth-back-link" href="/" y={10} duration={0.38}>
                     <ArrowLeft size={16} aria-hidden="true" />
                     Voltar ao Conecta Local
-                </a>
+                </ScrollReveal>
 
-                <div className="auth-demo-grid">
+                <ScrollReveal as="div" className="auth-demo-grid" staggerChildren stagger={0.08}>
                     <section className="auth-demo-intro" aria-labelledby="auth-demo-heading">
                         <a className="brand auth-demo-brand" href="/" aria-label="Conecta Local — início">
                             <span className="brand-mark"><UserRound size={21} aria-hidden="true" /></span>
@@ -822,7 +823,7 @@ export default function AuthDemoPage({ initialMode = "login" }) {
                         ) : isRegister ? (
                             <form className="auth-demo-form auth-register-form" onSubmit={handleRegistrationStepSubmit}>
                                 {registerStep === 1 && (
-                                    <div className="auth-register-step" aria-labelledby="auth-register-step-one">
+                                    <ScrollReveal as="div" className="auth-register-step" aria-labelledby="auth-register-step-one" start="top bottom">
                                         <div className="auth-register-step-heading">
                                             <span>ETAPA 1 · SEUS DADOS</span>
                                             <h3 id="auth-register-step-one">Como podemos chamar você?</h3>
@@ -836,11 +837,11 @@ export default function AuthDemoPage({ initialMode = "login" }) {
                                             <label htmlFor="publicName">Nome público</label>
                                             <Input id="publicName" name="publicName" autoComplete="nickname" placeholder="Ex.: Alex Reformas" value={registerForm.publicName} onChange={updateRegisterField} minLength={2} maxLength={80} required />
                                         </div>
-                                    </div>
+                                    </ScrollReveal>
                                 )}
 
                                 {registerStep === 2 && (
-                                    <div className="auth-register-step" aria-labelledby="auth-register-step-two">
+                                    <ScrollReveal as="div" className="auth-register-step" aria-labelledby="auth-register-step-two" start="top bottom">
                                         <div className="auth-register-step-heading">
                                             <span>ETAPA 2 · CONTATO E PERFIL</span>
                                             <h3 id="auth-register-step-two">Como clientes podem encontrar você?</h3>
@@ -871,11 +872,11 @@ export default function AuthDemoPage({ initialMode = "login" }) {
                                                 <p className="auth-demo-hint">Nenhuma cidade está disponível no catálogo neste momento.</p>
                                             )}
                                         </div>
-                                    </div>
+                                    </ScrollReveal>
                                 )}
 
                                 {registerStep === 3 && (
-                                    <div className="auth-register-step" aria-labelledby="auth-register-step-three">
+                                    <ScrollReveal as="div" className="auth-register-step" aria-labelledby="auth-register-step-three" start="top bottom">
                                         <div className="auth-register-step-heading">
                                             <span>ETAPA 3 · SEGURANÇA DA CONTA</span>
                                             <h3 id="auth-register-step-three">Proteja seu acesso.</h3>
@@ -890,7 +891,7 @@ export default function AuthDemoPage({ initialMode = "login" }) {
                                             <Input id="passwordConfirmation" name="passwordConfirmation" type="password" autoComplete="new-password" placeholder="Repita a senha" value={registerForm.passwordConfirmation} onChange={updateRegisterField} required />
                                         </div>
                                         <p className="auth-demo-hint">Use pelo menos 15 caracteres. A senha é processada com Argon2id no servidor. Nunca use sua senha pessoal neste protótipo.</p>
-                                    </div>
+                                    </ScrollReveal>
                                 )}
 
                                 <div className={"auth-register-navigation" + (registerStep === 1 ? " is-first-step" : "")}>
@@ -933,7 +934,7 @@ export default function AuthDemoPage({ initialMode = "login" }) {
                             <span>Protótipo acadêmico · Google Sheets</span>
                         </div>
                     </section>
-                </div>
+                </ScrollReveal>
             </div>
         </main>
     );
