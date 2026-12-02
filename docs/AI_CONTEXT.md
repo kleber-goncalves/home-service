@@ -453,10 +453,10 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** fb4d3a4e998f76bcf99eb36da0303f1d09a005a5
-- **Data do commit:** 2026-12-01T17:30:47-03:00
-- **Mensagem do commit:** feat(footer): animar diretorio em etapa posterior
-- **Branch desta execução:** feat/home-local-text-reveal
+- **Commit de referência:** 7322cad0f57c99f657df4d2141307bc62cec4fbd
+- **Data do commit:** 2026-12-02T13:16:57-03:00
+- **Mensagem do commit:** Merge pull request #60: footer animations and smooth scroll
+- **Branch desta execução:** dev
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 15
 - **Dependências de runtime:** 8
@@ -613,13 +613,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| 7322cad | 2026-12-02 | Merge pull request #60: footer animations and smooth scroll |
+| 16dd72e | 2026-12-01 | docs(footer): alinhar inicio do headline |
+| 34332da | 2026-12-01 | docs(ai-context): atualizar snapshot automaticamente |
 | fb4d3a4 | 2026-12-01 | feat(footer): animar diretorio em etapa posterior |
 | bde5456 | 2026-12-01 | docs(ai-context): atualizar snapshot automaticamente |
 | c8a8a02 | 2026-12-01 | fix(footer): ajustar pontos de revelação do cabeçalho e itens |
 | 18babf4 | 2026-12-01 | docs(footer): esclarecer gatilho compartilhado dos itens |
 | ad2e40d | 2026-12-01 | docs(ai-context): atualizar snapshot automaticamente |
-| f4d4b71 | 2026-12-01 | fix(footer): sincronizar itens com inicio do headline |
-| 23a143c | 2026-12-01 | docs(ai-context): atualizar snapshot automaticamente |
-| 453146e | 2026-12-01 | fix(footer): evitar reversao prematura dos itens |
 
 <!-- END AUTO-GENERATED SECTION -->
