@@ -1,3 +1,8 @@
+@property --ui-fill-radius {
+    syntax: "<length>";
+    inherits: true;
+    initial-value: 0px;
+}
 @import "tailwindcss";
 
 @theme {
