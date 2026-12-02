@@ -487,9 +487,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** d59d6a4fa9a19e45b3e5b93e7b677f94e4e0dc60
-- **Data do commit:** 2026-12-02T15:48:07-03:00
-- **Mensagem do commit:** test(ui): cover Motion entry exit and per-instance options
+- **Commit de referência:** 6ec8ac098f31da5dca68aa4f9ce316297faba849
+- **Data do commit:** 2026-12-02T15:48:04-03:00
+- **Mensagem do commit:** fix(ui): preserve custom pointer move callbacks
 - **Branch desta execução:** feat/motion-interactive-fill
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 16
@@ -655,7 +655,6 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
-| d59d6a4 | 2026-12-02 | test(ui): cover Motion entry exit and per-instance options |
 | 6ec8ac0 | 2026-12-02 | fix(ui): preserve custom pointer move callbacks |
 | cdbbf14 | 2026-12-02 | fix(ui): preserve custom pointer move callbacks |
 | a9e7e2e | 2026-12-02 | perf(ui): simplify radial fill pointer handlers |
@@ -663,5 +662,6 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 | 99b1d09 | 2026-12-02 | perf(ui): keep radial origin stable during pointer movement |
 | 8c15a13 | 2026-12-02 | refactor(ui): delegate radial fill transitions to Motion |
 | c4c7059 | 2026-12-02 | feat(ui): configure CTA fill animation |
+| eb15247 | 2026-12-02 | feat(ui): allow per-button fill animation options |
 
 <!-- END AUTO-GENERATED SECTION -->
