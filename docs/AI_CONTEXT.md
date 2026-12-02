@@ -1,15 +1,16 @@
 # Conecta Local — Contexto técnico para IAs
 
-## Atualização — preenchimento radial nos botões e CTAs (2026-12-02)
+## Atualização — preenchimento radial com Motion (2026-12-02)
 
-- O hook `src/hooks/use-interactive-fill.js` centraliza a origem do preenchimento pela posição do ponteiro, o foco visível pelo teclado e a limpeza do estado ao sair, desfocar ou desabilitar o controle.
-- `src/components/ui/button.jsx` aplica o efeito às quatro variantes do botão compartilhado (`primary`, `secondary`, `outline` e `ghost`). O conteúdo e ícones permanecem acima da camada visual; refs e callbacks existentes são preservados.
-- `src/components/ui/interactive-fill-link.jsx` reutiliza o mesmo comportamento em links com aparência de CTA. A aplicação inicial contempla os acessos do cabeçalho (desktop/mobile) e as duas ações de destaque do rodapé. Links de navegação comuns permanecem sem a animação.
-- O efeito usa uma camada circular CSS, posicionada pela origem do ponteiro. O ponteiro atualiza apenas propriedades CSS diretamente no elemento, sem estado React por movimento e sem deslocar o botão (nenhum magnetismo).
-- As cores de preenchimento acompanham as variantes: azul escuro para primário, azul da marca para secundário/outline, azul suave para ghost e vermelho para a ação destrutiva de remover. CTAs do rodapé preservam contraste no fundo escuro.
-- O foco `:focus-visible` parte do centro do controle, controles desabilitados não animam e `prefers-reduced-motion` remove a transição. O efeito não exige nova dependência; não introduzir `motion` apenas para esta interação.
-- A geometria circular está isolada em `src/lib/interactive-fill.js` e coberta por `tests/ui/interactive-fill.test.js`, incluído no workflow `Validate Home Service` pelo script `npm run test:ui-effects`.
-- Validação visual necessária no Preview: variantes do componente Button, CTA do cabeçalho desktop/mobile, CTAs do rodapé, ação destrutiva, foco por teclado e viewport móvel. Não aplicar o efeito a links textuais de navegação ou controles icon-only sem uma justificativa de UX.
+- O hook `src/hooks/use-interactive-fill.js` usa `animate` do `framer-motion` já instalado no projeto. Não foi adicionada dependência.
+- A entrada expande o círculo a partir da posição inicial do ponteiro (ou do centro no foco por teclado); a saída anima explicitamente o raio de volta a zero. Se a interação for interrompida durante a entrada, a animação atual é parada e a retração parte do estado visual atual.
+- O hook mantém a geometria e os eventos fora do estado de renderização do React. A origem fica estável durante o movimento do ponteiro, evitando reposicionamentos bruscos do círculo.
+- `Button` e `InteractiveFillLink` aceitam opções por instância: `fillColor`, `fillTextColor`, `fillDuration` (segundos) e `fillEase` (curva de easing aceita pelo Motion). Os valores padrão preservam as cores das variantes existentes e usam duração de 0,55 s.
+- Exemplo: `<Button fillColor="#7c3aed" fillTextColor="#ffffff" fillDuration={0.65}>Ação</Button>`.
+- O preenchimento radial é controlado pelo Motion; CSS mantém apenas estrutura, cores padrão, transição de texto e estado visual. Não há fallback concorrente de `:hover` que possa preencher instantaneamente antes da animação.
+- Foco por teclado continua centralizado, controles desabilitados não animam e a duração é zerada quando `prefers-reduced-motion: reduce` está ativo.
+- A geometria continua isolada em `src/lib/interactive-fill.js`; `tests/ui/interactive-fill.test.js` cobre geometria, entrada/saída Motion, opções por instância e preferência por movimento reduzido.
+- Validar visualmente no Preview: entrada e saída com mouse, interrupção da animação, foco por teclado, variantes do Button, CTAs desktop/mobile/rodapé, ação destrutiva, cores e velocidades personalizadas, além de viewport móvel.
 
 
 > Documento de continuidade do projeto. Leia antes de sugerir ou realizar alterações. Reúne propósito, decisões, arquitetura planejada, estado implementado, regras de manutenção e limitações. A seção de snapshot ao final é atualizada pelo GitHub Actions.
