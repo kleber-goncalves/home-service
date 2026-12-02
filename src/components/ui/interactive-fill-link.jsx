@@ -23,6 +23,11 @@ const InteractiveFillLink = forwardRef(function InteractiveFillLink(
         className,
         children,
         "aria-disabled": ariaDisabled,
+        fillColor,
+        fillTextColor,
+        fillDuration = 0.55,
+        fillEase,
+        style,
         onPointerEnter,
         onPointerMove,
         onPointerLeave,
@@ -36,17 +41,23 @@ const InteractiveFillLink = forwardRef(function InteractiveFillLink(
     forwardedRef,
 ) {
     const disabled = ariaDisabled === true || ariaDisabled === "true";
-    const fill = useInteractiveFill({ disabled });
+    const fill = useInteractiveFill({ disabled, duration: fillDuration, ease: fillEase });
     const setMergedRef = useCallback((node) => {
         fill.ref(node);
         assignRef(forwardedRef, node);
     }, [fill.ref, forwardedRef]);
+    const fillStyle = {
+        ...style,
+        ...(fillColor ? { "--ui-fill-background": fillColor } : {}),
+        ...(fillTextColor ? { "--ui-fill-foreground": fillTextColor } : {}),
+    };
 
     return (
         <AppLink
             {...props}
             aria-disabled={ariaDisabled}
             ref={setMergedRef}
+            style={fillStyle}
             className={cn("ui-interactive-fill-link", className)}
             onPointerEnter={composeEventHandler(onPointerEnter, fill.onPointerEnter)}
             onPointerMove={composeEventHandler(onPointerMove, fill.onPointerMove)}
