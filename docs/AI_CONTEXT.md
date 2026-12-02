@@ -465,10 +465,10 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** d60da6dbf3dd0440bc26b50c3bc49f563de5cdf8
-- **Data do commit:** 2026-12-02T14:40:18-03:00
-- **Mensagem do commit:** feat(professional): adicionar skeleton loading ao painel
-- **Branch desta execução:** feat/skeleton-loading-professional
+- **Commit de referência:** ce5b8ac3f0bd766b9ace45b006be1706f029e627
+- **Data do commit:** 2026-12-02T14:42:49-03:00
+- **Mensagem do commit:** Merge pull request #63 from kleber-goncalves/feat/skeleton-loading-professional
+- **Branch desta execução:** dev
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 15
 - **Dependências de runtime:** 8
@@ -628,13 +628,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| ce5b8ac | 2026-12-02 | Merge pull request #63 from kleber-goncalves/feat/skeleton-loading-professional |
+| 08ec609 | 2026-12-02 | docs(ai-context): atualizar snapshot automaticamente |
 | d60da6d | 2026-12-02 | feat(professional): adicionar skeleton loading ao painel |
 | 8572155 | 2026-12-02 | docs(ai-context): atualizar snapshot automaticamente |
 | fb843c8 | 2026-12-02 | Merge pull request #62 from kleber-goncalves/feat/skeleton-loading-public |
 | b3dd900 | 2026-12-02 | docs(ai-context): atualizar snapshot automaticamente |
 | d2431c7 | 2026-12-02 | fix(ui): preservar transicao de hover nas imagens |
 | 1971d72 | 2026-12-02 | docs(ai-context): atualizar snapshot automaticamente |
-| 4a93982 | 2026-12-02 | feat(ui): adicionar skeleton loading contextual ao catalogo publico |
-| 2cf634b | 2026-12-02 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
