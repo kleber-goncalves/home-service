@@ -1,3 +1,12 @@
+## Atualização — AppLink com preenchimento radial sem wrappers (2026-12-02)
+
+- `AppLink` centraliza o preenchimento radial em todos os links internos do projeto que usam esse componente. A navegação SPA existente, os destinos externos, os modificadores do clique e o atributo `download` continuam preservados.
+- A camada visual usa `::before` e variáveis CSS animadas pelo Motion; não injeta `span` nem envolve `children`. Os filhos permanecem como descendentes diretos do `<a>`, preservando a estrutura usada por flex, grid, seletores estruturais e componentes compostos.
+- `InteractiveFillLink` permanece como alias de compatibilidade para `AppLink`; imports existentes continuam funcionando sem duplicar efeitos ou criar wrappers.
+- O hook `use-interactive-fill.js` mantém o alvo legado do `Button` (círculo interno) e anima `--ui-fill-radius` no próprio link para o pseudo-elemento. Não é necessário alterar os usos atuais de `AppLink` para ativar o efeito.
+- A personalização por instância continua disponível: `fillColor`, `fillTextColor`, `fillDuration` (segundos) e `fillEase`. O efeito respeita foco visível, controles com `aria-disabled` e `prefers-reduced-motion`.
+- Validar no Preview os links do cabeçalho desktop/mobile, logotipo, cards e imagens do catálogo, links do rodapé, navegação de detalhe e tela 404; conferir especialmente foco/outline, texto em links simples, cards com conteúdo complexo e layouts flex/grid.
+
 # Conecta Local — Contexto técnico para IAs
 
 ## Atualização — preenchimento radial com Motion (2026-12-02)
@@ -5,7 +14,7 @@
 - O hook `src/hooks/use-interactive-fill.js` usa `animate` do `framer-motion` já instalado no projeto. Não foi adicionada dependência.
 - A entrada expande o círculo a partir da posição inicial do ponteiro (ou do centro no foco por teclado); a saída anima explicitamente o raio de volta a zero. Se a interação for interrompida durante a entrada, a animação atual é parada e a retração parte do estado visual atual.
 - O hook mantém a geometria e os eventos fora do estado de renderização do React. A origem fica estável durante o movimento do ponteiro, evitando reposicionamentos bruscos do círculo.
-- `Button` e `InteractiveFillLink` aceitam opções por instância: `fillColor`, `fillTextColor`, `fillDuration` (segundos) e `fillEase` (curva de easing aceita pelo Motion). Os valores padrão preservam as cores das variantes existentes e usam duração de 0,55 s.
+- `Button` e `AppLink` (também exposto por `InteractiveFillLink`) aceitam opções por instância: `fillColor`, `fillTextColor`, `fillDuration` (segundos) e `fillEase` (curva de easing aceita pelo Motion). Os valores padrão preservam as cores das variantes existentes e usam duração de 0,55 s.
 - Exemplo: `<Button fillColor="#7c3aed" fillTextColor="#ffffff" fillDuration={0.65}>Ação</Button>`.
 - O preenchimento radial é controlado pelo Motion; CSS mantém apenas estrutura, cores padrão, transição de texto e estado visual. Não há fallback concorrente de `:hover` que possa preencher instantaneamente antes da animação.
 - Foco por teclado continua centralizado, controles desabilitados não animam e a duração é zerada quando `prefers-reduced-motion: reduce` está ativo.

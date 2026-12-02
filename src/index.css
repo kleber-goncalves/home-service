@@ -9915,11 +9915,16 @@ summary:focus-visible {
 
 
 /* Motion-driven radial fill for reusable buttons and CTA links. */
-.ui-button,
-.ui-interactive-fill-link {
+.ui-button {
     position: relative;
     isolation: isolate;
     overflow: hidden;
+    transition: color 180ms ease;
+}
+
+.ui-interactive-fill-link {
+    position: relative;
+    isolation: isolate;
     transition: color 180ms ease;
 }
 
@@ -9974,6 +9979,21 @@ summary:focus-visible {
     --ui-fill-foreground: #102849;
 }
 
+.ui-interactive-fill-link::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--ui-fill-background);
+    clip-path: circle(
+        var(--ui-fill-radius, 0px)
+        at var(--ui-fill-origin-x, 50%) var(--ui-fill-origin-y, 50%)
+    );
+    pointer-events: none;
+    will-change: clip-path;
+}
+
 .ui-interactive-fill-position {
     position: absolute;
     z-index: 0;
@@ -10020,7 +10040,8 @@ summary:focus-visible {
         transition: none;
     }
 
-    .ui-interactive-fill-circle {
+    .ui-interactive-fill-circle,
+    .ui-interactive-fill-link::before {
         will-change: auto;
     }
 }

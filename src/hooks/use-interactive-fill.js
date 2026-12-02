@@ -17,27 +17,34 @@ export default function useInteractiveFill({
 
     const setActive = useCallback((active) => {
         const node = nodeRef.current;
-        const fill = node?.querySelector(".ui-interactive-fill-circle");
-        if (!node || !fill) return;
+        if (!node) return;
 
         node.dataset.fillActive = active ? "true" : "false";
         animationRef.current?.stop();
 
+        const fill = node.querySelector(".ui-interactive-fill-circle");
+        const animationTarget = fill ?? node;
         const { x, y, size } = geometryRef.current;
         const radius = active ? size / 2 : 0;
         const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
         const safeDuration = reducedMotion ? 0 : Math.max(0, Number(duration) || 0);
+        const keyframes = fill
+            ? { clipPath: "circle(" + radius + "px at " + x + "px " + y + "px)" }
+            : { "--ui-fill-radius": radius + "px" };
 
         animationRef.current = animate(
-            fill,
-            { clipPath: `circle(${radius}px at ${x}px ${y}px)` },
+            animationTarget,
+            keyframes,
             { duration: safeDuration, ease },
         );
     }, [duration, ease]);
 
     const ref = useCallback((node) => {
         nodeRef.current = node;
-        if (node) node.dataset.fillActive = "false";
+        if (node) {
+            node.dataset.fillActive = "false";
+            node.style.setProperty("--ui-fill-radius", "0px");
+        }
     }, []);
 
     const updateOrigin = useCallback((clientX, clientY) => {
