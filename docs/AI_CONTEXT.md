@@ -487,10 +487,10 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** c3964d81c29853b1a06ce51f5b82db350a6eb729
-- **Data do commit:** 2026-12-02T15:27:25-03:00
-- **Mensagem do commit:** fix(ui): tornar preenchimento radial visível e ampliar CTAs
-- **Branch desta execução:** fix/interactive-fill-visibility
+- **Commit de referência:** eb15247b9ba67b1139e54577cf07c27e94315c3d
+- **Data do commit:** 2026-12-02T15:46:58-03:00
+- **Mensagem do commit:** feat(ui): allow per-button fill animation options
+- **Branch desta execução:** feat/motion-interactive-fill
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 16
 - **Dependências de runtime:** 8
@@ -655,13 +655,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
-| c3964d8 | 2026-12-02 | fix(ui): tornar preenchimento radial visível e ampliar CTAs |
-| df10305 | 2026-12-02 | fix(ui): tornar preenchimento radial visível e ampliar CTAs |
-| 7429971 | 2026-12-02 | Merge pull request #65 from kleber-goncalves/feat/button-origin-fill |
-| faa11b0 | 2026-12-02 | docs(ai-context): atualizar snapshot automaticamente |
-| 995aef7 | 2026-12-02 | test(ui): corrigir diâmetro esperado no canto |
-| 6fd0b43 | 2026-12-02 | docs(ai-context): atualizar snapshot automaticamente |
-| 4bfa415 | 2026-12-02 | feat(ui): adicionar preenchimento radial aos botões e CTAs |
-| 95a4c7b | 2026-12-02 | docs(ai-context): atualizar snapshot automaticamente |
+| eb15247 | 2026-12-02 | feat(ui): allow per-button fill animation options |
+| 0daacb2 | 2026-12-02 | refactor(ui): animate interactive fill with Motion |
+| 8bda655 | 2026-12-02 | Merge pull request #66 from kleber-goncalves/fix/interactive-fill-visibility |
+| 261e124 | 2026-12-02 | docs(ai-context): atualizar snapshot automaticamente |
+| fd119f6 | 2026-12-02 | merge: sincronizar dev na correção do preenchimento radial |
+| bd77c0a | 2026-12-02 | docs(ai-context): atualizar snapshot automaticamente |
+| b030b50 | 2026-12-02 | docs(ai-context): atualizar snapshot automaticamente |
+| a077596 | 2026-12-02 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
