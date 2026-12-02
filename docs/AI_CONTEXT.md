@@ -465,10 +465,10 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 7322cad0f57c99f657df4d2141307bc62cec4fbd
-- **Data do commit:** 2026-12-02T13:16:57-03:00
-- **Mensagem do commit:** Merge pull request #60: footer animations and smooth scroll
-- **Branch desta execução:** dev
+- **Commit de referência:** 4a93982c369325aaf117751add177c87e1606f42
+- **Data do commit:** 2026-12-02T14:07:05-03:00
+- **Mensagem do commit:** feat(ui): adicionar skeleton loading contextual ao catalogo publico
+- **Branch desta execução:** feat/skeleton-loading-public
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 15
 - **Dependências de runtime:** 8
@@ -575,6 +575,7 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 - src/components/professional/services/professional-service-list.jsx
 - src/components/professional/services/professional-service-utils.js
 - src/components/public/app-link.jsx
+- src/components/public/catalog-skeletons.jsx
 - src/components/public/catalog-state.jsx
 - src/components/public/service-card.jsx
 - src/components/public/service-image.jsx
@@ -586,6 +587,7 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 - src/components/ui/dialog.jsx
 - src/components/ui/input.jsx
 - src/components/ui/scroll-reveal.jsx
+- src/components/ui/skeleton.jsx
 - src/components/ui/slider.jsx
 - src/components/ui/text-reveal.jsx
 - src/contexts/auth-context.js
@@ -625,13 +627,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| 4a93982 | 2026-12-02 | feat(ui): adicionar skeleton loading contextual ao catalogo publico |
+| 2cf634b | 2026-12-02 | docs(ai-context): atualizar snapshot automaticamente |
 | 7322cad | 2026-12-02 | Merge pull request #60: footer animations and smooth scroll |
 | 16dd72e | 2026-12-01 | docs(footer): alinhar inicio do headline |
 | 34332da | 2026-12-01 | docs(ai-context): atualizar snapshot automaticamente |
 | fb4d3a4 | 2026-12-01 | feat(footer): animar diretorio em etapa posterior |
 | bde5456 | 2026-12-01 | docs(ai-context): atualizar snapshot automaticamente |
 | c8a8a02 | 2026-12-01 | fix(footer): ajustar pontos de revelação do cabeçalho e itens |
-| 18babf4 | 2026-12-01 | docs(footer): esclarecer gatilho compartilhado dos itens |
-| ad2e40d | 2026-12-01 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
