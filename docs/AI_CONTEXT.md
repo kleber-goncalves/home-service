@@ -1,11 +1,20 @@
 # Conecta Local — Contexto técnico para IAs
 
+## Atualização — AppLink com o mesmo preenchimento radial do Button (2026-12-02)
+
+- `AppLink` usa o mesmo `useInteractiveFill` do `Button`, sem ramo alternativo: ambos localizam `.ui-interactive-fill-circle` e animam seu `clipPath` com a mesma chamada `animate(...)`, duração, easing, origem e retração até raio zero.
+- O markup de `AppLink` contém a mesma camada `.ui-interactive-fill-position` / `.ui-interactive-fill-circle` e o contêiner `.ui-interactive-fill-content`. Esse contêiner usa `display: contents` nos links para não criar uma caixa adicional no flex/grid; os filhos mantêm sua participação visual no layout.
+- A camada radial do link fica em `z-index: -1` dentro do contexto isolado do próprio link, permitindo que apareça sobre o fundo do link e permaneça atrás do conteúdo.
+- `InteractiveFillLink` permanece como alias de compatibilidade para `AppLink`; usos e imports existentes não precisam ser alterados.
+- Permanecem disponíveis `fillColor`, `fillTextColor`, `fillDuration` (segundos) e `fillEase`. Navegação SPA, links externos, modificadores do clique, `download`, refs, foco e `prefers-reduced-motion` permanecem preservados.
+- Validar no Preview a entrada, a saída, a interrupção durante a entrada, foco por teclado e o layout de logotipo, textos, ícones, cards, cabeçalho desktop/mobile e rodapé.
+
 ## Atualização — preenchimento radial com Motion (2026-12-02)
 
 - O hook `src/hooks/use-interactive-fill.js` usa `animate` do `framer-motion` já instalado no projeto. Não foi adicionada dependência.
 - A entrada expande o círculo a partir da posição inicial do ponteiro (ou do centro no foco por teclado); a saída anima explicitamente o raio de volta a zero. Se a interação for interrompida durante a entrada, a animação atual é parada e a retração parte do estado visual atual.
 - O hook mantém a geometria e os eventos fora do estado de renderização do React. A origem fica estável durante o movimento do ponteiro, evitando reposicionamentos bruscos do círculo.
-- `Button` e `InteractiveFillLink` aceitam opções por instância: `fillColor`, `fillTextColor`, `fillDuration` (segundos) e `fillEase` (curva de easing aceita pelo Motion). Os valores padrão preservam as cores das variantes existentes e usam duração de 0,55 s.
+- `Button` e `AppLink` (também exposto por `InteractiveFillLink`) aceitam opções por instância: `fillColor`, `fillTextColor`, `fillDuration` (segundos) e `fillEase` (curva de easing aceita pelo Motion). Os valores padrão preservam as cores das variantes existentes e usam duração de 0,55 s.
 - Exemplo: `<Button fillColor="#7c3aed" fillTextColor="#ffffff" fillDuration={0.65}>Ação</Button>`.
 - O preenchimento radial é controlado pelo Motion; CSS mantém apenas estrutura, cores padrão, transição de texto e estado visual. Não há fallback concorrente de `:hover` que possa preencher instantaneamente antes da animação.
 - Foco por teclado continua centralizado, controles desabilitados não animam e a duração é zerada quando `prefers-reduced-motion: reduce` está ativo.
@@ -487,10 +496,10 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 76686acc27555cb571619299774f72832ea8783e
-- **Data do commit:** 2026-12-02T16:51:18-03:00
-- **Mensagem do commit:** Merge branch 'dev' of https://github.com/kleber-goncalves/home-service into dev
-- **Branch desta execução:** dev
+- **Commit de referência:** a45a8f87546642ae9383515cd75c9f4919e9e241
+- **Data do commit:** 2026-12-02T17:15:28-03:00
+- **Mensagem do commit:** fix(ui): reutilizar exatamente a camada radial do Button no AppLink
+- **Branch desta execução:** feat/applink-radial-fill
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 16
 - **Dependências de runtime:** 8
@@ -655,13 +664,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
-| 76686ac | 2026-12-02 | Merge branch 'dev' of https://github.com/kleber-goncalves/home-service into dev |
-| 127c2c7 | 2026-12-02 | feat(ui): update ScrollReveal start positions and improve button usage |
-| 7a10350 | 2026-12-02 | docs(ai-context): atualizar snapshot automaticamente |
-| 3034063 | 2026-12-02 | docs(ai-context): atualizar snapshot automaticamente |
-| 7ce82bb | 2026-12-02 | Merge pull request #67 from kleber-goncalves/feat/motion-interactive-fill |
-| 5fc02e6 | 2026-12-02 | fix(ui): remove duplicate pointer handler declaration |
-| 25f8dd8 | 2026-12-02 | fix(ui): remove duplicate pointer handler declaration |
-| da84d7b | 2026-12-02 | docs(ui): document Motion fill customization |
+| a45a8f8 | 2026-12-02 | fix(ui): reutilizar exatamente a camada radial do Button no AppLink |
+| 8e5b431 | 2026-12-02 | docs(ai-context): atualizar snapshot automaticamente |
+| 2f4ec35 | 2026-12-02 | fix(ui): animar retração radial pelo valor interpolado no Motion |
+| afe7b7b | 2026-12-02 | docs(ai-context): atualizar snapshot automaticamente |
+| 4a046ef | 2026-12-02 | fix(css): declarar raio radial após import do Tailwind |
+| ed8695f | 2026-12-02 | docs(ai-context): atualizar snapshot automaticamente |
+| 71c5791 | 2026-12-02 | fix(ui): animar retração radial dos AppLinks |
+| 67f3158 | 2026-12-02 | docs: posicionar contexto do AppLink após o título |
 
 <!-- END AUTO-GENERATED SECTION -->

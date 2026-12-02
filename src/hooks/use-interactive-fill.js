@@ -17,11 +17,13 @@ export default function useInteractiveFill({
 
     const setActive = useCallback((active) => {
         const node = nodeRef.current;
-        const fill = node?.querySelector(".ui-interactive-fill-circle");
-        if (!node || !fill) return;
+        if (!node) return;
 
         node.dataset.fillActive = active ? "true" : "false";
         animationRef.current?.stop();
+
+        const fill = node.querySelector(".ui-interactive-fill-circle");
+        if (!fill) return;
 
         const { x, y, size } = geometryRef.current;
         const radius = active ? size / 2 : 0;
@@ -30,7 +32,7 @@ export default function useInteractiveFill({
 
         animationRef.current = animate(
             fill,
-            { clipPath: `circle(${radius}px at ${x}px ${y}px)` },
+            { clipPath: "circle(" + radius + "px at " + x + "px " + y + "px)" },
             { duration: safeDuration, ease },
         );
     }, [duration, ease]);
