@@ -38,8 +38,8 @@ test("retorna geometria vazia para dimensões inválidas", () => {
 test("CSS mostra o preenchimento radial em hover e foco como fallback visual", async () => {
     const css = await readFile(new URL("../../src/index.css", import.meta.url), "utf8");
 
-    assert.match(css, /@media \\(hover: hover\\) and \\(pointer: fine\\)/);
-    assert.match(css, /:focus-visible:not\\(:disabled\\)/);
-    assert.match(css, /clip-path: circle\\(var\\(--ui-fill-radius/);
-    assert.match(css, /ui-button\\[data-fill-active="true"\\]/);
+    assert.match(css, /@media \(hover: hover\) and \(pointer: fine\)/);
+    assert.match(css, /:focus-visible:not\(:disabled\)/);
+    assert.match(css, /clip-path: circle\(var\(--ui-fill-radius/);
+    assert.match(css, /ui-button\[data-fill-active="true"\]/);
 });
