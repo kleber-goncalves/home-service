@@ -43,7 +43,7 @@ export default function HomePage() {
 
                 <section className="public-home-section public-home-services" id="servicos" aria-labelledby="home-services-title">
                     <div className=" w-full px-4 sm:px-6 lg:px-29">
-                        <ScrollReveal y="24" start="top 5%" duration="0.92" as="div" className="home-featured-services-heading">
+                        <ScrollReveal y="24" start="top 92%" duration="0.92" as="div" className="home-featured-services-heading">
                             <h2 id="home-services-title">Serviços para conhecer</h2>
                             <p>Explore serviços publicados e exemplos ilustrativos do Conecta Local.</p>
                         </ScrollReveal>
@@ -65,11 +65,11 @@ export default function HomePage() {
                             </div>
                         )}
 
-                        <ScrollReveal as="div" className="home-featured-services-all">
+                        <div  className="home-featured-services-all">
                             <AppLink to="/servicos" className="category-featured-contact">
                                 <p>Ver todos os serviços</p> <ArrowRight size={16} aria-hidden="true" />
                             </AppLink>
-                        </ScrollReveal>
+                        </div>
                     </div>
                 </section>
 

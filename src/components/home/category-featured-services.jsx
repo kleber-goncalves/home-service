@@ -19,6 +19,7 @@ import AppLink from "@/components/public/app-link";
 import ServiceImage from "@/components/public/service-image";
 import ScrollReveal from "@/components/ui/scroll-reveal";
 import { CategoryFeaturedSkeleton } from "@/components/public/catalog-skeletons";
+import { Button } from "../ui/button";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -121,6 +122,7 @@ function ServiceSummary({ service }) {
             </div>
 
             {service.isDemo ? (
+                
                 <AppLink to={serviceHref} className="category-featured-contact">
                     Ver serviços disponíveis
                 </AppLink>
@@ -282,10 +284,10 @@ export default function CategoryFeaturedServices({ categories = [], services = [
                                 const isSelected = selectedCategory?.id === category.id;
 
                                 return (
-                                    <button className={`category-featured-tab${isSelected ? " is-active" : ""}`} type="button" role="tab" id={`category-featured-tab-${category.id}`} aria-selected={isSelected} aria-controls="category-featured-panel" key={category.id} onClick={() => setSelectedCategoryId(category.id)}>
+                                    <Button variant="secondary" className={`category-featured-tab${isSelected ? " is-active" : ""}`} type="button" role="tab" id={`category-featured-tab-${category.id}`} aria-selected={isSelected} aria-controls="category-featured-panel" key={category.id} onClick={() => setSelectedCategoryId(category.id)}>
                                         <Icon size={23} strokeWidth={1.8} aria-hidden="true" />
                                         <span>{category.name}</span>
-                                    </button>
+                                    </Button>
                                 );
                             })}
                         </ScrollReveal>

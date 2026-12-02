@@ -15,10 +15,10 @@ import TextRevealByWord from "@/components/ui/text-reveal";
 
 gsap.registerPlugin(ScrollTrigger);
 
-// General footer items start after the headline has moved above the viewport.
-const FOOTER_ITEM_REVEAL_START = "top -32%";
-// The directory waits longer than the other footer items before revealing.
-const FOOTER_DIRECTORY_REVEAL_START = "top -60%";
+//Os itens gerais do rodapé começam depois que o título se move para cima da área visível da tela..
+const FOOTER_ITEM_REVEAL_START = "top 67%";
+// O diretório aguarda mais tempo do que os outros itens do rodapé antes de ser exibido..
+const FOOTER_DIRECTORY_REVEAL_START = "top 10%";
 const FOOTER_ITEM_REVEAL_DURATION = 0.65;
 
 const footerGroups = [
@@ -66,7 +66,7 @@ export default function SiteFooter() {
     const prefersReducedMotion = useReducedMotion();
     const { scrollYProgress } = useScroll({
         target: headlineRef,
-        offset: ["start 70%", "end 55%"],
+        offset: ["start 80%", "end 55%"],
     });
 
     useLayoutEffect(() => {

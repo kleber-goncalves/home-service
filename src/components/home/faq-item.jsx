@@ -4,7 +4,7 @@ import useScrollReveal from "@/hooks/use-scroll-reveal";
 
 export default function FAQItem({ item }) {
     const itemRef = useRef(null);
-    useScrollReveal(itemRef, {  start: "top 5%", y: 74, duration: 0.86});
+    useScrollReveal(itemRef, {  start: "top 93%", y: 74, duration: 0.86});
 
     return (
         <details ref={itemRef} className="faq-item">

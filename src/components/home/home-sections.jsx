@@ -224,7 +224,7 @@ export function FAQSection() {
     return (
         <section className="faq-section section-space " id="perguntas" aria-labelledby="faq-title">
             <div className=" grid w-full px-4 sm:px-6 lg:px-29">
-                <ScrollReveal start="top 5%" as="div" className="faq-intro">
+                <ScrollReveal start="top 93%" y="23" duration="1" as="div" className="faq-intro">
                     <div className="faq-illustration" aria-hidden="true">
                         <span className="faq-illustration-bubble">
                             <MessageCircle size={43} strokeWidth={1.7} />
