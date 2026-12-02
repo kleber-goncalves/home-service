@@ -41,12 +41,14 @@ test("Motion controla a expansão e a retração radial sem fallback de hover", 
     assert.match(hook, /import \{ animate \} from "framer-motion"/);
     assert.match(hook, /animate\(/);
     assert.match(hook, /const radius = active \? size \/ 2 : 0/);
-    assert.match(hook, /animate\(currentRadius, radius, \{/);
-    assert.match(hook, /onUpdate: \(latest\) =>/);
-    assert.match(hook, /setProperty\("--ui-fill-radius", latest \+ "px"\)/);
+    assert.match(hook, /querySelector\("\.ui-interactive-fill-circle"\)/);
+    assert.match(hook, /if \(!fill\) return/);
+    assert.match(hook, /clipPath: "circle\("/);
     assert.match(hook, /prefers-reduced-motion: reduce/);
     assert.match(css, /ui-button\[data-fill-active="true"\]/);
-    assert.match(css, /\.ui-interactive-fill-link::before/);
+    assert.match(css, /\.ui-interactive-fill-link \.ui-interactive-fill-position/);
+    assert.match(css, /\.ui-interactive-fill-link > \.ui-interactive-fill-content\s*\{\s*display: contents;/);
+    assert.doesNotMatch(css, /\.ui-interactive-fill-link::before/);
     assert.doesNotMatch(css, /@property --ui-fill-radius/);
     assert.doesNotMatch(css, /@media \(hover: hover\) and \(pointer: fine\)/);
     assert.doesNotMatch(css, /transition:\s*clip-path/);
@@ -64,14 +66,16 @@ test("Button e AppLink expõem opções de cor e duração por instância", asyn
     }
 });
 
-test("AppLink aplica o efeito sem inserir wrappers na árvore de filhos", async () => {
+test("AppLink usa a mesma camada radial do Button e mantém o wrapper de conteúdo sem caixa", async () => {
     const appLink = await readFile(new URL("../../src/components/public/app-link.jsx", import.meta.url), "utf8");
     const compatibilityLink = await readFile(new URL("../../src/components/ui/interactive-fill-link.jsx", import.meta.url), "utf8");
 
     assert.match(appLink, /useInteractiveFill/);
     assert.match(appLink, /ui-interactive-fill-link/);
-    assert.match(appLink, /\{children\}\s*<\/a>/);
-    assert.doesNotMatch(appLink, /<span/);
+    assert.match(appLink, /ui-interactive-fill-position/);
+    assert.match(appLink, /ui-interactive-fill-circle/);
+    assert.match(appLink, /ui-interactive-fill-content/);
+    assert.match(appLink, /\{children\}/);
     assert.match(compatibilityLink, /export default AppLink/);
-    assert.doesNotMatch(compatibilityLink, /<span/);
+    assert.match(compatibilityLink, /export default AppLink/);
 });

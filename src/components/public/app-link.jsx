@@ -92,7 +92,10 @@ const AppLink = forwardRef(function AppLink(
             onBlur={composeEventHandler(onBlur, fill.onBlur)}
             {...props}
         >
-            {children}
+            <span className="ui-interactive-fill-position" aria-hidden="true">
+                <span className="ui-interactive-fill-circle" />
+            </span>
+            <span className="ui-interactive-fill-content">{children}</span>
         </a>
     );
 });
