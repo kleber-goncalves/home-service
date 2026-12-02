@@ -486,12 +486,12 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 085dbca76490db727b6e924ae52f1eb4c7713a12
-- **Data do commit:** 2026-12-02T14:55:26-03:00
-- **Mensagem do commit:** Merge pull request #64 from kleber-goncalves/feat/public-catalog-cache
-- **Branch desta execução:** dev
+- **Commit de referência:** 4bfa4151536fa71851d99c29fb66a9e90e8dc036
+- **Data do commit:** 2026-12-02T15:12:25-03:00
+- **Mensagem do commit:** feat(ui): adicionar preenchimento radial aos botões e CTAs
+- **Branch desta execução:** feat/button-origin-fill
 - **Projeto declarado:** home-service@0.0.0
-- **Scripts npm:** 15
+- **Scripts npm:** 16
 - **Dependências de runtime:** 8
 - **Dependências de desenvolvimento:** 11
 - **Workflows:** 2
@@ -516,6 +516,7 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 | npm run test:images | node --test tests/images/upload-gateway.test.js tests/images/image-api.test.js tests/images/public-image-gateway.test.js tests/images/managed-image-gateway.test.js |
 | npm run test:public-catalog | node --test tests/public-catalog/public-catalog.test.js tests/public-catalog/public-catalog-cache.test.js |
 | npm run test:professional-services | node --test tests/professional-services/professional-service-utils.test.js |
+| npm run test:ui-effects | node --test tests/ui/interactive-fill.test.js |
 
 ### Variáveis declaradas no .env.example
 
@@ -608,6 +609,7 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 - src/components/ui/chart.jsx
 - src/components/ui/dialog.jsx
 - src/components/ui/input.jsx
+- src/components/ui/interactive-fill-link.jsx
 - src/components/ui/scroll-reveal.jsx
 - src/components/ui/skeleton.jsx
 - src/components/ui/slider.jsx
@@ -617,8 +619,10 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 - src/contexts/smooth-scroll-provider.jsx
 - src/data/homepage.js
 - src/hooks/use-auth.js
+- src/hooks/use-interactive-fill.js
 - src/hooks/use-public-catalog.js
 - src/hooks/use-scroll-reveal.js
+- src/lib/interactive-fill.js
 - src/lib/navigation.js
 - src/lib/public-catalog.js
 - src/lib/utils.js
@@ -650,13 +654,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| 4bfa415 | 2026-12-02 | feat(ui): adicionar preenchimento radial aos botões e CTAs |
+| 95a4c7b | 2026-12-02 | docs(ai-context): atualizar snapshot automaticamente |
 | 085dbca | 2026-12-02 | Merge pull request #64 from kleber-goncalves/feat/public-catalog-cache |
 | 4f1a8f3 | 2026-12-02 | docs(ai-context): atualizar snapshot automaticamente |
 | ed79a5c | 2026-12-02 | feat(public): reutilizar catálogo em cache entre rotas |
 | d5f144a | 2026-12-02 | docs(ai-context): atualizar snapshot automaticamente |
 | ce5b8ac | 2026-12-02 | Merge pull request #63 from kleber-goncalves/feat/skeleton-loading-professional |
 | 08ec609 | 2026-12-02 | docs(ai-context): atualizar snapshot automaticamente |
-| d60da6d | 2026-12-02 | feat(professional): adicionar skeleton loading ao painel |
-| 8572155 | 2026-12-02 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
