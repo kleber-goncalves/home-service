@@ -2,6 +2,15 @@
 
 > Documento de continuidade do projeto. Leia antes de sugerir ou realizar alterações. Reúne propósito, decisões, arquitetura planejada, estado implementado, regras de manutenção e limitações. A seção de snapshot ao final é atualizada pelo GitHub Actions.
 
+## Atualização — cache compartilhado do catálogo público (2026-12-02)
+
+- `src/services/public-catalog-store.js` mantém um snapshot em memória compartilhado pelas rotas públicas que usam `usePublicCatalog`. A primeira visita continua exibindo skeleton enquanto os dados são obtidos.
+- Ao navegar entre Home, Serviços, Categorias e Detalhe, a página reutiliza imediatamente o último snapshot, sem repetir o skeleton nem disparar novamente duas requisições em cada montagem.
+- O cache tem validade de 2 minutos. Quando expira, o conteúdo existente permanece visível enquanto `public.services` e `public.catalog` são revalidados em segundo plano; requisições simultâneas são deduplicadas.
+- Se a atualização falhar, os últimos dados válidos são preservados, o estado de erro continua disponível para os avisos existentes e uma nova tentativa pode ocorrer após 30 segundos.
+- O cache é somente em memória: atualizar/recarregar a aba inicia uma nova sessão de cache e pode exibir skeleton novamente. Não há persistência em `localStorage` ou `sessionStorage`, para evitar manter catálogo dinâmico indefinidamente.
+- A infraestrutura usa `useSyncExternalStore`, sem dependências novas e sem alterar endpoints, Apps Script, Sheets, autenticação ou dados demonstrativos. Os testes da política de cache ficam em `tests/public-catalog/public-catalog-cache.test.js`.
+
 ## Atualização — skeleton loading contextual (2026-12-02)
 
 - A branch `feat/skeleton-loading-public` introduz `src/components/ui/skeleton.jsx`, um primitivo reutilizável de shimmer em CSS, sem dependência externa. A animação respeita `prefers-reduced-motion`.
