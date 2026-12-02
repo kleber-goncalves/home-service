@@ -487,9 +487,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** eb15247b9ba67b1139e54577cf07c27e94315c3d
-- **Data do commit:** 2026-12-02T15:46:58-03:00
-- **Mensagem do commit:** feat(ui): allow per-button fill animation options
+- **Commit de referência:** 0daacb26ee453d339257f2c47df4d4fbfa0d10e9
+- **Data do commit:** 2026-12-02T15:46:56-03:00
+- **Mensagem do commit:** refactor(ui): animate interactive fill with Motion
 - **Branch desta execução:** feat/motion-interactive-fill
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 16
@@ -655,7 +655,6 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
-| eb15247 | 2026-12-02 | feat(ui): allow per-button fill animation options |
 | 0daacb2 | 2026-12-02 | refactor(ui): animate interactive fill with Motion |
 | 8bda655 | 2026-12-02 | Merge pull request #66 from kleber-goncalves/fix/interactive-fill-visibility |
 | 261e124 | 2026-12-02 | docs(ai-context): atualizar snapshot automaticamente |
@@ -663,5 +662,6 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 | bd77c0a | 2026-12-02 | docs(ai-context): atualizar snapshot automaticamente |
 | b030b50 | 2026-12-02 | docs(ai-context): atualizar snapshot automaticamente |
 | a077596 | 2026-12-02 | docs(ai-context): atualizar snapshot automaticamente |
+| 490acf6 | 2026-12-02 | test(ui): validar fallback visual do preenchimento radial |
 
 <!-- END AUTO-GENERATED SECTION -->
