@@ -35,11 +35,27 @@ test("retorna geometria vazia para dimensões inválidas", () => {
 });
 
 
-test("CSS mostra o preenchimento radial em hover e foco como fallback visual", async () => {
+test("Motion controla a expansão e a retração radial sem fallback de hover", async () => {
+    const hook = await readFile(new URL("../../src/hooks/use-interactive-fill.js", import.meta.url), "utf8");
     const css = await readFile(new URL("../../src/index.css", import.meta.url), "utf8");
 
-    assert.match(css, /@media \(hover: hover\) and \(pointer: fine\)/);
-    assert.match(css, /:focus-visible:not\(:disabled\)/);
-    assert.match(css, /clip-path: circle\(var\(--ui-fill-radius/);
+    assert.match(hook, /import \{ animate \} from "framer-motion"/);
+    assert.match(hook, /animate\(/);
+    assert.match(hook, /const radius = active \? size \/ 2 : 0/);
+    assert.match(hook, /prefers-reduced-motion: reduce/);
     assert.match(css, /ui-button\[data-fill-active="true"\]/);
+    assert.doesNotMatch(css, /@media \(hover: hover\) and \(pointer: fine\)/);
+    assert.doesNotMatch(css, /transition:\s*clip-path/);
+});
+
+test("Button e CTA Link expõem opções de cor e duração por instância", async () => {
+    const button = await readFile(new URL("../../src/components/ui/button.jsx", import.meta.url), "utf8");
+    const link = await readFile(new URL("../../src/components/ui/interactive-fill-link.jsx", import.meta.url), "utf8");
+
+    for (const source of [button, link]) {
+        assert.match(source, /fillColor/);
+        assert.match(source, /fillTextColor/);
+        assert.match(source, /fillDuration/);
+        assert.match(source, /fillEase/);
+    }
 });
