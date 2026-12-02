@@ -486,9 +486,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 4bfa4151536fa71851d99c29fb66a9e90e8dc036
-- **Data do commit:** 2026-12-02T15:12:25-03:00
-- **Mensagem do commit:** feat(ui): adicionar preenchimento radial aos botões e CTAs
+- **Commit de referência:** 995aef7db83ce2a5afd87e370edf10d4aaffdcd7
+- **Data do commit:** 2026-12-02T15:13:33-03:00
+- **Mensagem do commit:** test(ui): corrigir diâmetro esperado no canto
 - **Branch desta execução:** feat/button-origin-fill
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 16
@@ -654,13 +654,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| 995aef7 | 2026-12-02 | test(ui): corrigir diâmetro esperado no canto |
+| 6fd0b43 | 2026-12-02 | docs(ai-context): atualizar snapshot automaticamente |
 | 4bfa415 | 2026-12-02 | feat(ui): adicionar preenchimento radial aos botões e CTAs |
 | 95a4c7b | 2026-12-02 | docs(ai-context): atualizar snapshot automaticamente |
 | 085dbca | 2026-12-02 | Merge pull request #64 from kleber-goncalves/feat/public-catalog-cache |
 | 4f1a8f3 | 2026-12-02 | docs(ai-context): atualizar snapshot automaticamente |
 | ed79a5c | 2026-12-02 | feat(public): reutilizar catálogo em cache entre rotas |
 | d5f144a | 2026-12-02 | docs(ai-context): atualizar snapshot automaticamente |
-| ce5b8ac | 2026-12-02 | Merge pull request #63 from kleber-goncalves/feat/skeleton-loading-professional |
-| 08ec609 | 2026-12-02 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
