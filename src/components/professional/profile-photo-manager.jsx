@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Camera, LoaderCircle, Trash2, UploadCloud, UserRound, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import Skeleton from "@/components/ui/skeleton";
 import { removeProfilePhoto, uploadProfilePhoto } from "@/services/image-api";
 
 const MAX_FILE_BYTES = 5_000_000;
@@ -13,6 +14,8 @@ function formatFileSize(bytes) {
 export default function ProfilePhotoManager({ user, csrfToken, onPhotoChange }) {
     const [selectedFile, setSelectedFile] = useState(null);
     const [previewUrl, setPreviewUrl] = useState("");
+    const [loadedPhotoUrl, setLoadedPhotoUrl] = useState("");
+    const [failedPhotoUrl, setFailedPhotoUrl] = useState("");
     const [uploading, setUploading] = useState(false);
     const [removing, setRemoving] = useState(false);
     const [progress, setProgress] = useState(0);
@@ -106,8 +109,17 @@ export default function ProfilePhotoManager({ user, csrfToken, onPhotoChange }) 
             <div className="demo-profile-photo-preview" aria-hidden="true">
                 {previewUrl ? (
                     <img src={previewUrl} alt="" />
-                ) : user.photoUrl ? (
-                    <img src={user.photoUrl} alt="" />
+                ) : user.photoUrl && failedPhotoUrl !== user.photoUrl ? (
+                    <span className="demo-profile-photo-image-frame" aria-busy={loadedPhotoUrl !== user.photoUrl}>
+                        {loadedPhotoUrl !== user.photoUrl && <Skeleton className="demo-profile-photo-skeleton" />}
+                        <img
+                            className={loadedPhotoUrl === user.photoUrl ? "is-loaded" : ""}
+                            src={user.photoUrl}
+                            alt=""
+                            onLoad={() => setLoadedPhotoUrl(user.photoUrl)}
+                            onError={() => setFailedPhotoUrl(user.photoUrl)}
+                        />
+                    </span>
                 ) : (
                     <UserRound size={30} />
                 )}

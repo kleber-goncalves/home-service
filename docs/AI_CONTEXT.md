@@ -9,10 +9,10 @@
 - Home, catálogo de serviços e categorias substituem mensagens genéricas de espera por grades skeleton que preservam proporções e hierarquia dos cards reais. O detalhe do serviço preserva o layout em duas colunas durante a consulta.
 - `CategoryFeaturedServices` e `LocalServiceOverview` exibem skeletons para o painel de destaque, galeria e indicadores enquanto `usePublicCatalog` aguarda `public.services` e `public.catalog`.
 - `ServiceImage` diferencia os estados carregando, carregado e erro por URL da imagem. Exibe skeleton até o evento `load`, mantém o placeholder atual para imagem ausente/erro e reinicia visualmente o estado quando a URL muda. O carregamento dos dados da planilha e o download das imagens permanecem estados independentes.
-- A implementação inicial cobre as páginas públicas. O dashboard profissional e o gerenciamento privado de imagens ficam para uma etapa separada; não há mudança no fluxo de autenticação, Apps Script ou planilha.
+- A PR #62 concluiu a etapa pública. A etapa profissional adiciona um esqueleto para a abertura do módulo lazy-loaded e skeletons para o download de fotos nos cards de serviço, miniaturas privadas e foto do perfil. O retorno `auth.me` já inclui a lista de serviços; por isso, não se mascara uma lista carregada nem estados vazios com um carregamento artificial. A integração de autenticação, Apps Script e planilha permanece inalterada.
 - Não instalar HeroUI nem outras dependências. JavaScript/JSX, React 19, Tailwind 4 e o CSS existente são mantidos.
 - Estados de erro e vazio continuam usando os componentes atuais; skeletons só aparecem durante carregamento. Os skeletons são decorativos para leitores de tela, com regiões sinalizadas por `role="status"` e `aria-busy`.
-- Escopo: branch `feat/skeleton-loading-public` → PR para `dev`. Não alterar `main` nem fazer merge sem aprovação explícita.
+- Escopo público: PR #62 (`feat/skeleton-loading-public`) integrada em `dev`. Escopo profissional: branch `feat/skeleton-loading-professional` → PR para `dev`. Não alterar `main` nem fazer merge sem aprovação explícita.
 
 ## Atualização — animações locais por componente (2026-12-01)
 

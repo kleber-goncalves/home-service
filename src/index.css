@@ -9681,3 +9681,234 @@ summary:focus-visible {
         transition: none;
     }
 }
+
+
+/* Skeleton loading — área profissional e imagens privadas */
+.professional-dashboard-loading .professional-dashboard-loading-logout {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 11px 13px;
+}
+
+.professional-dashboard-loading .professional-dashboard-nav-item {
+    pointer-events: none;
+}
+
+.professional-dashboard-loading-heading-copy {
+    display: grid;
+    min-width: 0;
+    align-content: center;
+}
+
+.professional-dashboard-loading-heading-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.professional-dashboard-loading .professional-dashboard-kpi-header .ui-skeleton {
+    max-width: 100%;
+}
+
+.professional-dashboard-loading-kpi-content {
+    gap: 8px;
+}
+
+.professional-dashboard-loading-chart {
+    display: grid;
+    min-width: 0;
+    align-content: start;
+    gap: 17px;
+    padding: 22px;
+    background: #fff;
+    border: 1px solid #e7ebef;
+    border-radius: 15px;
+    box-shadow: 0 5px 18px rgba(16, 40, 73, 0.035);
+}
+
+.professional-dashboard-loading-chart-heading {
+    display: grid;
+    gap: 9px;
+}
+
+.professional-dashboard-loading-donut {
+    display: grid;
+    min-height: 174px;
+    place-items: center;
+}
+
+.professional-dashboard-loading-bars {
+    display: grid;
+    gap: 15px;
+    padding: 8px 0;
+}
+
+.professional-dashboard-loading-bars > div {
+    display: grid;
+    gap: 7px;
+}
+
+.professional-dashboard-loading-chart-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 10px;
+    border-top: 1px solid #edf0f4;
+}
+
+.professional-dashboard-loading-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+}
+
+.professional-dashboard-loading-note > div {
+    display: grid;
+    flex: 1;
+    gap: 9px;
+}
+
+.professional-dashboard-loading-summary {
+    display: grid;
+    gap: 18px;
+}
+
+.professional-dashboard-loading-preview-item > div {
+    display: grid;
+    gap: 6px;
+}
+
+.professional-service-card-image-frame {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 145px;
+    overflow: hidden;
+    background: #e9eef3;
+    border-radius: 26px;
+}
+
+.professional-service-card-image-frame > .professional-service-card-image-skeleton {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+}
+
+.professional-service-card-image-frame > img {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    border-radius: inherit;
+    transition: opacity 180ms ease;
+}
+
+.professional-service-card-image-frame > img.is-loaded {
+    opacity: 1;
+}
+
+.demo-service-image-thumbnail {
+    position: relative;
+    display: block;
+    width: 52px;
+    height: 46px;
+    flex: 0 0 auto;
+    overflow: hidden;
+    background: #e9eef3;
+    border-radius: 7px;
+}
+
+.demo-service-image-thumbnail > .demo-service-image-thumbnail-skeleton {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+}
+
+.demo-service-image-thumbnail > img {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 180ms ease;
+}
+
+.demo-service-image-thumbnail > img.is-loaded {
+    opacity: 1;
+}
+
+.demo-service-image-private {
+    width: 52px;
+    height: 46px;
+    flex: 0 0 auto;
+}
+
+.demo-profile-photo-image-frame {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #e9eef3;
+    border-radius: inherit;
+}
+
+.demo-profile-photo-image-frame > .demo-profile-photo-skeleton {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+}
+
+.demo-profile-photo-image-frame > img {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 180ms ease;
+}
+
+.demo-profile-photo-image-frame > img.is-loaded {
+    opacity: 1;
+}
+
+@media (max-width: 760px) {
+    .professional-dashboard-loading-heading-actions {
+        width: 100%;
+    }
+
+    .professional-dashboard-loading-heading-actions .ui-skeleton {
+        flex: 1 1 118px;
+    }
+
+    .professional-dashboard-loading-chart {
+        padding: 18px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .professional-service-card-image-frame > img,
+    .demo-service-image-thumbnail > img,
+    .demo-profile-photo-image-frame > img {
+        transition: none;
+    }
+}
