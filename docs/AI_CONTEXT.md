@@ -496,10 +496,10 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 76686acc27555cb571619299774f72832ea8783e
-- **Data do commit:** 2026-12-02T16:51:18-03:00
-- **Mensagem do commit:** Merge branch 'dev' of https://github.com/kleber-goncalves/home-service into dev
-- **Branch desta execução:** dev
+- **Commit de referência:** f9d6602c1396b1c3abf2507cce6699630945ad8f
+- **Data do commit:** 2026-12-02T17:01:32-03:00
+- **Mensagem do commit:** feat(ui): aplicar preenchimento radial sem alterar DOM dos AppLinks
+- **Branch desta execução:** feat/applink-radial-fill
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 16
 - **Dependências de runtime:** 8
@@ -664,13 +664,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| f9d6602 | 2026-12-02 | feat(ui): aplicar preenchimento radial sem alterar DOM dos AppLinks |
+| 7ddde84 | 2026-12-02 | docs(ai-context): atualizar snapshot automaticamente |
 | 76686ac | 2026-12-02 | Merge branch 'dev' of https://github.com/kleber-goncalves/home-service into dev |
 | 127c2c7 | 2026-12-02 | feat(ui): update ScrollReveal start positions and improve button usage |
 | 7a10350 | 2026-12-02 | docs(ai-context): atualizar snapshot automaticamente |
 | 3034063 | 2026-12-02 | docs(ai-context): atualizar snapshot automaticamente |
 | 7ce82bb | 2026-12-02 | Merge pull request #67 from kleber-goncalves/feat/motion-interactive-fill |
 | 5fc02e6 | 2026-12-02 | fix(ui): remove duplicate pointer handler declaration |
-| 25f8dd8 | 2026-12-02 | fix(ui): remove duplicate pointer handler declaration |
-| da84d7b | 2026-12-02 | docs(ui): document Motion fill customization |
 
 <!-- END AUTO-GENERATED SECTION -->
