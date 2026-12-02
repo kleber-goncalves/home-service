@@ -4,6 +4,7 @@ import SiteHeader from "@/components/home/site-header";
 import SiteFooter from "@/components/public/site-footer";
 import ServiceImage from "@/components/public/service-image";
 import AppLink from "@/components/public/app-link";
+import InteractiveFillLink from "@/components/ui/interactive-fill-link";
 import usePublicCatalog from "@/hooks/use-public-catalog";
 import ScrollReveal from "@/components/ui/scroll-reveal";
 import { CatalogState } from "@/components/public/catalog-state";
@@ -34,7 +35,7 @@ export default function ServiceDetailPage({ serviceId }) {
                             : !service ? <CatalogState>
                                 <h1>Serviço não encontrado</h1>
                                 <p>Ele pode ter sido pausado, removido ou não estar mais disponível no catálogo público.</p>
-                                <AppLink to="/servicos" className="catalog-service-link">Ver catálogo <ChevronRight size={16} aria-hidden="true" /></AppLink>
+                                <InteractiveFillLink to="/servicos" className="catalog-service-link">Ver catálogo <ChevronRight size={16} aria-hidden="true" /></InteractiveFillLink>
                             </CatalogState>
                                 : <ScrollReveal as="div" className="service-detail-layout">
                                     <section className="service-detail-gallery" aria-label={`Galeria de imagens de ${service.title}`}>
@@ -62,7 +63,7 @@ export default function ServiceDetailPage({ serviceId }) {
                                             <div><MapPin size={17} aria-hidden="true" /><span><strong>Atendimento</strong>{service.cities.length ? service.cities.map((city) => [city.name, city.state].filter(Boolean).join(" - ")).join(", ") : service.cityLabel}</span></div>
                                             <div><BriefcaseBusiness size={17} aria-hidden="true" /><span><strong>Profissional</strong>{service.professionalName}</span></div>
                                         </div>
-                                        {whatsappUrl ? <a className="service-contact-button" href={whatsappUrl} target="_blank" rel="noreferrer"><MessageCircle size={18} aria-hidden="true" /> Entrar em contato pelo WhatsApp</a>
+                                        {whatsappUrl ? <InteractiveFillLink className="service-contact-button" href={whatsappUrl} target="_blank" rel="noreferrer"><MessageCircle size={18} aria-hidden="true" /> Entrar em contato pelo WhatsApp</InteractiveFillLink>
                                             : <p className="service-contact-unavailable">{service.isDemo ? "Este é um exemplo fictício: não existe profissional real nem canal de contato associado." : "Este serviço ainda não possui um WhatsApp público disponível."}</p>}
                                         <p className="service-detail-note">{service.isDemo ? "Conteúdo demonstrativo com imagem e informações fictícias, sem vínculo com um profissional real." : "As informações exibidas são as informações públicas disponibilizadas pelo profissional."}</p>
                                     </section>
