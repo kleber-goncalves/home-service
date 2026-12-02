@@ -5,6 +5,7 @@ import { useReducedMotion, useScroll } from "framer-motion";
 import ServiceImage from "@/components/public/service-image";
 import TextRevealByWord from "@/components/ui/text-reveal";
 import ScrollReveal from "@/components/ui/scroll-reveal";
+import Skeleton from "@/components/ui/skeleton";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -159,31 +160,41 @@ export default function LocalServiceOverview({
                             ref={galleryRef}
                             className="home-local-overview-gallery"
                             role="group"
-                            aria-label="Imagens de serviços e exemplos do catálogo"
+                            aria-label="Imagens de serviços e exemplos do catálogo" aria-busy={loading}
                         >
-                            {photoServices.map((service, index) => {
-                                const image = service.images.find((item) => item?.url);
-
-                                return (
-                                    <figure
-                                        className="home-local-overview-photo"
-                                        data-gallery-item
-                                        data-gallery-role={index === galleryCenterIndex ? "center" : "side"}
-                                        key={service.id}
-                                    >
-                                        <ServiceImage image={image} alt={image.alt || `Imagem do serviço: ${service.title}`} loading="lazy" />
+                            {loading
+                                ? Array.from({ length: 3 }, (_, index) => (
+                                    <figure className="home-local-overview-photo" aria-hidden="true" key={`gallery-skeleton-${index}`}>
+                                        <Skeleton className="home-local-overview-photo-skeleton" />
                                     </figure>
-                                );
-                            })}
+                                ))
+                                : photoServices.map((service, index) => {
+                                    const image = service.images.find((item) => item?.url);
+
+                                    return (
+                                        <figure
+                                            className="home-local-overview-photo"
+                                            data-gallery-item
+                                            data-gallery-role={index === galleryCenterIndex ? "center" : "side"}
+                                            key={service.id}
+                                        >
+                                            <ServiceImage image={image} alt={image.alt || `Imagem do serviço: ${service.title}`} loading="lazy" />
+                                        </figure>
+                                    );
+                                })}
                         </div>
                     </div>
                 </div>
 
-                <ScrollReveal as="ul" className="home-local-overview-metrics" aria-label="Indicadores do catálogo público" staggerChildren stagger={0.07}>
+                <ScrollReveal as="ul" className="home-local-overview-metrics" aria-label="Indicadores do catálogo público" aria-busy={loading} staggerChildren stagger={0.07}>
                     {metrics.map((metric) => (
                         <li className="home-local-overview-metric" key={metric.label}>
-                            <strong>{metric.value}</strong>
-                            <span>{metric.label}</span>
+                            <strong>
+                                {loading ? <Skeleton className="home-local-overview-metric-value-skeleton" /> : metric.value}
+                            </strong>
+                            <span>
+                                {loading ? <Skeleton className="home-local-overview-metric-label-skeleton" /> : metric.label}
+                            </span>
                         </li>
                     ))}
                 </ScrollReveal>

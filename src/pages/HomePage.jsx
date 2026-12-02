@@ -11,7 +11,8 @@ import SiteFooter from "@/components/public/site-footer";
 import usePublicCatalog from "@/hooks/use-public-catalog";
 import { navigateTo } from "@/lib/navigation";
 import ScrollReveal from "@/components/ui/scroll-reveal";
-import { CatalogState, CatalogInlineState } from "@/components/public/catalog-state";
+import { CatalogInlineState } from "@/components/public/catalog-state";
+import { ServiceCardGridSkeleton } from "@/components/public/catalog-skeletons";
 
 export default function HomePage() {
     const catalog = usePublicCatalog();
@@ -50,7 +51,7 @@ export default function HomePage() {
                         {!catalog.loading && catalog.error && <CatalogInlineState className="catalog-inline-state--error">Não foi possível atualizar os cadastros reais agora; os exemplos fictícios continuam disponíveis.</CatalogInlineState>}
 
                         {catalog.loading ? (
-                            <CatalogState role="status">Carregando exemplos e serviços cadastrados...</CatalogState>
+                            <ServiceCardGridSkeleton count={6} />
                         ) : featuredServices.length ? (
                             <div className="home-featured-service-grid">
                                 {featuredServices.map((service) => (

@@ -2,6 +2,18 @@
 
 > Documento de continuidade do projeto. Leia antes de sugerir ou realizar alterações. Reúne propósito, decisões, arquitetura planejada, estado implementado, regras de manutenção e limitações. A seção de snapshot ao final é atualizada pelo GitHub Actions.
 
+## Atualização — skeleton loading contextual (2026-12-02)
+
+- A branch `feat/skeleton-loading-public` introduz `src/components/ui/skeleton.jsx`, um primitivo reutilizável de shimmer em CSS, sem dependência externa. A animação respeita `prefers-reduced-motion`.
+- `src/components/public/catalog-skeletons.jsx` reúne estruturas visuais correspondentes aos cards públicos, à grade de categorias, à seção de categoria em destaque e ao detalhe de serviço.
+- Home, catálogo de serviços e categorias substituem mensagens genéricas de espera por grades skeleton que preservam proporções e hierarquia dos cards reais. O detalhe do serviço preserva o layout em duas colunas durante a consulta.
+- `CategoryFeaturedServices` e `LocalServiceOverview` exibem skeletons para o painel de destaque, galeria e indicadores enquanto `usePublicCatalog` aguarda `public.services` e `public.catalog`.
+- `ServiceImage` diferencia os estados carregando, carregado e erro por URL da imagem. Exibe skeleton até o evento `load`, mantém o placeholder atual para imagem ausente/erro e reinicia visualmente o estado quando a URL muda. O carregamento dos dados da planilha e o download das imagens permanecem estados independentes.
+- A implementação inicial cobre as páginas públicas. O dashboard profissional e o gerenciamento privado de imagens ficam para uma etapa separada; não há mudança no fluxo de autenticação, Apps Script ou planilha.
+- Não instalar HeroUI nem outras dependências. JavaScript/JSX, React 19, Tailwind 4 e o CSS existente são mantidos.
+- Estados de erro e vazio continuam usando os componentes atuais; skeletons só aparecem durante carregamento. Os skeletons são decorativos para leitores de tela, com regiões sinalizadas por `role="status"` e `aria-busy`.
+- Escopo: branch `feat/skeleton-loading-public` → PR para `dev`. Não alterar `main` nem fazer merge sem aprovação explícita.
+
 ## Atualização — animações locais por componente (2026-12-01)
 
 - A PR #60 substitui o registro global de seletores em `src/hooks/use-public-page-entrance.js` por `src/hooks/use-scroll-reveal.js`, uma infraestrutura compartilhada chamada pelos próprios componentes.
@@ -453,10 +465,10 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 7322cad0f57c99f657df4d2141307bc62cec4fbd
-- **Data do commit:** 2026-12-02T13:16:57-03:00
-- **Mensagem do commit:** Merge pull request #60: footer animations and smooth scroll
-- **Branch desta execução:** dev
+- **Commit de referência:** d2431c79c55b4fb209ee3eb4c27bfee26832e0ae
+- **Data do commit:** 2026-12-02T14:09:03-03:00
+- **Mensagem do commit:** fix(ui): preservar transicao de hover nas imagens
+- **Branch desta execução:** feat/skeleton-loading-public
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 15
 - **Dependências de runtime:** 8
@@ -563,6 +575,7 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 - src/components/professional/services/professional-service-list.jsx
 - src/components/professional/services/professional-service-utils.js
 - src/components/public/app-link.jsx
+- src/components/public/catalog-skeletons.jsx
 - src/components/public/catalog-state.jsx
 - src/components/public/service-card.jsx
 - src/components/public/service-image.jsx
@@ -574,6 +587,7 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 - src/components/ui/dialog.jsx
 - src/components/ui/input.jsx
 - src/components/ui/scroll-reveal.jsx
+- src/components/ui/skeleton.jsx
 - src/components/ui/slider.jsx
 - src/components/ui/text-reveal.jsx
 - src/contexts/auth-context.js
@@ -613,13 +627,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| d2431c7 | 2026-12-02 | fix(ui): preservar transicao de hover nas imagens |
+| 1971d72 | 2026-12-02 | docs(ai-context): atualizar snapshot automaticamente |
+| 4a93982 | 2026-12-02 | feat(ui): adicionar skeleton loading contextual ao catalogo publico |
+| 2cf634b | 2026-12-02 | docs(ai-context): atualizar snapshot automaticamente |
 | 7322cad | 2026-12-02 | Merge pull request #60: footer animations and smooth scroll |
 | 16dd72e | 2026-12-01 | docs(footer): alinhar inicio do headline |
 | 34332da | 2026-12-01 | docs(ai-context): atualizar snapshot automaticamente |
 | fb4d3a4 | 2026-12-01 | feat(footer): animar diretorio em etapa posterior |
-| bde5456 | 2026-12-01 | docs(ai-context): atualizar snapshot automaticamente |
-| c8a8a02 | 2026-12-01 | fix(footer): ajustar pontos de revelação do cabeçalho e itens |
-| 18babf4 | 2026-12-01 | docs(footer): esclarecer gatilho compartilhado dos itens |
-| ad2e40d | 2026-12-01 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->

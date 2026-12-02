@@ -18,6 +18,7 @@ import {
 import AppLink from "@/components/public/app-link";
 import ServiceImage from "@/components/public/service-image";
 import ScrollReveal from "@/components/ui/scroll-reveal";
+import { CategoryFeaturedSkeleton } from "@/components/public/catalog-skeletons";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -268,9 +269,7 @@ export default function CategoryFeaturedServices({ categories = [], services = [
                 </ScrollReveal>
 
                 {loading ? (
-                    <ScrollReveal as="p" className="category-featured-state" role="status">
-                        Carregando categorias e serviços...
-                    </ScrollReveal>
+                    <CategoryFeaturedSkeleton />
                 ) : error && !categories.length ? (
                     <ScrollReveal as="p" className="category-featured-state" role="alert">
                         Não foi possível carregar as categorias agora.
