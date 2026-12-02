@@ -487,9 +487,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 0daacb26ee453d339257f2c47df4d4fbfa0d10e9
-- **Data do commit:** 2026-12-02T15:46:56-03:00
-- **Mensagem do commit:** refactor(ui): animate interactive fill with Motion
+- **Commit de referência:** d59d6a4fa9a19e45b3e5b93e7b677f94e4e0dc60
+- **Data do commit:** 2026-12-02T15:48:07-03:00
+- **Mensagem do commit:** test(ui): cover Motion entry exit and per-instance options
 - **Branch desta execução:** feat/motion-interactive-fill
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 16
@@ -655,13 +655,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
-| 0daacb2 | 2026-12-02 | refactor(ui): animate interactive fill with Motion |
-| 8bda655 | 2026-12-02 | Merge pull request #66 from kleber-goncalves/fix/interactive-fill-visibility |
-| 261e124 | 2026-12-02 | docs(ai-context): atualizar snapshot automaticamente |
-| fd119f6 | 2026-12-02 | merge: sincronizar dev na correção do preenchimento radial |
-| bd77c0a | 2026-12-02 | docs(ai-context): atualizar snapshot automaticamente |
-| b030b50 | 2026-12-02 | docs(ai-context): atualizar snapshot automaticamente |
-| a077596 | 2026-12-02 | docs(ai-context): atualizar snapshot automaticamente |
-| 490acf6 | 2026-12-02 | test(ui): validar fallback visual do preenchimento radial |
+| d59d6a4 | 2026-12-02 | test(ui): cover Motion entry exit and per-instance options |
+| 6ec8ac0 | 2026-12-02 | fix(ui): preserve custom pointer move callbacks |
+| cdbbf14 | 2026-12-02 | fix(ui): preserve custom pointer move callbacks |
+| a9e7e2e | 2026-12-02 | perf(ui): simplify radial fill pointer handlers |
+| 29a3366 | 2026-12-02 | perf(ui): simplify radial fill pointer handlers |
+| 99b1d09 | 2026-12-02 | perf(ui): keep radial origin stable during pointer movement |
+| 8c15a13 | 2026-12-02 | refactor(ui): delegate radial fill transitions to Motion |
+| c4c7059 | 2026-12-02 | feat(ui): configure CTA fill animation |
 
 <!-- END AUTO-GENERATED SECTION -->
