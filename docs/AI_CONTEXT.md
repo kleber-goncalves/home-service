@@ -474,10 +474,10 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** ed79a5c50606bb6eb430a4211b6319432a9a6894
-- **Data do commit:** 2026-12-02T14:52:55-03:00
-- **Mensagem do commit:** feat(public): reutilizar catálogo em cache entre rotas
-- **Branch desta execução:** feat/public-catalog-cache
+- **Commit de referência:** 085dbca76490db727b6e924ae52f1eb4c7713a12
+- **Data do commit:** 2026-12-02T14:55:26-03:00
+- **Mensagem do commit:** Merge pull request #64 from kleber-goncalves/feat/public-catalog-cache
+- **Branch desta execução:** dev
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 15
 - **Dependências de runtime:** 8
@@ -638,13 +638,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| 085dbca | 2026-12-02 | Merge pull request #64 from kleber-goncalves/feat/public-catalog-cache |
+| 4f1a8f3 | 2026-12-02 | docs(ai-context): atualizar snapshot automaticamente |
 | ed79a5c | 2026-12-02 | feat(public): reutilizar catálogo em cache entre rotas |
 | d5f144a | 2026-12-02 | docs(ai-context): atualizar snapshot automaticamente |
 | ce5b8ac | 2026-12-02 | Merge pull request #63 from kleber-goncalves/feat/skeleton-loading-professional |
 | 08ec609 | 2026-12-02 | docs(ai-context): atualizar snapshot automaticamente |
 | d60da6d | 2026-12-02 | feat(professional): adicionar skeleton loading ao painel |
 | 8572155 | 2026-12-02 | docs(ai-context): atualizar snapshot automaticamente |
-| fb843c8 | 2026-12-02 | Merge pull request #62 from kleber-goncalves/feat/skeleton-loading-public |
-| b3dd900 | 2026-12-02 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
