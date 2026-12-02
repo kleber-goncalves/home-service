@@ -474,10 +474,10 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** ce5b8ac3f0bd766b9ace45b006be1706f029e627
-- **Data do commit:** 2026-12-02T14:42:49-03:00
-- **Mensagem do commit:** Merge pull request #63 from kleber-goncalves/feat/skeleton-loading-professional
-- **Branch desta execução:** dev
+- **Commit de referência:** ed79a5c50606bb6eb430a4211b6319432a9a6894
+- **Data do commit:** 2026-12-02T14:52:55-03:00
+- **Mensagem do commit:** feat(public): reutilizar catálogo em cache entre rotas
+- **Branch desta execução:** feat/public-catalog-cache
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 15
 - **Dependências de runtime:** 8
@@ -502,7 +502,7 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 | npm run test:poc04 | node --test tests/poc04/gateway.test.js tests/poc04/apps-script.test.js |
 | npm run test:authorization | node --test tests/authorization/apps-script.test.js tests/authorization/gateway.test.js |
 | npm run test:images | node --test tests/images/upload-gateway.test.js tests/images/image-api.test.js tests/images/public-image-gateway.test.js tests/images/managed-image-gateway.test.js |
-| npm run test:public-catalog | node --test tests/public-catalog/public-catalog.test.js |
+| npm run test:public-catalog | node --test tests/public-catalog/public-catalog.test.js tests/public-catalog/public-catalog-cache.test.js |
 | npm run test:professional-services | node --test tests/professional-services/professional-service-utils.test.js |
 
 ### Variáveis declaradas no .env.example
@@ -622,6 +622,7 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 - src/services/app-api.js
 - src/services/image-api.js
 - src/services/poc-01-api.js
+- src/services/public-catalog-store.js
 
 ### Diretórios principais de src/
 
@@ -637,13 +638,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| ed79a5c | 2026-12-02 | feat(public): reutilizar catálogo em cache entre rotas |
+| d5f144a | 2026-12-02 | docs(ai-context): atualizar snapshot automaticamente |
 | ce5b8ac | 2026-12-02 | Merge pull request #63 from kleber-goncalves/feat/skeleton-loading-professional |
 | 08ec609 | 2026-12-02 | docs(ai-context): atualizar snapshot automaticamente |
 | d60da6d | 2026-12-02 | feat(professional): adicionar skeleton loading ao painel |
 | 8572155 | 2026-12-02 | docs(ai-context): atualizar snapshot automaticamente |
 | fb843c8 | 2026-12-02 | Merge pull request #62 from kleber-goncalves/feat/skeleton-loading-public |
 | b3dd900 | 2026-12-02 | docs(ai-context): atualizar snapshot automaticamente |
-| d2431c7 | 2026-12-02 | fix(ui): preservar transicao de hover nas imagens |
-| 1971d72 | 2026-12-02 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
