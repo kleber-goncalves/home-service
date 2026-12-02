@@ -10,6 +10,7 @@ import {
     Layers3,
 } from "lucide-react";
 import AppLink from "@/components/public/app-link";
+import InteractiveFillLink from "@/components/ui/interactive-fill-link";
 import TextRevealByWord from "@/components/ui/text-reveal";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -176,14 +177,14 @@ export default function SiteFooter() {
                         </p>
 
                         <div className="footer-cta-actions">
-                            <AppLink data-footer-reveal to="/servicos" className="footer-action footer-action--primary">
+                            <InteractiveFillLink data-footer-reveal to="/servicos" className="footer-action footer-action--primary">
                                 Explorar serviços
                                 <ArrowUpRight size={17} aria-hidden="true" />
-                            </AppLink>
-                            <AppLink data-footer-reveal to="/?auth=demo&mode=register" className="footer-action footer-action--secondary">
+                            </InteractiveFillLink>
+                            <InteractiveFillLink data-footer-reveal to="/?auth=demo&mode=register" className="footer-action footer-action--secondary">
                                 Oferecer um serviço
                                 <ArrowUpRight size={17} aria-hidden="true" />
-                            </AppLink>
+                            </InteractiveFillLink>
                         </div>
                     </div>
                 </div>

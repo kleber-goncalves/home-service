@@ -3,6 +3,7 @@ import {
     ArrowRight, ChevronDown, House, LogOut, Menu, Search, UserPlus, UserRound, X,
 } from "lucide-react";
 import AppLink from "@/components/public/app-link";
+import InteractiveFillLink from "@/components/ui/interactive-fill-link";
 import { Input } from "@/components/ui/input";
 import { useAuth } from "@/hooks/use-auth";
 import { navigateTo } from "@/lib/navigation";
@@ -247,14 +248,14 @@ export default function SiteHeader({ active = "" }) {
                             </div>
                         ) : (
                             <div className="auth-actions" aria-label="Acesso à conta">
-                                <AppLink to="/?auth=demo&mode=login" className="nav-cta">
+                                <InteractiveFillLink to="/?auth=demo&mode=login" className="nav-cta">
                                     <UserRound size={16} aria-hidden="true" />
                                     Entrar
-                                </AppLink>
-                                <AppLink to="/?auth=demo&mode=register" className="nav-cta nav-cta--secondary">
+                                </InteractiveFillLink>
+                                <InteractiveFillLink to="/?auth=demo&mode=register" className="nav-cta nav-cta--secondary">
                                     <UserPlus size={16} aria-hidden="true" />
                                     Criar conta
-                                </AppLink>
+                                </InteractiveFillLink>
                             </div>
                         )}
                     </div>
@@ -306,20 +307,20 @@ export default function SiteHeader({ active = "" }) {
 
                     {!isLoading && !user && (
                         <div className="mobile-nav-auth-actions" aria-label="Acesso à conta">
-                            <AppLink
+                            <InteractiveFillLink
                                 className="mobile-nav-auth-link mobile-nav-auth-link--secondary"
                                 to="/?auth=demo&mode=login"
                                 onClick={closeMobileMenu}
                             >
                                 Entrar
-                            </AppLink>
-                            <AppLink
+                            </InteractiveFillLink>
+                            <InteractiveFillLink
                                 className="mobile-nav-auth-link"
                                 to="/?auth=demo&mode=register"
                                 onClick={closeMobileMenu}
                             >
                                 Criar conta
-                            </AppLink>
+                            </InteractiveFillLink>
                         </div>
                     )}
                     {logoutError && <p className="account-menu-error" role="status">{logoutError}</p>}
