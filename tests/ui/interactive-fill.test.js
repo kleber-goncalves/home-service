@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import { getInteractiveFillGeometry } from "../../src/lib/interactive-fill.js";
 
 test("calcula um círculo que cobre os quatro cantos a partir do centro", () => {
@@ -31,4 +32,14 @@ test("usa o centro quando as coordenadas não são números válidos", () => {
 test("retorna geometria vazia para dimensões inválidas", () => {
     assert.deepEqual(getInteractiveFillGeometry(0, 40, 10, 10), { x: 0, y: 0, size: 0 });
     assert.deepEqual(getInteractiveFillGeometry(Number.NaN, 40, 10, 10), { x: 0, y: 0, size: 0 });
+});
+
+
+test("CSS mostra o preenchimento radial em hover e foco como fallback visual", async () => {
+    const css = await readFile(new URL("../../src/index.css", import.meta.url), "utf8");
+
+    assert.match(css, /@media \(hover: hover\) and \(pointer: fine\)/);
+    assert.match(css, /:focus-visible:not\(:disabled\)/);
+    assert.match(css, /clip-path: circle\(var\(--ui-fill-radius/);
+    assert.match(css, /ui-button\[data-fill-active="true"\]/);
 });
