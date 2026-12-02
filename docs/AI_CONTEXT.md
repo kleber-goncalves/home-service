@@ -1,5 +1,17 @@
 # Conecta Local — Contexto técnico para IAs
 
+## Atualização — preenchimento radial nos botões e CTAs (2026-12-02)
+
+- O hook `src/hooks/use-interactive-fill.js` centraliza a origem do preenchimento pela posição do ponteiro, o foco visível pelo teclado e a limpeza do estado ao sair, desfocar ou desabilitar o controle.
+- `src/components/ui/button.jsx` aplica o efeito às quatro variantes do botão compartilhado (`primary`, `secondary`, `outline` e `ghost`). O conteúdo e ícones permanecem acima da camada visual; refs e callbacks existentes são preservados.
+- `src/components/ui/interactive-fill-link.jsx` reutiliza o mesmo comportamento em links com aparência de CTA. A aplicação inicial contempla os acessos do cabeçalho (desktop/mobile) e as duas ações de destaque do rodapé. Links de navegação comuns permanecem sem a animação.
+- O efeito usa uma camada circular CSS, posicionada pela origem do ponteiro. O ponteiro atualiza apenas propriedades CSS diretamente no elemento, sem estado React por movimento e sem deslocar o botão (nenhum magnetismo).
+- As cores de preenchimento acompanham as variantes: azul escuro para primário, azul da marca para secundário/outline, azul suave para ghost e vermelho para a ação destrutiva de remover. CTAs do rodapé preservam contraste no fundo escuro.
+- O foco `:focus-visible` parte do centro do controle, controles desabilitados não animam e `prefers-reduced-motion` remove a transição. O efeito não exige nova dependência; não introduzir `motion` apenas para esta interação.
+- A geometria circular está isolada em `src/lib/interactive-fill.js` e coberta por `tests/ui/interactive-fill.test.js`, incluído no workflow `Validate Home Service` pelo script `npm run test:ui-effects`.
+- Validação visual necessária no Preview: variantes do componente Button, CTA do cabeçalho desktop/mobile, CTAs do rodapé, ação destrutiva, foco por teclado e viewport móvel. Não aplicar o efeito a links textuais de navegação ou controles icon-only sem uma justificativa de UX.
+
+
 > Documento de continuidade do projeto. Leia antes de sugerir ou realizar alterações. Reúne propósito, decisões, arquitetura planejada, estado implementado, regras de manutenção e limitações. A seção de snapshot ao final é atualizada pelo GitHub Actions.
 
 ## Atualização — cache compartilhado do catálogo público (2026-12-02)
@@ -474,12 +486,12 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 085dbca76490db727b6e924ae52f1eb4c7713a12
-- **Data do commit:** 2026-12-02T14:55:26-03:00
-- **Mensagem do commit:** Merge pull request #64 from kleber-goncalves/feat/public-catalog-cache
-- **Branch desta execução:** dev
+- **Commit de referência:** 995aef7db83ce2a5afd87e370edf10d4aaffdcd7
+- **Data do commit:** 2026-12-02T15:13:33-03:00
+- **Mensagem do commit:** test(ui): corrigir diâmetro esperado no canto
+- **Branch desta execução:** feat/button-origin-fill
 - **Projeto declarado:** home-service@0.0.0
-- **Scripts npm:** 15
+- **Scripts npm:** 16
 - **Dependências de runtime:** 8
 - **Dependências de desenvolvimento:** 11
 - **Workflows:** 2
@@ -504,6 +516,7 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 | npm run test:images | node --test tests/images/upload-gateway.test.js tests/images/image-api.test.js tests/images/public-image-gateway.test.js tests/images/managed-image-gateway.test.js |
 | npm run test:public-catalog | node --test tests/public-catalog/public-catalog.test.js tests/public-catalog/public-catalog-cache.test.js |
 | npm run test:professional-services | node --test tests/professional-services/professional-service-utils.test.js |
+| npm run test:ui-effects | node --test tests/ui/interactive-fill.test.js |
 
 ### Variáveis declaradas no .env.example
 
@@ -596,6 +609,7 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 - src/components/ui/chart.jsx
 - src/components/ui/dialog.jsx
 - src/components/ui/input.jsx
+- src/components/ui/interactive-fill-link.jsx
 - src/components/ui/scroll-reveal.jsx
 - src/components/ui/skeleton.jsx
 - src/components/ui/slider.jsx
@@ -605,8 +619,10 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 - src/contexts/smooth-scroll-provider.jsx
 - src/data/homepage.js
 - src/hooks/use-auth.js
+- src/hooks/use-interactive-fill.js
 - src/hooks/use-public-catalog.js
 - src/hooks/use-scroll-reveal.js
+- src/lib/interactive-fill.js
 - src/lib/navigation.js
 - src/lib/public-catalog.js
 - src/lib/utils.js
@@ -638,13 +654,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| 995aef7 | 2026-12-02 | test(ui): corrigir diâmetro esperado no canto |
+| 6fd0b43 | 2026-12-02 | docs(ai-context): atualizar snapshot automaticamente |
+| 4bfa415 | 2026-12-02 | feat(ui): adicionar preenchimento radial aos botões e CTAs |
+| 95a4c7b | 2026-12-02 | docs(ai-context): atualizar snapshot automaticamente |
 | 085dbca | 2026-12-02 | Merge pull request #64 from kleber-goncalves/feat/public-catalog-cache |
 | 4f1a8f3 | 2026-12-02 | docs(ai-context): atualizar snapshot automaticamente |
 | ed79a5c | 2026-12-02 | feat(public): reutilizar catálogo em cache entre rotas |
 | d5f144a | 2026-12-02 | docs(ai-context): atualizar snapshot automaticamente |
-| ce5b8ac | 2026-12-02 | Merge pull request #63 from kleber-goncalves/feat/skeleton-loading-professional |
-| 08ec609 | 2026-12-02 | docs(ai-context): atualizar snapshot automaticamente |
-| d60da6d | 2026-12-02 | feat(professional): adicionar skeleton loading ao painel |
-| 8572155 | 2026-12-02 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
