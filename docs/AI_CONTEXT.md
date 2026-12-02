@@ -487,9 +487,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 8bda65534b91cae081b7c2c6c2474e6f676a636f
-- **Data do commit:** 2026-12-02T15:33:57-03:00
-- **Mensagem do commit:** Merge pull request #66 from kleber-goncalves/fix/interactive-fill-visibility
+- **Commit de referência:** 7ce82bbd9d2faee50ea87c5e59c9d55aa05c661b
+- **Data do commit:** 2026-12-02T15:51:24-03:00
+- **Mensagem do commit:** Merge pull request #67 from kleber-goncalves/feat/motion-interactive-fill
 - **Branch desta execução:** dev
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 16
@@ -655,13 +655,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
-| 8bda655 | 2026-12-02 | Merge pull request #66 from kleber-goncalves/fix/interactive-fill-visibility |
-| 261e124 | 2026-12-02 | docs(ai-context): atualizar snapshot automaticamente |
-| fd119f6 | 2026-12-02 | merge: sincronizar dev na correção do preenchimento radial |
-| bd77c0a | 2026-12-02 | docs(ai-context): atualizar snapshot automaticamente |
-| b030b50 | 2026-12-02 | docs(ai-context): atualizar snapshot automaticamente |
-| a077596 | 2026-12-02 | docs(ai-context): atualizar snapshot automaticamente |
-| 490acf6 | 2026-12-02 | test(ui): validar fallback visual do preenchimento radial |
-| 77b3bf4 | 2026-12-02 | docs(ai-context): atualizar snapshot automaticamente |
+| 7ce82bb | 2026-12-02 | Merge pull request #67 from kleber-goncalves/feat/motion-interactive-fill |
+| 5fc02e6 | 2026-12-02 | fix(ui): remove duplicate pointer handler declaration |
+| 25f8dd8 | 2026-12-02 | fix(ui): remove duplicate pointer handler declaration |
+| da84d7b | 2026-12-02 | docs(ui): document Motion fill customization |
+| d59d6a4 | 2026-12-02 | test(ui): cover Motion entry exit and per-instance options |
+| 6ec8ac0 | 2026-12-02 | fix(ui): preserve custom pointer move callbacks |
+| cdbbf14 | 2026-12-02 | fix(ui): preserve custom pointer move callbacks |
+| a9e7e2e | 2026-12-02 | perf(ui): simplify radial fill pointer handlers |
 
 <!-- END AUTO-GENERATED SECTION -->
