@@ -44,7 +44,6 @@ export const Button = forwardRef(function Button(
         style,
         onPointerEnter,
         onPointerMove,
-        onPointerMove,
         onPointerLeave,
         onPointerDown,
         onPointerUp,
