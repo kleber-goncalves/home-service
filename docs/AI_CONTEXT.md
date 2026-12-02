@@ -1,13 +1,13 @@
+# Conecta Local — Contexto técnico para IAs
+
 ## Atualização — AppLink com preenchimento radial sem wrappers (2026-12-02)
 
-- `AppLink` centraliza o preenchimento radial em todos os links internos do projeto que usam esse componente. A navegação SPA existente, os destinos externos, os modificadores do clique e o atributo `download` continuam preservados.
+- `AppLink` centraliza o preenchimento radial em todas as instâncias que usam esse componente, inclusive links com destinos externos. A navegação SPA existente, os destinos externos, os modificadores do clique e o atributo `download` continuam preservados.
 - A camada visual usa `::before` e variáveis CSS animadas pelo Motion; não injeta `span` nem envolve `children`. Os filhos permanecem como descendentes diretos do `<a>`, preservando a estrutura usada por flex, grid, seletores estruturais e componentes compostos.
 - `InteractiveFillLink` permanece como alias de compatibilidade para `AppLink`; imports existentes continuam funcionando sem duplicar efeitos ou criar wrappers.
 - O hook `use-interactive-fill.js` mantém o alvo legado do `Button` (círculo interno) e anima `--ui-fill-radius` no próprio link para o pseudo-elemento. Não é necessário alterar os usos atuais de `AppLink` para ativar o efeito.
 - A personalização por instância continua disponível: `fillColor`, `fillTextColor`, `fillDuration` (segundos) e `fillEase`. O efeito respeita foco visível, controles com `aria-disabled` e `prefers-reduced-motion`.
 - Validar no Preview os links do cabeçalho desktop/mobile, logotipo, cards e imagens do catálogo, links do rodapé, navegação de detalhe e tela 404; conferir especialmente foco/outline, texto em links simples, cards com conteúdo complexo e layouts flex/grid.
-
-# Conecta Local — Contexto técnico para IAs
 
 ## Atualização — preenchimento radial com Motion (2026-12-02)
 
