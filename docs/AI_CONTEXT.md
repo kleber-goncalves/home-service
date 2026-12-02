@@ -486,9 +486,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** df103056bae90cce5723b96f68b03c5c6fd1fa27
-- **Data do commit:** 2026-12-02T15:27:22-03:00
-- **Mensagem do commit:** fix(ui): tornar preenchimento radial visível e ampliar CTAs
+- **Commit de referência:** 490acf6d4586d7760449dbd1f5b09642cffdbd39
+- **Data do commit:** 2026-12-02T15:27:50-03:00
+- **Mensagem do commit:** test(ui): validar fallback visual do preenchimento radial
 - **Branch desta execução:** fix/interactive-fill-visibility
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 16
@@ -654,13 +654,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| 490acf6 | 2026-12-02 | test(ui): validar fallback visual do preenchimento radial |
+| 77b3bf4 | 2026-12-02 | docs(ai-context): atualizar snapshot automaticamente |
+| b50092c | 2026-12-02 | fix(ui): tornar preenchimento radial visível e ampliar CTAs |
+| a5e32e4 | 2026-12-02 | fix(ui): tornar preenchimento radial visível e ampliar CTAs |
+| 59ce826 | 2026-12-02 | fix(ui): tornar preenchimento radial visível e ampliar CTAs |
+| c3964d8 | 2026-12-02 | fix(ui): tornar preenchimento radial visível e ampliar CTAs |
 | df10305 | 2026-12-02 | fix(ui): tornar preenchimento radial visível e ampliar CTAs |
 | 7429971 | 2026-12-02 | Merge pull request #65 from kleber-goncalves/feat/button-origin-fill |
-| faa11b0 | 2026-12-02 | docs(ai-context): atualizar snapshot automaticamente |
-| 995aef7 | 2026-12-02 | test(ui): corrigir diâmetro esperado no canto |
-| 6fd0b43 | 2026-12-02 | docs(ai-context): atualizar snapshot automaticamente |
-| 4bfa415 | 2026-12-02 | feat(ui): adicionar preenchimento radial aos botões e CTAs |
-| 95a4c7b | 2026-12-02 | docs(ai-context): atualizar snapshot automaticamente |
-| 085dbca | 2026-12-02 | Merge pull request #64 from kleber-goncalves/feat/public-catalog-cache |
 
 <!-- END AUTO-GENERATED SECTION -->
