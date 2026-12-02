@@ -9,10 +9,10 @@
 - Home, catálogo de serviços e categorias substituem mensagens genéricas de espera por grades skeleton que preservam proporções e hierarquia dos cards reais. O detalhe do serviço preserva o layout em duas colunas durante a consulta.
 - `CategoryFeaturedServices` e `LocalServiceOverview` exibem skeletons para o painel de destaque, galeria e indicadores enquanto `usePublicCatalog` aguarda `public.services` e `public.catalog`.
 - `ServiceImage` diferencia os estados carregando, carregado e erro por URL da imagem. Exibe skeleton até o evento `load`, mantém o placeholder atual para imagem ausente/erro e reinicia visualmente o estado quando a URL muda. O carregamento dos dados da planilha e o download das imagens permanecem estados independentes.
-- A implementação inicial cobre as páginas públicas. O dashboard profissional e o gerenciamento privado de imagens ficam para uma etapa separada; não há mudança no fluxo de autenticação, Apps Script ou planilha.
+- A PR #62 concluiu a etapa pública. A etapa profissional adiciona um esqueleto para a abertura do módulo lazy-loaded e skeletons para o download de fotos nos cards de serviço, miniaturas privadas e foto do perfil. O retorno `auth.me` já inclui a lista de serviços; por isso, não se mascara uma lista carregada nem estados vazios com um carregamento artificial. A integração de autenticação, Apps Script e planilha permanece inalterada.
 - Não instalar HeroUI nem outras dependências. JavaScript/JSX, React 19, Tailwind 4 e o CSS existente são mantidos.
 - Estados de erro e vazio continuam usando os componentes atuais; skeletons só aparecem durante carregamento. Os skeletons são decorativos para leitores de tela, com regiões sinalizadas por `role="status"` e `aria-busy`.
-- Escopo: branch `feat/skeleton-loading-public` → PR para `dev`. Não alterar `main` nem fazer merge sem aprovação explícita.
+- Escopo público: PR #62 (`feat/skeleton-loading-public`) integrada em `dev`. Escopo profissional: branch `feat/skeleton-loading-professional` → PR para `dev`. Não alterar `main` nem fazer merge sem aprovação explícita.
 
 ## Atualização — animações locais por componente (2026-12-01)
 
@@ -465,10 +465,10 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** fb843c8f2953f4aecb833c4245b9980429c39088
-- **Data do commit:** 2026-12-02T14:16:03-03:00
-- **Mensagem do commit:** Merge pull request #62 from kleber-goncalves/feat/skeleton-loading-public
-- **Branch desta execução:** dev
+- **Commit de referência:** d60da6dbf3dd0440bc26b50c3bc49f563de5cdf8
+- **Data do commit:** 2026-12-02T14:40:18-03:00
+- **Mensagem do commit:** feat(professional): adicionar skeleton loading ao painel
+- **Branch desta execução:** feat/skeleton-loading-professional
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 15
 - **Dependências de runtime:** 8
@@ -558,6 +558,7 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 - src/components/home/home-sections.jsx
 - src/components/home/local-service-overview.jsx
 - src/components/home/site-header.jsx
+- src/components/professional/professional-dashboard-skeleton.jsx
 - src/components/professional/profile-photo-manager.jsx
 - src/components/professional/service-image-manager.jsx
 - src/components/professional/service-images/image-crop-canvas.jsx
@@ -627,13 +628,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| d60da6d | 2026-12-02 | feat(professional): adicionar skeleton loading ao painel |
+| 8572155 | 2026-12-02 | docs(ai-context): atualizar snapshot automaticamente |
 | fb843c8 | 2026-12-02 | Merge pull request #62 from kleber-goncalves/feat/skeleton-loading-public |
 | b3dd900 | 2026-12-02 | docs(ai-context): atualizar snapshot automaticamente |
 | d2431c7 | 2026-12-02 | fix(ui): preservar transicao de hover nas imagens |
 | 1971d72 | 2026-12-02 | docs(ai-context): atualizar snapshot automaticamente |
 | 4a93982 | 2026-12-02 | feat(ui): adicionar skeleton loading contextual ao catalogo publico |
 | 2cf634b | 2026-12-02 | docs(ai-context): atualizar snapshot automaticamente |
-| 7322cad | 2026-12-02 | Merge pull request #60: footer animations and smooth scroll |
-| 16dd72e | 2026-12-01 | docs(footer): alinhar inicio do headline |
 
 <!-- END AUTO-GENERATED SECTION -->

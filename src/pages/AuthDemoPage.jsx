@@ -5,6 +5,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import ProfessionalDashboardSkeleton from "@/components/professional/professional-dashboard-skeleton";
 import { appRequest } from "@/services/app-api";
 import { useAuth } from "@/hooks/use-auth";
 const ProfessionalDashboardPage = lazy(() => import("@/pages/ProfessionalDashboardPage"));
@@ -663,11 +664,7 @@ export default function AuthDemoPage({ initialMode = "login" }) {
     if (currentUser) {
         return (
             <Suspense
-                fallback={
-                    <main className="route-loading" role="status" aria-live="polite">
-                        <span>Carregando sua área profissional...</span>
-                    </main>
-                }
+                fallback={<ProfessionalDashboardSkeleton />}
             >
             <ProfessionalDashboardPage
                 currentUser={currentUser}

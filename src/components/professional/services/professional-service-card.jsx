@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { ImagePlus, Images, MapPin } from "lucide-react";
+import Skeleton from "@/components/ui/skeleton";
 import { Card, CardContent } from "@/components/ui/card";
 import ServiceImageManager from "@/components/professional/service-image-manager";
 import ProfessionalServiceActions from "./professional-service-actions.jsx";
@@ -28,7 +29,9 @@ export default function ProfessionalServiceCard({
     const images = getServiceActiveImages(service);
     const mainImage = images[0] || null;
     const [failedImageUrl, setFailedImageUrl] = useState(null);
+    const [loadedImageUrl, setLoadedImageUrl] = useState(null);
     const imageFailed = Boolean(mainImage?.url && failedImageUrl === mainImage.url);
+    const imageLoaded = Boolean(mainImage?.url && loadedImageUrl === mainImage.url);
     const canManageImages = ["draft", "published", "paused"].includes(service.status);
 
 
@@ -42,13 +45,18 @@ export default function ProfessionalServiceCard({
         <Card className="professional-service-card">
             <div className="professional-service-card-media">
                 {mainImage?.url && !imageFailed ? (
-                    <img
-                        src={mainImage.url}
-                        alt={"Imagem principal do serviço " + service.title}
-                        loading="lazy"
-                        decoding="async"
-                        onError={() => setFailedImageUrl(mainImage.url)}
-                    />
+                    <div className="professional-service-card-image-frame" aria-busy={!imageLoaded}>
+                        {!imageLoaded && <Skeleton className="professional-service-card-image-skeleton" />}
+                        <img
+                            className={imageLoaded ? "is-loaded" : ""}
+                            src={mainImage.url}
+                            alt={"Imagem principal do serviço " + service.title}
+                            loading="lazy"
+                            decoding="async"
+                            onLoad={() => setLoadedImageUrl(mainImage.url)}
+                            onError={() => setFailedImageUrl(mainImage.url)}
+                        />
+                    </div>
                 ) : (
                     <div
                         className="professional-service-card-image-placeholder"
