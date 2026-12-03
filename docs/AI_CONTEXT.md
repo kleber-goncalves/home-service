@@ -1,5 +1,15 @@
 # Conecta Local — Contexto técnico para IAs
 
+## Atualização — rolagem suave ao navegar entre páginas (2026-12-03)
+
+- `navigateTo` publica o evento interno `conecta-local:navigate` após a navegação SPA. A rota continua sendo atualizada pelo evento `popstate`, e a intenção de rolagem é tratada separadamente pelo provedor Lenis.
+- `SmoothScrollProvider` anima a ida ao topo com Lenis (duração de 0,85 s), sem `window.scrollTo` concorrente. O agendamento em dois frames permite que o React aplique a nova rota antes da consulta de âncoras.
+- Links internos com hash continuam apontando para o elemento correspondente e usam deslocamento de 92 px para considerar o cabeçalho sticky. Hash sem destino não provoca um salto inesperado.
+- `prefers-reduced-motion: reduce` mantém a navegação, mas faz a rolagem programática ser imediata. `navigateTo(..., { scroll: false })` continua disponível para fluxos que não devem mover a página.
+- Voltar/avançar do navegador continua sendo tratado pelo `popstate` original e não recebe um novo comando de topo; assim, a restauração de posição do histórico não é substituída pela rolagem da navegação programática.
+- Não há dependências novas. Os testes de navegação ficam em `tests/ui/navigation-scroll.test.js`.
+
+
 ## Atualização — AppLink com o mesmo preenchimento radial do Button (2026-12-02)
 
 - `AppLink` usa o mesmo `useInteractiveFill` do `Button`, sem ramo alternativo: ambos localizam `.ui-interactive-fill-circle` e animam seu `clipPath` com a mesma chamada `animate(...)`, duração, easing, origem e retração até raio zero.
