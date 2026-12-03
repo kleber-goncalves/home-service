@@ -37,7 +37,7 @@
 
 ## Lacunas funcionais confirmadas
 
-- **Preço:** o modelo e a aba `SERVICOS` têm `modalidade_preco` e `valor_preco`, mas o formulário não permite definir preço, a criação grava `not_informed`, a edição não aceita preço e a API pública não retorna esses campos. Não exibir ou presumir preço até a integração de ponta a ponta.
+- **Preço:** a branch `feat/service-pricing` implementa formulário de criação/edição, validação no Apps Script, gravação nas colunas existentes, listagem privada, contrato público e exibição em cards/detalhes. Ainda aguarda merge, sincronização/publicação da implantação Apps Script existente e validação manual no Preview integrado da `dev`.
 - A página de detalhes ainda não exibe preço.
 - Não existe perfil público dedicado do profissional com lista de todos os seus serviços.
 - O dashboard não coleta visualizações dos serviços, cliques no WhatsApp ou conversões.
