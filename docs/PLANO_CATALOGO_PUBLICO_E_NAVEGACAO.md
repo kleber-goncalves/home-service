@@ -1,9 +1,9 @@
 # Plano — catálogo público, navegação e apresentação de imagens
 
-> **Atualizado em:** 24/11/2026  
-> **Status:** PR #28 e PR #29 integradas em `dev`; integração real de imagens validada manualmente no Preview em 21/11/2026. A homologação visual ampla será retomada no redesign descrito em `docs/PLANO_REDESIGN_INTERFACE.md`.
-> **Branch de referência:** `dev` (documentação consolidada após a PR #29).
-> **Preview integrado da planilha:** https://home-service-git-dev-kleber-goncalves-s-projects.vercel.app — deployment verificado `dpl_3me1dDL9tjaeQveKPFx8YXYfrDm3` (`READY`, commit `cf0e932`).
+> **Atualizado em:** 03/12/2026  
+> **Status:** rotas públicas e entrega de imagens integradas pelas PRs #28/#29; busca inteligente pela PR #70; cache/skeletons pelas PRs #62–#64; rolagem suave entre rotas pela PR #69. Atualização funcional revisada em 03/12/2026. A homologação visual ampla continua no plano `docs/PLANO_REDESIGN_INTERFACE.md`.
+> **Branch de referência:** `dev`, commit `2e15e1780545bfeb7178539e63c05ebbc62b44e4`.
+> **Preview integrado da planilha:** https://home-service-git-dev-kleber-goncalves-s-projects.vercel.app — deployment de referência `dpl_E88qGotTVjpT1Kdd6w6TL2GuCiXR` (`READY`, commit `1ecdb8a`).
 > **Segurança:** dados fictícios; não duplicar nem ampliar escopo de segredos Vercel. Production permanece fora deste trabalho.
 
 ## 1. Objetivo
@@ -14,48 +14,47 @@ O foco desta frente é a experiência pública: organização da homepage, catá
 
 Este documento registra o escopo e o estado de implementação. As rotas públicas foram integradas em `dev` pela PR #28 e corrigidas pela PR #29. A validação integrada com Apps Script/Sheets/Drive foi executada no Preview fixo da branch `dev`; os Preview de outras branches não recebem as variáveis restritas a `gitBranch: dev`.
 
-### Estado consolidado em 24/11/2026
+### Estado consolidado em 03/12/2026
 
-A entrega funcional do catálogo e a correção da entrega de imagens estão integradas. A validação manual documentada cobriu cinco imagens reais de teste, bloqueio durante pausa, recuperação após republicação e remoção individual. Não há registro nesta documentação de que todos os critérios de navegação, filtros, responsividade e fluxos adjacentes tenham sido novamente homologados manualmente após as últimas mudanças de conta.
+As rotas `/`, `/servicos`, `/categorias` e `/servicos/:serviceId` estão integradas em `dev`. O catálogo usa a operação pública atual, com até 100 serviços por resposta, e filtra os dados carregados no frontend. As PRs #62–#64 adicionaram skeletons e cache compartilhado em memória; a PR #69 integrou rolagem suave entre rotas; a PR #70 melhorou a busca lexical por relevância e sinônimos.
 
-Em 24/11/2026, o responsável apontou que o resultado visual ainda parece genérico. Portanto, a próxima atividade não será adicionar mais recursos ao catálogo: será revisar e elevar o design de toda a interface, mantendo os comportamentos existentes. O plano específico é `docs/PLANO_REDESIGN_INTERFACE.md`.
+A integração de imagens do Drive pelo gateway same-origin foi validada manualmente em 21/11/2026 com arquivos de teste, incluindo bloqueio durante pausa, recuperação após republicação e remoção individual. Essa evidência é específica aos cenários executados; não representa homologação visual completa de todos os filtros, dispositivos e fluxos.
+
+**Lacunas atuais:** a API pública ainda não retorna modalidade ou valor de preço; por isso, os cards e detalhes não exibem preço. Também não existe perfil público dedicado do profissional, pesquisa textual na lista profissional ou geolocalização. A evolução aprovada é completar preço de ponta a ponta e melhorar os detalhes, sem inventar dados.
 
 ## 2. Diagnóstico do comportamento atual
 
-A análise do código de `dev` identificou estes pontos:
+A análise do código atual de `dev` confirma:
 
-- A homepage está concentrada em `src/pages/HomePage.jsx` e reúne diversas seções, incluindo categorias, profissionais/serviços, serviços populares estáticos, apresentação, etapas de funcionamento, FAQ e CTA.
-- A pesquisa atual filtra os itens carregados na própria homepage e conduz o usuário até a seção de profissionais; ainda não existe uma página dedicada ao catálogo completo.
-- A seção de serviços populares é conteúdo ilustrativo estático, não um filtro aplicado aos serviços cadastrados.
-- A homepage combina registros públicos retornados por `public.services` com dados ilustrativos locais. Isso exige separar visualmente exemplos de demonstração dos serviços realmente cadastrados, evitando que exemplos sejam interpretados como ofertas reais.
-- O backend público já retorna os metadados das imagens ativas do serviço em `images`. O mapeamento da homepage, porém, conserva apenas a primeira URL como `image`; as demais imagens não chegam ao cartão como uma coleção.
-- O cartão atual renderiza uma única imagem. Não existe indicação visual de que o serviço possui outras fotos nem uma galeria pública com navegação entre elas.
-- O gerenciador permite até cinco imagens ativas por serviço. Portanto, a capacidade já aceita pelo cadastro não está refletida na experiência pública.
+- A homepage usa `HeroSearch` para receber o termo e a cidade e encaminhar a consulta para `/servicos`.
+- A página `/servicos` possui campo textual, filtro por categoria, filtro por cidade, limpeza de filtros, contador de resultados e estados de carregamento/erro/vazio. Os filtros são refletidos nos parâmetros da URL.
+- `filterPublicServices` normaliza acentos e caixa, divide a frase em termos úteis, ignora palavras funcionais, pontua correspondências por campo e ordena por relevância. Considera título, categoria, descrição, nome público do profissional e localidade.
+- O vocabulário controlado relaciona termos a Limpeza, Elétrica, Hidráulica, Pintura, Jardinagem e Reformas. Há correspondência exata, prefixos a partir de três caracteres e tolerância limitada a um erro de edição em palavras com pelo menos quatro caracteres. A busca é lexical e não usa IA semântica.
+- Os filtros de categoria e cidade continuam independentes e são combinados com a pesquisa textual. A cobertura por cidade considera as cidades associadas ao serviço; exemplos demonstrativos não recebem uma cidade real.
+- A operação `public.services` devolve no máximo 100 registros; o filtro ocorre localmente sobre essa coleção. Não há paginação de backend, geolocalização, cálculo de distância nem mecanismo externo de busca.
+- Os cartões apresentam imagem principal, indicador de fotos adicionais, categoria, nome/descrição do serviço, localidade e profissional. A página de detalhes possui galeria, descrição, cidades, nome do profissional e WhatsApp.
+- O contrato público ainda não fornece `modalidade_preco` e `valor_preco`; portanto, preço não aparece nos cartões nem nos detalhes. O modelo de dados prevê esses campos, mas o fluxo de criação/edição ainda não os configura.
+- Não existe rota pública dedicada ao perfil do profissional. O nome público é apresentado no card e nos detalhes.
+- O cache do catálogo compartilhado entre rotas é em memória, com validade de dois minutos; os skeletons são apresentados durante carregamentos iniciais. A rolagem suave entre rotas usa Lenis e respeita `prefers-reduced-motion`.
+- O gateway same-origin `/api/public-images` entrega imagens elegíveis do Drive após validação server-side. Pausa, suspensão, remoção ou inelegibilidade bloqueiam a imagem.
 
 ### 2.1. Atenção: galeria ausente e falha de carregamento são problemas diferentes
 
-A ausência de uma galeria explica por que o visitante não consegue visualizar as cinco imagens. **Ela não comprova, sozinha, por que a primeira imagem pode aparecer em branco.**
+A existência de múltiplas imagens no serviço e a falha de carregamento da imagem principal são problemas distintos. A primeira exige preservar e apresentar a coleção `images[]`; a segunda deve ser diagnosticada pela URL retornada, resposta HTTP, permissões do Drive e decodificação no navegador.
 
-A primeira etapa de implementação deverá verificar separadamente:
+Não alterar permissões do Drive, não tornar a pasta pública e não introduzir URLs alternativas sem identificar a causa. Se a URL falhar, o cartão deverá apresentar placeholder neutro e acessível, nunca uma fotografia de outro serviço.
 
-1. Se `public.services` entrega a lista `images` e a URL da primeira imagem esperada.
-2. Se o navegador solicita essa URL e qual resposta recebe (status, redirecionamentos e tipo de conteúdo).
-3. Se o arquivo continua elegível para visualização por link no Drive, conforme o estado do serviço e da conta.
-4. Se a imagem realmente decodifica no navegador (por exemplo, largura natural maior que zero) e se há erro de carregamento/CORS/conteúdo.
-5. Se o problema ocorre com todas as imagens, apenas com a primeira, ou somente em determinados serviços/navegadores.
+### 2.2. Estado da implementação
 
-Não alterar permissões do Drive, não tornar a pasta pública e não introduzir URLs alternativas sem identificar a causa. Se a URL falhar, o cartão deverá apresentar um placeholder neutro e uma mensagem visual consistente, nunca uma fotografia de outra categoria apresentada como se fosse daquele profissional.
+- O backend Apps Script retorna metadados das imagens ativas; a camada frontend preserva `images[]`, valida o contrato da URL pública e ordena imagens.
+- O cartão mostra uma imagem principal e `+N fotos`; a página de detalhes apresenta galeria e controles. Imagem ausente/quebrada recebe placeholder neutro.
+- A entrega utiliza gateway same-origin Vercel + Apps Script HMAC. A validação manual no Preview de `dev` em 21/11/2026 registrou HTTP 200 para imagens elegíveis, HTTP 404 para imagens bloqueadas/removidas e recuperação após republicação. O gateway não expõe token OAuth ao navegador.
+- PR #70 ampliou a busca pública sem criar serviço externo ou dependência de busca.
 
-### 2.2. Estado da implementação inicial
 
-- O backend Apps Script já retorna todas as imagens ativas em `images[]`, ordenadas por `ordem_exibicao`; o fluxo de upload limita a cinco imagens por serviço.
-- O código frontend anterior reduzia a coleção a `images[0]?.url` e o cartão não tinha fallback `onError`. Assim, as imagens adicionais eram descartadas e uma falha da primeira imagem deixava o elemento quebrado.
-- A nova camada de catálogo preserva `images[]`, valida o contrato da URL pública do Drive e ordena as imagens; o cartão mostra uma imagem principal e `+N fotos`; a página de detalhes apresenta a galeria e controles. Imagem ausente/quebrada recebe placeholder neutro.
-- **Resultado do diagnóstico:** a rota pública direta do Drive foi substituída por um gateway same-origin Vercel + Apps Script HMAC. A entrega real foi validada com arquivos do Drive no Preview fixo de `dev`: HTTP 200 para imagens elegíveis, HTTP 404 para imagens bloqueadas/removidas e recuperação após republicação. O gateway não expõe token OAuth ao navegador.
+## 3. Estrutura pública integrada e decisões mantidas
 
-## 3. Estrutura pública planejada
-
-A navegação terá quatro destinos principais:
+A navegação atual possui quatro destinos principais:
 
 | Rota | Finalidade |
 |---|---|
@@ -64,28 +63,25 @@ A navegação terá quatro destinos principais:
 | `/categorias` | Relação de todas as categorias ativas |
 | `/servicos/:serviceId` | Detalhes do serviço e galeria de imagens |
 
-A implementação deverá usar navegação por rotas com suporte a URL direta, voltar/avançar do navegador e atualização da página. A escolha da biblioteca e a configuração de fallback da Vercel serão verificadas antes de implementar. Os acessos já existentes `?auth=demo` e `?poc=01` precisam continuar funcionando exatamente como hoje; não devem ser capturados pelas novas rotas públicas.
+A implementação atual usa navegação SPA com suporte a URL direta, voltar/avançar do navegador e atualização da página. A navegação programática publica um evento tratado pelo `SmoothScrollProvider`, que usa Lenis para o movimento suave ao topo; âncoras e preferência por movimento reduzido permanecem respeitadas. Os acessos `?auth=demo` e `?poc=01` continuam reservados às experiências demonstrativas.
 
 ### 3.1. Homepage — apresentação enxuta
 
-A homepage deixará de tentar apresentar todo o catálogo e passará a conduzir o visitante às páginas especializadas.
+A homepage funciona como apresentação e ponto de entrada para as páginas especializadas; ela não substitui o catálogo completo.
 
-Ordem proposta:
+Composição atual identificada no código:
 
-1. **Cabeçalho:** marca e links principais para Início, Serviços e Categorias.
-2. **Hero com pesquisa:** campo para o que a pessoa procura e campo/filtro de cidade, com ação para ver resultados.
-3. **Categorias em destaque:** apresentar somente três categorias ativas, com ação **Ver todas as categorias** apontando para `/categorias`.
-4. **Serviços em destaque:** mostrar quatro ou cinco cartões, com ação **Ver todos os serviços** apontando para `/servicos`.
-5. **Como funciona:** versão curta em três passos, sem repetir explicações longas.
-6. **Chamada para profissionais e rodapé:** manter somente o conteúdo que ajude a entender a proposta ou acessar a área correspondente.
+1. **Cabeçalho e hero:** marca, navegação e `HeroSearch`; a pesquisa encaminha o termo e a cidade para `/servicos`.
+2. **Categorias por destaque:** `CategoryFeaturedServices` apresenta abas para as categorias disponíveis e seleciona um serviço para destacar (prioriza um cadastro publicado quando existe).
+3. **Visão local:** `LocalServiceOverview` mostra indicadores dos serviços publicados, exemplos demonstrativos, categorias e localidades; a galeria visual usa uma seleção de até três imagens/serviços.
+4. **Vitrine de serviços:** a grade final apresenta até três serviços publicados e até três exemplos ilustrativos, com identificação explícita dos exemplos e link para o catálogo/detalhe.
+5. **Conteúdo institucional e FAQ:** complementa a orientação do visitante sem substituir a pesquisa/catálogo.
 
-Seções estáticas ou institucionais podem ser mantidas quando acrescentam orientação e contexto (incluindo `PopularServices`, `AboutSection` e `FAQSection`, restauradas pela PR #29); devem permanecer distintas do catálogo e não aparentar ser resultados de busca.
-
-A homepage é uma amostra, não o catálogo completo. O limite de quatro ou cinco serviços será apenas de apresentação; não deve limitar a quantidade de registros cadastrados ou retornados no catálogo.
+Os exemplos são identificados como fictícios; não devem ser confundidos com cadastros publicados nem ganhar cidade ou contato real. A homepage é uma amostra e não limita a quantidade de serviços cadastrados ou retornados no catálogo.
 
 ### 3.2. Página `/servicos` — catálogo completo
 
-A página terá:
+A página `/servicos` atualmente oferece:
 
 - Campo de pesquisa textual.
 - Filtro por categoria.
@@ -93,10 +89,10 @@ A página terá:
 - Ação para limpar filtros.
 - Quantidade de resultados encontrados.
 - Cartões reutilizáveis de serviço.
-- Estado de carregamento, estado vazio e mensagem de erro.
-- Paginação local ou ação **Carregar mais** se a quantidade de resultados justificar; evitar rolagem infinita no primeiro ciclo.
+- Estados de carregamento, vazio e erro.
+- A operação atual retorna até 100 registros e não há paginação; só adicionar paginação se esse limite se tornar uma restrição comprovada.
 
-A pesquisa deverá considerar somente campos realmente retornados pela API pública, como título, descrição e nome público do profissional. O filtro de cidade precisa considerar todos os municípios associados ao serviço, não apenas a cidade principal.
+A pesquisa atual considera título, categoria, descrição, nome público do profissional e localidade, todos presentes no contrato público. O vocabulário de sinônimos e a pontuação são mantidos em `src/lib/public-catalog.js`; não chamar essa solução de busca semântica por IA. O filtro de cidade considera os municípios associados ao serviço, não apenas a cidade principal.
 
 Os filtros devem ser refletidos nos parâmetros da URL, por exemplo:
 
@@ -110,18 +106,18 @@ Os nomes e IDs válidos devem vir dos dados do catálogo; não codificar categor
 
 ### 3.3. Página `/categorias` — catálogo de categorias
 
-- Exibir todas as categorias ativas retornadas pelo catálogo.
-- Cada categoria deve encaminhar para `/servicos?categoria=<categoryId>`.
-- A homepage exibirá somente três categorias em destaque e o link **Ver todas as categorias**.
+- A página atual exibe as categorias ativas retornadas pelo catálogo.
+- Cada categoria encaminha para `/servicos?categoria=<categoryId>`.
+- A homepage destaca categorias e oferece acesso à página completa.
 - Não duplicar a lista de categorias no frontend quando o catálogo ativo já for a fonte de dados.
 
-A regra de seleção/ordenação dos três destaques deverá respeitar a ordem do catálogo retornado. Uma curadoria manual só será adicionada se houver um campo/regra de ordenação real e documentado.
+A regra de seleção/ordenação deve respeitar a ordem do catálogo retornado. Uma curadoria manual só será adicionada se houver um campo/regra de ordenação real e documentado.
 
 ### 3.4. Página `/servicos/:serviceId` — detalhes e galeria
 
-A página de detalhes será a principal área de apresentação de todas as imagens do serviço.
+A página de detalhes é a principal área pública de apresentação das informações e imagens do serviço.
 
-Conteúdo previsto:
+Conteúdo atualmente apresentado:
 
 - Galeria com até cinco imagens ativas.
 - Imagem principal em destaque, controles para avançar/voltar e miniaturas quando houver mais de uma imagem.
@@ -130,14 +126,17 @@ Conteúdo previsto:
 - Cidades atendidas, incluindo todas as associações disponíveis.
 - Nome público do profissional.
 - Ação **Entrar em contato** pelo WhatsApp público cadastrado.
+- Seção de FAQ compartilhada abaixo do conteúdo do serviço, adicionada no commit `e6a32b9`.
 
-O acesso direto à URL deverá funcionar após recarregar a página. Na primeira versão, reutilizar o contrato de dados públicos existente sempre que ele atender à consulta. Só criar uma operação `public.service` por ID se a leitura do catálogo atual não for suficiente ou se o limite de 100 registros impedir localizar um serviço válido. A operação, se necessária, deverá retornar somente campos públicos e respeitar as mesmas regras de publicação e elegibilidade já aplicadas pelo backend.
+**Lacuna atual:** preço ainda não é retornado pelo contrato público, mesmo com campos previstos na modelagem. O detalhe não exibe modalidade ou valor até que o cadastro, a edição e a API pública sejam integrados.
+
+O acesso direto à URL funciona após recarregar a página. A implementação reutiliza o contrato de dados públicos existente sempre que ele atende à consulta. Só criar uma operação `public.service` por ID se a leitura do catálogo atual não for suficiente ou se o limite de 100 registros impedir localizar um serviço válido. A operação, se necessária, deverá retornar somente campos públicos e respeitar as mesmas regras de publicação e elegibilidade já aplicadas pelo backend.
 
 Não exibir endereço residencial, e-mail privado, telefone alternativo ou qualquer dado que não faça parte do contrato público.
 
 ## 4. Padrão dos cartões de serviço
 
-Será criado ou consolidado um componente reutilizável de cartão para a homepage e a página `/servicos`.
+Os cartões reutilizáveis atuais atendem à homepage e à página `/servicos`; manter uma apresentação consistente sem duplicar componentes ou introduzir dados que não estejam no contrato público.
 
 ### 4.1. Conteúdo do cartão
 
@@ -150,7 +149,7 @@ Será criado ou consolidado um componente reutilizável de cartão para a homepa
 - Nome público do profissional.
 - Ação principal **Ver detalhes**, abrindo `/servicos/:serviceId`.
 
-O contato pelo WhatsApp ficará disponível na página de detalhes, evitando sobrecarregar cada cartão com várias ações. Não criar avaliações, estrelas, depoimentos, selo de verificação, preço ou disponibilidade fictícios. Só apresentar preço se o contrato público realmente disponibilizar o campo e a regra de exibição estiver confirmada na implementação.
+O contato pelo WhatsApp fica na página de detalhes, evitando sobrecarregar cada cartão com várias ações. Não criar avaliações, estrelas, depoimentos, selo de verificação ou disponibilidade fictícios. O contrato público atual ainda não disponibiliza preço; somente exibir modalidade/valor depois que formulário, backend e resposta pública estiverem integrados e testados.
 
 ### 4.2. Tratamento das imagens no cartão
 
@@ -198,25 +197,24 @@ Não alterar o esquema do Google Sheets nem a estrutura da aba `IMAGENS` apenas 
 
 ## 7. Ordem de implementação e estado atual
 
-1. **Diagnosticar a primeira imagem:** conferir resposta pública, URL do Drive, permissões, resposta HTTP e decodificação no navegador. Corrigir somente a causa reproduzível.
-2. **Preparar o modelo de apresentação:** preservar `images[]`, `categoryId`, IDs e cidades no mapeamento frontend; criar o cartão reutilizável com fallback neutro.
-3. **Adicionar navegação por rotas:** implementar as rotas públicas e manter compatibilidade com `?auth=demo` e `?poc=01`.
-4. **Construir `/servicos` e `/categorias`:** pesquisa, filtros, parâmetros de URL e estados de interface.
-5. **Construir a página de detalhes:** galeria, descrição, cobertura por cidade e contato.
-6. **Enxugar a homepage:** três categorias, quatro ou cinco serviços em destaque, pesquisa e links para as páginas completas.
-7. **Validar navegação e apresentação:** telas pequenas/grandes, URLs diretas, voltar/avançar, dados vazios, imagens ausentes/quebradas e preservação dos fluxos existentes.
+**Atualização de 03/12/2026:** as etapas estruturais do catálogo e da galeria estão integradas; PR #70 adicionou busca por relevância/sinônimos, PR #69 adicionou rolagem suave entre rotas, PR #64 adicionou cache compartilhado do catálogo e PRs #62–#63 adicionaram skeletons. A busca continua local, sobre até 100 serviços carregados. Não reabrir essas entregas como funcionalidades novas sem bug reproduzível.
+
+**Próximas lacunas funcionais relacionadas a este plano:** (1) integrar preço no cadastro/edição e no contrato público; (2) exibir a modalidade/valor na página de detalhes; (3) avaliar perfil público dedicado em etapa separada. Preço ainda não está implementado de ponta a ponta.
+
+**Histórico de implementação:** os passos originais de diagnóstico de imagem, preparação do modelo, rotas, catálogo, categorias, detalhes e homepage foram realizados e estão registrados na seção 7.1. A validação visual completa em diferentes viewports permanece pendente e será tratada no plano de redesign.
 
 ### 7.1. Implementação e validação integrada
 
 **Implementado e integrado em `dev`:**
-- Homepage compacta com pesquisa, três categorias em destaque, até cinco serviços cadastrados e exemplos ilustrativos em seção separada.
-- Catálogo `/servicos` com pesquisa textual, filtros de categoria/cidade, contador, limpeza e estados de interface.
+- Homepage com `HeroSearch`, destaques de categorias, seção de serviços e blocos institucionais/FAQ; a seleção visual de destaques não limita a quantidade de serviços cadastrados.
+- Catálogo `/servicos` com pesquisa lexical por relevância/sinônimos, filtros de categoria/cidade, contador, limpeza e estados de interface.
 - Página `/categorias` com categorias ativas.
-- Detalhes `/servicos/:serviceId` com galeria de até cinco imagens, miniaturas, navegação, contador, cidades atendidas e contato por WhatsApp.
+- Detalhes `/servicos/:serviceId` com categoria, nome, descrição, cidades, nome público do profissional, galeria de até cinco imagens, contato por WhatsApp e seção de FAQ compartilhada; preço ainda não está disponível na resposta pública.
 - Modelo do catálogo preserva `images[]`, `categoryId`, IDs e cidades; os cartões exibem a imagem principal e a quantidade de fotos adicionais.
-- Placeholder neutro para imagens ausentes ou quebradas; exemplos ilustrativos não entram nos resultados reais.
+- Placeholder neutro para imagens ausentes ou quebradas; exemplos demonstrativos são identificados e não entram na pesquisa real.
 - Rewrite SPA em `vercel.json` para suportar URLs diretas.
-- Entrega binária de imagens por gateway same-origin; token OAuth permanece no servidor.
+- Entrega de imagens por gateway same-origin; token OAuth permanece no servidor.
+- Cache compartilhado do catálogo, skeletons contextuais e rolagem suave entre rotas.
 
 **Integração real confirmada:**
 - PR #28: merge commit `22ba720c6fdd22f3bef4cc5b29963279c5119ff9`.
