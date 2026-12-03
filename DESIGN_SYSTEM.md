@@ -1,9 +1,9 @@
 # Design System — Conecta Local
 
 > **Status:** fotografia da identidade implementada com tokens semânticos centrais em consolidação  
-> **Levantamento:** 30/11/2026  
-> **Base técnica:** `dev`, commit `1fb6875fe18935c6def209b1a15d9c6b2ec4d15a`  
-> **Ambiente:** Preview `READY`, deployment `dpl_DYbjsM9akcGBf3FGiFXVtTJcih8A`
+> **Levantamento:** 03/12/2026  
+> **Base técnica:** `dev`, commit `1ecdb8ade8895abc62cb619372b2fc0955a29890`  
+> **Ambiente:** Preview `READY`, deployment `dpl_3kYHkU9RFutt8RYcVkfC1xbf9gS9`
 
 ## 1. Objetivo e escopo
 
@@ -12,6 +12,8 @@ Este documento registra a linguagem visual que o Conecta Local apresenta neste e
 **Este é um registro do estado atual (as-is), não uma especificação definitiva.** Os valores abaixo descrevem o que está implementado no código de referência. Eles não significam que todos os componentes já seguem uma escala única, que todos os breakpoints estejam padronizados ou que a interface tenha passado por uma validação visual completa em todos os dispositivos.
 
 O documento foi criado para dar continuidade às próximas decisões visuais sem perder a direção que já surgiu no projeto. Inconsistências conhecidas permanecem registradas como parte do estado atual; a inclusão deste arquivo não executa correções, refatorações ou alterações de interface.
+
+**Atualização de 03/12/2026:** a interface agora também inclui preenchimento radial animado em botões e links `AppLink` usando Motion (PRs #65–#68) e rolagem suave entre rotas com Lenis (PR #69). O estado dos botões/links deve ser considerado ao revisar estados de hover, foco, movimento reduzido e contraste. A implementação dessas interações não significa que todos os componentes tenham passado por homologação visual em todos os viewports.
 
 ## 2. Direção visual
 
