@@ -54,7 +54,7 @@ Não alterar permissões do Drive, não tornar a pasta pública e não introduzi
 
 ## 3. Estrutura pública integrada e decisões mantidas
 
-A navegação terá quatro destinos principais:
+A navegação atual possui quatro destinos principais:
 
 | Rota | Finalidade |
 |---|---|
@@ -67,14 +67,14 @@ A implementação atual usa navegação SPA com suporte a URL direta, voltar/ava
 
 ### 3.1. Homepage — apresentação enxuta
 
-A homepage deixará de tentar apresentar todo o catálogo e passará a conduzir o visitante às páginas especializadas.
+A homepage funciona como apresentação e ponto de entrada para as páginas especializadas; ela não substitui o catálogo completo.
 
-Ordem proposta:
+Composição de referência da homepage atual:
 
 1. **Cabeçalho:** marca e links principais para Início, Serviços e Categorias.
 2. **Hero com pesquisa:** campo para o que a pessoa procura e campo/filtro de cidade, com ação para ver resultados.
 3. **Categorias em destaque:** apresentar somente três categorias ativas, com ação **Ver todas as categorias** apontando para `/categorias`.
-4. **Serviços em destaque:** mostrar quatro ou cinco cartões, com ação **Ver todos os serviços** apontando para `/servicos`.
+4. **Serviços em destaque:** mostrar uma seleção limitada de serviços, sem restringir o catálogo completo, com ação **Ver todos os serviços** apontando para `/servicos`.
 5. **Como funciona:** versão curta em três passos, sem repetir explicações longas.
 6. **Chamada para profissionais e rodapé:** manter somente o conteúdo que ajude a entender a proposta ou acessar a área correspondente.
 
@@ -84,7 +84,7 @@ A homepage é uma amostra, não o catálogo completo. O limite de quatro ou cinc
 
 ### 3.2. Página `/servicos` — catálogo completo
 
-A página terá:
+A página `/servicos` atualmente oferece:
 
 - Campo de pesquisa textual.
 - Filtro por categoria.
@@ -109,18 +109,18 @@ Os nomes e IDs válidos devem vir dos dados do catálogo; não codificar categor
 
 ### 3.3. Página `/categorias` — catálogo de categorias
 
-- Exibir todas as categorias ativas retornadas pelo catálogo.
-- Cada categoria deve encaminhar para `/servicos?categoria=<categoryId>`.
-- A homepage exibirá somente três categorias em destaque e o link **Ver todas as categorias**.
+- A página atual exibe as categorias ativas retornadas pelo catálogo.
+- Cada categoria encaminha para `/servicos?categoria=<categoryId>`.
+- A homepage destaca categorias e oferece acesso à página completa.
 - Não duplicar a lista de categorias no frontend quando o catálogo ativo já for a fonte de dados.
 
-A regra de seleção/ordenação dos três destaques deverá respeitar a ordem do catálogo retornado. Uma curadoria manual só será adicionada se houver um campo/regra de ordenação real e documentado.
+A regra de seleção/ordenação deve respeitar a ordem do catálogo retornado. Uma curadoria manual só será adicionada se houver um campo/regra de ordenação real e documentado.
 
 ### 3.4. Página `/servicos/:serviceId` — detalhes e galeria
 
-A página de detalhes será a principal área de apresentação de todas as imagens do serviço.
+A página de detalhes é a principal área pública de apresentação das informações e imagens do serviço.
 
-Conteúdo previsto:
+Conteúdo atualmente apresentado:
 
 - Galeria com até cinco imagens ativas.
 - Imagem principal em destaque, controles para avançar/voltar e miniaturas quando houver mais de uma imagem.
@@ -129,6 +129,8 @@ Conteúdo previsto:
 - Cidades atendidas, incluindo todas as associações disponíveis.
 - Nome público do profissional.
 - Ação **Entrar em contato** pelo WhatsApp público cadastrado.
+
+**Lacuna atual:** preço ainda não é retornado pelo contrato público, mesmo com campos previstos na modelagem. O detalhe não exibe modalidade ou valor até que o cadastro, a edição e a API pública sejam integrados.
 
 O acesso direto à URL funciona após recarregar a página. A implementação reutiliza o contrato de dados públicos existente sempre que ele atende à consulta. Só criar uma operação `public.service` por ID se a leitura do catálogo atual não for suficiente ou se o limite de 100 registros impedir localizar um serviço válido. A operação, se necessária, deverá retornar somente campos públicos e respeitar as mesmas regras de publicação e elegibilidade já aplicadas pelo backend.
 
@@ -197,30 +199,24 @@ Não alterar o esquema do Google Sheets nem a estrutura da aba `IMAGENS` apenas 
 
 ## 7. Ordem de implementação e estado atual
 
-**Atualização de 03/12/2026:** as rotas do catálogo e a galeria estão integradas; PR #70 adicionou busca por relevância/sinônimos, PR #69 adicionou rolagem suave entre rotas, PR #64 adicionou cache compartilhado do catálogo e PRs #62–#63 adicionaram skeletons. A busca atual continua local, sobre até 100 serviços carregados. Não reabrir essas entregas como funcionalidades novas sem bug reproduzível.
+**Atualização de 03/12/2026:** as etapas estruturais do catálogo e da galeria estão integradas; PR #70 adicionou busca por relevância/sinônimos, PR #69 adicionou rolagem suave entre rotas, PR #64 adicionou cache compartilhado do catálogo e PRs #62–#63 adicionaram skeletons. A busca continua local, sobre até 100 serviços carregados. Não reabrir essas entregas como funcionalidades novas sem bug reproduzível.
 
-**Próximas lacunas funcionais relacionadas a este plano:** (1) integrar preço no cadastro/edição e no contrato público; (2) exibir a modalidade/valor na página de detalhes; (3) considerar futuramente uma página pública dedicada ao profissional somente após decisão de produto e exposição segura dos dados. Preço ainda não está implementado de ponta a ponta.
+**Próximas lacunas funcionais relacionadas a este plano:** (1) integrar preço no cadastro/edição e no contrato público; (2) exibir a modalidade/valor na página de detalhes; (3) avaliar perfil público dedicado em etapa separada. Preço ainda não está implementado de ponta a ponta.
 
-
-1. **Diagnosticar a primeira imagem:** conferir resposta pública, URL do Drive, permissões, resposta HTTP e decodificação no navegador. Corrigir somente a causa reproduzível.
-2. **Preparar o modelo de apresentação:** preservar `images[]`, `categoryId`, IDs e cidades no mapeamento frontend; criar o cartão reutilizável com fallback neutro.
-3. **Adicionar navegação por rotas:** implementar as rotas públicas e manter compatibilidade com `?auth=demo` e `?poc=01`.
-4. **Construir `/servicos` e `/categorias`:** pesquisa, filtros, parâmetros de URL e estados de interface.
-5. **Construir a página de detalhes:** galeria, descrição, cobertura por cidade e contato.
-6. **Enxugar a homepage:** três categorias, quatro ou cinco serviços em destaque, pesquisa e links para as páginas completas.
-7. **Validar navegação e apresentação:** telas pequenas/grandes, URLs diretas, voltar/avançar, dados vazios, imagens ausentes/quebradas e preservação dos fluxos existentes.
+**Histórico de implementação:** os passos originais de diagnóstico de imagem, preparação do modelo, rotas, catálogo, categorias, detalhes e homepage foram realizados e estão registrados na seção 7.1. A validação visual completa em diferentes viewports permanece pendente e será tratada no plano de redesign.
 
 ### 7.1. Implementação e validação integrada
 
 **Implementado e integrado em `dev`:**
-- Homepage compacta com pesquisa, três categorias em destaque, até cinco serviços cadastrados e exemplos ilustrativos em seção separada.
-- Catálogo `/servicos` com pesquisa textual, filtros de categoria/cidade, contador, limpeza e estados de interface.
+- Homepage com `HeroSearch`, destaques de categorias, seção de serviços e blocos institucionais/FAQ; a seleção visual de destaques não limita a quantidade de serviços cadastrados.
+- Catálogo `/servicos` com pesquisa lexical por relevância/sinônimos, filtros de categoria/cidade, contador, limpeza e estados de interface.
 - Página `/categorias` com categorias ativas.
-- Detalhes `/servicos/:serviceId` com galeria de até cinco imagens, miniaturas, navegação, contador, cidades atendidas e contato por WhatsApp.
+- Detalhes `/servicos/:serviceId` com categoria, nome, descrição, cidades, nome público do profissional, galeria de até cinco imagens e contato por WhatsApp; preço ainda não está disponível na resposta pública.
 - Modelo do catálogo preserva `images[]`, `categoryId`, IDs e cidades; os cartões exibem a imagem principal e a quantidade de fotos adicionais.
-- Placeholder neutro para imagens ausentes ou quebradas; exemplos ilustrativos não entram nos resultados reais.
+- Placeholder neutro para imagens ausentes ou quebradas; exemplos demonstrativos são identificados e não entram na pesquisa real.
 - Rewrite SPA em `vercel.json` para suportar URLs diretas.
-- Entrega binária de imagens por gateway same-origin; token OAuth permanece no servidor.
+- Entrega de imagens por gateway same-origin; token OAuth permanece no servidor.
+- Cache compartilhado do catálogo, skeletons contextuais e rolagem suave entre rotas.
 
 **Integração real confirmada:**
 - PR #28: merge commit `22ba720c6fdd22f3bef4cc5b29963279c5119ff9`.
