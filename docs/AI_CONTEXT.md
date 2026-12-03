@@ -529,9 +529,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** a8c4a5ecc39c3ecc3138f0de9093013a5735c50a
-- **Data do commit:** 2026-12-03T15:21:50-03:00
-- **Mensagem do commit:** test(pricing): cobrir price payload na entidade Servico
+- **Commit de referência:** a3670237ba96254445fa78c571d2e0b286a3e0e9
+- **Data do commit:** 2026-12-03T15:22:23-03:00
+- **Mensagem do commit:** test(pricing): garantir que gateway não injete preço em atualização legada
 - **Branch desta execução:** feat/service-pricing
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 16
@@ -698,13 +698,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| a367023 | 2026-12-03 | test(pricing): garantir que gateway não injete preço em atualização legada |
+| 33bdd41 | 2026-12-03 | test(pricing): proteger compatibilidade com payloads legados |
+| 822c827 | 2026-12-03 | fix(pricing): preservar payloads legados sem campos de preço |
+| 2107284 | 2026-12-03 | docs(ai-context): atualizar snapshot automaticamente |
+| 8ab0315 | 2026-12-03 | test(pricing): cobrir mapeamento público das modalidades de preço |
 | a8c4a5e | 2026-12-03 | test(pricing): cobrir price payload na entidade Servico |
 | 5aada6b | 2026-12-03 | docs(ai-context): atualizar snapshot automaticamente |
 | d892638 | 2026-12-03 | test(pricing): cobrir persistência, validação e exposição pública |
-| 437a295 | 2026-12-03 | docs(ai-context): atualizar snapshot automaticamente |
-| 6cc4843 | 2026-12-03 | test(pricing): validar encaminhamento seguro pelo gateway |
-| 48a59e7 | 2026-12-03 | docs(ai-context): atualizar snapshot automaticamente |
-| 3c62f3c | 2026-12-03 | docs(ai-context): atualizar snapshot automaticamente |
-| 56f6849 | 2026-12-03 | test(pricing): incluir casos de preço na suíte profissional |
 
 <!-- END AUTO-GENERATED SECTION -->
