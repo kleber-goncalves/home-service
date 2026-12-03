@@ -1,5 +1,15 @@
 # Conecta Local — Contexto técnico para IAs
 
+## Atualização — rolagem suave ao navegar entre páginas (2026-12-03)
+
+- `navigateTo` publica o evento interno `conecta-local:navigate` após a navegação SPA. A rota continua sendo atualizada pelo evento `popstate`, e a intenção de rolagem é tratada separadamente pelo provedor Lenis.
+- `SmoothScrollProvider` anima a ida ao topo com Lenis (duração de 0,85 s), sem `window.scrollTo` concorrente. O agendamento em dois frames permite que o React aplique a nova rota antes da consulta de âncoras.
+- Links internos com hash continuam apontando para o elemento correspondente e usam deslocamento de 92 px para considerar o cabeçalho sticky. Hash sem destino não provoca um salto inesperado.
+- `prefers-reduced-motion: reduce` mantém a navegação, mas faz a rolagem programática ser imediata. `navigateTo(..., { scroll: false })` continua disponível para fluxos que não devem mover a página.
+- Voltar/avançar do navegador continua sendo tratado pelo `popstate` original e não recebe um novo comando de topo; assim, a restauração de posição do histórico não é substituída pela rolagem da navegação programática.
+- Não há dependências novas. Os testes de navegação ficam em `tests/ui/navigation-scroll.test.js`.
+
+
 ## Atualização — AppLink com o mesmo preenchimento radial do Button (2026-12-02)
 
 - `AppLink` usa o mesmo `useInteractiveFill` do `Button`, sem ramo alternativo: ambos localizam `.ui-interactive-fill-circle` e animam seu `clipPath` com a mesma chamada `animate(...)`, duração, easing, origem e retração até raio zero.
@@ -496,10 +506,10 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 89fbab0cf184abc74df07f0a6b014be8b8a719b2
-- **Data do commit:** 2026-12-03T13:30:34-03:00
-- **Mensagem do commit:** feat(ui): adicionar classes de estilo para itens do menu e ajustar cores
-- **Branch desta execução:** dev
+- **Commit de referência:** 58b538951da7f07d6a758831f56ad0cf10c73b36
+- **Data do commit:** 2026-12-03T13:34:39-03:00
+- **Mensagem do commit:** test(navigation): incluir testes de rolagem no script de UI
+- **Branch desta execução:** feat/smooth-scroll-navigation
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 16
 - **Dependências de runtime:** 8
@@ -526,7 +536,7 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 | npm run test:images | node --test tests/images/upload-gateway.test.js tests/images/image-api.test.js tests/images/public-image-gateway.test.js tests/images/managed-image-gateway.test.js |
 | npm run test:public-catalog | node --test tests/public-catalog/public-catalog.test.js tests/public-catalog/public-catalog-cache.test.js |
 | npm run test:professional-services | node --test tests/professional-services/professional-service-utils.test.js |
-| npm run test:ui-effects | node --test tests/ui/interactive-fill.test.js |
+| npm run test:ui-effects | node --test tests/ui/interactive-fill.test.js tests/ui/navigation-scroll.test.js |
 
 ### Variáveis declaradas no .env.example
 
@@ -664,13 +674,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| 58b5389 | 2026-12-03 | test(navigation): incluir testes de rolagem no script de UI |
+| 35f615b | 2026-12-03 | docs(ai-context): atualizar snapshot automaticamente |
+| 5327559 | 2026-12-03 | docs(navigation): registrar rolagem suave entre rotas |
+| 1f159c2 | 2026-12-03 | test(navigation): cobrir rolagem ao navegar entre rotas |
+| 201048b | 2026-12-03 | feat(navigation): usar Lenis para rolagem após navegação |
+| 541e40b | 2026-12-03 | feat(navigation): emitir evento para rolagem suave entre rotas |
+| 5466eba | 2026-12-03 | docs(ai-context): atualizar snapshot automaticamente |
 | 89fbab0 | 2026-12-03 | feat(ui): adicionar classes de estilo para itens do menu e ajustar cores |
-| ff6341d | 2026-12-02 | docs(ai-context): atualizar snapshot automaticamente |
-| 4be29ca | 2026-12-02 | Merge pull request #68 from kleber-goncalves/feat/applink-radial-fill |
-| c72de97 | 2026-12-02 | docs(ai-context): atualizar snapshot automaticamente |
-| a45a8f8 | 2026-12-02 | fix(ui): reutilizar exatamente a camada radial do Button no AppLink |
-| 8e5b431 | 2026-12-02 | docs(ai-context): atualizar snapshot automaticamente |
-| 2f4ec35 | 2026-12-02 | fix(ui): animar retração radial pelo valor interpolado no Motion |
-| afe7b7b | 2026-12-02 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
