@@ -195,6 +195,8 @@ test("gateway permite service.update, mas encaminha apenas os campos editáveis 
         title: "Serviço atualizado",
         description: "Descrição atualizada no teste do gateway.",
         cityIds: ["city-a", "city-b"],
+        priceMode: "starting_at",
+        priceCents: 12550,
         tokenHash: "9".repeat(64),
         id_usuario: "user-b",
         id_profissional: "profile-b",
@@ -211,6 +213,8 @@ test("gateway permite service.update, mas encaminha apenas os campos editáveis 
         title: "Serviço atualizado",
         description: "Descrição atualizada no teste do gateway.",
         cityIds: ["city-a", "city-b"],
+        priceMode: "starting_at",
+        priceCents: 12550,
         tokenHash: createHash("sha256").update(SESSION_TOKEN, "utf8").digest("hex"),
     });
 });
@@ -228,6 +232,8 @@ test("gateway encaminha cityIds e remove identidade e estado forjados em service
         title: "Serviço em dois municípios",
         description: "Descrição fictícia suficiente para validar o gateway.",
         cityIds: ["city-a", "city-b"],
+        priceMode: "fixed",
+        priceCents: 19900,
         tokenHash: "9".repeat(64),
         id_usuario: "user-b",
         id_profissional: "profile-b",
@@ -242,6 +248,8 @@ test("gateway encaminha cityIds e remove identidade e estado forjados em service
         title: "Serviço em dois municípios",
         description: "Descrição fictícia suficiente para validar o gateway.",
         cityIds: ["city-a", "city-b"],
+        priceMode: "fixed",
+        priceCents: 19900,
         tokenHash: createHash("sha256").update(SESSION_TOKEN, "utf8").digest("hex"),
     });
 });
