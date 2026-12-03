@@ -496,9 +496,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 4be29ca8f3ba0e1e1f280d43936261033f6c9170
-- **Data do commit:** 2026-12-02T17:16:59-03:00
-- **Mensagem do commit:** Merge pull request #68 from kleber-goncalves/feat/applink-radial-fill
+- **Commit de referência:** 89fbab0cf184abc74df07f0a6b014be8b8a719b2
+- **Data do commit:** 2026-12-03T13:30:34-03:00
+- **Mensagem do commit:** feat(ui): adicionar classes de estilo para itens do menu e ajustar cores
 - **Branch desta execução:** dev
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 16
@@ -664,13 +664,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| 89fbab0 | 2026-12-03 | feat(ui): adicionar classes de estilo para itens do menu e ajustar cores |
+| ff6341d | 2026-12-02 | docs(ai-context): atualizar snapshot automaticamente |
 | 4be29ca | 2026-12-02 | Merge pull request #68 from kleber-goncalves/feat/applink-radial-fill |
 | c72de97 | 2026-12-02 | docs(ai-context): atualizar snapshot automaticamente |
 | a45a8f8 | 2026-12-02 | fix(ui): reutilizar exatamente a camada radial do Button no AppLink |
 | 8e5b431 | 2026-12-02 | docs(ai-context): atualizar snapshot automaticamente |
 | 2f4ec35 | 2026-12-02 | fix(ui): animar retração radial pelo valor interpolado no Motion |
 | afe7b7b | 2026-12-02 | docs(ai-context): atualizar snapshot automaticamente |
-| 4a046ef | 2026-12-02 | fix(css): declarar raio radial após import do Tailwind |
-| ed8695f | 2026-12-02 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
