@@ -14,7 +14,7 @@
 2. Catálogo público em `/servicos`, com busca textual e filtros por categoria e cidade; os parâmetros de pesquisa são mantidos na URL.
 3. Busca lexical por relevância: considera título, categoria, descrição, nome público do profissional e localidade. O vocabulário controlado inclui sinônimos para Limpeza, Elétrica, Hidráulica, Pintura, Jardinagem e Reformas; aceita prefixos e pequenos erros de digitação dentro dos limites implementados. Não é busca semântica por IA.
 4. Página `/categorias` com categorias ativas.
-5. Detalhes em `/servicos/:serviceId`, com categoria, nome, descrição, nome público do profissional, cidades atendidas, contato por WhatsApp e galeria de até cinco imagens.
+5. Detalhes em `/servicos/:serviceId`, com categoria, nome, descrição, nome público do profissional, cidades atendidas, galeria de até cinco imagens, contato por WhatsApp e seção de FAQ compartilhada abaixo dos detalhes.
 6. Imagens servidas por gateway same-origin; o token OAuth do Drive permanece no servidor e o backend revalida a elegibilidade.
 7. A navegação SPA entre páginas usa Lenis para rolagem suave até o topo; âncoras, movimento reduzido e voltar/avançar do navegador recebem tratamento específico.
 8. O catálogo possui cache em memória compartilhado entre rotas e skeletons contextuais durante carregamentos.
