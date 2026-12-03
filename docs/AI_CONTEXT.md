@@ -529,9 +529,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 6cc4843cd7b3576791eac448870a0012a3b2cc66
-- **Data do commit:** 2026-12-03T15:20:09-03:00
-- **Mensagem do commit:** test(pricing): validar encaminhamento seguro pelo gateway
+- **Commit de referência:** d8926385ca6a8609433955aa9631e86622452c2d
+- **Data do commit:** 2026-12-03T15:20:47-03:00
+- **Mensagem do commit:** test(pricing): cobrir persistência, validação e exposição pública
 - **Branch desta execução:** feat/service-pricing
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 16
@@ -698,13 +698,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| d892638 | 2026-12-03 | test(pricing): cobrir persistência, validação e exposição pública |
+| 437a295 | 2026-12-03 | docs(ai-context): atualizar snapshot automaticamente |
 | 6cc4843 | 2026-12-03 | test(pricing): validar encaminhamento seguro pelo gateway |
 | 48a59e7 | 2026-12-03 | docs(ai-context): atualizar snapshot automaticamente |
 | 3c62f3c | 2026-12-03 | docs(ai-context): atualizar snapshot automaticamente |
 | 56f6849 | 2026-12-03 | test(pricing): incluir casos de preço na suíte profissional |
 | a899ebf | 2026-12-03 | test(pricing): cobrir conversão e apresentação do preço |
 | be75046 | 2026-12-03 | style(pricing): adicionar apresentação responsiva do preço |
-| cf59281 | 2026-12-03 | docs(ai-context): atualizar snapshot automaticamente |
-| c9ebedc | 2026-12-03 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
