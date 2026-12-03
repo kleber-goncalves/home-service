@@ -529,9 +529,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 4cf8bd4deae5ba7a2eaa8717f7cccfac93e1f8d3
-- **Data do commit:** 2026-12-03T15:19:07-03:00
-- **Mensagem do commit:** feat(pricing): incluir preço no serviço em destaque da home
+- **Commit de referência:** be75046b16249d1fbb8588b1ce884afad4209d2a
+- **Data do commit:** 2026-12-03T15:19:32-03:00
+- **Mensagem do commit:** style(pricing): adicionar apresentação responsiva do preço
 - **Branch desta execução:** feat/service-pricing
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 16
@@ -558,7 +558,7 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 | npm run test:authorization | node --test tests/authorization/apps-script.test.js tests/authorization/gateway.test.js |
 | npm run test:images | node --test tests/images/upload-gateway.test.js tests/images/image-api.test.js tests/images/public-image-gateway.test.js tests/images/managed-image-gateway.test.js |
 | npm run test:public-catalog | node --test tests/public-catalog/public-catalog.test.js tests/public-catalog/public-catalog-cache.test.js |
-| npm run test:professional-services | node --test tests/professional-services/professional-service-utils.test.js |
+| npm run test:professional-services | node --test tests/professional-services/professional-service-utils.test.js tests/professional-services/service-pricing.test.js |
 | npm run test:ui-effects | node --test tests/ui/interactive-fill.test.js tests/ui/navigation-scroll.test.js |
 
 ### Variáveis declaradas no .env.example
@@ -698,13 +698,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| be75046 | 2026-12-03 | style(pricing): adicionar apresentação responsiva do preço |
+| cf59281 | 2026-12-03 | docs(ai-context): atualizar snapshot automaticamente |
+| c9ebedc | 2026-12-03 | docs(ai-context): atualizar snapshot automaticamente |
 | 4cf8bd4 | 2026-12-03 | feat(pricing): incluir preço no serviço em destaque da home |
 | 43bc3be | 2026-12-03 | feat(pricing): exibir modalidade de preço na vitrine da home |
 | b676c6e | 2026-12-03 | feat(pricing): exibir preço na gestão profissional |
 | a59f884 | 2026-12-03 | feat(pricing): exibir preço nos detalhes do serviço |
 | a696da5 | 2026-12-03 | feat(pricing): exibir preço no card público |
-| f0fcb19 | 2026-12-03 | feat(pricing): mapear preço público com validação |
-| 7941d0f | 2026-12-03 | docs(ai-context): atualizar snapshot automaticamente |
-| aec4c41 | 2026-12-03 | feat(pricing): conectar preço à criação e edição de serviços |
 
 <!-- END AUTO-GENERATED SECTION -->
