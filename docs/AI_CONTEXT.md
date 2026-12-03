@@ -529,9 +529,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 8f441ec69bfd2c9247e3c380ea4680e6274e9604
-- **Data do commit:** 2026-12-03T15:17:39-03:00
-- **Mensagem do commit:** feat(pricing): validar e persistir modalidade e valor no Apps Script
+- **Commit de referência:** 7ae3a582f1fae590704ca9fc8a01a4b1d2d2b513
+- **Data do commit:** 2026-12-03T15:18:01-03:00
+- **Mensagem do commit:** feat(pricing): adicionar utilitários de preço em centavos
 - **Branch desta execução:** feat/service-pricing
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 16
@@ -668,6 +668,7 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 - src/lib/interactive-fill.js
 - src/lib/navigation.js
 - src/lib/public-catalog.js
+- src/lib/service-pricing.js
 - src/lib/utils.js
 - src/main.jsx
 - src/pages/AuthDemoPage.jsx
@@ -697,13 +698,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| 7ae3a58 | 2026-12-03 | feat(pricing): adicionar utilitários de preço em centavos |
+| c66b661 | 2026-12-03 | docs(ai-context): atualizar snapshot automaticamente |
 | 8f441ec | 2026-12-03 | feat(pricing): validar e persistir modalidade e valor no Apps Script |
 | 760402a | 2026-12-03 | docs(ai-context): atualizar snapshot automaticamente |
 | 41a297b | 2026-12-03 | feat(pricing): encaminhar campos de preço com allowlist |
 | b9a1eab | 2026-12-03 | feat(pricing): incluir preço no payload do domínio |
 | d087d87 | 2026-12-03 | docs(ai-context): atualizar snapshot automaticamente |
 | 8fe4cc7 | 2026-12-03 | Merge pull request #71 from kleber-goncalves/docs/atualizar-documentacao-2026-12-03 |
-| 21bd88d | 2026-12-03 | docs(ai-context): atualizar snapshot automaticamente |
-| 82967d9 | 2026-12-03 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
