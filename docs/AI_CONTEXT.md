@@ -518,10 +518,10 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** c02a9c9751d2c17c3c2f96ec4e6aee4cdada5c4a
-- **Data do commit:** 2026-12-03T15:00:48-03:00
-- **Mensagem do commit:** Merge branch 'dev' of https://github.com/kleber-goncalves/home-service into dev
-- **Branch desta execução:** dev
+- **Commit de referência:** 8839103cd1323c6d34fc32e02461ed3311103a86
+- **Data do commit:** 2026-12-03T15:08:50-03:00
+- **Mensagem do commit:** docs: alinhar README.md ao estado atual da dev
+- **Branch desta execução:** docs/atualizar-documentacao-2026-12-03
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 16
 - **Dependências de runtime:** 8
@@ -686,13 +686,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| 8839103 | 2026-12-03 | docs: alinhar README.md ao estado atual da dev |
+| 2e15e17 | 2026-12-03 | docs(ai-context): atualizar snapshot automaticamente |
 | c02a9c9 | 2026-12-03 | Merge branch 'dev' of https://github.com/kleber-goncalves/home-service into dev |
 | e6a32b9 | 2026-12-03 | feat: adicionar seção de FAQ na página de detalhes do serviço |
 | 1ecdb8a | 2026-12-03 | docs(ai-context): atualizar snapshot automaticamente |
 | 9cf930e | 2026-12-03 | estilo: ajustar padding da seção de detalhes do serviço |
 | 166123c | 2026-12-03 | docs(ai-context): atualizar snapshot automaticamente |
 | 7061445 | 2026-12-03 | refatorar: atualizar variantes de botão para usar estilo primário |
-| ddf57ac | 2026-12-03 | docs(ai-context): atualizar snapshot automaticamente |
-| 424a325 | 2026-12-03 | Merge pull request #70 from kleber-goncalves/feat/intelligent-service-search |
 
 <!-- END AUTO-GENERATED SECTION -->
