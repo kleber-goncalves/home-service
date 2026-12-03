@@ -530,9 +530,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 6ac9c7a9d19b22fc5369495342c5912ee9141ee5
-- **Data do commit:** 2026-12-03T15:04:39-03:00
-- **Mensagem do commit:** docs(redesign): atualizar base e entregas recentes
+- **Commit de referência:** 43fbdde0b40619c539b881c6d6ab0c92be7bd59b
+- **Data do commit:** 2026-12-03T15:04:42-03:00
+- **Mensagem do commit:** docs(design-system): atualizar base e interações visuais
 - **Branch desta execução:** docs/alinhamento-documentacao-2026-12-03
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 16
@@ -698,6 +698,7 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| 43fbdde | 2026-12-03 | docs(design-system): atualizar base e interações visuais |
 | 6ac9c7a | 2026-12-03 | docs(redesign): atualizar base e entregas recentes |
 | 47b377f | 2026-12-03 | docs(architecture): sincronizar estado da integração |
 | 382040d | 2026-12-03 | docs(catalog): atualizar diagnóstico e estado da busca pública |
@@ -705,6 +706,5 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 | 83c06de | 2026-12-03 | docs(ai-context): atualizar snapshot automaticamente |
 | 0a9e5b1 | 2026-12-03 | docs(prototype): atualizar fluxos e limites demonstrativos |
 | def486b | 2026-12-03 | docs(data-model): atualizar estado operacional e preço pendente |
-| 39bb176 | 2026-12-03 | docs(spec): sincronizar estado funcional do MVP |
 
 <!-- END AUTO-GENERATED SECTION -->
