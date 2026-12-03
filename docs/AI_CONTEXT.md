@@ -529,9 +529,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 43bc3be89b9b1965ca922778603a1c29ea236941
-- **Data do commit:** 2026-12-03T15:19:04-03:00
-- **Mensagem do commit:** feat(pricing): exibir modalidade de preço na vitrine da home
+- **Commit de referência:** 4cf8bd4deae5ba7a2eaa8717f7cccfac93e1f8d3
+- **Data do commit:** 2026-12-03T15:19:07-03:00
+- **Mensagem do commit:** feat(pricing): incluir preço no serviço em destaque da home
 - **Branch desta execução:** feat/service-pricing
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 16
@@ -698,6 +698,7 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| 4cf8bd4 | 2026-12-03 | feat(pricing): incluir preço no serviço em destaque da home |
 | 43bc3be | 2026-12-03 | feat(pricing): exibir modalidade de preço na vitrine da home |
 | b676c6e | 2026-12-03 | feat(pricing): exibir preço na gestão profissional |
 | a59f884 | 2026-12-03 | feat(pricing): exibir preço nos detalhes do serviço |
@@ -705,6 +706,5 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 | f0fcb19 | 2026-12-03 | feat(pricing): mapear preço público com validação |
 | 7941d0f | 2026-12-03 | docs(ai-context): atualizar snapshot automaticamente |
 | aec4c41 | 2026-12-03 | feat(pricing): conectar preço à criação e edição de serviços |
-| 6ea3cb6 | 2026-12-03 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
