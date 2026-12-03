@@ -539,9 +539,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 1de330b0747018f3e84ef43af4318552fab30ee1
-- **Data do commit:** 2026-12-03T15:23:55-03:00
-- **Mensagem do commit:** docs(spec): registrar preço implementado em branch e pendências de integração
+- **Commit de referência:** 097eb639eeda50cbe456210c9c2b7c333426edaf
+- **Data do commit:** 2026-12-03T15:24:24-03:00
+- **Mensagem do commit:** docs(data-model): atualizar estado de preço
 - **Branch desta execução:** feat/service-pricing
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 16
@@ -708,13 +708,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| 097eb63 | 2026-12-03 | docs(data-model): atualizar estado de preço |
+| 56258e2 | 2026-12-03 | docs(ai-context): remover diagnóstico de preço superado |
+| 1797844 | 2026-12-03 | docs(ai-context): atualizar snapshot automaticamente |
+| 06c5b0b | 2026-12-03 | docs(ai-context): atualizar snapshot automaticamente |
 | 1de330b | 2026-12-03 | docs(spec): registrar preço implementado em branch e pendências de integração |
 | 99619c1 | 2026-12-03 | docs(ai-context): registrar estado da implementação de preço |
 | 86dac6f | 2026-12-03 | docs(readme): registrar implementação de preço na branch de funcionalidade |
 | 2c5144d | 2026-12-03 | docs(ai-context): atualizar snapshot automaticamente |
-| a367023 | 2026-12-03 | test(pricing): garantir que gateway não injete preço em atualização legada |
-| 33bdd41 | 2026-12-03 | test(pricing): proteger compatibilidade com payloads legados |
-| 822c827 | 2026-12-03 | fix(pricing): preservar payloads legados sem campos de preço |
-| 2107284 | 2026-12-03 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
