@@ -58,6 +58,8 @@ test("Servico cria o payload esperado sem transportar campos internos", () => {
         title: "Instalação de chuveiro",
         description: "Instalação demonstrativa para teste acadêmico.",
         cityIds: ["cidade-ficticia-01", "cidade-ficticia-02"],
+        priceMode: "fixed",
+        priceCents: 15990,
         status: "draft",
     });
 
@@ -66,6 +68,8 @@ test("Servico cria o payload esperado sem transportar campos internos", () => {
         title: "Instalação de chuveiro",
         description: "Instalação demonstrativa para teste acadêmico.",
         cityIds: ["cidade-ficticia-01", "cidade-ficticia-02"],
+        priceMode: "fixed",
+        priceCents: 15990,
     });
 });
 
@@ -105,6 +109,8 @@ test("Servico monta payload de edição sem transportar dados de proprietário o
         title: "Reparo hidráulico",
         description: "Descrição atualizada do serviço demonstrativo.",
         cityIds: ["cidade-ficticia-02"],
+        priceMode: "starting_at",
+        priceCents: 8990,
         status: "published",
     });
 
@@ -114,6 +120,8 @@ test("Servico monta payload de edição sem transportar dados de proprietário o
         title: "Reparo hidráulico",
         description: "Descrição atualizada do serviço demonstrativo.",
         cityIds: ["cidade-ficticia-02"],
+        priceMode: "starting_at",
+        priceCents: 8990,
     });
 });
 
