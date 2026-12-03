@@ -96,7 +96,7 @@ export default function ServicesPage() {
                                 </div>
                                 <Button
                                     type="button"
-                                    variant="outline"
+                                    variant="primary"
                                     onClick={clearFilters}
                                     disabled={!hasFilters}
                                     className="services-page-clear-button"
@@ -197,7 +197,7 @@ export default function ServicesPage() {
                                 </p>
                                 {hasFilters && (
                                     <Button
-                                        variant="outline"
+                                        variant="primary"
                                         onClick={clearFilters}
                                         className="services-page-empty-action"
                                     >

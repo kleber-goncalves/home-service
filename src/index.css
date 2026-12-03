@@ -226,6 +226,7 @@ summary:focus-visible {
     color: #fff;
     background: var(--brand);
 }
+
 .ui-button--primary:hover:not(:disabled) {
     transform: translateY(-1px);
 }
@@ -233,11 +234,15 @@ summary:focus-visible {
     color: var(--navy);
     background: #e9f1ff;
 }
+
 .ui-button--outline {
     color: var(--brand);
     background: #000000;
     border-color: #bfd2f2;
 }
+
+
+
 .ui-button--outline:hover:not(:disabled) {
     background: #f2f7ff;
 }
@@ -6765,7 +6770,7 @@ summary:focus-visible {
     min-height: 40px;
     align-items: center;
     padding: 0 11px;
-    color: #40516a;
+    color: #000;
     border-radius: 8px;
     font-size: 0.82rem;
     font-weight: 650;
@@ -6775,12 +6780,18 @@ summary:focus-visible {
 .desktop-nav .services-menu-dropdown a::after {
     display: none;
 }
+.desktop-nav .services-menu-dropdown a:hover {
+        color: #fff;
 
-.desktop-nav .services-menu-dropdown a:hover,
+}
+
+
 .desktop-nav .services-menu-dropdown a[aria-current="page"] {
     color: #fff;
-    background: #f1f6ff;
+    background: var(--brand);
 }
+
+
 
 .header-search {
     display: flex;
@@ -9961,6 +9972,11 @@ summary:focus-visible {
     --ui-fill-foreground: #000;
 }
 
+.ui-interactive-fill-link.brand--footer {
+    --ui-fill-background: transparent;
+    --ui-fill-foreground: #fff;
+}
+
 .ui-interactive-fill-link.services-menu-item-dropdown {
     --ui-fill-background: #1558d6;
     --ui-fill-foreground: #000;
@@ -9969,6 +9985,11 @@ summary:focus-visible {
 .ui-interactive-fill-link.desktop-provider-link {
     --ui-fill-background: transparent;
     --ui-fill-foreground: #ffffff;
+}
+
+.ui-interactive-fill-link.home-featured-service-action {
+    --ui-fill-background: transparent;
+    --ui-fill-foreground: #000;
 }
 
 .ui-interactive-fill-link.nav-cta {

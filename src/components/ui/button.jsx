@@ -6,6 +6,7 @@ const variants = {
     primary: "ui-button--primary",
     secondary: "ui-button--secondary",
     outline: "ui-button--outline",
+    cleanFilter: "ui-button--cleanFilter",
     ghost: "ui-button--ghost",
 };
 const sizes = {

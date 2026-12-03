@@ -85,7 +85,7 @@ export default function HomeFeaturedServiceCard({ service, demoHref = "/servicos
                             {service.category}
                         </span>
                         <h3>
-                            <AppLink to={serviceHref}>{service.title}</AppLink>
+                            {service.title}
                         </h3>
                     </div>
                     <span className="home-featured-service-icon" aria-hidden="true">
