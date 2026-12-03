@@ -530,9 +530,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** cd4139ab46156dd5bbe118e750ee3c427fdd459b
-- **Data do commit:** 2026-12-03T15:06:09-03:00
-- **Mensagem do commit:** docs(catalog): corrigir etapas concluídas e lacunas de preço
+- **Commit de referência:** cba36101fc362b6370187fd9d0acde93d6cd4b9c
+- **Data do commit:** 2026-12-03T15:06:56-03:00
+- **Mensagem do commit:** docs(catalog): alinhar composição da homepage ao código atual
 - **Branch desta execução:** docs/alinhamento-documentacao-2026-12-03
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 16
@@ -698,13 +698,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| cba3610 | 2026-12-03 | docs(catalog): alinhar composição da homepage ao código atual |
+| b24e475 | 2026-12-03 | docs(ai-context): atualizar snapshot automaticamente |
+| af04256 | 2026-12-03 | docs(ai-context): atualizar snapshot automaticamente |
 | cd4139a | 2026-12-03 | docs(catalog): corrigir etapas concluídas e lacunas de preço |
 | 9375601 | 2026-12-03 | docs(data-model): alinhar próxima etapa do produto |
 | b6a77f5 | 2026-12-03 | docs(spec): corrigir estados históricos e visuais |
 | e145211 | 2026-12-03 | docs(readme): remover status duplicado e alinhar prioridades |
 | 5a42c2d | 2026-12-03 | docs(ai-context): atualizar snapshot automaticamente |
-| ceb39c2 | 2026-12-03 | docs(ai-context): atualizar snapshot automaticamente |
-| 43fbdde | 2026-12-03 | docs(design-system): atualizar base e interações visuais |
-| 6ac9c7a | 2026-12-03 | docs(redesign): atualizar base e entregas recentes |
 
 <!-- END AUTO-GENERATED SECTION -->
