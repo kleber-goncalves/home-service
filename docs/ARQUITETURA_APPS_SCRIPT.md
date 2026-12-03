@@ -1,8 +1,8 @@
 # Arquitetura da integração Vercel Functions + Google Apps Script — Conecta Local
 
-> **Versão:** 0.2  
-> **Data da atualização:** 2026-11-24  
-> **Estado atual — 24/11/2026:** o núcleo funcional, catálogo público, gestão de perfil e fluxos de imagens estão integrados à branch `dev`. A demonstração utiliza Vercel Functions como gateway, Apps Script como autoridade de negócio, Google Sheets com dez abas operacionais e Google Drive para imagens. As PRs #28/#29 integraram catálogo e gateway de imagens; as PRs #32–#34 integraram edição do perfil, foto de perfil e alteração demonstrativa de e-mail. `main`/Production continua sendo vitrine pública, sem backend habilitado. A POC-04 (#14) permanece independente e desabilitada; seus dois itens de hardening impedem qualquer reativação. A próxima frente é o redesign visual/UX, documentado em `docs/PLANO_REDESIGN_INTERFACE.md`. A integração não equivale a auditoria independente, certificação ou aprovação para produção.
+> **Versão:** 0.3  
+> **Data da atualização:** 2026-12-03  
+> **Estado atual — 03/12/2026:** o núcleo funcional, catálogo público, gestão de perfil e fluxos de imagens estão integrados à branch `dev`. A demonstração utiliza Vercel Functions como gateway, Apps Script como autoridade de negócio, Google Sheets com dez abas operacionais e Google Drive para imagens. PRs #69/#70 adicionaram rolagem suave entre rotas e busca lexical por relevância/sinônimos no frontend; PRs #62–#64 adicionaram skeletons e cache em memória do catálogo. O modelo prevê campos de preço, mas os caminhos atuais de criação/edição e a resposta pública ainda não implementam preço de ponta a ponta. `main`/Production continua sendo vitrine pública, sem backend habilitado. A POC-04 (#14) permanece independente e desabilitada; seus dois itens de hardening impedem qualquer reativação. A integração não equivale a auditoria independente, certificação ou aprovação para produção.
 > **Escopo:** integração React/Vite, Google Apps Script, Google Sheets e Google Drive para a demonstração acadêmica.  
 > **Premissa:** manter Apps Script como autoridade de domínio e sessão; Vercel Functions atua apenas como gateway HTTP. Os fluxos principais de autenticação e sessão já estão integrados e foram validados no Preview com dados fictícios; mudanças futuras exigem testes proporcionais e revisão dos limites de segurança.
 
@@ -16,21 +16,26 @@ O protótipo acadêmico está integrado à branch `dev` e utiliza dados fictíci
 - `server/app-gateway.js` aplica controles de origem, contrato JSON, Argon2id no runtime Node, comparação com `timingSafeEqual`, cookie de sessão HttpOnly, CSRF e assinatura HMAC server-to-server.
 - `apps-script/conecta-local/Code.gs` recebe ações assinadas, valida nonce/timestamp, aplica regras de negócio e coordena Google Sheets e Google Drive.
 - O cliente React comunica-se pelas Functions same-origin. O navegador não recebe segredos HMAC nem tokens OAuth do Google.
-- O fluxo principal inclui cadastro e confirmação demonstrativa, login, sessão, logout, autorização por papel e propriedade, edição de perfil, foto de perfil, alteração demonstrativa de e-mail, CRUD de serviços e cobertura por cidades.
+- O fluxo principal inclui cadastro e confirmação demonstrativa, login, sessão, logout, autorização por papel e propriedade, edição de perfil, foto de perfil, alteração demonstrativa de e-mail, operações dos serviços e cobertura por cidades.
 - A camada de imagens inclui upload retomável, gerenciamento de até cinco imagens por serviço, fluxo de foto de perfil e entrega pública pelo gateway same-origin `/api/public-images`. A elegibilidade é revalidada no Apps Script; OAuth permanece no servidor.
-- O catálogo público inclui homepage, `/servicos`, `/categorias` e `/servicos/:serviceId`, com pesquisa, filtros, detalhes, galeria e exemplos ilustrativos separados.
+- O catálogo público inclui homepage, `/servicos`, `/categorias` e `/servicos/:serviceId`, com pesquisa lexical, filtros, detalhes, galeria, FAQ compartilhada na página de detalhes e exemplos ilustrativos separados.
+- A busca textual é executada no frontend sobre a resposta `public.services` (até 100 registros), com pontuação por campo, sinônimos, prefixos e tolerância limitada a erros. Não há mecanismo de busca semântica ou serviço externo.
+- A PR #69 integrou rolagem suave entre rotas com Lenis. PRs #62–#64 integraram skeletons e cache em memória compartilhado do catálogo.
 - A alteração de e-mail utiliza reautenticação, código demonstrativo, unicidade, expiração, limite de tentativas e revogação das sessões antigas. **Não há envio real de e-mail.**
 - A POC-04 é um experimento de sessão sintética independente, integrado ao repositório, mas permanece desabilitado e não faz parte do login principal.
 
-**Estado de integração:** o Preview conectado a Apps Script/Sheets/Drive é restrito à branch `dev`. Em 24/11/2026, o head verificado de `dev` é `d16278c5b6df6df370645b18a05dfb5ea0effe08`; o Preview Vercel está READY no deployment `dpl_AfNaMm1WqRFJa3jhhwXhfkgwPUTv`. A branch `main` permanece no commit `49354a46863d5a5eb36ce32e450b975d4087fe3b`, sem backend de negócio habilitado.
+**Estado de integração:** a referência de `dev` desta revisão é o commit `2e15e1780545bfeb7178539e63c05ebbc62b44e4`; o Preview conectado a Apps Script/Sheets/Drive estava READY no deployment `dpl_E88qGotTVjpT1Kdd6w6TL2GuCiXR`. A branch `main` permanece no commit `49354a46863d5a5eb36ce32e450b975d4087fe3b`, sem backend de negócio habilitado.
 
 **Persistência operacional:** dez abas são utilizadas pelo backend: `USUARIOS`, `PROFISSIONAIS`, `SESSOES`, `CODIGOS_VERIFICACAO`, `CATEGORIAS`, `CIDADES`, `SERVICOS`, `SERVICO_CIDADES`, `IMAGENS` e `AUDITORIA`. A modelagem estrutural prevê 12 abas; `CONTROLE_AUTENTICACAO` e `DENUNCIAS` ainda não têm fluxos operacionais integrados.
 
-**Validações registradas:** o responsável confirmou testes manuais do fluxo principal, cobertura por cidades, ciclo de vida dos serviços, upload/entrega de imagens, foto de perfil e alteração de e-mail no Preview em datas descritas em `docs/AI_CONTEXT.md` e nos planos específicos. Essas evidências são específicas aos cenários executados; não comprovam auditoria independente, teste de carga ou aprovação para produção.
+**Preço — lacuna importante:** as colunas `modalidade_preco` e `valor_preco` existem no modelo. Porém, `appCreateService_` grava `not_informed` e valor vazio, `appUpdateService_` não aceita nem atualiza esses campos e `appGetPublicServices_` não os retorna. Não tratar preço como implementado. A próxima evolução deverá validar/persistir essas modalidades no Apps Script e expor somente os campos públicos necessários.
 
-**Próxima frente:** redesign visual e de experiência da interface. O responsável considera o design atual genérico. O diagnóstico e a direção visual ainda não foram definidos; consultar `docs/PLANO_REDESIGN_INTERFACE.md`. Não antecipar paleta, tipografia ou estilo.
+**Validações registradas:** o responsável confirmou testes manuais de fluxos principais, cobertura por cidades, ciclo de vida dos serviços, upload/entrega de imagens, foto de perfil e alteração de e-mail no Preview em datas descritas em `docs/AI_CONTEXT.md` e nos planos específicos. PR #70 teve GitHub Actions PASS e Preview READY; isso não substitui validação manual adicional de todos os resultados. Essas evidências são específicas aos cenários executados; não comprovam auditoria independente, teste de carga ou aprovação para produção.
+
+**Próxima frente funcional aprovada:** integrar preço de ponta a ponta, adicionar pesquisa local em Meus serviços e exibir preço nos detalhes. Manter a Etapa de redesign/consolidação visual em paralelo, sem ampliar a infraestrutura de backend sem requisito.
 
 O projeto continua sendo uma demonstração acadêmica com dados sintéticos. Não inserir credenciais, cadastros ou dados pessoais reais.
+
 
 ## 2. Decisões arquiteturais aprovadas
 
