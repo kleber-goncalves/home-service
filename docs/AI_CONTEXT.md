@@ -529,9 +529,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** aec4c41e939bc052620227b13ace7861a68cd866
-- **Data do commit:** 2026-12-03T15:18:26-03:00
-- **Mensagem do commit:** feat(pricing): conectar preço à criação e edição de serviços
+- **Commit de referência:** 43bc3be89b9b1965ca922778603a1c29ea236941
+- **Data do commit:** 2026-12-03T15:19:04-03:00
+- **Mensagem do commit:** feat(pricing): exibir modalidade de preço na vitrine da home
 - **Branch desta execução:** feat/service-pricing
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 16
@@ -698,13 +698,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| 43bc3be | 2026-12-03 | feat(pricing): exibir modalidade de preço na vitrine da home |
+| b676c6e | 2026-12-03 | feat(pricing): exibir preço na gestão profissional |
+| a59f884 | 2026-12-03 | feat(pricing): exibir preço nos detalhes do serviço |
+| a696da5 | 2026-12-03 | feat(pricing): exibir preço no card público |
+| f0fcb19 | 2026-12-03 | feat(pricing): mapear preço público com validação |
+| 7941d0f | 2026-12-03 | docs(ai-context): atualizar snapshot automaticamente |
 | aec4c41 | 2026-12-03 | feat(pricing): conectar preço à criação e edição de serviços |
 | 6ea3cb6 | 2026-12-03 | docs(ai-context): atualizar snapshot automaticamente |
-| b724e6f | 2026-12-03 | feat(pricing): adicionar modalidade e valor ao formulário de serviço |
-| 198458b | 2026-12-03 | docs(ai-context): atualizar snapshot automaticamente |
-| 7ae3a58 | 2026-12-03 | feat(pricing): adicionar utilitários de preço em centavos |
-| c66b661 | 2026-12-03 | docs(ai-context): atualizar snapshot automaticamente |
-| 8f441ec | 2026-12-03 | feat(pricing): validar e persistir modalidade e valor no Apps Script |
-| 760402a | 2026-12-03 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
