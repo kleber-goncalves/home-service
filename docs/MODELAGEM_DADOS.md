@@ -735,4 +735,4 @@ A autenticação, sessões, autorização, ciclo de vida dos serviços, cobertur
 - política de privacidade, retenção, backup e resposta a incidentes;
 - avaliação de arquitetura e infraestrutura caso o projeto deixe de ser demonstração acadêmica.
 
-**Próxima etapa de produto:** redesign visual/UX, descrito em `docs/PLANO_REDESIGN_INTERFACE.md`. Essa etapa não exige alterar o modelo de dados. A pesquisa comunitária permanece separada e depende da orientação do professor/orientador.
+**Próxima etapa de produto:** integrar preço de ponta a ponta usando as colunas já existentes de `SERVICOS`, sem criar novas colunas; em seguida adicionar pesquisa textual local em Meus serviços e exibir preço nos detalhes. O redesign visual/UX continua em paralelo, conforme `docs/PLANO_REDESIGN_INTERFACE.md`, e não exige alterar o modelo de dados para as melhorias de microinteração já integradas. A pesquisa comunitária permanece separada e depende da orientação do professor/orientador.
