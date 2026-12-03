@@ -3,7 +3,7 @@
 > **Atualizado em:** 03/12/2026  
 > **Status:** rotas públicas e entrega de imagens integradas pelas PRs #28/#29; busca inteligente pela PR #70; cache/skeletons pelas PRs #62–#64; rolagem suave entre rotas pela PR #69. Atualização funcional revisada em 03/12/2026. A homologação visual ampla continua no plano `docs/PLANO_REDESIGN_INTERFACE.md`.
 > **Branch de referência:** `dev`, commit `2e15e1780545bfeb7178539e63c05ebbc62b44e4`.
-> **Preview integrado da planilha:** https://home-service-git-dev-kleber-goncalves-s-projects.vercel.app — deployment de referência `dpl_E88qGotTVjpT1Kdd6w6TL2GuCiXR` (`READY`, commit `1ecdb8a`).
+> **Preview integrado da planilha:** https://home-service-git-dev-kleber-goncalves-s-projects.vercel.app — deployment de referência `dpl_E88qGotTVjpT1Kdd6w6TL2GuCiXR` (`READY`, commit `2e15e17`).
 > **Segurança:** dados fictícios; não duplicar nem ampliar escopo de segredos Vercel. Production permanece fora deste trabalho.
 
 ## 1. Objetivo
