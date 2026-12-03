@@ -1,4 +1,14 @@
 # Conecta Local — Contexto técnico para IAs
+## Atualização — preço de serviços (branch feat/service-pricing, 2026-12-03)
+
+- A branch `feat/service-pricing`, criada a partir de `dev` (`d087d877c2dfab14477fcc2b427c00217d87cd47`), implementa preço de ponta a ponta no código, ainda sem merge. Não descrever como validado no Preview integrado.
+- As cinco modalidades são `fixed`, `starting_at`, `negotiable`, `consultation` e `not_informed`. Os valores são transportados como inteiro em centavos (`priceCents`) entre React, gateway e Apps Script; somente no Apps Script são convertidos para decimal na coluna existente `SERVICOS.valor_preco`. Nenhuma coluna nova é necessária.
+- `Servico` e o gateway encaminham somente campos de preço explicitamente recebidos. Isso preserva atualizações de clientes antigos que não enviem preço. O Apps Script também preserva preço existente em `service.update` quando nenhum dos campos de preço é fornecido.
+- `appNormalizeServicePrice_` valida modalidade, tipo inteiro seguro, não negatividade e máximo em centavos; modalidades monetárias exigem valor, as demais rejeitam valor numérico. A leitura privada e pública retorna `priceMode`/`priceCents`; a resposta pública não expõe a coluna `valor_preco` diretamente.
+- O formulário profissional, listagem privada, cartões de gestão, cartões públicos, destaques da Home e detalhe do serviço foram conectados à apresentação formatada em BRL. Serviços antigos/sem preço continuam como `not_informed` sem exibir valor fictício.
+- Testes adicionados para parser/formatação, mapeamento público, domínio, gateway e harness real de Apps Script com Sheets simulado. A CI ainda precisa confirmar a branch.
+- **Pendente antes de considerar concluído:** CI PASS; merge da PR para `dev`; sincronizar `apps-script/conecta-local/Code.gs` no projeto Apps Script e publicar nova versão da implantação Web App existente; validar criação, edição, listagem privada e `public.services` no Preview fixo de `dev`.
+
 ## Atualização — fotografia funcional e lacunas confirmadas (2026-12-03)
 
 - Base de referência verificada: `dev`, commit `2e15e1780545bfeb7178539e63c05ebbc62b44e4`; Preview Vercel `READY` no deployment `dpl_E88qGotTVjpT1Kdd6w6TL2GuCiXR`. `main` continua em `49354a46863d5a5eb36ce32e450b975d4087fe3b`.
