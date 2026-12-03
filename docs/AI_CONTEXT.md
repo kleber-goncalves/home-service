@@ -518,9 +518,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 07439ccb2a341ba9bf289bb6a6fea63e55292582
-- **Data do commit:** 2026-12-03T15:09:28-03:00
-- **Mensagem do commit:** docs: sincronizar docs/PLANO_REDESIGN_INTERFACE.md com a dev atual
+- **Commit de referência:** ef5757753b6c90d1b034545876df7dc9a8b00b48
+- **Data do commit:** 2026-12-03T15:09:53-03:00
+- **Mensagem do commit:** docs(prototype): alinhar FAQ e base atual
 - **Branch desta execução:** docs/atualizar-documentacao-2026-12-03
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 16
@@ -686,13 +686,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| ef57577 | 2026-12-03 | docs(prototype): alinhar FAQ e base atual |
+| 4966bfd | 2026-12-03 | docs(redesign): alinhar base técnica atual |
+| a291ca9 | 2026-12-03 | docs(ai-context): atualizar snapshot automaticamente |
+| 579d4d1 | 2026-12-03 | docs(ai-context): atualizar snapshot automaticamente |
 | 07439cc | 2026-12-03 | docs: sincronizar docs/PLANO_REDESIGN_INTERFACE.md com a dev atual |
 | 93b39cd | 2026-12-03 | docs(ai-context): atualizar snapshot automaticamente |
 | 0d128d4 | 2026-12-03 | docs: sincronizar docs/PLANO_CATALOGO_PUBLICO_E_NAVEGACAO.md com a dev atual |
 | 6f0fca6 | 2026-12-03 | docs: sincronizar docs/MODELAGEM_DADOS.md com a dev atual |
-| 3e3157b | 2026-12-03 | docs: sincronizar docs/ESPECIFICACAO_MVP.md com a dev atual |
-| f6b7c3c | 2026-12-03 | docs(ai-context): atualizar snapshot automaticamente |
-| 19d5798 | 2026-12-03 | docs: alinhar docs/ARQUITETURA_APPS_SCRIPT.md ao estado atual da dev |
-| 8839103 | 2026-12-03 | docs: alinhar README.md ao estado atual da dev |
 
 <!-- END AUTO-GENERATED SECTION -->
