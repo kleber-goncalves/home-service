@@ -1,8 +1,8 @@
 # Especificação funcional do MVP — Conecta Local
 
-> **Status:** versão 0.4 — requisitos e modelagem consolidados; demonstração acadêmica funcional parcialmente implementada e integrada em `dev`. Estado técnico atualizado em 24/11/2026 na seção 2. Os requisitos das seções seguintes descrevem o escopo pretendido e não devem ser confundidos com funcionalidades já entregues.  
-> **Versão:** 0.4  
-> **Data da consolidação:** 2026-11-10  
+> **Status:** versão 0.5 — requisitos e modelagem consolidados; demonstração acadêmica funcional integrada parcialmente em `dev`. Estado técnico revisado em 03/12/2026 na seção 2. Os requisitos das seções seguintes descrevem o escopo aprovado e não devem ser confundidos com funcionalidades já entregues.  
+> **Versão:** 0.5  
+> **Data da revisão:** 2026-12-03  
 > **Escopo:** requisitos funcionais, regras de negócio, dados demonstrativos e critérios técnicos para o MVP acadêmico.  
 > **Importante:** decisões registradas neste documento descrevem o comportamento desejado. Elas não significam que as funcionalidades já estejam implementadas.
 
@@ -16,37 +16,36 @@ O projeto é uma demonstração acadêmica. O sistema deverá simular fluxos coe
 
 O MVP não será um marketplace transacional: não intermediará pagamentos, contratos, agendamentos ou conversas internas. O contato ocorrerá diretamente entre visitante e profissional, principalmente pelo WhatsApp público informado no perfil.
 
-## 2. Estado atual do projeto — 24/11/2026
+## 2. Estado atual do projeto — 03/12/2026
 
-A branch `dev` contém a demonstração acadêmica funcional do Conecta Local. O estado foi verificado no commit `d16278c5b6df6df370645b18a05dfb5ea0effe08`; o Preview Vercel correspondente está READY no deployment `dpl_AfNaMm1WqRFJa3jhhwXhfkgwPUTv`. A branch `main` permanece no commit `49354a46863d5a5eb36ce32e450b975d4087fe3b`, sem backend de negócio habilitado.
+A branch `dev` contém uma demonstração acadêmica funcional, com dados fictícios, frontend React/Vite, gateway Vercel Functions, Google Apps Script, Google Sheets e Google Drive. A referência consultada nesta revisão é o commit `1ecdb8ade8895abc62cb619372b2fc0955a29890`; o Preview associado estava `READY` no deployment `dpl_3kYHkU9RFutt8RYcVkfC1xbf9gS9`. A branch `main` permanece no commit `49354a46863d5a5eb36ce32e450b975d4087fe3b`, sem backend de negócio habilitado.
 
-**Funcionalidades integradas em `dev`:**
-- Homepage pública e catálogo de serviços com rotas `/servicos`, `/categorias` e `/servicos/:serviceId`.
-- Pesquisa textual e filtros locais por categoria e cidade, considerando os municípios vinculados em `SERVICO_CIDADES`.
-- Detalhes públicos do serviço com dados permitidos, contato por WhatsApp e galeria de até cinco imagens.
-- Separação entre serviços publicados cadastrados e exemplos ilustrativos.
-- Cadastro, confirmação demonstrativa, login/logout e sessão por cookie HttpOnly.
-- Edição do perfil profissional, incluindo nome completo, nome público, WhatsApp, apresentação e cidade principal.
-- Upload, substituição e remoção da foto de perfil por gateway; arquivo privado no Drive.
-- Criação, edição, pausa, publicação e remoção lógica dos próprios serviços.
-- Upload e gerenciamento de até cinco imagens por serviço, com controle de acesso ligado ao estado do serviço e da conta.
-- Alteração de e-mail com reautenticação, código demonstrativo e revogação das sessões antigas após a confirmação.
-- Gateway com Argon2id, HMAC, proteção contra replay, CSRF, validação de Origin, autorização e controle de sessão.
-- Classes de domínio `Usuario`, `Profissional` e `Servico`.
+**Área pública implementada:**
+- Homepage, catálogo `/servicos`, categorias `/categorias` e detalhes `/servicos/:serviceId`.
+- Busca textual local nos campos título, categoria, descrição, nome público do profissional e localidade; filtros por categoria e cidade.
+- PR #70 adicionou pontuação por relevância, vocabulário controlado de sinônimos para seis categorias, correspondência por prefixo e tolerância limitada a erros de digitação. A busca é lexical, não semântica por IA.
+- Catálogo usa os dados de `public.services` já carregados no frontend (até 100 registros retornados pela operação atual); não há mecanismo de busca externo, geolocalização ou paginação de backend.
+- Página de detalhes com categoria, título, descrição, nome público do profissional, municípios atendidos, galeria de até cinco imagens e contato por WhatsApp.
+- PR #69 integrou rolagem suave ao topo entre rotas com Lenis; âncoras, movimento reduzido e navegação do histórico têm tratamento próprio.
+- PRs #62–#64 integraram skeletons contextuais e cache em memória compartilhado do catálogo entre rotas.
 
-**Integrações e evidências:** as PRs #28 e #29 integraram o catálogo e a entrega segura das imagens em `dev`. Em 21/11/2026, o responsável confirmou no Preview a leitura de cinco imagens de teste no Drive, bloqueio de acesso quando o serviço foi pausado, restauração após republicação e revogação da imagem removida. Em 24/11/2026, confirmou a conclusão dos testes manuais da alteração de e-mail após sincronizar/publicar o Apps Script. As validações de cada fluxo são específicas às evidências registradas; não significam homologação completa de todas as jornadas.
+**Área profissional implementada:**
+- Cadastro e confirmação demonstrativa, login/logout e sessão por cookie HttpOnly; alteração de e-mail com reautenticação e código demonstrativo.
+- Edição do perfil, foto de perfil e gerenciamento dos próprios serviços e imagens.
+- Criação e edição de serviço com nome, categoria, descrição e cidades atendidas; a criação atual publica o serviço após a validação. Não há formulário/ação para salvar rascunho.
+- Pausar, republicar e remover logicamente os próprios serviços; filtros por situação em Meus serviços. Ainda não há pesquisa textual nessa lista.
+- Dashboard com indicadores de gestão do catálogo, distribuição por categoria/cidade, situação e cobertura de imagens. Não representa audiência ou desempenho comercial.
 
-**Persistência operacional:** o Apps Script utiliza atualmente dez abas do Google Sheets: `USUARIOS`, `PROFISSIONAIS`, `SESSOES`, `CODIGOS_VERIFICACAO`, `CATEGORIAS`, `CIDADES`, `SERVICOS`, `SERVICO_CIDADES`, `IMAGENS` e `AUDITORIA`. A modelagem aprovada contempla 12 abas; `CONTROLE_AUTENTICACAO` e `DENUNCIAS` ainda não possuem fluxo operacional integrado.
+**Lacunas funcionais verificadas no código:**
+- Preço: o esquema prevê `modalidade_preco` e `valor_preco`, mas o formulário não permite preenchê-los; `appCreateService_` grava `not_informed`, `appUpdateService_` não os atualiza e `appGetPublicServices_` não os retorna. Portanto, preço ainda não é uma funcionalidade disponível de ponta a ponta.
+- A página de detalhes não exibe preço e não existe página pública dedicada ao perfil do profissional.
+- A lista Meus serviços ainda filtra somente por situação, sem pesquisa textual por nome/categoria/cidade.
+- Visualizações, cliques no WhatsApp e conversões não são coletados; os gráficos atuais não devem ser interpretados como métricas de audiência.
+- Envio real de e-mail, recuperação de senha, painel administrativo funcional, denúncias/moderação e gestão administrativa de categorias/cidades continuam pendentes.
 
-**Próxima evolução:** em 24/11/2026, o responsável identificou que a interface, embora funcional, possui aparência visual genérica. A próxima frente aprovada é o redesign visual/UX, documentado em `docs/PLANO_REDESIGN_INTERFACE.md`. A direção visual ainda não foi escolhida; cores, fontes e referências não devem ser presumidas.
+**Persistência e limites:** o backend utiliza dez abas operacionais: `USUARIOS`, `PROFISSIONAIS`, `SESSOES`, `CODIGOS_VERIFICACAO`, `CATEGORIAS`, `CIDADES`, `SERVICOS`, `SERVICO_CIDADES`, `IMAGENS` e `AUDITORIA`. A modelagem de referência prevê 12 abas; `CONTROLE_AUTENTICACAO` e `DENUNCIAS` ainda não possuem fluxos operacionais integrados.
 
-**Limites e itens ainda não implementados:**
-- Envio real de e-mail e recuperação de senha.
-- Painel administrativo funcional, denúncias/moderação e gestão administrativa de categorias/cidades.
-- Pesquisa geográfica, geolocalização, cálculo de distância e ordenação por proximidade.
-- Auditoria de segurança independente, testes de carga e aprovação para produção.
-
-O código de confirmação de cadastro e a alteração de e-mail são demonstrativos; não há provedor de envio real configurado. O projeto usa apenas dados fictícios e não deve receber credenciais ou dados pessoais reais.
+A demonstração continua restrita ao Preview da `dev`, usa somente dados fictícios e não foi aprovada para Production, escala comercial ou recebimento de dados pessoais/credenciais reais.
 
 ## 3. Classificação e leitura dos requisitos
 
@@ -176,6 +175,8 @@ A conta poderá atender várias cidades e bairros. O endereço residencial compl
 ### 6.4. Serviços
 
 Um profissional poderá cadastrar vários serviços, sem limite numérico fixo no MVP.
+
+**Estado de implementação em 03/12/2026:** o formulário atual recebe nome, categoria, descrição e municípios atendidos. A criação grava o serviço como `published`; embora o domínio aceite o estado `draft`, a interface não oferece salvar rascunho. Os campos de preço permanecem previstos no modelo, mas não são editáveis nem expostos publicamente (detalhe na seção 2).
 
 **Estado atual da demonstração em `dev`:** criação, edição, pausa, publicação e remoção lógica estão integradas ao Sheets. A PR #23 adicionou `service.update` e `service.remove`, com validação de sessão/papel/propriedade no Apps Script, preservação do registro na remoção e auditoria. Em 20/11/2026, após o responsável sincronizar e publicar a versão atualizada do Apps Script, ele confirmou que os testes manuais passaram no Preview fixo atualizado de `dev`.
 
@@ -431,6 +432,10 @@ As provas de conceito de transporte, assinatura, armazenamento de senha e o flux
 10. **Catálogo público — integrado:** PRs #28 e #29 implementam homepage, catálogo, categorias, detalhes, galeria e entrega segura das imagens. A integração real de imagens foi validada manualmente no Preview em 21/11/2026. Os detalhes da evidência e os critérios de interface ainda não homologados estão em `docs/PLANO_CATALOGO_PUBLICO_E_NAVEGACAO.md`.
 11. **Design visual — próxima frente:** o responsável considera a aparência atual genérica. O redesign visual/UX está planejado em `docs/PLANO_REDESIGN_INTERFACE.md`; ainda não foi iniciado e não altera os requisitos funcionais do MVP.
 12. **Limites operacionais:** não há auditoria independente, teste de carga ou aprovação de segurança para produção. Antes de qualquer uso fora da demonstração, seriam necessárias revisões de cotas, latência, concorrência, backup, monitoramento, privacidade, retenção e resposta a incidentes.
+13. **Busca inteligente — integrada pela PR #70:** pesquisa lexical por relevância, sinônimos, prefixos e tolerância limitada a erros; testes automatizados foram incluídos. Não é IA semântica e opera sobre a lista pública carregada no cliente.
+14. **Rolagem entre rotas — integrada pela PR #69:** usa Lenis para rolar suavemente ao topo em navegação programática e mantém tratamento separado para âncoras, movimento reduzido e histórico do navegador.
+15. **Preço — modelado, mas não integrado de ponta a ponta:** os campos existem na modelagem/aba, porém o formulário, as operações de criação/edição e a resposta pública ainda não permitem configurar e exibir os valores. Esta é uma próxima entrega funcional, não algo concluído.
+
 
 **Critério de bloqueio:** manter a demonstração restrita ao Preview, com dados fictícios. Não habilitar o backend em Production nem aceitar credenciais/dados pessoais reais. Registrar evidências por ambiente e data; não declarar testes manuais concluídos sem executá-los.
 
@@ -450,5 +455,5 @@ O esquema físico das 12 abas foi aprovado conceitualmente e também está docum
 
 A estrutura planejada contém um único arquivo Google Sheets com 12 abas. O arquivo estrutural foi criado pelo responsável pelo projeto e sua exportação foi conferida; as abas e cabeçalhos estão presentes. Isso não significa que os registros sintéticos, o backend Apps Script ou as integrações com Drive tenham sido implementados.
 
-**Estado em 24/11/2026:** a modelagem estrutural de 12 abas está documentada; o fluxo operacional da demonstração utiliza dez abas: `USUARIOS`, `PROFISSIONAIS`, `SESSOES`, `CODIGOS_VERIFICACAO`, `CATEGORIAS`, `CIDADES`, `SERVICOS`, `SERVICO_CIDADES`, `IMAGENS` e `AUDITORIA`. As abas `CONTROLE_AUTENTICACAO` e `DENUNCIAS` ainda não têm fluxos operacionais integrados. O catálogo público, imagens, perfil e alteração demonstrativa de e-mail estão integrados em `dev`. O roadmap prioriza agora o redesign visual/UX (Etapa 6); a pesquisa comunitária é a Etapa 7 e continua pendente de orientação do professor/orientador. Consulte `docs/ROADMAP_ESTUDOS.md`.
+**Estado em 03/12/2026:** a modelagem estrutural de 12 abas está documentada; o fluxo operacional da demonstração utiliza dez abas: `USUARIOS`, `PROFISSIONAIS`, `SESSOES`, `CODIGOS_VERIFICACAO`, `CATEGORIAS`, `CIDADES`, `SERVICOS`, `SERVICO_CIDADES`, `IMAGENS` e `AUDITORIA`. As abas `CONTROLE_AUTENTICACAO` e `DENUNCIAS` ainda não têm fluxos operacionais integrados. O catálogo público, imagens, perfil e alteração demonstrativa de e-mail estão integrados em `dev`. A revisão funcional prioriza agora a integração de preço de ponta a ponta, a pesquisa textual em Meus serviços e a apresentação do preço nos detalhes. A Etapa 6 de redesign/consolidação visual continua em andamento; a pesquisa comunitária permanece pendente de orientação do professor/orientador. Consulte `docs/ROADMAP_ESTUDOS.md`.
 
