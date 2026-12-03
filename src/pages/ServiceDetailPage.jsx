@@ -28,7 +28,7 @@ export default function ServiceDetailPage({ serviceId }) {
         <SiteHeader active="servicos" />
         <main className="public-page" id="conteudo" tabIndex="-1">
             <section className="public-content-section service-detail-section">
-                <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+                <div className=" w-full px-4 sm:px-6 lg:px-29">
                     <ScrollReveal as={AppLink} to="/servicos" className="catalog-back-link"><ArrowLeft size={16} aria-hidden="true" /> Voltar para serviços</ScrollReveal>
                     {catalog.loading ? <ServiceDetailSkeleton />
                         : catalog.error && !service ? <CatalogState className="catalog-state--error" role="alert">Não foi possível carregar este serviço agora. Atualize a página para tentar novamente.</CatalogState>
