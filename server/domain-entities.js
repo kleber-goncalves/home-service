@@ -57,8 +57,8 @@ export class Servico {
         title = null,
         description = null,
         cityIds = [],
-        priceMode = "not_informed",
-        priceCents = null,
+        priceMode = undefined,
+        priceCents = undefined,
         status = null,
     } = {}) {
         this.serviceId = serviceId;
@@ -77,8 +77,8 @@ export class Servico {
             title: this.title,
             description: this.description,
             cityIds: this.cityIds.slice(),
-            priceMode: this.priceMode,
-            priceCents: this.priceCents,
+            ...(this.priceMode !== undefined ? { priceMode: this.priceMode } : {}),
+            ...(this.priceCents !== undefined ? { priceCents: this.priceCents } : {}),
         };
     }
 
@@ -89,8 +89,8 @@ export class Servico {
             title: this.title,
             description: this.description,
             cityIds: this.cityIds.slice(),
-            priceMode: this.priceMode,
-            priceCents: this.priceCents,
+            ...(this.priceMode !== undefined ? { priceMode: this.priceMode } : {}),
+            ...(this.priceCents !== undefined ? { priceCents: this.priceCents } : {}),
         };
     }
 
