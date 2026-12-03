@@ -1,5 +1,17 @@
 # Conecta Local — Contexto técnico para IAs
 
+## Atualização — busca por relevância e sinônimos no catálogo público (2026-12-03)
+
+- `filterPublicServices` agora usa busca lexical com pontuação por campo, mantendo tudo no frontend e sem dependências novas.
+- Os campos são ponderados por relevância: título (maior peso), categoria, descrição, profissional e localidade. Os resultados são ordenados pela pontuação, preservando a ordem original em empates.
+- O vocabulário controlado relaciona variações e sinônimos a seis grupos atuais: Limpeza, Elétrica, Hidráulica, Pintura, Jardinagem e Reformas. Exemplo: `limpar`, `faxina`, `faxineira`, `diarista` e `higienizar` podem encontrar serviços classificados como Limpeza.
+- A pesquisa aceita correspondência exata, prefixos a partir de três caracteres e erros de digitação de uma edição em palavras com pelo menos quatro caracteres. Um erro próximo de um termo conhecido também pode recuperar seu grupo de sinônimos.
+- A consulta é normalizada sem acentos, ignora palavras funcionais comuns e divide frases em termos. Consultas com vários termos precisam corresponder a pelo menos dois terços dos termos úteis.
+- Os filtros explícitos de categoria e cidade continuam independentes e são combinados com a pesquisa textual. Exemplos fictícios continuam sem associação a cidades reais.
+- A solução é lexical e baseada em vocabulário mantido no código; não é busca semântica por IA. Quando novas categorias ou serviços exigirem novos conceitos, ampliar os grupos com testes para evitar associações ambíguas.
+- Os cenários ficam em `tests/public-catalog/public-catalog.test.js`, incluindo sinônimos de limpeza, prefixo, erro de digitação, ordenação por relevância, demais categorias e combinação com cidade/categoria.
+
+
 ## Atualização — rolagem suave ao navegar entre páginas (2026-12-03)
 
 - `navigateTo` publica o evento interno `conecta-local:navigate` após a navegação SPA. A rota continua sendo atualizada pelo evento `popstate`, e a intenção de rolagem é tratada separadamente pelo provedor Lenis.
@@ -506,10 +518,10 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 4ced11cef51efcf6184936be43bc0958e80dadf0
-- **Data do commit:** 2026-12-03T13:38:50-03:00
-- **Mensagem do commit:** Merge pull request #69 from kleber-goncalves/feat/smooth-scroll-navigation
-- **Branch desta execução:** dev
+- **Commit de referência:** 50d9e3548563c43b33d0234dc19894df73d709ed
+- **Data do commit:** 2026-12-03T13:51:17-03:00
+- **Mensagem do commit:** test(search): validar sinônimos das categorias principais
+- **Branch desta execução:** feat/intelligent-service-search
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 16
 - **Dependências de runtime:** 8
@@ -674,13 +686,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| 50d9e35 | 2026-12-03 | test(search): validar sinônimos das categorias principais |
+| 548e0a8 | 2026-12-03 | docs(ai-context): atualizar snapshot automaticamente |
+| 913ee4e | 2026-12-03 | test(search): cobrir sinônimos e relevância do catálogo |
+| 1803232 | 2026-12-03 | docs(ai-context): atualizar snapshot automaticamente |
+| 7e062e4 | 2026-12-03 | feat(search): melhorar relevância e sinônimos do catálogo |
+| a89e928 | 2026-12-03 | docs(ai-context): atualizar snapshot automaticamente |
 | 4ced11c | 2026-12-03 | Merge pull request #69 from kleber-goncalves/feat/smooth-scroll-navigation |
 | 1cd5310 | 2026-12-03 | docs(ai-context): atualizar snapshot automaticamente |
-| 58b5389 | 2026-12-03 | test(navigation): incluir testes de rolagem no script de UI |
-| 35f615b | 2026-12-03 | docs(ai-context): atualizar snapshot automaticamente |
-| 5327559 | 2026-12-03 | docs(navigation): registrar rolagem suave entre rotas |
-| 1f159c2 | 2026-12-03 | test(navigation): cobrir rolagem ao navegar entre rotas |
-| 201048b | 2026-12-03 | feat(navigation): usar Lenis para rolagem após navegação |
-| 541e40b | 2026-12-03 | feat(navigation): emitir evento para rolagem suave entre rotas |
 
 <!-- END AUTO-GENERATED SECTION -->

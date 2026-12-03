@@ -18,6 +18,26 @@ const driveImage = (id, order, status = "active") => ({
     url: `https://drive.google.com/uc?export=view&id=${id}`,
 });
 
+function createService({
+    id,
+    categoryId,
+    category,
+    title,
+    description = "",
+    professional = "Profissional de teste",
+    cities = [],
+}) {
+    return mapPublicService({
+        id,
+        categoryId,
+        category,
+        title,
+        description,
+        professional,
+        cities,
+    });
+}
+
 test("preserva as imagens públicas ativas e ordena pela posição de exibição", () => {
     const service = mapPublicService({
         id: "service-1",
@@ -55,7 +75,7 @@ test("ignora imagens removidas ou com identificador inválido e usa a rota inter
 
 test("filtra por categoria, cidade e texto usando todos os municípios atendidos", () => {
     const services = [
-        mapPublicService({
+        createService({
             id: "service-1",
             categoryId: "category-electric",
             category: "Elétrica",
@@ -67,7 +87,7 @@ test("filtra por categoria, cidade e texto usando todos os municípios atendidos
                 { id: "city-2", name: "Turmalina", state: "MG" },
             ],
         }),
-        mapPublicService({
+        createService({
             id: "service-2",
             categoryId: "category-cleaning",
             category: "Limpeza",
@@ -86,6 +106,177 @@ test("filtra por categoria, cidade e texto usando todos os municípios atendidos
     assert.deepEqual(filterPublicServices(services, { query: "limpeza" }).map((item) => item.id), ["service-2"]);
 });
 
+test("expande sinônimos de limpeza para encontrar serviços da categoria Limpeza", () => {
+    const services = [
+        createService({
+            id: "cleaning",
+            categoryId: "category-cleaning",
+            category: "Limpeza",
+            title: "Limpeza residencial",
+            description: "Serviços de limpeza para o lar.",
+        }),
+        createService({
+            id: "electric",
+            categoryId: "category-electric",
+            category: "Elétrica",
+            title: "Instalações elétricas",
+            description: "Manutenção e instalações.",
+        }),
+    ];
+
+    for (const query of ["limpar", "limpeza", "faxina", "faxineira", "diarista", "higienizar"]) {
+        assert.deepEqual(
+            filterPublicServices(services, { query }).map((service) => service.id),
+            ["cleaning"],
+            `A busca "${query}" deve encontrar o serviço de limpeza.`,
+        );
+    }
+});
+
+test("reconhece termos comuns nas demais categorias de serviço", () => {
+    const services = [
+        createService({
+            id: "electric",
+            categoryId: "category-electric",
+            category: "Elétrica",
+            title: "Instalações elétricas",
+        }),
+        createService({
+            id: "plumbing",
+            categoryId: "category-plumbing",
+            category: "Hidráulica",
+            title: "Reparos hidráulicos",
+        }),
+        createService({
+            id: "painting",
+            categoryId: "category-painting",
+            category: "Pintura",
+            title: "Pintura de ambientes",
+        }),
+        createService({
+            id: "gardening",
+            categoryId: "category-gardening",
+            category: "Jardinagem",
+            title: "Cuidados com jardins",
+        }),
+        createService({
+            id: "renovation",
+            categoryId: "category-renovation",
+            category: "Reformas",
+            title: "Pequenas reformas",
+        }),
+    ];
+
+    const cases = [
+        ["eletricista", "electric"],
+        ["vazamento", "plumbing"],
+        ["pintar", "painting"],
+        ["jardineiro", "gardening"],
+        ["pedreiro", "renovation"],
+    ];
+
+    for (const [query, expectedId] of cases) {
+        assert.deepEqual(
+            filterPublicServices(services, { query }).map((service) => service.id),
+            [expectedId],
+            `A busca "${query}" deve encontrar a categoria relacionada.`,
+        );
+    }
+});
+
+test("aceita prefixos e pequenos erros de digitação sem perder a categoria relacionada", () => {
+    const services = [
+        createService({
+            id: "cleaning",
+            categoryId: "category-cleaning",
+            category: "Limpeza",
+            title: "Limpeza residencial",
+            description: "Serviços de limpeza para o lar.",
+        }),
+    ];
+
+    assert.deepEqual(filterPublicServices(services, { query: "limp" }).map((service) => service.id), ["cleaning"]);
+    assert.deepEqual(filterPublicServices(services, { query: "limpr" }).map((service) => service.id), ["cleaning"]);
+});
+
+test("prioriza correspondências em título e categoria sobre menções na descrição", () => {
+    const services = [
+        createService({
+            id: "description-match",
+            categoryId: "category-other",
+            category: "Outros",
+            title: "Atendimento residencial",
+            description: "Também oferecemos apoio de limpeza sob demanda.",
+        }),
+        createService({
+            id: "title-match",
+            categoryId: "category-cleaning",
+            category: "Limpeza",
+            title: "Limpeza residencial",
+            description: "Serviços para o lar.",
+        }),
+    ];
+
+    assert.deepEqual(
+        filterPublicServices(services, { query: "limpar" }).map((service) => service.id),
+        ["title-match", "description-match"],
+    );
+});
+
+test("combina termos em ordem diferente e mantém os filtros explícitos", () => {
+    const services = [
+        createService({
+            id: "cleaning",
+            categoryId: "category-cleaning",
+            category: "Limpeza",
+            title: "Limpeza residencial",
+            description: "Serviços para o lar.",
+            cities: [{ id: "city-1", name: "Capelinha", state: "MG" }],
+        }),
+        createService({
+            id: "electric",
+            categoryId: "category-electric",
+            category: "Elétrica",
+            title: "Instalação elétrica residencial",
+            description: "Serviços para casas.",
+            cities: [{ id: "city-1", name: "Capelinha", state: "MG" }],
+        }),
+    ];
+
+    assert.deepEqual(
+        filterPublicServices(services, { query: "residencial limpar" }).map((service) => service.id),
+        ["cleaning"],
+    );
+    assert.deepEqual(
+        filterPublicServices(services, {
+            query: "limpar",
+            categoryId: "category-cleaning",
+            city: "Capelinha - MG",
+        }).map((service) => service.id),
+        ["cleaning"],
+    );
+    assert.deepEqual(
+        filterPublicServices(services, {
+            query: "limpar",
+            categoryId: "category-electric",
+        }),
+        [],
+    );
+});
+
+test("não retorna resultados para consultas sem termos úteis ou sem correspondência", () => {
+    const services = [
+        createService({
+            id: "cleaning",
+            categoryId: "category-cleaning",
+            category: "Limpeza",
+            title: "Limpeza residencial",
+        }),
+    ];
+
+    assert.deepEqual(filterPublicServices(services, { query: "de para uma" }), []);
+    assert.deepEqual(filterPublicServices(services, { query: "biologia molecular" }), []);
+});
 
 test("mantém exemplos fictícios junto aos serviços cadastrados e os associa às categorias ativas", () => {
     const categories = [
@@ -125,6 +316,10 @@ test("mantém exemplos na busca textual e por categoria, mas nunca os associa a 
     );
     assert.deepEqual(
         filterPublicServices(demoServices, { query: "limpeza residencial" }).map((service) => service.id),
+        [cleaningDemo.id],
+    );
+    assert.deepEqual(
+        filterPublicServices(demoServices, { query: "limpar" }).map((service) => service.id),
         [cleaningDemo.id],
     );
     assert.deepEqual(
