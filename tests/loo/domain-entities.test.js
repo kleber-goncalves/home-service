@@ -73,6 +73,30 @@ test("Servico cria o payload esperado sem transportar campos internos", () => {
     });
 });
 
+test("Servico não adiciona campos de preço a payloads legados sem valores explícitos", () => {
+    const servico = new Servico({
+        serviceId: "servico-legado",
+        categoryId: "categoria-legada",
+        title: "Serviço legado",
+        description: "Descrição de serviço anterior à inclusão do preço.",
+        cityIds: ["cidade-legada"],
+    });
+
+    assert.deepEqual(servico.toCreatePayload(), {
+        categoryId: "categoria-legada",
+        title: "Serviço legado",
+        description: "Descrição de serviço anterior à inclusão do preço.",
+        cityIds: ["cidade-legada"],
+    });
+    assert.deepEqual(servico.toUpdatePayload(), {
+        serviceId: "servico-legado",
+        categoryId: "categoria-legada",
+        title: "Serviço legado",
+        description: "Descrição de serviço anterior à inclusão do preço.",
+        cityIds: ["cidade-legada"],
+    });
+});
+
 test("Servico pode ser pausado por método de domínio", () => {
     const servico = new Servico({ serviceId: "servico-ficticio-02" });
 
