@@ -18,6 +18,7 @@ import {
 import AppLink from "@/components/public/app-link";
 import ServiceImage from "@/components/public/service-image";
 import ScrollReveal from "@/components/ui/scroll-reveal";
+import { getServicePriceLabel } from "@/lib/service-pricing";
 import { CategoryFeaturedSkeleton } from "@/components/public/catalog-skeletons";
 import { Button } from "../ui/button";
 
@@ -100,12 +101,14 @@ function ServiceFacts({ service, categoryName }) {
 
 function ServiceSummary({ service }) {
     const whatsappUrl = createWhatsappUrl(service.whatsapp, service.title);
+    const priceLabel = service.isDemo ? "" : getServicePriceLabel(service.priceMode, service.priceCents);
     const serviceHref = service.isDemo ? "/servicos" : `/servicos/${encodeURIComponent(service.id)}`;
 
     return (
         <aside className="category-featured-card category-featured-summary" data-category-card="side">
             <h3>{service.title}</h3>
             <p className="category-featured-description">{service.description}</p>
+            {priceLabel && <p className="category-featured-price">{priceLabel}</p>}
 
             <div className="category-featured-divider" />
 
