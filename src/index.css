@@ -10076,3 +10076,90 @@ summary:focus-visible {
         will-change: auto;
     }
 }
+
+
+/* Preço do serviço — apresentação pública e gestão profissional */
+.service-form-dialog__price-fields {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 14px;
+}
+.service-form-dialog__price-fields label {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 8px;
+    color: var(--foreground, #253449);
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+.service-form-dialog__price-fields select {
+    width: 100%;
+    min-height: 44px;
+    border: 1px solid var(--border, #d9e1eb);
+    border-radius: 12px;
+    background: var(--background, #ffffff);
+    padding: 0 12px;
+    color: inherit;
+    font: inherit;
+}
+.service-form-dialog__price-fields small,
+.service-form-dialog__price-hint {
+    margin: 0;
+    color: var(--muted-foreground, #64748b);
+    font-size: 0.7rem;
+    font-weight: 400;
+    line-height: 1.5;
+}
+.catalog-service-price,
+.home-featured-service-price,
+.category-featured-price,
+.professional-service-card-price,
+.service-detail-price {
+    color: var(--brand, #286b5d);
+    font-weight: 800;
+}
+.catalog-service-price,
+.home-featured-service-price,
+.professional-service-card-price {
+    margin: 10px 0 0;
+    font-size: 0.9rem;
+}
+.category-featured-price {
+    margin: 9px 0 0;
+    font-size: 0.92rem;
+}
+.service-detail-price {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 9px;
+    margin: 18px 0 0;
+    font-size: 1.08rem;
+}
+.service-detail-price strong {
+    color: #657991;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+.professional-service-card-price {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px;
+}
+.professional-service-card-price strong {
+    color: #64748b;
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+@media (max-width: 640px) {
+    .service-form-dialog__price-fields {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
