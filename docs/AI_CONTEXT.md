@@ -1,5 +1,17 @@
 # Conecta Local — Contexto técnico para IAs
 
+## Atualização — fotografia funcional e lacunas confirmadas (2026-12-03)
+
+- Base de referência verificada: `dev`, commit `1ecdb8ade8895abc62cb619372b2fc0955a29890`; Preview Vercel `READY` no deployment `dpl_3kYHkU9RFutt8RYcVkfC1xbf9gS9`. `main` continua em `49354a46863d5a5eb36ce32e450b975d4087fe3b`.
+- PR #69 integrou rolagem suave ao topo entre rotas com Lenis. PR #70 integrou a busca lexical por relevância e sinônimos. As PRs #62–#68 adicionaram skeletons, cache do catálogo e preenchimento radial interativo.
+- A busca pública procura nos campos título, categoria, descrição, nome público do profissional e localidade. Usa vocabulário controlado para seis grupos (Limpeza, Elétrica, Hidráulica, Pintura, Jardinagem e Reformas), correspondência por prefixo, tolerância de uma edição em determinados termos e pontuação por campo. Não é busca semântica por IA.
+- Na área profissional, `ProfessionalServiceList` combina filtros de situação (`all`, `published`, `paused`, `draft`, `suspended`, `removed`), mas ainda não oferece campo de pesquisa textual.
+- **Preço ainda não está funcional de ponta a ponta.** O modelo e a aba `SERVICOS` preveem `modalidade_preco` e `valor_preco`; porém, `appCreateService_` grava `not_informed` e valor vazio, `appUpdateService_` não aceita/atualiza preço e `appGetPublicServices_` não inclui esses campos na resposta pública. O formulário profissional também não apresenta controles de preço. Não tratar os preços modelados como uma funcionalidade disponível.
+- A página `/servicos/:serviceId` mostra categoria, título, descrição, cidades, nome do profissional, galeria e contato via WhatsApp; ainda não exibe preço nem oferece uma página pública dedicada do profissional.
+- A criação atual de serviço publica o registro após a validação; a interface não possui ação de salvar rascunho. Os filtros de estado incluem `draft`, mas isso não significa que haja um fluxo de criação de rascunho disponível.
+- Próxima frente aprovada para planejamento: concluir preço de ponta a ponta; adicionar pesquisa local em Meus serviços sem requisições por tecla; e incluir preço nos detalhes. Não iniciar agenda, chat, pagamentos ou avaliações nesta fase.
+
+
 ## Atualização — busca por relevância e sinônimos no catálogo público (2026-12-03)
 
 - `filterPublicServices` agora usa busca lexical com pontuação por campo, mantendo tudo no frontend e sem dependências novas.
