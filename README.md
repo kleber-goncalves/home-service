@@ -34,13 +34,9 @@ A branch `dev` contém a demonstração acadêmica funcional do Conecta Local. A
 - PR #69 (rolagem suave entre páginas) e PR #70 (busca inteligente do catálogo) estão integradas em `dev`.
 - Production (`main`) permanece no commit `49354a46863d5a5eb36ce32e450b975d4087fe3b`; não foi alterada.
 
-**Frente atual: consolidação documental e conclusão das jornadas principais.** A Etapa 6 de auditoria visual/performance continua em andamento: code splitting, carregamento sob demanda, tokens semânticos, skeletons e cache do catálogo foram integrados, mas medições Lighthouse/Core Web Vitals e homologação visual por viewport ainda exigem navegador real.
+**Frente funcional aprovada para a próxima etapa:** completar preço de ponta a ponta (formulário, Apps Script e API pública), adicionar pesquisa textual local em **Meus serviços** e exibir preço nos detalhes. Essas três entregas ainda não foram implementadas.
 
-A próxima frente funcional aprovada para planejamento é completar a apresentação dos serviços e a gestão do catálogo: (1) ligar as modalidades de preço já previstas no modelo ao formulário, backend e API pública; (2) adicionar pesquisa textual local em **Meus serviços**, combinada com os filtros de situação; e (3) exibir as informações de preço na página de detalhes. Essas funcionalidades ainda não estão implementadas.
-
-**Frente atual: auditoria e consolidação visual.** As PRs #38–#57 já trouxeram mudanças visuais relevantes; não vamos iniciar outro redesign amplo. O trabalho é comparar todas as páginas com o [Design System](DESIGN_SYSTEM.md), corrigir inconsistências comprovadas e preservar os componentes que já funcionam. A auditoria técnica inicial está em [Auditoria de interface, performance, acessibilidade e responsividade](docs/AUDITORIA_VISUAL_PERFORMANCE_ACESSIBILIDADE.md).
-
-A leitura estática identificou oportunidades de code splitting, otimização dos PNGs do Hero e revisão dos tokens/breakpoints. A divisão por rota, o carregamento sob demanda do dashboard e os tokens semânticos centrais foram iniciados nesta frente. As medições Lighthouse/Core Web Vitals e a homologação visual por viewport ainda precisam ser executadas em navegador real.
+**Frente visual em andamento:** a auditoria técnica inicial identificou oportunidades de code splitting, otimização de imagens decorativas e consolidação de tokens. Code splitting, carregamento sob demanda do dashboard, tokens semânticos, skeletons, cache do catálogo e interações de navegação/microinteração foram evoluídos desde então. As medições Lighthouse/Core Web Vitals e a homologação visual por viewport ainda precisam ser executadas em navegador real.
 
 O projeto é acadêmico, usa somente dados fictícios e não deve receber credenciais ou dados pessoais reais. Não é serviço comercial, marketplace transacional ou aplicação aprovada para produção.
 
