@@ -69,18 +69,15 @@ A implementação atual usa navegação SPA com suporte a URL direta, voltar/ava
 
 A homepage funciona como apresentação e ponto de entrada para as páginas especializadas; ela não substitui o catálogo completo.
 
-Composição de referência da homepage atual:
+Composição atual identificada no código:
 
-1. **Cabeçalho:** marca e links principais para Início, Serviços e Categorias.
-2. **Hero com pesquisa:** campo para o que a pessoa procura e campo/filtro de cidade, com ação para ver resultados.
-3. **Categorias em destaque:** apresentar somente três categorias ativas, com ação **Ver todas as categorias** apontando para `/categorias`.
-4. **Serviços em destaque:** mostrar uma seleção limitada de serviços, sem restringir o catálogo completo, com ação **Ver todos os serviços** apontando para `/servicos`.
-5. **Como funciona:** versão curta em três passos, sem repetir explicações longas.
-6. **Chamada para profissionais e rodapé:** manter somente o conteúdo que ajude a entender a proposta ou acessar a área correspondente.
+1. **Cabeçalho e hero:** marca, navegação e `HeroSearch`; a pesquisa encaminha o termo e a cidade para `/servicos`.
+2. **Categorias por destaque:** `CategoryFeaturedServices` apresenta abas para as categorias disponíveis e seleciona um serviço para destacar (prioriza um cadastro publicado quando existe).
+3. **Visão local:** `LocalServiceOverview` mostra indicadores dos serviços publicados, exemplos demonstrativos, categorias e localidades; a galeria visual usa uma seleção de até três imagens/serviços.
+4. **Vitrine de serviços:** a grade final apresenta até três serviços publicados e até três exemplos ilustrativos, com identificação explícita dos exemplos e link para o catálogo/detalhe.
+5. **Conteúdo institucional e FAQ:** complementa a orientação do visitante sem substituir a pesquisa/catálogo.
 
-Seções estáticas ou institucionais podem ser mantidas quando acrescentam orientação e contexto (incluindo `PopularServices`, `AboutSection` e `FAQSection`, restauradas pela PR #29); devem permanecer distintas do catálogo e não aparentar ser resultados de busca.
-
-A homepage é uma amostra, não o catálogo completo. O limite de quatro ou cinco serviços será apenas de apresentação; não deve limitar a quantidade de registros cadastrados ou retornados no catálogo.
+Os exemplos são identificados como fictícios; não devem ser confundidos com cadastros publicados nem ganhar cidade ou contato real. A homepage é uma amostra e não limita a quantidade de serviços cadastrados ou retornados no catálogo.
 
 ### 3.2. Página `/servicos` — catálogo completo
 
@@ -92,8 +89,8 @@ A página `/servicos` atualmente oferece:
 - Ação para limpar filtros.
 - Quantidade de resultados encontrados.
 - Cartões reutilizáveis de serviço.
-- Estado de carregamento, estado vazio e mensagem de erro.
-- Paginação local ou ação **Carregar mais** se a quantidade de resultados justificar; evitar rolagem infinita no primeiro ciclo.
+- Estados de carregamento, vazio e erro.
+- A operação atual retorna até 100 registros e não há paginação; só adicionar paginação se esse limite se tornar uma restrição comprovada.
 
 A pesquisa atual considera título, categoria, descrição, nome público do profissional e localidade, todos presentes no contrato público. O vocabulário de sinônimos e a pontuação são mantidos em `src/lib/public-catalog.js`; não chamar essa solução de busca semântica por IA. O filtro de cidade considera os municípios associados ao serviço, não apenas a cidade principal.
 
@@ -138,7 +135,7 @@ Não exibir endereço residencial, e-mail privado, telefone alternativo ou qualq
 
 ## 4. Padrão dos cartões de serviço
 
-Será criado ou consolidado um componente reutilizável de cartão para a homepage e a página `/servicos`.
+Os cartões reutilizáveis atuais atendem à homepage e à página `/servicos`; manter uma apresentação consistente sem duplicar componentes ou introduzir dados que não estejam no contrato público.
 
 ### 4.1. Conteúdo do cartão
 
