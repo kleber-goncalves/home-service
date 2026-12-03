@@ -529,9 +529,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 28f1ee6b3f4e0efefaadabe91d7880dd185572dc
-- **Data do commit:** 2026-12-03T15:11:01-03:00
-- **Mensagem do commit:** docs(prototype): incluir FAQ nos detalhes do serviço
+- **Commit de referência:** 14c013614b56d79b6e60286ffead6c97449a6a3e
+- **Data do commit:** 2026-12-03T15:11:07-03:00
+- **Mensagem do commit:** docs(catalog): corrigir SHA do deployment de referência
 - **Branch desta execução:** docs/atualizar-documentacao-2026-12-03
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 16
@@ -697,6 +697,7 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| 14c0136 | 2026-12-03 | docs(catalog): corrigir SHA do deployment de referência |
 | 28f1ee6 | 2026-12-03 | docs(prototype): incluir FAQ nos detalhes do serviço |
 | 10e5068 | 2026-12-03 | docs(ai-context): atualizar snapshot automaticamente |
 | d341b0b | 2026-12-03 | docs(ai-context): atualizar fotografia funcional mantendo snapshot atual |
@@ -704,6 +705,5 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 | 85ec157 | 2026-12-03 | docs(ai-context): atualizar snapshot automaticamente |
 | 068d982 | 2026-12-03 | docs(roadmap): alinhar FAQ e base atual |
 | ef57577 | 2026-12-03 | docs(prototype): alinhar FAQ e base atual |
-| 4966bfd | 2026-12-03 | docs(redesign): alinhar base técnica atual |
 
 <!-- END AUTO-GENERATED SECTION -->
