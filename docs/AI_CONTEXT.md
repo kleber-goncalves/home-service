@@ -1,5 +1,17 @@
 # Conecta Local — Contexto técnico para IAs
 
+## Atualização — busca por relevância e sinônimos no catálogo público (2026-12-03)
+
+- `filterPublicServices` agora usa busca lexical com pontuação por campo, mantendo tudo no frontend e sem dependências novas.
+- Os campos são ponderados por relevância: título (maior peso), categoria, descrição, profissional e localidade. Os resultados são ordenados pela pontuação, preservando a ordem original em empates.
+- O vocabulário controlado relaciona variações e sinônimos a seis grupos atuais: Limpeza, Elétrica, Hidráulica, Pintura, Jardinagem e Reformas. Exemplo: `limpar`, `faxina`, `faxineira`, `diarista` e `higienizar` podem encontrar serviços classificados como Limpeza.
+- A pesquisa aceita correspondência exata, prefixos a partir de três caracteres e erros de digitação de uma edição em palavras com pelo menos quatro caracteres. Um erro próximo de um termo conhecido também pode recuperar seu grupo de sinônimos.
+- A consulta é normalizada sem acentos, ignora palavras funcionais comuns e divide frases em termos. Consultas com vários termos precisam corresponder a pelo menos dois terços dos termos úteis.
+- Os filtros explícitos de categoria e cidade continuam independentes e são combinados com a pesquisa textual. Exemplos fictícios continuam sem associação a cidades reais.
+- A solução é lexical e baseada em vocabulário mantido no código; não é busca semântica por IA. Quando novas categorias ou serviços exigirem novos conceitos, ampliar os grupos com testes para evitar associações ambíguas.
+- Os cenários ficam em `tests/public-catalog/public-catalog.test.js`, incluindo sinônimos de limpeza, prefixo, erro de digitação, ordenação por relevância, demais categorias e combinação com cidade/categoria.
+
+
 ## Atualização — rolagem suave ao navegar entre páginas (2026-12-03)
 
 - `navigateTo` publica o evento interno `conecta-local:navigate` após a navegação SPA. A rota continua sendo atualizada pelo evento `popstate`, e a intenção de rolagem é tratada separadamente pelo provedor Lenis.
