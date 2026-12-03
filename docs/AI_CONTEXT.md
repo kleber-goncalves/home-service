@@ -530,10 +530,10 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 9cf930e68723f166ace5c156a42356bfae528eac
-- **Data do commit:** 2026-12-03T14:56:43-03:00
-- **Mensagem do commit:** estilo: ajustar padding da seção de detalhes do serviço
-- **Branch desta execução:** dev
+- **Commit de referência:** 0a9e5b1f218293c05a2c8bb50f2f5d001e06bdd6
+- **Data do commit:** 2026-12-03T15:03:10-03:00
+- **Mensagem do commit:** docs(prototype): atualizar fluxos e limites demonstrativos
+- **Branch desta execução:** docs/alinhamento-documentacao-2026-12-03
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 16
 - **Dependências de runtime:** 8
@@ -698,13 +698,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| 0a9e5b1 | 2026-12-03 | docs(prototype): atualizar fluxos e limites demonstrativos |
+| def486b | 2026-12-03 | docs(data-model): atualizar estado operacional e preço pendente |
+| 39bb176 | 2026-12-03 | docs(spec): sincronizar estado funcional do MVP |
+| 9757405 | 2026-12-03 | docs(ai-context): registrar fotografia funcional e lacunas |
+| 7f2bf51 | 2026-12-03 | docs(readme): atualizar estado do projeto e lacunas do MVP |
+| 1ecdb8a | 2026-12-03 | docs(ai-context): atualizar snapshot automaticamente |
 | 9cf930e | 2026-12-03 | estilo: ajustar padding da seção de detalhes do serviço |
 | 166123c | 2026-12-03 | docs(ai-context): atualizar snapshot automaticamente |
-| 7061445 | 2026-12-03 | refatorar: atualizar variantes de botão para usar estilo primário |
-| ddf57ac | 2026-12-03 | docs(ai-context): atualizar snapshot automaticamente |
-| 424a325 | 2026-12-03 | Merge pull request #70 from kleber-goncalves/feat/intelligent-service-search |
-| fd82575 | 2026-12-03 | docs(search): registrar busca inteligente do catálogo |
-| 5605a51 | 2026-12-03 | docs(ai-context): atualizar snapshot automaticamente |
-| 50d9e35 | 2026-12-03 | test(search): validar sinônimos das categorias principais |
 
 <!-- END AUTO-GENERATED SECTION -->
