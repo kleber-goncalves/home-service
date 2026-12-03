@@ -518,9 +518,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 0d128d49f3e1bf24357308ef540eb46e302a354e
-- **Data do commit:** 2026-12-03T15:09:18-03:00
-- **Mensagem do commit:** docs: sincronizar docs/PLANO_CATALOGO_PUBLICO_E_NAVEGACAO.md com a dev atual
+- **Commit de referência:** 07439ccb2a341ba9bf289bb6a6fea63e55292582
+- **Data do commit:** 2026-12-03T15:09:28-03:00
+- **Mensagem do commit:** docs: sincronizar docs/PLANO_REDESIGN_INTERFACE.md com a dev atual
 - **Branch desta execução:** docs/atualizar-documentacao-2026-12-03
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 16
@@ -686,13 +686,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| 07439cc | 2026-12-03 | docs: sincronizar docs/PLANO_REDESIGN_INTERFACE.md com a dev atual |
+| 93b39cd | 2026-12-03 | docs(ai-context): atualizar snapshot automaticamente |
 | 0d128d4 | 2026-12-03 | docs: sincronizar docs/PLANO_CATALOGO_PUBLICO_E_NAVEGACAO.md com a dev atual |
 | 6f0fca6 | 2026-12-03 | docs: sincronizar docs/MODELAGEM_DADOS.md com a dev atual |
 | 3e3157b | 2026-12-03 | docs: sincronizar docs/ESPECIFICACAO_MVP.md com a dev atual |
 | f6b7c3c | 2026-12-03 | docs(ai-context): atualizar snapshot automaticamente |
 | 19d5798 | 2026-12-03 | docs: alinhar docs/ARQUITETURA_APPS_SCRIPT.md ao estado atual da dev |
 | 8839103 | 2026-12-03 | docs: alinhar README.md ao estado atual da dev |
-| 2e15e17 | 2026-12-03 | docs(ai-context): atualizar snapshot automaticamente |
-| c02a9c9 | 2026-12-03 | Merge branch 'dev' of https://github.com/kleber-goncalves/home-service into dev |
 
 <!-- END AUTO-GENERATED SECTION -->
