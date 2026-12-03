@@ -529,10 +529,10 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 8fe4cc74c602f5b448d4eea4a8ede713a1da8e02
-- **Data do commit:** 2026-12-03T15:13:42-03:00
-- **Mensagem do commit:** Merge pull request #71 from kleber-goncalves/docs/atualizar-documentacao-2026-12-03
-- **Branch desta execução:** dev
+- **Commit de referência:** b9a1eab9a5f80453c5b3b5eabef7dc19b6f7777e
+- **Data do commit:** 2026-12-03T15:17:15-03:00
+- **Mensagem do commit:** feat(pricing): incluir preço no payload do domínio
+- **Branch desta execução:** feat/service-pricing
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 16
 - **Dependências de runtime:** 8
@@ -697,13 +697,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| b9a1eab | 2026-12-03 | feat(pricing): incluir preço no payload do domínio |
+| d087d87 | 2026-12-03 | docs(ai-context): atualizar snapshot automaticamente |
 | 8fe4cc7 | 2026-12-03 | Merge pull request #71 from kleber-goncalves/docs/atualizar-documentacao-2026-12-03 |
 | 21bd88d | 2026-12-03 | docs(ai-context): atualizar snapshot automaticamente |
 | 82967d9 | 2026-12-03 | docs(ai-context): atualizar snapshot automaticamente |
 | 14c0136 | 2026-12-03 | docs(catalog): corrigir SHA do deployment de referência |
 | 28f1ee6 | 2026-12-03 | docs(prototype): incluir FAQ nos detalhes do serviço |
 | 10e5068 | 2026-12-03 | docs(ai-context): atualizar snapshot automaticamente |
-| d341b0b | 2026-12-03 | docs(ai-context): atualizar fotografia funcional mantendo snapshot atual |
-| 6bc9060 | 2026-12-03 | docs(design-system): atualizar base de referência |
 
 <!-- END AUTO-GENERATED SECTION -->
