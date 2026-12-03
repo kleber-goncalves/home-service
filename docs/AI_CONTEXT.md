@@ -1,4 +1,15 @@
 # Conecta Local — Contexto técnico para IAs
+## Atualização — fotografia funcional e lacunas confirmadas (2026-12-03)
+
+- Base de referência verificada: `dev`, commit `2e15e1780545bfeb7178539e63c05ebbc62b44e4`; Preview Vercel `READY` no deployment `dpl_E88qGotTVjpT1Kdd6w6TL2GuCiXR`. `main` continua em `49354a46863d5a5eb36ce32e450b975d4087fe3b`.
+- PR #69 integrou rolagem suave ao topo entre rotas com Lenis. PR #70 integrou a busca lexical por relevância e sinônimos. As PRs #62–#68 adicionaram skeletons, cache do catálogo e preenchimento radial interativo.
+- A busca pública procura nos campos título, categoria, descrição, nome público do profissional e localidade. Usa vocabulário controlado para seis grupos (Limpeza, Elétrica, Hidráulica, Pintura, Jardinagem e Reformas), correspondência por prefixo, tolerância de uma edição em determinados termos e pontuação por campo. Não é busca semântica por IA.
+- Na área profissional, `ProfessionalServiceList` combina filtros de situação (`all`, `published`, `paused`, `draft`, `suspended`, `removed`), mas ainda não oferece campo de pesquisa textual.
+- **Preço ainda não está funcional de ponta a ponta.** O modelo e a aba `SERVICOS` preveem `modalidade_preco` e `valor_preco`; porém, `appCreateService_` grava `not_informed` e valor vazio, `appUpdateService_` não aceita/atualiza preço e `appGetPublicServices_` não inclui esses campos na resposta pública. O formulário profissional também não apresenta controles de preço. Não tratar os preços modelados como uma funcionalidade disponível.
+- A página `/servicos/:serviceId` mostra categoria, título, descrição, cidades, nome do profissional, galeria, contato via WhatsApp e agora inclui a seção compartilhada `FAQSection` abaixo dos detalhes (commit `e6a32b9`); ainda não exibe preço nem oferece uma página pública dedicada do profissional.
+- A criação atual de serviço publica o registro após a validação; a interface não possui ação de salvar rascunho. Os filtros de estado incluem `draft`, mas isso não significa que haja um fluxo de criação de rascunho disponível.
+- Próxima frente aprovada para planejamento: concluir preço de ponta a ponta; adicionar pesquisa local em Meus serviços sem requisições por tecla; e incluir preço nos detalhes. Não iniciar agenda, chat, pagamentos ou avaliações nesta fase.
+
 
 ## Atualização — busca por relevância e sinônimos no catálogo público (2026-12-03)
 
@@ -518,10 +529,10 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** ef5757753b6c90d1b034545876df7dc9a8b00b48
-- **Data do commit:** 2026-12-03T15:09:53-03:00
-- **Mensagem do commit:** docs(prototype): alinhar FAQ e base atual
-- **Branch desta execução:** docs/atualizar-documentacao-2026-12-03
+- **Commit de referência:** c02a9c9751d2c17c3c2f96ec4e6aee4cdada5c4a
+- **Data do commit:** 2026-12-03T15:00:48-03:00
+- **Mensagem do commit:** Merge branch 'dev' of https://github.com/kleber-goncalves/home-service into dev
+- **Branch desta execução:** dev
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 16
 - **Dependências de runtime:** 8
@@ -686,13 +697,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
-| ef57577 | 2026-12-03 | docs(prototype): alinhar FAQ e base atual |
-| 4966bfd | 2026-12-03 | docs(redesign): alinhar base técnica atual |
-| a291ca9 | 2026-12-03 | docs(ai-context): atualizar snapshot automaticamente |
-| 579d4d1 | 2026-12-03 | docs(ai-context): atualizar snapshot automaticamente |
-| 07439cc | 2026-12-03 | docs: sincronizar docs/PLANO_REDESIGN_INTERFACE.md com a dev atual |
-| 93b39cd | 2026-12-03 | docs(ai-context): atualizar snapshot automaticamente |
-| 0d128d4 | 2026-12-03 | docs: sincronizar docs/PLANO_CATALOGO_PUBLICO_E_NAVEGACAO.md com a dev atual |
-| 6f0fca6 | 2026-12-03 | docs: sincronizar docs/MODELAGEM_DADOS.md com a dev atual |
+| c02a9c9 | 2026-12-03 | Merge branch 'dev' of https://github.com/kleber-goncalves/home-service into dev |
+| e6a32b9 | 2026-12-03 | feat: adicionar seção de FAQ na página de detalhes do serviço |
+| 1ecdb8a | 2026-12-03 | docs(ai-context): atualizar snapshot automaticamente |
+| 9cf930e | 2026-12-03 | estilo: ajustar padding da seção de detalhes do serviço |
+| 166123c | 2026-12-03 | docs(ai-context): atualizar snapshot automaticamente |
+| 7061445 | 2026-12-03 | refatorar: atualizar variantes de botão para usar estilo primário |
+| ddf57ac | 2026-12-03 | docs(ai-context): atualizar snapshot automaticamente |
+| 424a325 | 2026-12-03 | Merge pull request #70 from kleber-goncalves/feat/intelligent-service-search |
 
 <!-- END AUTO-GENERATED SECTION -->
