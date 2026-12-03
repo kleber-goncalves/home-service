@@ -2,7 +2,7 @@
 
 > **Versão:** 1.0  
 > **Data:** 2026-11-24  
-> **Status:** modelo lógico e esquema físico das 12 entidades aprovados como referência; implementação operacional parcial e integrada em `dev`. Estado operacional atualizado em 24/11/2026 na seção 12.  
+> **Status:** modelo lógico e esquema físico das 12 entidades aprovados como referência; implementação operacional parcial e integrada em `dev`. Estado operacional revisado em 03/12/2026 na seção 12.  
 > **Escopo:** inventário lógico, esquema físico das 12 abas, campos, relacionamentos, integridade, estados e estratégia de persistência do MVP acadêmico.  
 > **Importante:** este documento descreve o modelo lógico e o esquema físico de referência, não uma afirmação de que todas as 12 entidades já tenham fluxo operacional. O backend de demonstração em `dev` utiliza dez abas; `CONTROLE_AUTENTICACAO` e `DENUNCIAS` ainda não têm fluxos integrados. Imagens de serviços e fotos de perfil usam `IMAGENS` e Google Drive com rotas de upload/entrega já integradas. Consulte a seção 12 para separar o modelo aprovado do estado operacional.
 
@@ -708,7 +708,7 @@ Nunca registrar senha, hash de senha, salt, parâmetros secretos, código de ver
 - esquema físico de referência das 12 abas, com nomes, ordem, formatos, tipos de célula e validações;
 - regras de privacidade, proteção e limites da persistência em Sheets/Drive.
 
-**Estado operacional em 24/11/2026:**
+**Estado operacional em 03/12/2026 — base `dev` em `2e15e1780545bfeb7178539e63c05ebbc62b44e4`:**
 
 O backend da demonstração integrado em `dev` utiliza dez abas:
 - `USUARIOS`
@@ -722,7 +722,11 @@ O backend da demonstração integrado em `dev` utiliza dez abas:
 - `IMAGENS`
 - `AUDITORIA`
 
-As abas `CONTROLE_AUTENTICACAO` e `DENUNCIAS` fazem parte do modelo aprovado, mas ainda não possuem fluxos operacionais integrados. A autenticação, sessões, autorização, serviços, cidades e imagens estão implementados em algum grau no protótipo; detalhes, evidências e limites estão em `docs/AI_CONTEXT.md`, `docs/ESPECIFICACAO_MVP.md` e nos planos específicos.
+As abas `CONTROLE_AUTENTICACAO` e `DENUNCIAS` fazem parte do modelo aprovado, mas ainda não possuem fluxos operacionais integrados.
+
+**Atenção — preço modelado, mas ainda não operacional:** a estrutura de `SERVICOS` já reserva `modalidade_preco` e `valor_preco`, com os cinco modos descritos na seção 3.6 e no esquema físico. O caminho atual não permite configurar esses campos pela interface: `appCreateService_` grava `not_informed` e valor vazio; `appUpdateService_` não aceita nem atualiza preço; `appGetPublicServices_` não inclui os campos na resposta pública. `appGetServicesForUser_` lê os campos, mas isso não torna a edição ou exibição pública disponível. Não criar novas colunas para a próxima implementação; os campos existentes atendem ao modelo aprovado. Atualizar os fluxos e os testes, preservando validação server-side e a semântica de centavos, antes de considerar a funcionalidade concluída.
+
+A autenticação, sessões, autorização, ciclo de vida dos serviços, cobertura por cidades e imagens estão implementados em algum grau no protótipo. A busca inteligente e a rolagem suave entre rotas são funcionalidades de frontend integradas pelas PRs #70 e #69, respectivamente. Detalhes, evidências e limites estão em `docs/AI_CONTEXT.md`, `docs/ESPECIFICACAO_MVP.md` e nos planos específicos.
 
 **Validações que continuam necessárias antes de qualquer uso real:**
 - revisão independente de segurança;
@@ -731,4 +735,4 @@ As abas `CONTROLE_AUTENTICACAO` e `DENUNCIAS` fazem parte do modelo aprovado, ma
 - política de privacidade, retenção, backup e resposta a incidentes;
 - avaliação de arquitetura e infraestrutura caso o projeto deixe de ser demonstração acadêmica.
 
-**Próxima etapa de produto:** redesign visual/UX, descrito em `docs/PLANO_REDESIGN_INTERFACE.md`. Essa etapa não exige alterar o modelo de dados. A pesquisa comunitária permanece separada e depende da orientação do professor/orientador.
+**Próxima etapa de produto:** integrar preço de ponta a ponta usando as colunas já existentes de `SERVICOS`, sem criar novas colunas; em seguida adicionar pesquisa textual local em Meus serviços e exibir preço nos detalhes. O redesign visual/UX continua em paralelo, conforme `docs/PLANO_REDESIGN_INTERFACE.md`, e não exige alterar o modelo de dados para as melhorias de microinteração já integradas. A pesquisa comunitária permanece separada e depende da orientação do professor/orientador.

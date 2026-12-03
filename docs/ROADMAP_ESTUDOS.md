@@ -1,6 +1,6 @@
 # Roteiro de evolução acadêmica — Conecta Local
 
-> **Atualizado em:** 30/11/2026  
+> **Atualizado em:** 03/12/2026  
 > **Finalidade:** organizar as próximas etapas do projeto de estudos, priorizando aprendizado técnico e conclusão coerente da demonstração. Este roteiro não é um plano de operação comercial nem uma lista de requisitos obrigatórios para Production.
 
 ## 1. Ponto de partida
@@ -16,7 +16,9 @@ O núcleo demonstrativo já está implementado na branch `dev`:
 - Controles de gateway, HMAC, Argon2id, comparação de hashes e validações de entrada.
 - Classes de domínio `Usuario`, `Profissional` e `Servico`.
 
-Em 20/11/2026, o responsável confirmou que repetiu o fluxo funcional no Preview atualizado de `dev`. Depois disso, foram integradas as jornadas de conta/perfil, catálogo público, redesign parcial da homepage/categorias/catálogo/autenticação e o dashboard profissional. As PRs #53–#57 concluíram o editor de imagens, cards de gestão, correções da entrega de imagens e formulário modal. Em 30/11/2026, a base `dev` está no commit `1fb6875fe18935c6def209b1a15d9c6b2ec4d15a`, com Preview READY no deployment `dpl_DYbjsM9akcGBf3FGiFXVtTJcih8A`. O responsável confirmou criação e edição de serviços pela modal. A POC-04 continua desabilitada e independente do login principal.
+Em 20/11/2026, o responsável confirmou a validação manual de fluxos principais no Preview atualizado. Depois disso, foram integrados catálogo público, conta/perfil, dashboard profissional, editor e gestão de imagens, skeletons, cache compartilhado do catálogo, interações Motion, rolagem suave entre rotas e busca inteligente. Em 03/12/2026, a branch `dev` está no commit `2e15e1780545bfeb7178539e63c05ebbc62b44e4`, com Preview READY no deployment `dpl_E88qGotTVjpT1Kdd6w6TL2GuCiXR`. As PRs #69 e #70 foram integradas em `dev`; a PR #70 adicionou busca lexical por relevância/sinônimos e a PR #69 a rolagem suave entre rotas. A POC-04 continua desabilitada e independente do login principal.
+
+**Lacunas funcionais verificadas no código:** o preço existe na modelagem, mas ainda não é configurável nem retornado publicamente; Meus serviços oferece filtros por situação, sem pesquisa textual; a página de detalhes não exibe preço e ainda não há perfil público dedicado do profissional. A criação atual publica o serviço após validação, sem fluxo de salvar rascunho. Os gráficos atuais do dashboard são de gestão do catálogo, não de audiência.
 
 **Limite fixo do projeto nesta fase:** usar somente dados fictícios, manter o backend restrito ao Preview e preservar `main` como vitrine pública.
 
@@ -193,9 +195,12 @@ Não reabrir esta etapa sem um bug reproduzível ou mudança de requisito.
 - Rotas públicas `/`, `/servicos`, `/categorias` e `/servicos/:serviceId`, com suporte a URLs diretas e navegação SPA.
 - Pesquisa textual e filtros locais por categoria e cidade, com estado e parâmetros refletidos na URL.
 - Cartões reutilizáveis, imagem principal e indicador de fotos adicionais.
-- Detalhes do serviço com descrição, profissional, cidades atendidas, contato público e galeria de até cinco imagens.
+- Detalhes do serviço com descrição, profissional, cidades atendidas, contato público, galeria de até cinco imagens e FAQ compartilhada.
 - Entrega de imagens pelo gateway same-origin `/api/public-images`, com validação de elegibilidade no Apps Script e OAuth restrito ao servidor.
 - Preservação dos exemplos ilustrativos fora do catálogo, da busca, dos filtros e da contagem de serviços cadastrados.
+- PR #70: busca lexical por relevância, sinônimos para seis grupos de categorias, prefixos e tolerância limitada a erros de digitação; a pesquisa considera também o nome público do profissional.
+- PR #69: rolagem suave ao topo entre rotas com Lenis, sem substituir o comportamento do histórico e das âncoras.
+- PR #64: cache em memória compartilhado do catálogo entre rotas; PRs #62–#63: skeletons contextuais no catálogo e painel profissional.
 
 **Integração e validação registradas:**
 - PR #28 integrada em `dev` pelo merge commit `22ba720c6fdd22f3bef4cc5b29963279c5119ff9`.
@@ -211,7 +216,7 @@ Não reabrir esta etapa sem um bug reproduzível ou mudança de requisito.
 
 ### Etapa 6 — Redesign visual e experiência da interface
 
-**Status: em andamento — auditoria técnica inicial, code splitting e consolidação de tokens iniciados em 30/11/2026.** As PRs #38–#57 já entregaram mudanças visuais relevantes em homepage, navegação, autenticação, catálogo, categorias e dashboard. A prioridade agora é consolidar essas entregas com o `DESIGN_SYSTEM.md`, validar todas as páginas e corrigir apenas inconsistências comprovadas, sem refazer componentes que já estejam bons.
+**Status: em andamento — code splitting, cache do catálogo, skeletons contextuais, microinterações e rolagem suave foram integrados entre 30/11 e 03/12/2026.** As PRs #38–#69 entregaram mudanças em homepage, navegação, autenticação, catálogo, categorias, dashboard e interações. A prioridade visual continua sendo consolidar essas entregas com o `DESIGN_SYSTEM.md`, validar todas as páginas e corrigir apenas inconsistências comprovadas, sem refazer componentes que já estejam bons.
 
 **Plano de trabalho:** `docs/PLANO_REDESIGN_INTERFACE.md`.
 **Auditoria inicial:** `docs/AUDITORIA_VISUAL_PERFORMANCE_ACESSIBILIDADE.md`. A leitura de código identificou bundle inicial único, assets PNG decorativos de aproximadamente 1,89 MiB, CSS com breakpoints distribuídos e oportunidades de padronização semântica. LCP/INP/CLS e a validação visual real por viewport permanecem pendentes.
@@ -247,6 +252,21 @@ Não reabrir esta etapa sem um bug reproduzível ou mudança de requisito.
 
 **Regra de integridade acadêmica:** não inventar participantes, respostas, percentuais ou conclusões.
 
+### Etapa 8 — Concluir a descoberta e a gestão dos serviços
+
+**Status: próxima frente funcional aprovada para planejamento em 03/12/2026; ainda não iniciada.**
+
+**Objetivo:** fechar lacunas pequenas da jornada principal sem transformar o Conecta Local em marketplace transacional.
+
+**Escopo proposto, nesta ordem:**
+1. **Preço de ponta a ponta:** disponibilizar modalidades `fixed`, `starting_at`, `negotiable`, `consultation` e `not_informed` no formulário profissional; validar e persistir no Apps Script; retornar somente os campos públicos permitidos e exibi-los no catálogo/detalhe conforme as regras de exibição. Os campos já existem em `SERVICOS`; não criar novas colunas. Cobrir create, update, listMine e public.services com testes.
+2. **Pesquisa em Meus serviços:** acrescentar pesquisa local por nome, categoria e cidade, combinada com os filtros de situação existentes. Reutilizar a lista já carregada, sem uma requisição ao backend por tecla.
+3. **Detalhes do serviço:** apresentar a modalidade/valor de preço de forma clara, manter galeria, área atendida e WhatsApp em evidência, e não inventar dados ausentes.
+
+**Critérios de conclusão:** validação server-side e testes para cada modalidade; compatibilidade com serviços antigos que permanecem `not_informed`; busca textual combinada com todos os estados; exibição pública somente dos campos que o backend retorna; CI e Preview READY. Executar validação manual no Preview e registrar os cenários efetivamente testados.
+
+**Limites:** não criar agenda, calendário, chat, pagamento, contratação, avaliação, favoritos, perfil público dedicado ou analytics de audiência nesta etapa. Essas funcionalidades exigem decisões e modelos próprios e não são necessárias para fechar o fluxo básico atual.
+
 ## 4. Itens que devem ficar para depois
 
 Os itens abaixo não são necessários para demonstrar o núcleo atual e podem consumir tempo desproporcional:
@@ -254,7 +274,7 @@ Os itens abaixo não são necessários para demonstrar o núcleo atual e podem c
 - Painel administrativo completo e gestão de papéis.
 - Denúncias, fila de moderação e governança operacional.
 - Envio real de e-mail e recuperação de senha. A alteração de e-mail já existe em `dev` em modo demonstrativo, sem envio real de mensagens.
-- Analytics, dashboards, notificações e relatórios avançados.
+- Analytics de audiência, notificações e relatórios avançados. O dashboard básico de gestão já existe, mas não mede visualizações, cliques no WhatsApp ou conversões.
 - Pagamentos, contratação, agendamento, chat, avaliações e favoritos.
 - Migração para PostgreSQL, Firebase, Supabase ou outra infraestrutura sem requisito concreto.
 - Docker, Kubernetes, microsserviços, filas ou observabilidade empresarial.
@@ -272,10 +292,11 @@ Reavaliar somente quando houver exigência acadêmica explícita ou uma necessid
 
 ## 6. Ordem prática recomendada
 
-1. **Agora:** concluir a Etapa 6 — auditoria de todas as páginas, validação visual em navegador, medição de Core Web Vitals, otimização das imagens decorativas e consolidação gradual do Design System. Não refazer componentes que já estejam consistentes.
-2. **Em paralelo:** manter atualizados `AI_CONTEXT.md`, `README.md`, este roadmap, o plano de redesign, o Design System, o protótipo demonstrativo e o relatório acadêmico.
-3. **Depois:** retomar a Etapa 7 — pesquisa comunitária — somente após a orientação do professor do curso Técnico em Informática e confirmação do procedimento aplicável. A coleta permanece pendente.
-4. **Na preparação da entrega:** revisar acessibilidade, responsividade, roteiro de demonstração e relatório acadêmico, registrando apenas funcionalidades e resultados efetivamente concluídos.
+1. **Próxima implementação:** executar a Etapa 8 em branches/PRs pequenas: preço de ponta a ponta, pesquisa local em Meus serviços e apresentação do preço na página de detalhes. Não iniciar agenda ou pagamentos.
+2. **Em paralelo:** manter a Etapa 6 — auditoria visual/performance — em andamento, com validação por viewport, acessibilidade e medições reais de Web Vitals. Não declarar medições sem executar.
+3. **Documentação:** manter sincronizados `AI_CONTEXT.md`, `README.md`, especificação, modelagem, roteiro de demonstração, este roadmap e os planos ativos. Os relatórios de auditoria pontuais devem permanecer identificados como snapshots históricos.
+4. **Pesquisa comunitária:** retomar a Etapa 7 somente após a orientação do professor do curso Técnico em Informática e confirmação do procedimento aplicável. A coleta permanece pendente.
+5. **Na preparação da entrega:** revisar acessibilidade, responsividade, roteiro de demonstração e relatório acadêmico, registrando apenas funcionalidades e resultados efetivamente concluídos.
 
 A Etapa 5 (catálogo público) está integrada pelas PRs #28 e #29; não reiniciá-la como nova funcionalidade. Seus critérios de navegação e apresentação ainda podem ser reavaliados durante o redesign. Trabalhar uma etapa por branch/PR, sempre partindo de `dev`. Integrar somente depois das verificações pertinentes. Não alterar `main` sem uma decisão explícita de publicação.
 

@@ -6,7 +6,7 @@ O projeto tem finalidade acadêmica e busca demonstrar investigação de problem
 
 **Contexto acadêmico:** o Conecta Local está sendo desenvolvido no âmbito de um curso Técnico em Informática. Ele não é o Projeto Integrador do curso de Análise e Desenvolvimento de Sistemas da Uniube.
 
-## Estado atual — 30/11/2026
+## Estado atual — 03/12/2026
 
 A branch `dev` contém a demonstração acadêmica funcional do Conecta Local. As principais entregas integradas incluem:
 
@@ -21,18 +21,23 @@ A branch `dev` contém a demonstração acadêmica funcional do Conecta Local. A
 - **PRs #38–#48 — evolução da interface pública:** exemplos identificados, resumo do catálogo, cards, FAQ, rodapé, header/navegação, autenticação, categorias e catálogo.
 - **PRs #49–#52 — área profissional:** dashboard, indicadores e gráficos interativos baseados nos dados reais dos serviços.
 - **PRs #53–#57 — gestão profissional:** editor de imagens, cartões de serviços, correções do gateway de imagens e formulário de criação/edição em modal. O responsável confirmou manualmente que criação e edição pela modal passaram.
+- **PRs #62–#64 — experiência de carregamento:** skeletons contextuais no catálogo e painel profissional, além de cache em memória compartilhado do catálogo entre rotas.
+- **PRs #65–#68 — interações visuais:** preenchimento radial animado com Motion em botões e links `AppLink`, preservando a estrutura dos filhos e o layout.
+- **PR #69 — navegação:** rolagem suave ao topo entre rotas, usando o Lenis já existente e preservando âncoras e navegação do histórico.
+- **PR #70 — busca inteligente:** sinônimos por categoria, pontuação por relevância e tolerância a pequenos erros de digitação na busca pública.
+- **Atualização de 03/12 — detalhes do serviço:** o commit `e6a32b9` integrou a seção de FAQ compartilhada à página de detalhes.
 
-**Estado operacional verificado em 24/11/2026:**
+**Estado operacional verificado em 03/12/2026:**
 
-- Branch de integração: `dev`, commit `1fb6875fe18935c6def209b1a15d9c6b2ec4d15a`.
+- Branch de integração: `dev`, commit `2e15e1780545bfeb7178539e63c05ebbc62b44e4`.
 - Preview: [abrir demonstração](https://home-service-git-dev-kleber-goncalves-s-projects.vercel.app/).
-- Deployment Vercel: `dpl_DYbjsM9akcGBf3FGiFXVtTJcih8A`, estado `READY`, associado ao commit atual de `dev`.
-- PR #57 foi validada manualmente pelo responsável nos cenários de criação e edição em modal.
+- Deployment Vercel: `dpl_E88qGotTVjpT1Kdd6w6TL2GuCiXR`, estado `READY`, associado ao commit `2e15e1780545bfeb7178539e63c05ebbc62b44e4`.
+- PR #69 (rolagem suave entre páginas) e PR #70 (busca inteligente do catálogo) estão integradas em `dev`.
 - Production (`main`) permanece no commit `49354a46863d5a5eb36ce32e450b975d4087fe3b`; não foi alterada.
 
-**Frente atual: auditoria e consolidação visual.** As PRs #38–#57 já trouxeram mudanças visuais relevantes; não vamos iniciar outro redesign amplo. O trabalho é comparar todas as páginas com o [Design System](DESIGN_SYSTEM.md), corrigir inconsistências comprovadas e preservar os componentes que já funcionam. A auditoria técnica inicial está em [Auditoria de interface, performance, acessibilidade e responsividade](docs/AUDITORIA_VISUAL_PERFORMANCE_ACESSIBILIDADE.md).
+**Frente funcional aprovada para a próxima etapa:** completar preço de ponta a ponta (formulário, Apps Script e API pública), adicionar pesquisa textual local em **Meus serviços** e exibir preço nos detalhes. Essas três entregas ainda não foram implementadas.
 
-A leitura estática identificou oportunidades de code splitting, otimização dos PNGs do Hero e revisão dos tokens/breakpoints. A divisão por rota, o carregamento sob demanda do dashboard e os tokens semânticos centrais foram iniciados nesta frente. As medições Lighthouse/Core Web Vitals e a homologação visual por viewport ainda precisam ser executadas em navegador real.
+**Frente visual em andamento:** a auditoria técnica inicial identificou oportunidades de code splitting, otimização de imagens decorativas e consolidação de tokens. Code splitting, carregamento sob demanda do dashboard, tokens semânticos, skeletons, cache do catálogo e interações de navegação/microinteração foram evoluídos desde então. As medições Lighthouse/Core Web Vitals e a homologação visual por viewport ainda precisam ser executadas em navegador real.
 
 O projeto é acadêmico, usa somente dados fictícios e não deve receber credenciais ou dados pessoais reais. Não é serviço comercial, marketplace transacional ou aplicação aprovada para produção.
 
@@ -44,7 +49,7 @@ O projeto é acadêmico, usa somente dados fictícios e não deve receber creden
 - **Orientação a objetos:** classes `Usuario`, `Profissional` e `Servico` em `server/domain-entities.js`.
 - **POC-04:** integrada à `dev` pela PR #14 como experimento independente de sessão sintética. Permanece desabilitada e não integra a autenticação principal; seus limites estão documentados em `docs/POC_04_SESSOES.md`.
 
-**Limitações conhecidas da demonstração:** não há envio real de e-mail, recuperação de senha, painel administrativo funcional, fluxo de denúncias/moderação ou gestão administrativa de categorias e cidades. O fluxo de alteração de e-mail é demonstrativo e não envia mensagens. A pesquisa com moradores e profissionais continua pendente de orientação do professor/orientador. O gerenciamento de imagens e as demais funcionalidades integradas em `dev` permanecem fora de `main`/Production, que continuam sem backend habilitado.
+**Limitações conhecidas da demonstração:** não há envio real de e-mail, recuperação de senha, painel administrativo funcional, fluxo de denúncias/moderação ou gestão administrativa de categorias e cidades. O fluxo de alteração de e-mail é demonstrativo e não envia mensagens. A busca pública é lexical, controlada por sinônimos e executada no frontend; não é busca semântica por IA. O formulário de serviço ainda não permite definir preço, a API pública não fornece preço, a lista profissional não possui pesquisa textual, e ainda não existe perfil público dedicado do profissional nem métricas reais de visualizações/cliques. Agendamento, chat e pagamentos permanecem fora do MVP. A pesquisa com moradores e profissionais continua pendente de orientação do professor/orientador. Production permanece sem backend habilitado.
 
 ## Executar localmente
 
