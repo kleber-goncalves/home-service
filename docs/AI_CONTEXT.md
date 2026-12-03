@@ -539,9 +539,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** d037f48bd87c67edfe71478b1c18ab3023dccfca
-- **Data do commit:** 2026-12-03T15:24:44-03:00
-- **Mensagem do commit:** docs(prototype): atualizar descrição do preço por branch
+- **Commit de referência:** 0a8428e1d8c91678648f94d56afba33fb4a689ae
+- **Data do commit:** 2026-12-03T15:24:52-03:00
+- **Mensagem do commit:** docs(catalog): registrar apresentação de preço na branch
 - **Branch desta execução:** feat/service-pricing
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 16
@@ -708,13 +708,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| 0a8428e | 2026-12-03 | docs(catalog): registrar apresentação de preço na branch |
+| 2189f6d | 2026-12-03 | docs(roadmap): atualizar estado da Etapa 8 |
+| 6bc5f37 | 2026-12-03 | docs(architecture): atualizar estado da implementação de preço |
 | d037f48 | 2026-12-03 | docs(prototype): atualizar descrição do preço por branch |
 | 0be8e68 | 2026-12-03 | docs(ai-context): atualizar snapshot automaticamente |
 | 097eb63 | 2026-12-03 | docs(data-model): atualizar estado de preço |
 | 56258e2 | 2026-12-03 | docs(ai-context): remover diagnóstico de preço superado |
 | 1797844 | 2026-12-03 | docs(ai-context): atualizar snapshot automaticamente |
-| 06c5b0b | 2026-12-03 | docs(ai-context): atualizar snapshot automaticamente |
-| 1de330b | 2026-12-03 | docs(spec): registrar preço implementado em branch e pendências de integração |
-| 99619c1 | 2026-12-03 | docs(ai-context): registrar estado da implementação de preço |
 
 <!-- END AUTO-GENERATED SECTION -->
