@@ -1108,6 +1108,71 @@ function appUpdateProfile_(payload, nowMs) {
     });
 }
 
+var APP_SERVICE_PRICE_MODES_ = ["fixed", "starting_at", "negotiable", "consultation", "not_informed"];
+var APP_SERVICE_PRICE_MAX_CENTS_ = 9999999999;
+
+function appNormalizeServicePrice_(priceMode, priceCents) {
+    var mode = priceMode === undefined || priceMode === null || priceMode === ""
+        ? "not_informed"
+        : String(priceMode);
+
+    if (APP_SERVICE_PRICE_MODES_.indexOf(mode) === -1) {
+        throw appFault_("INVALID_PRICE", "Selecione uma modalidade de preço válida.");
+    }
+
+    if (mode === "fixed" || mode === "starting_at") {
+        if (typeof priceCents !== "number"
+            || !Number.isSafeInteger(priceCents)
+            || priceCents < 0
+            || priceCents > APP_SERVICE_PRICE_MAX_CENTS_) {
+            throw appFault_("INVALID_PRICE", "Informe um valor válido em reais, com até duas casas decimais.");
+        }
+        return {
+            priceMode: mode,
+            priceValue: priceCents / 100
+        };
+    }
+
+    if (priceCents !== undefined && priceCents !== null && priceCents !== "") {
+        throw appFault_("INVALID_PRICE", "Esta modalidade não deve receber um valor numérico.");
+    }
+
+    return {
+        priceMode: mode,
+        priceValue: ""
+    };
+}
+
+function appReadServicePrice_(service) {
+    var mode = String(service && service.modalidade_preco || "not_informed");
+    if (APP_SERVICE_PRICE_MODES_.indexOf(mode) === -1) {
+        return { priceMode: "not_informed", priceCents: null };
+    }
+
+    if (mode !== "fixed" && mode !== "starting_at") {
+        return { priceMode: mode, priceCents: null };
+    }
+
+    if (service.valor_preco === "" || service.valor_preco === null || service.valor_preco === undefined) {
+        return { priceMode: "not_informed", priceCents: null };
+    }
+
+    var amount = Number(service.valor_preco);
+    if (!Number.isFinite(amount) || amount < 0 || amount > 99999999.99) {
+        return { priceMode: "not_informed", priceCents: null };
+    }
+
+    var cents = Math.round(amount * 100);
+    if (!Number.isSafeInteger(cents)
+        || cents < 0
+        || cents > APP_SERVICE_PRICE_MAX_CENTS_
+        || Math.abs(amount - cents / 100) > 0.000001) {
+        return { priceMode: "not_informed", priceCents: null };
+    }
+
+    return { priceMode: mode, priceCents: cents };
+}
+
 function appGetServicesForUser_(userId) {
     var profile = appGetProfile_(userId);
     if (!profile) return [];
@@ -1120,6 +1185,7 @@ function appGetServicesForUser_(userId) {
         .map(function (item) {
             var cityIds = appGetServiceCityIds_(item.id_servico, profile.id_cidade_principal, cityIndex);
             var cities = appGetServiceCities_(cityIds, cityIndex);
+            var servicePrice = appReadServicePrice_(item);
             return {
                 id: String(item.id_servico),
                 categoryId: String(item.id_categoria),
@@ -1127,8 +1193,8 @@ function appGetServicesForUser_(userId) {
                 title: String(item.nome_servico),
                 description: String(item.descricao),
                 status: String(item.status),
-                priceMode: String(item.modalidade_preco || "not_informed"),
-                price: item.valor_preco === "" ? null : Number(item.valor_preco),
+                priceMode: servicePrice.priceMode,
+                priceCents: servicePrice.priceCents,
                 cityIds: cityIds,
                 cities: cities,
                 city: appServiceCityLabel_(cities),
@@ -1157,6 +1223,7 @@ function appCreateService_(payload, nowMs) {
         var cityIds = appNormalizeServiceCityIds_(payload.cityIds, []);
         var title = appText_(payload.title, 5, 100, "Nome do serviço");
         var description = appText_(payload.description, 10, 1000, "Descrição");
+        var price = appNormalizeServicePrice_(payload.priceMode, payload.priceCents);
         var nowIso = new Date(nowMs).toISOString();
         var serviceId = Utilities.getUuid();
         appAppend_("SERVICOS", {
@@ -1166,8 +1233,8 @@ function appCreateService_(payload, nowMs) {
             nome_servico: title,
             descricao: description,
             bairros_regioes: "",
-            modalidade_preco: "not_informed",
-            valor_preco: "",
+            modalidade_preco: price.priceMode,
+            valor_preco: price.priceValue,
             status: "published",
             criado_em: nowIso,
             atualizado_em: nowIso,
@@ -1207,13 +1274,23 @@ function appUpdateService_(payload, nowMs) {
         var cityIds = appNormalizeServiceCityIds_(payload.cityIds, currentCityIds, cityIndex);
         var title = appText_(payload.title, 5, 100, "Nome do serviço");
         var description = appText_(payload.description, 10, 1000, "Descrição");
+        var hasPriceInput = Object.prototype.hasOwnProperty.call(payload, "priceMode")
+            || Object.prototype.hasOwnProperty.call(payload, "priceCents");
+        var price = hasPriceInput
+            ? appNormalizeServicePrice_(payload.priceMode, payload.priceCents)
+            : null;
         var nowIso = new Date(nowMs).toISOString();
-        appUpdate_("SERVICOS", service._row, {
+        var serviceChanges = {
             id_categoria: String(category.id_categoria),
             nome_servico: title,
             descricao: description,
             atualizado_em: nowIso
-        });
+        };
+        if (price) {
+            serviceChanges.modalidade_preco = price.priceMode;
+            serviceChanges.valor_preco = price.priceValue;
+        }
+        appUpdate_("SERVICOS", service._row, serviceChanges);
         appReplaceServiceCities_(String(service.id_servico), cityIds, profile.id_cidade_principal, nowMs);
         appAudit_(String(state.user.id_usuario), "user", "service.update", "SERVICOS", String(service.id_servico), "success", "Dados do serviço atualizados. Cidades: " + cityIds.join(", "));
         return {
@@ -1348,6 +1425,7 @@ function appGetPublicServices_() {
             var category = categoryById[String(service.id_categoria)];
             var cityIds = appGetServiceCityIds_(service.id_servico, profile.id_cidade_principal, cityIndex);
             var cities = appGetServiceCities_(cityIds, cityIndex);
+            var servicePrice = appReadServicePrice_(service);
             return {
                 id: String(service.id_servico),
                 categoryId: String(service.id_categoria),
@@ -1359,6 +1437,8 @@ function appGetPublicServices_() {
                 cities: cities,
                 city: appServiceCityLabel_(cities),
                 whatsapp: String(profile.whatsapp || ""),
+                priceMode: servicePrice.priceMode,
+                priceCents: servicePrice.priceCents,
                 images: appGetServiceImages_(String(service.id_servico), true).map(function (image) {
                     return {
                         id: image.id,
