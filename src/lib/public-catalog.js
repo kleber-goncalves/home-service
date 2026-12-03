@@ -9,6 +9,149 @@ function normalizeSearch(value) {
         .trim();
 }
 
+const SEARCH_STOP_WORDS = new Set([
+    "a", "ao", "aos", "as", "da", "das", "de", "do", "dos", "e", "em",
+    "na", "nas", "no", "nos", "o", "os", "ou", "para", "por", "pra",
+    "um", "uma", "uns", "umas", "quero", "queria", "preciso", "precisa",
+    "procuro", "buscar", "busco", "gostaria", "servico", "servicos",
+]);
+
+// Vocabulário controlado do domínio. Sinônimos são explícitos para evitar
+// inferências amplas que poderiam misturar categorias diferentes.
+const SEARCH_SYNONYM_GROUPS = [
+    [
+        "limpeza", "limpar", "limpa", "limpo", "faxina", "faxinar",
+        "faxineira", "faxineiro", "diarista", "higienizar", "higienizacao",
+    ],
+    ["eletrica", "eletrico", "eletricista", "eletricidade", "tomada", "tomadas", "fiação", "fios"],
+    [
+        "hidraulica", "hidraulico", "encanador", "encanadora", "encanamento",
+        "vazamento", "vazamentos", "torneira", "cano", "canos", "tubulacao",
+    ],
+    ["pintura", "pintar", "pintor", "pintora", "tinta", "tintas"],
+    ["jardinagem", "jardineiro", "jardineira", "jardim", "poda", "podar", "gramado"],
+    [
+        "reforma", "reformas", "reformar", "pedreiro", "construcao",
+        "construir", "construtor", "obra", "obras",
+    ],
+];
+
+const SEARCH_SYNONYMS = new Map(
+    SEARCH_SYNONYM_GROUPS.flatMap((group) => {
+        const normalizedGroup = group.map(normalizeSearch);
+        return normalizedGroup.map((term) => [term, normalizedGroup]);
+    }),
+);
+
+const SEARCH_FIELD_WEIGHTS = {
+    title: 12,
+    category: 10,
+    description: 6,
+    professionalName: 3,
+    city: 2,
+};
+
+function isOneEditApart(first, second) {
+    if (first === second || Math.abs(first.length - second.length) > 1) {
+        return false;
+    }
+
+    let firstIndex = 0;
+    let secondIndex = 0;
+    let edits = 0;
+
+    while (firstIndex < first.length && secondIndex < second.length) {
+        if (first[firstIndex] === second[secondIndex]) {
+            firstIndex += 1;
+            secondIndex += 1;
+            continue;
+        }
+
+        edits += 1;
+        if (edits > 1) return false;
+
+        if (first.length === second.length) {
+            firstIndex += 1;
+            secondIndex += 1;
+        } else if (first.length < second.length) {
+            secondIndex += 1;
+        } else {
+            firstIndex += 1;
+        }
+    }
+
+    if (firstIndex < first.length || secondIndex < second.length) {
+        edits += 1;
+    }
+
+    return edits === 1;
+}
+
+function getSearchAliases(queryWord) {
+    const exactGroup = SEARCH_SYNONYMS.get(queryWord);
+    if (exactGroup) return exactGroup;
+
+    // Também reconhece um erro de digitação dentro do vocabulário conhecido.
+    if (queryWord.length >= 4) {
+        const approximateGroup = SEARCH_SYNONYM_GROUPS.find((group) =>
+            group.some((term) => isOneEditApart(queryWord, normalizeSearch(term))),
+        );
+        if (approximateGroup) return approximateGroup.map(normalizeSearch);
+    }
+
+    return [queryWord];
+}
+
+function getMatchStrength(queryWord, candidateWord) {
+    if (queryWord === candidateWord) return 3;
+
+    if (queryWord.length >= 3 && candidateWord.startsWith(queryWord)) {
+        return 2;
+    }
+
+    if (
+        queryWord.length >= 4
+        && candidateWord.length >= 4
+        && isOneEditApart(queryWord, candidateWord)
+    ) {
+        return 1;
+    }
+
+    return 0;
+}
+
+function scoreSearchWord(queryWord, fields) {
+    const aliases = getSearchAliases(queryWord);
+    let score = 0;
+
+    for (const field of fields) {
+        let bestMatch = 0;
+
+        for (const alias of aliases) {
+            if (alias.includes(" ")) {
+                if (field.text.includes(alias)) bestMatch = Math.max(bestMatch, 3);
+                continue;
+            }
+
+            for (const candidateWord of field.words) {
+                bestMatch = Math.max(
+                    bestMatch,
+                    getMatchStrength(alias, candidateWord),
+                );
+                if (bestMatch === 3) break;
+            }
+
+            if (bestMatch === 3) break;
+        }
+
+        if (bestMatch > 0) {
+            score += bestMatch * field.weight;
+        }
+    }
+
+    return score;
+}
+
 function categoryFallbackId(name) {
     return "demo-category-" + normalizeSearch(name).replace(/\s+/g, "-");
 }
@@ -120,26 +263,90 @@ export function mapPublicService(service) {
     };
 }
 
+function getServiceSearchFields(service, serviceCities) {
+    return [
+        { text: normalizeSearch(service.title), weight: SEARCH_FIELD_WEIGHTS.title },
+        { text: normalizeSearch(service.category), weight: SEARCH_FIELD_WEIGHTS.category },
+        { text: normalizeSearch(service.description), weight: SEARCH_FIELD_WEIGHTS.description },
+        { text: normalizeSearch(service.professionalName), weight: SEARCH_FIELD_WEIGHTS.professionalName },
+        { text: normalizeSearch(serviceCities), weight: SEARCH_FIELD_WEIGHTS.city },
+    ]
+        .filter((field) => field.text)
+        .map((field) => ({ ...field, words: field.text.split(/\s+/) }));
+}
+
+function scorePublicService(fields, queryWords, normalizedQuery) {
+    if (queryWords.length === 0) return 0;
+
+    let score = 0;
+    let matchedWords = 0;
+
+    for (const queryWord of queryWords) {
+        const wordScore = scoreSearchWord(queryWord, fields);
+        if (wordScore > 0) {
+            matchedWords += 1;
+            score += wordScore;
+        }
+    }
+
+    const minimumCoverage = Math.ceil(queryWords.length * 2 / 3);
+    if (matchedWords < minimumCoverage) return 0;
+
+    if (matchedWords === queryWords.length && queryWords.length > 1) {
+        score += 6;
+    }
+
+    if (normalizedQuery && fields.some((field) =>
+        field.text === normalizedQuery
+        || field.text.startsWith(normalizedQuery + " ")
+        || field.text.endsWith(" " + normalizedQuery)
+        || field.text.includes(" " + normalizedQuery + " ")
+    )) {
+        score += 12;
+    }
+
+    return score;
+}
+
 export function filterPublicServices(services, { query = "", categoryId = "", city = "" } = {}) {
     const normalizedQuery = normalizeSearch(query);
+    const queryWords = [...new Set(
+        normalizedQuery.split(/\s+/).filter((word) => word && !SEARCH_STOP_WORDS.has(word)),
+    )];
     const normalizedCity = normalizeSearch(city);
 
-    return services.filter((service) => {
-        const matchesCategory = !categoryId || service.categoryId === String(categoryId);
-        const serviceCities = [
-            ...(Array.isArray(service.cities) ? service.cities : [])
-                .map((item) => [item.name, item.state].filter(Boolean).join(" ")),
-            service.isDemo ? "" : (service.cityLabel || ""),
-        ].filter(Boolean).map(normalizeSearch).join(" ");
-        const matchesCity = !normalizedCity || (!service.isDemo && serviceCities.includes(normalizedCity));
-        const searchText = normalizeSearch([
-            service.title,
-            service.category,
-            service.description,
-            service.professionalName,
-            serviceCities,
-        ].join(" "));
-        const matchesQuery = !normalizedQuery || searchText.includes(normalizedQuery);
-        return matchesCategory && matchesCity && matchesQuery;
-    });
+    if (normalizedQuery && queryWords.length === 0) return [];
+
+    return services
+        .map((service, index) => {
+            const matchesCategory = !categoryId || service.categoryId === String(categoryId);
+            const serviceCities = [
+                ...(Array.isArray(service.cities) ? service.cities : [])
+                    .map((item) => [item.name, item.state].filter(Boolean).join(" ")),
+                service.isDemo ? "" : (service.cityLabel || ""),
+            ].filter(Boolean).map(normalizeSearch).join(" ");
+            const matchesCity = !normalizedCity || (!service.isDemo && serviceCities.includes(normalizedCity));
+
+            const searchFields = getServiceSearchFields(service, serviceCities);
+            const searchScore = normalizedQuery
+                ? scorePublicService(searchFields, queryWords, normalizedQuery)
+                : 0;
+
+            return {
+                service,
+                index,
+                matchesCategory,
+                matchesCity,
+                searchScore,
+            };
+        })
+        .filter((entry) =>
+            entry.matchesCategory
+            && entry.matchesCity
+            && (!normalizedQuery || entry.searchScore > 0)
+        )
+        .sort((first, second) =>
+            second.searchScore - first.searchScore || first.index - second.index,
+        )
+        .map((entry) => entry.service);
 }
