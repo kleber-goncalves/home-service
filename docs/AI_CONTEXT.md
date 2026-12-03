@@ -529,9 +529,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** be75046b16249d1fbb8588b1ce884afad4209d2a
-- **Data do commit:** 2026-12-03T15:19:32-03:00
-- **Mensagem do commit:** style(pricing): adicionar apresentação responsiva do preço
+- **Commit de referência:** 56f6849326de2f1c7b61de04b18cf2aaa42f2c79
+- **Data do commit:** 2026-12-03T15:19:37-03:00
+- **Mensagem do commit:** test(pricing): incluir casos de preço na suíte profissional
 - **Branch desta execução:** feat/service-pricing
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 16
@@ -698,13 +698,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| 56f6849 | 2026-12-03 | test(pricing): incluir casos de preço na suíte profissional |
+| a899ebf | 2026-12-03 | test(pricing): cobrir conversão e apresentação do preço |
 | be75046 | 2026-12-03 | style(pricing): adicionar apresentação responsiva do preço |
 | cf59281 | 2026-12-03 | docs(ai-context): atualizar snapshot automaticamente |
 | c9ebedc | 2026-12-03 | docs(ai-context): atualizar snapshot automaticamente |
 | 4cf8bd4 | 2026-12-03 | feat(pricing): incluir preço no serviço em destaque da home |
 | 43bc3be | 2026-12-03 | feat(pricing): exibir modalidade de preço na vitrine da home |
 | b676c6e | 2026-12-03 | feat(pricing): exibir preço na gestão profissional |
-| a59f884 | 2026-12-03 | feat(pricing): exibir preço nos detalhes do serviço |
-| a696da5 | 2026-12-03 | feat(pricing): exibir preço no card público |
 
 <!-- END AUTO-GENERATED SECTION -->
