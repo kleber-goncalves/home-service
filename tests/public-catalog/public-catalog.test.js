@@ -38,6 +38,52 @@ function createService({
     });
 }
 
+test("mapPublicService preserva modalidades e valores públicos de preço válidos", () => {
+    const cases = [
+        { priceMode: "fixed", priceCents: 15000 },
+        { priceMode: "starting_at", priceCents: 8990 },
+        { priceMode: "negotiable", priceCents: null },
+        { priceMode: "consultation", priceCents: null },
+        { priceMode: "not_informed", priceCents: null },
+    ];
+
+    for (const pricing of cases) {
+        const service = mapPublicService({
+            id: "service-price",
+            ...pricing,
+        });
+        assert.equal(service.priceMode, pricing.priceMode);
+        assert.equal(service.priceCents, pricing.priceCents);
+    }
+});
+
+test("mapPublicService não expõe valor numérico inválido nem modalidade desconhecida", () => {
+    const missingAmount = mapPublicService({
+        id: "service-price-missing",
+        priceMode: "fixed",
+        priceCents: null,
+    });
+    const stringAmount = mapPublicService({
+        id: "service-price-string",
+        priceMode: "starting_at",
+        priceCents: "15000",
+    });
+    const invalidMode = mapPublicService({
+        id: "service-price-mode",
+        priceMode: "hourly",
+        priceCents: 15000,
+    });
+
+    assert.deepEqual(
+        [missingAmount, stringAmount, invalidMode].map((service) => [service.priceMode, service.priceCents]),
+        [
+            ["not_informed", null],
+            ["not_informed", null],
+            ["not_informed", null],
+        ],
+    );
+});
+
 test("preserva as imagens públicas ativas e ordena pela posição de exibição", () => {
     const service = mapPublicService({
         id: "service-1",
