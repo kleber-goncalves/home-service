@@ -17,6 +17,7 @@ import InteractiveFillLink from "@/components/ui/interactive-fill-link";
 import ServiceImage from "@/components/public/service-image";
 import { useRef } from "react";
 import useScrollReveal from "@/hooks/use-scroll-reveal";
+import { getServicePriceLabel } from "@/lib/service-pricing";
 
 function CategoryIcon({ category = "" }) {
     const normalized = String(category)
@@ -48,6 +49,7 @@ export default function HomeFeaturedServiceCard({ service, demoHref = "/servicos
         ? "Sem localidade real"
         : (service.cityLabel || "Localidade não informada");
     const professionalName = service.professionalName || "Profissional não informado";
+    const priceLabel = service.isDemo ? "" : getServicePriceLabel(service.priceMode, service.priceCents);
 
     return (
         <article ref={cardRef} className="home-featured-service-card">
@@ -98,6 +100,7 @@ export default function HomeFeaturedServiceCard({ service, demoHref = "/servicos
                         {service.description}
                     </p>
                 )}
+                {priceLabel && <p className="home-featured-service-price">{priceLabel}</p>}
 
                 <div className="home-featured-service-footer">
                     <div className="home-featured-service-meta">
