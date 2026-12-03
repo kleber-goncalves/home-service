@@ -133,6 +133,57 @@ test("expande sinônimos de limpeza para encontrar serviços da categoria Limpez
     }
 });
 
+test("reconhece termos comuns nas demais categorias de serviço", () => {
+    const services = [
+        createService({
+            id: "electric",
+            categoryId: "category-electric",
+            category: "Elétrica",
+            title: "Instalações elétricas",
+        }),
+        createService({
+            id: "plumbing",
+            categoryId: "category-plumbing",
+            category: "Hidráulica",
+            title: "Reparos hidráulicos",
+        }),
+        createService({
+            id: "painting",
+            categoryId: "category-painting",
+            category: "Pintura",
+            title: "Pintura de ambientes",
+        }),
+        createService({
+            id: "gardening",
+            categoryId: "category-gardening",
+            category: "Jardinagem",
+            title: "Cuidados com jardins",
+        }),
+        createService({
+            id: "renovation",
+            categoryId: "category-renovation",
+            category: "Reformas",
+            title: "Pequenas reformas",
+        }),
+    ];
+
+    const cases = [
+        ["eletricista", "electric"],
+        ["vazamento", "plumbing"],
+        ["pintar", "painting"],
+        ["jardineiro", "gardening"],
+        ["pedreiro", "renovation"],
+    ];
+
+    for (const [query, expectedId] of cases) {
+        assert.deepEqual(
+            filterPublicServices(services, { query }).map((service) => service.id),
+            [expectedId],
+            `A busca "${query}" deve encontrar a categoria relacionada.`,
+        );
+    }
+});
+
 test("aceita prefixos e pequenos erros de digitação sem perder a categoria relacionada", () => {
     const services = [
         createService({
