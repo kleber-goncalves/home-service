@@ -518,9 +518,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 706144584a31c4152536c4365c2f743404f5fc5c
-- **Data do commit:** 2026-12-03T14:42:41-03:00
-- **Mensagem do commit:** refatorar: atualizar variantes de botão para usar estilo primário
+- **Commit de referência:** 9cf930e68723f166ace5c156a42356bfae528eac
+- **Data do commit:** 2026-12-03T14:56:43-03:00
+- **Mensagem do commit:** estilo: ajustar padding da seção de detalhes do serviço
 - **Branch desta execução:** dev
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 16
@@ -686,13 +686,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| 9cf930e | 2026-12-03 | estilo: ajustar padding da seção de detalhes do serviço |
+| 166123c | 2026-12-03 | docs(ai-context): atualizar snapshot automaticamente |
 | 7061445 | 2026-12-03 | refatorar: atualizar variantes de botão para usar estilo primário |
 | ddf57ac | 2026-12-03 | docs(ai-context): atualizar snapshot automaticamente |
 | 424a325 | 2026-12-03 | Merge pull request #70 from kleber-goncalves/feat/intelligent-service-search |
 | fd82575 | 2026-12-03 | docs(search): registrar busca inteligente do catálogo |
 | 5605a51 | 2026-12-03 | docs(ai-context): atualizar snapshot automaticamente |
 | 50d9e35 | 2026-12-03 | test(search): validar sinônimos das categorias principais |
-| 548e0a8 | 2026-12-03 | docs(ai-context): atualizar snapshot automaticamente |
-| 913ee4e | 2026-12-03 | test(search): cobrir sinônimos e relevância do catálogo |
 
 <!-- END AUTO-GENERATED SECTION -->
