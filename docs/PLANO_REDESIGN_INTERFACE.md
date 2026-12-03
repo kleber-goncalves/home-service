@@ -1,9 +1,9 @@
 # Plano de redesign visual e de experiência — Conecta Local
 
-> **Atualizado em:** 30/11/2026
+> **Atualizado em:** 03/12/2026
 > **Status:** em andamento — auditoria técnica inicial e consolidação da base visual iniciadas; validação visual por viewport e medições de Web Vitals ainda pendentes.
-> **Base revisada:** `dev`, commit `1fb6875fe18935c6def209b1a15d9c6b2ec4d15a`.
-> **Ambiente de referência:** Vercel Preview de `dev`, deployment `dpl_DYbjsM9akcGBf3FGiFXVtTJcih8A` (`READY`).
+> **Base revisada:** `dev`, commit `1ecdb8ade8895abc62cb619372b2fc0955a29890`.
+> **Ambiente de referência:** Vercel Preview de `dev`, deployment `dpl_3kYHkU9RFutt8RYcVkfC1xbf9gS9` (`READY`).
 > **Referências:** `DESIGN_SYSTEM.md` e `docs/AUDITORIA_VISUAL_PERFORMANCE_ACESSIBILIDADE.md`.
 > **Limites:** dados fictícios; mudanças em branches derivadas de `dev`; sem alterações em `main`/Production.
 
@@ -14,6 +14,8 @@ As principais jornadas do Conecta Local já estão implementadas em `dev`: homep
 Em 24/11/2026, o responsável avaliou que a interface está funcional, mas possui aparência genérica. Esse feedback passa a ser o motivo desta etapa. O problema é de identidade e qualidade visual/experiência, não uma justificativa automática para adicionar funcionalidades.
 
 **Diagnóstico atualizado em 30/11/2026:** houve auditoria estática do código, assets, rotas e documentação. Não foi realizada captura visual em navegador nem medição Lighthouse; a validação manual por viewport permanece pendente. O responsável orientou usar o `DESIGN_SYSTEM.md` e a identidade já implementada como base, consolidando inconsistências sem escolher uma nova direção visual do zero.
+
+**Atualização de 03/12/2026:** desde a base anterior, foram integrados skeletons contextuais para catálogo/painel (PRs #62/#63), cache compartilhado do catálogo (PR #64), preenchimento radial de botões e links com Motion (PRs #65–#68) e rolagem suave entre rotas (PR #69). A busca do catálogo também foi aprimorada pela PR #70. Essas entregas melhoram carregamento e microinterações, mas não substituem a validação visual por viewport nem medições reais de Core Web Vitals; elas continuam pendentes.
 
 ## 2. Objetivo
 
