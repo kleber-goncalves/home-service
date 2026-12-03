@@ -172,6 +172,7 @@ export default function SiteHeader({ active = "" }) {
                             <div className="services-menu-dropdown">
                                 <AppLink
                                     to="/servicos"
+                                    className="services-menu-item-dropdown"
                                     aria-current={active === "servicos" ? "page" : undefined}
                                     onClick={closeServicesDropdown}
                                 >
@@ -179,6 +180,7 @@ export default function SiteHeader({ active = "" }) {
                                 </AppLink>
                                 <AppLink
                                     to="/categorias"
+                                    className="services-menu-item-dropdown"
                                     aria-current={active === "categorias" ? "page" : undefined}
                                     onClick={closeServicesDropdown}
                                 >
@@ -187,7 +189,7 @@ export default function SiteHeader({ active = "" }) {
                             </div>
                         </details>
 
-                        <AppLink to="/?auth=demo&mode=register" className="desktop-provider-link">
+                        <AppLink  to="/?auth=demo&mode=register" className="desktop-provider-link">
                             Seja um profissional
                         </AppLink>
                     </nav>
