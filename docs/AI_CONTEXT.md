@@ -539,9 +539,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** a3670237ba96254445fa78c571d2e0b286a3e0e9
-- **Data do commit:** 2026-12-03T15:22:23-03:00
-- **Mensagem do commit:** test(pricing): garantir que gateway não injete preço em atualização legada
+- **Commit de referência:** 86dac6fe8de59e10553575eb88eb6efa0dbe347a
+- **Data do commit:** 2026-12-03T15:23:49-03:00
+- **Mensagem do commit:** docs(readme): registrar implementação de preço na branch de funcionalidade
 - **Branch desta execução:** feat/service-pricing
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 16
@@ -708,13 +708,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| 86dac6f | 2026-12-03 | docs(readme): registrar implementação de preço na branch de funcionalidade |
+| 2c5144d | 2026-12-03 | docs(ai-context): atualizar snapshot automaticamente |
 | a367023 | 2026-12-03 | test(pricing): garantir que gateway não injete preço em atualização legada |
 | 33bdd41 | 2026-12-03 | test(pricing): proteger compatibilidade com payloads legados |
 | 822c827 | 2026-12-03 | fix(pricing): preservar payloads legados sem campos de preço |
 | 2107284 | 2026-12-03 | docs(ai-context): atualizar snapshot automaticamente |
 | 8ab0315 | 2026-12-03 | test(pricing): cobrir mapeamento público das modalidades de preço |
 | a8c4a5e | 2026-12-03 | test(pricing): cobrir price payload na entidade Servico |
-| 5aada6b | 2026-12-03 | docs(ai-context): atualizar snapshot automaticamente |
-| d892638 | 2026-12-03 | test(pricing): cobrir persistência, validação e exposição pública |
 
 <!-- END AUTO-GENERATED SECTION -->
