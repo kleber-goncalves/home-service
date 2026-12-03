@@ -4,6 +4,7 @@ import Skeleton from "@/components/ui/skeleton";
 import { Card, CardContent } from "@/components/ui/card";
 import ServiceImageManager from "@/components/professional/service-image-manager";
 import ProfessionalServiceActions from "./professional-service-actions.jsx";
+import { getServicePriceLabel } from "@/lib/service-pricing";
 import {
     getServiceActiveImages,
     getServiceLocationLabel,
@@ -33,6 +34,7 @@ export default function ProfessionalServiceCard({
     const imageFailed = Boolean(mainImage?.url && failedImageUrl === mainImage.url);
     const imageLoaded = Boolean(mainImage?.url && loadedImageUrl === mainImage.url);
     const canManageImages = ["draft", "published", "paused"].includes(service.status);
+    const priceLabel = getServicePriceLabel(service.priceMode, service.priceCents);
 
 
     const imageMessage = !mainImage
@@ -91,6 +93,12 @@ export default function ProfessionalServiceCard({
                 {service.description && (
                     <p className="professional-service-description">
                         {service.description}
+                    </p>
+                )}
+                {priceLabel && (
+                    <p className="professional-service-card-price">
+                        <strong>Preço</strong>
+                        <span>{priceLabel}</span>
                     </p>
                 )}
 
