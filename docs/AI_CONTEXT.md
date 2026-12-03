@@ -506,10 +506,10 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 4ced11cef51efcf6184936be43bc0958e80dadf0
-- **Data do commit:** 2026-12-03T13:38:50-03:00
-- **Mensagem do commit:** Merge pull request #69 from kleber-goncalves/feat/smooth-scroll-navigation
-- **Branch desta execução:** dev
+- **Commit de referência:** 7e062e49b9783431901b0a2bab73d5e627280271
+- **Data do commit:** 2026-12-03T13:50:24-03:00
+- **Mensagem do commit:** feat(search): melhorar relevância e sinônimos do catálogo
+- **Branch desta execução:** feat/intelligent-service-search
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 16
 - **Dependências de runtime:** 8
@@ -674,13 +674,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| 7e062e4 | 2026-12-03 | feat(search): melhorar relevância e sinônimos do catálogo |
+| a89e928 | 2026-12-03 | docs(ai-context): atualizar snapshot automaticamente |
 | 4ced11c | 2026-12-03 | Merge pull request #69 from kleber-goncalves/feat/smooth-scroll-navigation |
 | 1cd5310 | 2026-12-03 | docs(ai-context): atualizar snapshot automaticamente |
 | 58b5389 | 2026-12-03 | test(navigation): incluir testes de rolagem no script de UI |
 | 35f615b | 2026-12-03 | docs(ai-context): atualizar snapshot automaticamente |
 | 5327559 | 2026-12-03 | docs(navigation): registrar rolagem suave entre rotas |
 | 1f159c2 | 2026-12-03 | test(navigation): cobrir rolagem ao navegar entre rotas |
-| 201048b | 2026-12-03 | feat(navigation): usar Lenis para rolagem após navegação |
-| 541e40b | 2026-12-03 | feat(navigation): emitir evento para rolagem suave entre rotas |
 
 <!-- END AUTO-GENERATED SECTION -->
