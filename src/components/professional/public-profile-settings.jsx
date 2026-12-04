@@ -20,8 +20,6 @@ export default function PublicProfileSettings({ currentUser, csrfToken, services
 
     useEffect(() => {
         let active = true;
-        setLoadState("loading");
-        setFeedback(null);
         appRequest("profile.publicSettings.get", {}, csrfToken)
             .then((result) => {
                 if (!active) return;
@@ -114,7 +112,11 @@ export default function PublicProfileSettings({ currentUser, csrfToken, services
                     </div>
                 </div>
                 <p className="public-profile-settings-feedback is-warning" role="alert">{feedback?.message}</p>
-                <Button type="button" variant="outline" onClick={() => setReloadKey((value) => value + 1)}>
+                <Button type="button" variant="outline" onClick={() => {
+                    setLoadState("loading");
+                    setFeedback(null);
+                    setReloadKey((value) => value + 1);
+                }}>
                     <RefreshCw size={15} aria-hidden="true" /> Tentar novamente
                 </Button>
             </section>
