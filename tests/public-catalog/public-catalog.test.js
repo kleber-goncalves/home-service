@@ -390,6 +390,36 @@ test("mapPublicService preserva o UUID público do profissional e ignora identif
     assert.equal(invalid.professionalId, "");
 });
 
+test("mapPublicService converte a foto pública do profissional para o gateway interno", () => {
+    const service = mapPublicService({
+        id: "service-with-professional-photo",
+        professionalId: "00000000-0000-4000-8000-0000000000a1",
+        professional: "Equipe de teste",
+        professionalPhoto: driveImage(imageIds.first, 1),
+    });
+    const withoutPhoto = mapPublicService({
+        id: "service-without-professional-photo",
+        professionalPhoto: driveImage(imageIds.removed, 1, "removed"),
+    });
+    const invalidPhoto = mapPublicService({
+        id: "service-invalid-professional-photo",
+        professionalPhoto: {
+            ...driveImage(imageIds.invalid, 1),
+            mimeType: "image/svg+xml",
+        },
+    });
+
+    assert.deepEqual(service.professionalPhoto, {
+        id: imageIds.first,
+        order: 1,
+        mimeType: "image/jpeg",
+        sizeBytes: 2048,
+        url: "/api/public-images?id=" + imageIds.first,
+    });
+    assert.equal(withoutPhoto.professionalPhoto, null);
+    assert.equal(invalidPhoto.professionalPhoto, null);
+});
+
 test("mapPublicProfessional retorna apenas campos públicos e converte foto para o gateway interno", () => {
     const professional = mapPublicProfessional({
         id: "00000000-0000-4000-8000-0000000000a1",
