@@ -1,18 +1,25 @@
 # Conecta Local — Contexto técnico para IAs
 
 
-## Atualização — configuração de exibição do perfil público (branch feat/public-profile-settings, 2026-12-04)
+## Atualização — solicitação de orçamento pelo WhatsApp (branch feat/service-quote-whatsapp, 2026-12-04)
 
-- A PR #74 integrou à `dev` a rota pública `/profissionais/:professionalId` pelo merge commit `4ab0e69510dd4cfe0ddd3db5ee1877aeaad05f0c`. O usuário confirmou os testes práticos do perfil no Preview integrado.
-- A nova funcionalidade está sendo desenvolvida isoladamente na branch `feat/public-profile-settings`, criada a partir da `dev`. Não integrar à `dev` nem à `main` sem autorização explícita.
-- O painel adiciona a seção **Perfil público**, separada de **Meu perfil**. O profissional escolhe `all` (todos os serviços publicados e elegíveis) ou `featured` (até três serviços escolhidos manualmente, com ordem definida pelo profissional). Não existe classificação automática por procura ou popularidade.
-- O catálogo geral permanece inalterado. A preferência afeta somente a lista de serviços na página pública do profissional.
-- Persistência planejada: novo campo `PROFISSIONAIS.modo_exibicao_servicos` (`all`/`featured`, padrão `all`) e nova aba `PERFIL_PUBLICO_SERVICOS` com cabeçalhos `id_relacao`, `id_profissional`, `id_servico`, `ordem_exibicao`, `criado_em`, `atualizado_em`. O modelo lógico/físico passa a 13 entidades e 109 campos.
-- Operações privadas novas: `profile.publicSettings.get` e `profile.publicSettings.update`. O gateway deriva `tokenHash` da sessão HttpOnly e encaminha somente modo/IDs permitidos. O Apps Script determina o profissional a partir da sessão; o navegador nunca define identidade ou propriedade.
-- O Apps Script valida modo, UUIDs, limite de três, duplicidade, propriedade do serviço e estado publicado para novas seleções. Uma seleção já salva é mantida quando o serviço é pausado/suspenso/removido, mas esse serviço permanece oculto no perfil até voltar a publicado.
-- Perfis atuais e novos usam `all` por padrão. A página pública mantém a paginação existente no modo `all`; no modo `featured`, lista somente os destaques elegíveis e na ordem salva.
-- **Preparação manual após merge:** acrescentar a coluna `modo_exibicao_servicos` (após `atualizado_em`) na aba `PROFISSIONAIS`; criar a aba `PERFIL_PUBLICO_SERVICOS` com os seis cabeçalhos listados acima; sincronizar `apps-script/conecta-local/Code.gs` no projeto Apps Script existente e publicar nova versão da implantação Web App existente. Somente depois validar a integração no Preview de `dev`.
-- Enquanto PR, CI, Preview e validação manual não forem concluídos, não considerar a funcionalidade integrada. A `main` permanece inalterada.
+- A solicitação de orçamento foi aprovada como fluxo de pré-atendimento da opção A: organizar os dados no frontend e encaminhar ao WhatsApp; não registrar pedidos no Conecta Local.
+- A implementação está isolada na branch `feat/service-quote-whatsapp`, criada a partir do head da `dev`. Não integrar à `dev` ou à `main` sem o fluxo normal de validação e aprovação.
+- Na página `/servicos/:serviceId`, o CTA contextualizado substitui o contato genérico por **Solicitar orçamento**. O perfil público conserva o contato geral por WhatsApp; os cartões do catálogo não recebem formulário.
+- O formulário utiliza dados do serviço (título, profissional, preço público quando exibido, cidades, WhatsApp e link do detalhe) e pede cidade de atendimento, bairro/região opcional, prazo opcional e descrição obrigatória.
+- Uma cidade única é pré-selecionada; quando há várias cidades associadas, o visitante escolhe uma delas. Bairro/região tem limite de 80 caracteres; descrição, de 10 a 600. Não solicitar endereço completo ou dados pessoais adicionais.
+- Uma etapa de revisão oferece mensagem editável antes de abrir `wa.me`. O WhatsApp não envia automaticamente; o visitante confirma o envio. Fotos podem ser anexadas diretamente na conversa.
+- Dados do formulário permanecem somente no estado temporário do componente. Não há nova operação no Gateway ou Apps Script, nova aba no Sheets, upload no Drive, histórico, analytics ou armazenamento.
+- Serviços fictícios, WhatsApp brasileiro inválido ou ausência de cidade de atendimento não habilitam a solicitação.
+- Plano e critérios: `docs/PLANO_SOLICITACAO_ORCAMENTO_WHATSAPP.md`; helper e testes em `src/lib/service-quote.js` e `tests/service-quote/service-quote.test.js`.
+
+## Atualização — personalização do perfil público integrada à dev (PR #75, 2026-12-04)
+
+- A PR #75 integrou a configuração de exibição dos serviços à `dev` pelo merge commit `5aad5646928e1b758c5b0088463f0b8425158b02`; o usuário confirmou a atualização da planilha, sincronização/publicação do Apps Script e os testes reais da aba Perfil público.
+- A seção **Perfil público** do painel permite escolher `all` (todos os serviços publicados e elegíveis) ou `featured` (até três serviços selecionados manualmente e ordenados pelo profissional). Não existe classificação automática por popularidade.
+- A preferência afeta somente a vitrine do perfil público. O catálogo geral permanece inalterado.
+- A persistência usa `PROFISSIONAIS.modo_exibicao_servicos` e a aba `PERFIL_PUBLICO_SERVICOS`. O Apps Script deriva o profissional da sessão autenticada, valida propriedade/estado dos serviços e preserva relações quando um serviço deixa de estar publicado.
+- A `main` permaneceu no commit `49354a46863d5a5eb36ce32e450b975d4087fe3b`, sem alterações.
 
 ## Atualização — perfil público do profissional integrado à dev (PR #74, 2026-12-04)
 
@@ -569,12 +576,12 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 5aad5646928e1b758c5b0088463f0b8425158b02
-- **Data do commit:** 2026-12-04T15:08:31-03:00
-- **Mensagem do commit:** Merge pull request #75 from kleber-goncalves/feat/public-profile-settings
-- **Branch desta execução:** dev
+- **Commit de referência:** c19927c51ded0136348e9f17d3e2febe35cf6870
+- **Data do commit:** 2026-12-04T15:44:45-03:00
+- **Mensagem do commit:** fix: normalizar caracteres sem regex de controle
+- **Branch desta execução:** feat/service-quote-whatsapp
 - **Projeto declarado:** home-service@0.0.0
-- **Scripts npm:** 16
+- **Scripts npm:** 17
 - **Dependências de runtime:** 8
 - **Dependências de desenvolvimento:** 11
 - **Workflows:** 2
@@ -600,6 +607,7 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 | npm run test:public-catalog | node --test tests/public-catalog/public-catalog.test.js tests/public-catalog/public-catalog-cache.test.js |
 | npm run test:professional-services | node --test tests/professional-services/professional-service-utils.test.js tests/professional-services/service-pricing.test.js |
 | npm run test:ui-effects | node --test tests/ui/interactive-fill.test.js tests/ui/navigation-scroll.test.js |
+| npm run test:service-quote | node --test tests/service-quote/service-quote.test.js |
 
 ### Variáveis declaradas no .env.example
 
@@ -686,6 +694,7 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 - src/components/public/catalog-state.jsx
 - src/components/public/service-card.jsx
 - src/components/public/service-image.jsx
+- src/components/public/service-quote-dialog.jsx
 - src/components/public/site-footer.jsx
 - src/components/ui/badge.jsx
 - src/components/ui/button.jsx
@@ -710,6 +719,7 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 - src/lib/navigation.js
 - src/lib/public-catalog.js
 - src/lib/service-pricing.js
+- src/lib/service-quote.js
 - src/lib/utils.js
 - src/main.jsx
 - src/pages/AuthDemoPage.jsx
@@ -740,13 +750,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
-| 5aad564 | 2026-12-04 | Merge pull request #75 from kleber-goncalves/feat/public-profile-settings |
-| 9d3695c | 2026-12-04 | docs(ai-context): atualizar snapshot automaticamente |
-| 54534dd | 2026-12-04 | fix(a11y): align public profile mode buttons semantics |
-| 49f22df | 2026-12-04 | docs(ai-context): atualizar snapshot automaticamente |
-| 5ad55a8 | 2026-12-04 | test(profile): preserve featured relation IDs after reorder |
-| 9d75065 | 2026-12-04 | docs(ai-context): atualizar snapshot automaticamente |
-| b723a9a | 2026-12-04 | fix(profile): preserve featured relation rows when reordering |
-| 156d862 | 2026-12-04 | docs(ai-context): atualizar snapshot automaticamente |
+| c19927c | 2026-12-04 | fix: normalizar caracteres sem regex de controle |
+| a2d8b4e | 2026-12-04 | docs(ai-context): atualizar snapshot automaticamente |
+| bbb2462 | 2026-12-04 | fix: normalizar rótulo da cidade na validação do orçamento |
+| 3713729 | 2026-12-04 | docs(ai-context): atualizar snapshot automaticamente |
+| b97ca06 | 2026-12-04 | fix: ajustar rótulo da cidade e formatação do plano |
+| 784e88f | 2026-12-04 | docs(ai-context): atualizar snapshot automaticamente |
+| e25fe3f | 2026-12-04 | feat: preparar solicitação de orçamento pelo WhatsApp |
+| 8c63130 | 2026-12-04 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
