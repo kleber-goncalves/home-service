@@ -54,6 +54,8 @@ var APP_ALLOWED_ACTIONS = [
     "session.me",
     "session.logout",
     "profile.update",
+    "profile.publicSettings.get",
+    "profile.publicSettings.update",
     "service.listMine",
     "service.create",
     "service.update",
@@ -210,6 +212,8 @@ function appDispatch_(action, payload, nowMs, secret) {
     if (action === "session.me") return appSessionMe_(payload, nowMs);
     if (action === "session.logout") return appLogout_(payload, nowMs);
     if (action === "profile.update") return appUpdateProfile_(payload, nowMs);
+    if (action === "profile.publicSettings.get") return appGetPublicProfileSettings_(payload, nowMs);
+    if (action === "profile.publicSettings.update") return appUpdatePublicProfileSettings_(payload, nowMs);
     if (action === "service.listMine") return appListMyServices_(payload, nowMs);
     if (action === "service.create") return appCreateService_(payload, nowMs);
     if (action === "service.update") return appUpdateService_(payload, nowMs);
@@ -572,6 +576,7 @@ function appRegister_(payload, nowMs, secret) {
             bairros_regioes_atendidos: "",
             whatsapp: whatsapp,
             telefone_alternativo: "",
+            modo_exibicao_servicos: "all",
             criado_em: createdAt,
             atualizado_em: createdAt
         });
@@ -1110,6 +1115,141 @@ function appUpdateProfile_(payload, nowMs) {
     });
 }
 
+var APP_PUBLIC_PROFILE_SERVICE_MODES_ = ["all", "featured"];
+var APP_PUBLIC_PROFILE_FEATURED_LIMIT_ = 3;
+var APP_PUBLIC_PROFILE_SERVICE_ID_PATTERN_ = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+
+function appPublicProfileServicesSheet_() {
+    var sheet = appSheet_("PERFIL_PUBLICO_SERVICOS");
+    var required = ["id_relacao", "id_profissional", "id_servico", "ordem_exibicao", "criado_em", "atualizado_em"];
+    var headers = appHeaders_(sheet);
+    if (required.some(function (header) { return headers.indexOf(header) === -1; })) {
+        throw appFault_("STORE_SCHEMA_INVALID", "A aba PERFIL_PUBLICO_SERVICOS não corresponde ao esquema esperado.");
+    }
+    return sheet;
+}
+
+function appGetPublicProfileFeaturedRows_(profileId) {
+    appPublicProfileServicesSheet_();
+    return appRecords_("PERFIL_PUBLICO_SERVICOS").filter(function (item) {
+        return String(item.id_profissional) === String(profileId);
+    });
+}
+
+function appGetPublicProfileSettings_(payload, nowMs) {
+    if (!appHasKeys_(payload, ["tokenHash"])
+        || Object.keys(payload).some(function (key) { return key !== "tokenHash"; })) {
+        throw appFault_("INVALID_INPUT", "A consulta das configurações do perfil é inválida.");
+    }
+
+    return appWithLock_(function () {
+        var state = appRequireProfessionalSession_(String(payload.tokenHash), nowMs, true);
+        var profile = appGetProfile_(String(state.user.id_usuario));
+        if (!profile) throw appFault_("PROFILE_UNAVAILABLE", "O perfil não está disponível.");
+        var featuredRows = appGetPublicProfileFeaturedRows_(String(profile.id_profissional));
+        featuredRows.sort(function (left, right) {
+            return Number(left.ordem_exibicao || 0) - Number(right.ordem_exibicao || 0);
+        });
+        return {
+            mode: String(profile.modo_exibicao_servicos || "") === "featured" ? "featured" : "all",
+            featuredServiceIds: featuredRows.map(function (item) { return String(item.id_servico); })
+        };
+    });
+}
+
+function appUpdatePublicProfileSettings_(payload, nowMs) {
+    var allowedKeys = ["tokenHash", "mode", "featuredServiceIds"];
+    if (!appHasKeys_(payload, allowedKeys)
+        || Object.keys(payload).some(function (key) { return allowedKeys.indexOf(key) === -1; })) {
+        throw appFault_("INVALID_INPUT", "Informe o modo de exibição e a seleção de serviços.");
+    }
+
+    var mode = String(payload.mode || "");
+    if (APP_PUBLIC_PROFILE_SERVICE_MODES_.indexOf(mode) === -1) {
+        throw appFault_("INVALID_INPUT", "Selecione um modo de exibição válido.");
+    }
+    if (!Array.isArray(payload.featuredServiceIds)
+        || payload.featuredServiceIds.length > APP_PUBLIC_PROFILE_FEATURED_LIMIT_) {
+        throw appFault_("INVALID_FEATURED_SERVICES", "Escolha no máximo três serviços em destaque.");
+    }
+
+    var featuredServiceIds = payload.featuredServiceIds.map(function (value) {
+        if (typeof value !== "string" || !APP_PUBLIC_PROFILE_SERVICE_ID_PATTERN_.test(value)) {
+            throw appFault_("INVALID_FEATURED_SERVICES", "A seleção contém um serviço inválido.");
+        }
+        return value;
+    });
+    var uniqueIds = {};
+    featuredServiceIds.forEach(function (serviceId) {
+        if (uniqueIds[serviceId]) throw appFault_("INVALID_FEATURED_SERVICES", "Não repita um serviço na seleção.");
+        uniqueIds[serviceId] = true;
+    });
+
+    return appWithLock_(function () {
+        var state = appRequireProfessionalSession_(String(payload.tokenHash), nowMs, true);
+        var profile = appGetProfile_(String(state.user.id_usuario));
+        if (!profile) throw appFault_("PROFILE_UNAVAILABLE", "O perfil não está disponível.");
+
+        var profileHeaders = appHeaders_(appSheet_("PROFISSIONAIS"));
+        if (profileHeaders.indexOf("modo_exibicao_servicos") === -1) {
+            throw appFault_("STORE_SCHEMA_INVALID", "Adicione a coluna modo_exibicao_servicos à aba PROFISSIONAIS antes de salvar as configurações.");
+        }
+
+        var currentRows = appGetPublicProfileFeaturedRows_(String(profile.id_profissional));
+        var currentIds = {};
+        currentRows.forEach(function (item) { currentIds[String(item.id_servico)] = true; });
+        var publishedSelected = 0;
+
+        featuredServiceIds.forEach(function (serviceId) {
+            var service = appFind_("SERVICOS", "id_servico", serviceId);
+            if (!service || String(service.id_profissional) !== String(profile.id_profissional)) {
+                throw appFault_("SERVICE_NOT_FOUND", "Um dos serviços selecionados não pertence ao seu perfil.");
+            }
+            if (String(service.status) !== "published" && !currentIds[serviceId]) {
+                throw appFault_("SERVICE_NOT_PUBLISHED", "Somente serviços publicados podem ser adicionados aos destaques.");
+            }
+            if (String(service.status) === "published") publishedSelected += 1;
+        });
+
+        if (mode === "featured" && publishedSelected === 0) {
+            throw appFault_("FEATURED_SERVICE_REQUIRED", "Publique e selecione ao menos um serviço para usar o modo de destaques.");
+        }
+
+        appReplacePublicProfileFeaturedServices_(String(profile.id_profissional), featuredServiceIds, nowMs);
+        appUpdate_("PROFISSIONAIS", profile._row, {
+            modo_exibicao_servicos: mode,
+            atualizado_em: new Date(nowMs).toISOString()
+        });
+        appAudit_(
+            String(state.user.id_usuario), "user", "profile.public_settings.update",
+            "PROFISSIONAIS", String(profile.id_profissional), "success",
+            "Modo de exibição: " + mode + "; serviços em destaque: " + featuredServiceIds.length + "."
+        );
+
+        return { updated: true, mode: mode, featuredServiceIds: featuredServiceIds };
+    });
+}
+
+function appReplacePublicProfileFeaturedServices_(profileId, serviceIds, nowMs) {
+    var sheet = appPublicProfileServicesSheet_();
+    var existing = appRecords_("PERFIL_PUBLICO_SERVICOS")
+        .filter(function (item) { return String(item.id_profissional) === String(profileId); })
+        .sort(function (left, right) { return right._row - left._row; });
+    existing.forEach(function (item) { sheet.deleteRow(item._row); });
+
+    var nowIso = new Date(nowMs).toISOString();
+    serviceIds.forEach(function (serviceId, index) {
+        appAppend_("PERFIL_PUBLICO_SERVICOS", {
+            id_relacao: Utilities.getUuid(),
+            id_profissional: String(profileId),
+            id_servico: String(serviceId),
+            ordem_exibicao: index + 1,
+            criado_em: nowIso,
+            atualizado_em: nowIso
+        });
+    });
+}
+
 var APP_SERVICE_PRICE_MODES_ = ["fixed", "starting_at", "negotiable", "consultation", "not_informed"];
 var APP_SERVICE_PRICE_MAX_CENTS_ = 9999999999;
 
@@ -1487,6 +1627,7 @@ function appGetPublicProfessional_(payload) {
     var photo = appGetProfilePhoto_(profileId);
     var publicProfile = {
         id: profileId,
+        serviceDisplayMode: String(profile.modo_exibicao_servicos || "") === "featured" ? "featured" : "all",
         name: String(profile.nome_publico || ""),
         presentation: String(profile.apresentacao || ""),
         neighborhoods: String(profile.bairros_regioes_atendidos || ""),
@@ -1515,6 +1656,21 @@ function appGetPublicProfessional_(payload) {
                 && Boolean(categoryById[String(service.id_categoria)]);
         })
         .reverse();
+
+    if (publicProfile.serviceDisplayMode === "featured") {
+        var eligibleById = {};
+        eligibleServices.forEach(function (service) {
+            eligibleById[String(service.id_servico)] = service;
+        });
+        eligibleServices = appGetPublicProfileFeaturedRows_(profileId)
+            .sort(function (left, right) {
+                return Number(left.ordem_exibicao || 0) - Number(right.ordem_exibicao || 0);
+            })
+            .map(function (relation) {
+                return eligibleById[String(relation.id_servico)] || null;
+            })
+            .filter(function (service) { return Boolean(service); });
+    }
 
     var totalServices = eligibleServices.length;
     var page = eligibleServices.slice(offset, offset + limit);
