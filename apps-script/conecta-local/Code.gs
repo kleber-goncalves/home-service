@@ -1233,21 +1233,43 @@ function appUpdatePublicProfileSettings_(payload, nowMs) {
 function appReplacePublicProfileFeaturedServices_(profileId, serviceIds, nowMs) {
     var sheet = appPublicProfileServicesSheet_();
     var existing = appRecords_("PERFIL_PUBLICO_SERVICOS")
-        .filter(function (item) { return String(item.id_profissional) === String(profileId); })
-        .sort(function (left, right) { return right._row - left._row; });
-    existing.forEach(function (item) { sheet.deleteRow(item._row); });
+        .filter(function (item) { return String(item.id_profissional) === String(profileId); });
+    var existingByServiceId = {};
+    existing.forEach(function (item) {
+        existingByServiceId[String(item.id_servico)] = item;
+    });
 
+    var retainedRelationIds = {};
     var nowIso = new Date(nowMs).toISOString();
+
     serviceIds.forEach(function (serviceId, index) {
+        var current = existingByServiceId[String(serviceId)];
+        if (current) {
+            var relationId = String(current.id_relacao);
+            appUpdate_("PERFIL_PUBLICO_SERVICOS", current._row, {
+                ordem_exibicao: index + 1,
+                atualizado_em: nowIso
+            });
+            retainedRelationIds[relationId] = true;
+            return;
+        }
+
+        var newRelationId = Utilities.getUuid();
         appAppend_("PERFIL_PUBLICO_SERVICOS", {
-            id_relacao: Utilities.getUuid(),
+            id_relacao: newRelationId,
             id_profissional: String(profileId),
             id_servico: String(serviceId),
             ordem_exibicao: index + 1,
             criado_em: nowIso,
             atualizado_em: nowIso
         });
+        retainedRelationIds[newRelationId] = true;
     });
+
+    existing
+        .filter(function (item) { return !retainedRelationIds[String(item.id_relacao)]; })
+        .sort(function (left, right) { return right._row - left._row; })
+        .forEach(function (item) { sheet.deleteRow(item._row); });
 }
 
 var APP_SERVICE_PRICE_MODES_ = ["fixed", "starting_at", "negotiable", "consultation", "not_informed"];
