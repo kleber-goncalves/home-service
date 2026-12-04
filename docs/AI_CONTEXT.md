@@ -559,9 +559,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** f4b2f43ac639489f7ce63b2f96b630b731dd22b8
-- **Data do commit:** 2026-12-04T13:56:40-03:00
-- **Mensagem do commit:** docs(model): documentar projeção pública do profissional
+- **Commit de referência:** 627b16ac9e1e7d969770f1a32323b768d0db574d
+- **Data do commit:** 2026-12-04T13:56:46-03:00
+- **Mensagem do commit:** docs(readme): atualizar funcionalidades integradas e perfil público em andamento
 - **Branch desta execução:** feat/public-professional-profile
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 16
@@ -728,13 +728,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| 627b16a | 2026-12-04 | docs(readme): atualizar funcionalidades integradas e perfil público em andamento |
+| 948db05 | 2026-12-04 | docs(roadmap): priorizar perfil público do profissional |
 | f4b2f43 | 2026-12-04 | docs(model): documentar projeção pública do profissional |
 | bbe505a | 2026-12-04 | docs(ai-context): atualizar snapshot automaticamente |
 | 35219fe | 2026-12-04 | docs(spec): definir perfil público do profissional |
 | 242a73a | 2026-12-04 | docs(ai-context): registrar perfil público em desenvolvimento |
 | faf23bf | 2026-12-04 | docs(ai-context): registrar validação integrada de preços e busca |
 | e23f3a4 | 2026-12-04 | docs(ai-context): atualizar snapshot automaticamente |
-| 3df5af1 | 2026-12-04 | Merge pull request #73 from kleber-goncalves/feat/local-service-search |
-| 1b6abcc | 2026-12-04 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
