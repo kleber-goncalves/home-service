@@ -576,9 +576,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** e25fe3fa4f994a87418880fa08001bc3c336a169
-- **Data do commit:** 2026-12-04T15:40:56-03:00
-- **Mensagem do commit:** feat: preparar solicitação de orçamento pelo WhatsApp
+- **Commit de referência:** b97ca065ed05ef7289219a25ff8d782e5aaf86cd
+- **Data do commit:** 2026-12-04T15:42:17-03:00
+- **Mensagem do commit:** fix: ajustar rótulo da cidade e formatação do plano
 - **Branch desta execução:** feat/service-quote-whatsapp
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 17
@@ -750,13 +750,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| b97ca06 | 2026-12-04 | fix: ajustar rótulo da cidade e formatação do plano |
+| 784e88f | 2026-12-04 | docs(ai-context): atualizar snapshot automaticamente |
 | e25fe3f | 2026-12-04 | feat: preparar solicitação de orçamento pelo WhatsApp |
 | 8c63130 | 2026-12-04 | docs(ai-context): atualizar snapshot automaticamente |
 | 5aad564 | 2026-12-04 | Merge pull request #75 from kleber-goncalves/feat/public-profile-settings |
 | 9d3695c | 2026-12-04 | docs(ai-context): atualizar snapshot automaticamente |
 | 54534dd | 2026-12-04 | fix(a11y): align public profile mode buttons semantics |
 | 49f22df | 2026-12-04 | docs(ai-context): atualizar snapshot automaticamente |
-| 5ad55a8 | 2026-12-04 | test(profile): preserve featured relation IDs after reorder |
-| 9d75065 | 2026-12-04 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
