@@ -559,9 +559,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** bb6134178a1b5335986172707660861c53e55391
-- **Data do commit:** 2026-12-04T13:59:02-03:00
-- **Mensagem do commit:** feat: criar página pública do profissional
+- **Commit de referência:** 6c511af57704c85e3a0014e71f6da052256ca68f
+- **Data do commit:** 2026-12-04T13:59:08-03:00
+- **Mensagem do commit:** style: adicionar layout do perfil público do profissional
 - **Branch desta execução:** feat/public-professional-profile
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 16
@@ -729,13 +729,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| 6c511af | 2026-12-04 | style: adicionar layout do perfil público do profissional |
+| 646e320 | 2026-12-04 | feat: adicionar skeleton do perfil público |
 | bb61341 | 2026-12-04 | feat: criar página pública do profissional |
 | d9f7a24 | 2026-12-04 | docs(ai-context): atualizar snapshot automaticamente |
 | a164462 | 2026-12-04 | feat: adicionar API e rota pública do profissional |
 | 79a66b0 | 2026-12-04 | docs(ai-context): atualizar snapshot automaticamente |
 | 260cbc9 | 2026-12-04 | docs(ai-context): atualizar snapshot automaticamente |
 | 627b16a | 2026-12-04 | docs(readme): atualizar funcionalidades integradas e perfil público em andamento |
-| 948db05 | 2026-12-04 | docs(roadmap): priorizar perfil público do profissional |
-| f4b2f43 | 2026-12-04 | docs(model): documentar projeção pública do profissional |
 
 <!-- END AUTO-GENERATED SECTION -->
