@@ -1492,7 +1492,6 @@ function appGetPublicProfessional_(payload) {
         neighborhoods: String(profile.bairros_regioes_atendidos || ""),
         whatsapp: String(profile.whatsapp || ""),
         city: city ? {
-            id: String(city.id_cidade),
             name: String(city.nome),
             state: String(city.uf)
         } : null,
