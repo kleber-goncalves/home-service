@@ -5,6 +5,7 @@ import {
     getServiceActiveImages,
     getServiceLocationLabel,
     getServiceStatusCounts,
+    searchProfessionalServices,
 } from "../../src/components/professional/services/professional-service-utils.js";
 
 test("getServiceActiveImages mantém apenas imagens ativas e ordena pela ordem de exibição", () => {
@@ -75,4 +76,74 @@ test("getServiceStatusCounts contabiliza todos os estados conhecidos", () => {
         suspended: 1,
         removed: 1,
     });
+});
+
+
+test("searchProfessionalServices encontra por título e ignora maiúsculas e acentos", () => {
+    const services = [
+        { id: "1", title: "Instalação hidráulica", category: "Hidráulica" },
+        { id: "2", title: "Pintura residencial", category: "Pintura" },
+    ];
+
+    assert.deepEqual(
+        searchProfessionalServices(services, "HIDRAULICA").map((service) => service.id),
+        ["1"],
+    );
+});
+
+test("searchProfessionalServices combina termos em campos diferentes e pesquisa localidade", () => {
+    const services = [
+        {
+            id: "1",
+            title: "Reparo de tubulação",
+            category: "Hidráulica",
+            description: "Manutenção residencial",
+            cities: [{ name: "Uberaba", state: "MG" }],
+        },
+        {
+            id: "2",
+            title: "Pintura residencial",
+            category: "Pintura",
+            cities: [{ name: "Uberlândia", state: "MG" }],
+        },
+    ];
+
+    assert.deepEqual(
+        searchProfessionalServices(services, "hidraulica uberaba").map((service) => service.id),
+        ["1"],
+    );
+});
+
+test("searchProfessionalServices pesquisa descrição e situação em português", () => {
+    const services = [
+        { id: "1", title: "Serviço residencial", description: "Limpeza pós-obra", status: "published" },
+        { id: "2", title: "Serviço comercial", description: "Pintura de fachada", status: "paused" },
+    ];
+
+    assert.deepEqual(
+        searchProfessionalServices(services, "pos obra publicado").map((service) => service.id),
+        ["1"],
+    );
+});
+
+test("filterProfessionalServices combina a busca local com o filtro de situação", () => {
+    const services = [
+        { id: "1", title: "Limpeza residencial", status: "published" },
+        { id: "2", title: "Limpeza comercial", status: "paused" },
+        { id: "3", title: "Pintura residencial", status: "published" },
+    ];
+
+    assert.deepEqual(
+        filterProfessionalServices(services, "published", "limpeza").map((service) => service.id),
+        ["1"],
+    );
+    assert.deepEqual(
+        filterProfessionalServices(services, "all", "").map((service) => service.id),
+        ["1", "2", "3"],
+    );
+});
+
+test("searchProfessionalServices retorna vazio sem exigir consulta quando a lista é inválida", () => {
+
+    assert.deepEqual(searchProfessionalServices(null, "serviço"), []);
 });
