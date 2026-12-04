@@ -196,7 +196,7 @@ function createHarness(options = {}) {
                 bairros_regioes_atendidos: "",
                 criado_em: sessionCreatedAt,
                 atualizado_em: sessionCreatedAt,
-                modo_exibicao_servicos: "all",
+                modo_exibicao_servicos: options.profileAMode || "all",
             },
             {
                 id_profissional: PROFILE_B,
@@ -2158,7 +2158,11 @@ test("serviço pausado previamente selecionado fica salvo, mas não aparece no p
         id_relacao: "relation-synthetic-a", id_profissional: PROFILE_A, id_servico: FEATURED_SERVICE_A,
         ordem_exibicao: 1, criado_em: "2026-11-20T11:00:00.000Z", atualizado_em: "2026-11-20T11:00:00.000Z",
     };
-    const harness = createHarness({ additionalServiceRecords: [pausedService], publicProfileServiceRecords: [relation] });
+    const harness = createHarness({
+        profileAMode: "featured",
+        additionalServiceRecords: [pausedService],
+        publicProfileServiceRecords: [relation],
+    });
     const settings = harness.call("profile.publicSettings.get", { tokenHash: TOKEN_HASH_A });
     assert.deepEqual(settings.data.featuredServiceIds, [FEATURED_SERVICE_A]);
     const publicProfile = harness.call("public.professional", { professionalId: PROFILE_A });
