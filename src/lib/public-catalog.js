@@ -312,6 +312,18 @@ export function mapPublicProfessional(professional) {
     };
 }
 
+export function mapPublicProfessionalServices(services, professional) {
+    const professionalPhoto = professional?.photo
+        ? mapPublicImage({ ...professional.photo, status: "active" })
+        : null;
+
+    if (!Array.isArray(services)) return [];
+    return services.map((service) => ({
+        ...mapPublicService(service),
+        professionalPhoto,
+    }));
+}
+
 function getServiceSearchFields(service, serviceCities) {
     return [
         { text: normalizeSearch(service.title), weight: SEARCH_FIELD_WEIGHTS.title },
