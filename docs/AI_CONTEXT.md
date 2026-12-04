@@ -1,17 +1,22 @@
 # Conecta Local — Contexto técnico para IAs
 
 
-## Atualização — solicitação de orçamento pelo WhatsApp (branch feat/service-quote-whatsapp, 2026-12-04)
+## Atualização — avatar público do profissional nos cards (branch feat/avatar-publico-profissional, 2026-12-04)
 
-- A solicitação de orçamento foi aprovada como fluxo de pré-atendimento da opção A: organizar os dados no frontend e encaminhar ao WhatsApp; não registrar pedidos no Conecta Local.
-- A implementação está isolada na branch `feat/service-quote-whatsapp`, criada a partir do head da `dev`. Não integrar à `dev` ou à `main` sem o fluxo normal de validação e aprovação.
-- Na página `/servicos/:serviceId`, o CTA contextualizado substitui o contato genérico por **Solicitar orçamento**. O perfil público conserva o contato geral por WhatsApp; os cartões do catálogo não recebem formulário.
-- O formulário utiliza dados do serviço (título, profissional, preço público quando exibido, cidades, WhatsApp e link do detalhe) e pede cidade de atendimento, bairro/região opcional, prazo opcional e descrição obrigatória.
-- Uma cidade única é pré-selecionada; quando há várias cidades associadas, o visitante escolhe uma delas. Bairro/região tem limite de 80 caracteres; descrição, de 10 a 600. Não solicitar endereço completo ou dados pessoais adicionais.
-- Uma etapa de revisão oferece mensagem editável antes de abrir `wa.me`. O WhatsApp não envia automaticamente; o visitante confirma o envio. Fotos podem ser anexadas diretamente na conversa.
-- Dados do formulário permanecem somente no estado temporário do componente. Não há nova operação no Gateway ou Apps Script, nova aba no Sheets, upload no Drive, histórico, analytics ou armazenamento.
-- Serviços fictícios, WhatsApp brasileiro inválido ou ausência de cidade de atendimento não habilitam a solicitação.
-- Plano e critérios: `docs/PLANO_SOLICITACAO_ORCAMENTO_WHATSAPP.md`; helper e testes em `src/lib/service-quote.js` e `tests/service-quote/service-quote.test.js`.
+- A implementação está isolada na branch `feat/avatar-publico-profissional`, baseada no head atual da `dev` (`dc9d9cb`). A `main` não foi alterada.
+- O catálogo público passa a receber `professionalPhoto` junto de cada serviço, com metadados da única foto de perfil ativa do profissional. O Apps Script constrói o índice de fotos uma vez por resposta, sem consultar a aba `IMAGENS` novamente para cada serviço.
+- A resposta não inclui ID do arquivo do Drive nem URL externa. O frontend reutiliza `mapPublicImage()` e a entrega same-origin existente em `/api/public-images`, que mantém a validação server-side.
+- `HomeFeaturedServiceCard` reutiliza as classes de avatar do cabeçalho, apresenta `UserRound` quando não há foto ou quando a imagem falha e mantém o link para o perfil público. O card é compartilhado entre a Home e o perfil público do profissional.
+- Não são criados endpoints, abas, colunas, permissões adicionais do Drive ou alterações no Gateway. Após integração, será necessário sincronizar o `Code.gs` e publicar nova versão do Web App existente antes da homologação integrada.
+
+## Atualização — solicitação de orçamento pelo WhatsApp (PR #76, 2026-12-04)
+
+- A PR #76 foi integrada à `dev` pelo merge commit `c0f1edb8008ab28f80d77c4ab4e1e106f4061de1`; a `main` permaneceu inalterada.
+- A solicitação de orçamento é um fluxo de pré-atendimento da opção A: organizar os dados no frontend e encaminhar ao WhatsApp, sem registrar pedidos no Conecta Local.
+- Na página `/servicos/:serviceId`, o CTA contextualizado é **Solicitar orçamento**. O perfil público conserva o contato geral por WhatsApp; os cartões do catálogo não recebem formulário.
+- O formulário utiliza dados do serviço (título, profissional, preço público quando exibido, cidades, WhatsApp e link do detalhe) e pede cidade, bairro/região opcional, prazo opcional e descrição obrigatória. A mensagem é revisável/editável antes de abrir `wa.me`; o visitante confirma o envio.
+- Os dados permanecem somente no estado temporário do componente. Não há nova operação no Gateway ou Apps Script, aba no Sheets, upload no Drive, histórico, analytics ou armazenamento.
+- A homologação manual da solicitação no Preview integrado de `dev` continua pendente de confirmação pelo usuário.
 
 ## Atualização — personalização do perfil público integrada à dev (PR #75, 2026-12-04)
 
