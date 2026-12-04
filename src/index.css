@@ -5281,12 +5281,12 @@ summary:focus-visible {
     line-height: 1.55;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
+    max-width: 300px;
 }
 
 .home-featured-service-footer {
     display: grid;
     min-width: 0;
-    gap: 12px;
     margin-top: auto;
     padding-top: 17px;
 }
@@ -5294,7 +5294,7 @@ summary:focus-visible {
 .home-featured-service-meta {
     display: flex;
     min-width: 0;
-    gap: 31px;
+    gap: 11px;
 }
 
 .home-featured-service-meta-item {
@@ -10203,8 +10203,7 @@ summary:focus-visible {
 .catalog-service-price,
 .home-featured-service-price,
 .professional-service-card-price {
-    margin: 10px 0 0;
-    font-size: 1.33rem;
+    font-size: 2.33rem;
 }
 .category-featured-price {
     margin: 9px 0 0;

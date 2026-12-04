@@ -90,9 +90,10 @@ export default function HomeFeaturedServiceCard({ service, demoHref = "/servicos
                         <div className="home-featured-service-meta-item">
                             <span>Profissional</span>
                             <strong>
-                                <BriefcaseBusiness size={14} aria-hidden="true" />
+                                
                                 {service.professionalId && !service.isDemo ? (
-                                    <AppLink to={`/profissionais/${encodeURIComponent(service.professionalId)}`} className="professional-profile-inline-link">
+                                    <AppLink to={`/profissionais/${encodeURIComponent(service.professionalId)}`} className="professional-profile-inline-link flex gap-2">
+                                        <BriefcaseBusiness size={14} aria-hidden="true" />
                                         {professionalName}
                                     </AppLink>
                                 ) : (
@@ -103,7 +104,7 @@ export default function HomeFeaturedServiceCard({ service, demoHref = "/servicos
                     </div>
                     {priceLabel && <p className="home-featured-service-price">{priceLabel}</p>}
 
-                    <InteractiveFillLink to={serviceHref} className="home-featured-service-action">
+                    <InteractiveFillLink to={serviceHref} className="home-featured-service-action pt-8">
                         {service.isDemo ? "Ver catálogo" : "Ver detalhes"}
                         <ArrowUpRight size={16} aria-hidden="true" />
                     </InteractiveFillLink>
