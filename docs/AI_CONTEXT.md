@@ -569,9 +569,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** b723a9a14275ef653a7e6c967f9bd5cfad9e2f1a
-- **Data do commit:** 2026-12-04T15:05:10-03:00
-- **Mensagem do commit:** fix(profile): preserve featured relation rows when reordering
+- **Commit de referência:** 5ad55a82877873c3ad458b8195ef3e468ef216b8
+- **Data do commit:** 2026-12-04T15:05:22-03:00
+- **Mensagem do commit:** test(profile): preserve featured relation IDs after reorder
 - **Branch desta execução:** feat/public-profile-settings
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 16
@@ -740,13 +740,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| 5ad55a8 | 2026-12-04 | test(profile): preserve featured relation IDs after reorder |
+| 9d75065 | 2026-12-04 | docs(ai-context): atualizar snapshot automaticamente |
 | b723a9a | 2026-12-04 | fix(profile): preserve featured relation rows when reordering |
 | 156d862 | 2026-12-04 | docs(ai-context): atualizar snapshot automaticamente |
 | f843a97 | 2026-12-04 | docs(data): update next steps after public profile merge |
 | bb884b9 | 2026-12-04 | docs(ai-context): atualizar snapshot automaticamente |
 | 4a0f68f | 2026-12-04 | docs(data): reconcile entity group and audit counts |
 | 1936b21 | 2026-12-04 | docs(ai-context): atualizar snapshot automaticamente |
-| 5990be6 | 2026-12-04 | docs(data): reconcile public profile schema totals |
-| f93c2a8 | 2026-12-04 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
