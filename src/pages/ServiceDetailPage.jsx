@@ -104,7 +104,11 @@ export default function ServiceDetailPage({ serviceId }) {
                                             <BriefcaseBusiness size={17} aria-hidden="true" />
                                             <span>
                                                 <strong>Profissional</strong>
-                                                {service.professionalName}
+                                                {service.professionalId ? (
+                                                    <AppLink to={`/profissionais/${encodeURIComponent(service.professionalId)}`} className="professional-profile-inline-link">
+                                                        {service.professionalName}
+                                                    </AppLink>
+                                                ) : service.professionalName}
                                             </span>
                                         </div>
                                     </div>

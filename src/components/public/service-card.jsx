@@ -23,7 +23,7 @@ export default function ServiceCard({ service }) {
             {priceLabel && <p className="catalog-service-price">{priceLabel}</p>}
             <div className="catalog-service-meta">
                 <span><MapPin size={14} aria-hidden="true" />{service.cityLabel || "Localidade não informada"}</span>
-                {service.professionalName && <span><BriefcaseBusiness size={14} aria-hidden="true" />{service.professionalName}</span>}
+                {service.professionalName && <span><BriefcaseBusiness size={14} aria-hidden="true" />{service.professionalId && !service.isDemo ? <AppLink to={`/profissionais/${encodeURIComponent(service.professionalId)}`} className="professional-profile-inline-link">{service.professionalName}</AppLink> : service.professionalName}</span>}
             </div>
             {service.isDemo ? <span className="catalog-service-demo-note">Exemplo visual — não é um cadastro publicado</span>
                 : <AppLink to={serviceHref} className="catalog-service-link">Ver detalhes <ArrowRight size={16} aria-hidden="true" /></AppLink>}

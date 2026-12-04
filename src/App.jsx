@@ -6,6 +6,7 @@ const CategoriesPage = lazy(() => import("@/pages/CategoriesPage"));
 const HomePage = lazy(() => import("@/pages/HomePage"));
 const NotFoundPage = lazy(() => import("@/pages/NotFoundPage"));
 const Poc01Page = lazy(() => import("@/pages/Poc01Page"));
+const PublicProfessionalPage = lazy(() => import("@/pages/PublicProfessionalPage"));
 const ServiceDetailPage = lazy(() => import("@/pages/ServiceDetailPage"));
 const ServicesPage = lazy(() => import("@/pages/ServicesPage"));
 
@@ -52,8 +53,14 @@ export default function App() {
     } else if (pathname === "/categorias") {
         page = <CategoriesPage />;
     } else {
+        const professionalMatch = pathname.match(/^\/profissionais\/([^/]+)$/);
         const serviceMatch = pathname.match(/^\/servicos\/([^/]+)$/);
-        if (serviceMatch) {
+        if (professionalMatch) {
+            const professionalId = decodeRouteSegment(professionalMatch[1]);
+            page = professionalId
+                ? <PublicProfessionalPage key={professionalId} professionalId={professionalId} />
+                : <NotFoundPage />;
+        } else if (serviceMatch) {
             const serviceId = decodeRouteSegment(serviceMatch[1]);
             page = serviceId
                 ? <ServiceDetailPage key={serviceId} serviceId={serviceId} />

@@ -202,6 +202,7 @@ export function createDemoServices(categories = []) {
 }
 
 const IMAGE_ID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+const PROFESSIONAL_ID_PATTERN = IMAGE_ID_PATTERN;
 const IMAGE_TYPES = new Set(["image/jpeg", "image/png", "image/webp"]);
 const PUBLIC_PRICE_MODES = new Set(["fixed", "starting_at", "negotiable", "consultation", "not_informed"]);
 const MAX_PUBLIC_PRICE_CENTS = 9_999_999_999;
@@ -264,6 +265,7 @@ export function mapPublicService(service) {
 
     return {
         id: String(service.id || ""),
+        professionalId: PROFESSIONAL_ID_PATTERN.test(String(service.professionalId || "")) ? String(service.professionalId) : "",
         categoryId: String(service.categoryId || ""),
         category: String(service.category || "Outros"),
         title: String(service.title || "Serviço sem título"),
@@ -278,6 +280,33 @@ export function mapPublicService(service) {
         images,
         isPersisted: true,
         isDemo: false,
+    };
+}
+
+export function mapPublicProfessional(professional) {
+    if (!professional || typeof professional !== "object" || Array.isArray(professional)) return null;
+    const id = String(professional.id || "");
+    if (!PROFESSIONAL_ID_PATTERN.test(id)) return null;
+
+    const city = professional.city && typeof professional.city === "object"
+        ? {
+            id: String(professional.city.id || ""),
+            name: String(professional.city.name || ""),
+            state: String(professional.city.state || ""),
+        }
+        : null;
+    const photo = professional.photo && typeof professional.photo === "object"
+        ? mapPublicImage({ ...professional.photo, status: "active" })
+        : null;
+
+    return {
+        id,
+        name: String(professional.name || "Profissional"),
+        presentation: String(professional.presentation || ""),
+        neighborhoods: String(professional.neighborhoods || ""),
+        whatsapp: String(professional.whatsapp || ""),
+        city,
+        photo,
     };
 }
 

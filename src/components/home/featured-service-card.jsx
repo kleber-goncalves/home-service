@@ -115,7 +115,11 @@ export default function HomeFeaturedServiceCard({ service, demoHref = "/servicos
                             <span>Profissional</span>
                             <strong>
                                 <BriefcaseBusiness size={14} aria-hidden="true" />
-                                {professionalName}
+                                {service.professionalId && !service.isDemo ? (
+                                    <AppLink to={`/profissionais/${encodeURIComponent(service.professionalId)}`} className="professional-profile-inline-link">
+                                        {professionalName}
+                                    </AppLink>
+                                ) : professionalName}
                             </strong>
                         </div>
                     </div>
