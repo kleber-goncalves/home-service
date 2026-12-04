@@ -1,10 +1,19 @@
 # Plano — catálogo público, navegação e apresentação de imagens
 
-> **Atualizado em:** 03/12/2026  
-> **Status:** rotas públicas e entrega de imagens integradas pelas PRs #28/#29; busca inteligente pela PR #70; cache/skeletons pelas PRs #62–#64; rolagem suave entre rotas pela PR #69. Atualização funcional revisada em 03/12/2026. A homologação visual ampla continua no plano `docs/PLANO_REDESIGN_INTERFACE.md`.
-> **Branch de referência:** `dev`, commit `2e15e1780545bfeb7178539e63c05ebbc62b44e4`.
+> **Atualizado em:** 04/12/2026  
+> **Status:** rotas públicas, preço, perfil público e personalização da vitrine estão integrados à `dev` pelas PRs #72, #74 e #75; a PR #76 também foi integrada. O avatar público do profissional nos cards está em implementação na branch `feat/avatar-publico-profissional`. A homologação visual ampla continua no plano `docs/PLANO_REDESIGN_INTERFACE.md`.
+> **Branch de referência:** `dev`, commit `dc9d9cb19857a9c6da184763fd3a27a5d8f2fd59`.
 > **Preview integrado da planilha:** https://home-service-git-dev-kleber-goncalves-s-projects.vercel.app — deployment de referência `dpl_E88qGotTVjpT1Kdd6w6TL2GuCiXR` (`READY`, commit `2e15e17`).
 > **Segurança:** dados fictícios; não duplicar nem ampliar escopo de segredos Vercel. Production permanece fora deste trabalho.
+
+## Atualização — avatar público do profissional nos cards (2026-12-04)
+
+- Branch de implementação: `feat/avatar-publico-profissional`, baseada na `dev` atual.
+- A operação `public.services` passa a incluir metadados da fotografia ativa do perfil associado a cada serviço. O Apps Script monta um índice único das imagens de perfil por resposta; somente uma foto ativa, de ordem 1, é considerada elegível.
+- A resposta pública inclui somente ID da imagem, ordem, MIME, tamanho e estado. Nunca expõe o ID do arquivo ou uma URL do Google Drive. A camada React valida os metadados com `mapPublicImage()` e usa a rota same-origin `/api/public-images`.
+- `HomeFeaturedServiceCard` mostra avatar circular de 32 px ao lado do nome do profissional. Sem foto ou em erro de carregamento, apresenta o ícone `UserRound`. O link continua levando a `/profissionais/:professionalId`.
+- O card é compartilhado pela Home e pelo perfil público do profissional; ambos recebem a foto pelo mesmo payload do catálogo. Não há endpoint, coluna, aba, permissão de Drive ou alteração no Gateway.
+- Após a integração à `dev`, sincronizar o `Code.gs` com o projeto Apps Script existente, publicar nova versão da implantação Web App e validar foto ativa, ausência de foto, foto removida/ambígua e erro HTTP no Preview integrado.
 
 ## 1. Objetivo
 
@@ -20,7 +29,7 @@ As rotas `/`, `/servicos`, `/categorias` e `/servicos/:serviceId` estão integra
 
 A integração de imagens do Drive pelo gateway same-origin foi validada manualmente em 21/11/2026 com arquivos de teste, incluindo bloqueio durante pausa, recuperação após republicação e remoção individual. Essa evidência é específica aos cenários executados; não representa homologação visual completa de todos os filtros, dispositivos e fluxos.
 
-**Lacunas atuais:** a API pública ainda não retorna modalidade ou valor de preço; por isso, os cards e detalhes não exibem preço. Também não existe perfil público dedicado do profissional, pesquisa textual na lista profissional ou geolocalização. A evolução aprovada é completar preço de ponta a ponta e melhorar os detalhes, sem inventar dados.
+**Estado atual:** preços e perfil público do profissional já foram integrados pelas PRs #72 e #74; a seleção de serviços em destaque do perfil público foi integrada pela PR #75. Permanecem fora do escopo geolocalização e pesquisa textual na lista profissional. A evolução atual nesta frente é transportar a foto do perfil junto ao serviço e apresentá-la como avatar no card compartilhado.
 
 ## 2. Diagnóstico do comportamento atual
 
@@ -32,9 +41,9 @@ A análise do código atual de `dev` confirma:
 - O vocabulário controlado relaciona termos a Limpeza, Elétrica, Hidráulica, Pintura, Jardinagem e Reformas. Há correspondência exata, prefixos a partir de três caracteres e tolerância limitada a um erro de edição em palavras com pelo menos quatro caracteres. A busca é lexical e não usa IA semântica.
 - Os filtros de categoria e cidade continuam independentes e são combinados com a pesquisa textual. A cobertura por cidade considera as cidades associadas ao serviço; exemplos demonstrativos não recebem uma cidade real.
 - A operação `public.services` devolve no máximo 100 registros; o filtro ocorre localmente sobre essa coleção. Não há paginação de backend, geolocalização, cálculo de distância nem mecanismo externo de busca.
-- Os cartões apresentam imagem principal, indicador de fotos adicionais, categoria, nome/descrição do serviço, localidade e profissional. A página de detalhes possui galeria, descrição, cidades, nome do profissional e WhatsApp.
-- O contrato integrado em `dev` ainda não fornece campos de preço. A branch `feat/service-pricing` adiciona `priceMode`/`priceCents` à resposta pública e apresentação nos cards/detalhes; aguarda merge e publicação da nova versão do Apps Script para validação integrada.
-- Não existe rota pública dedicada ao perfil do profissional. O nome público é apresentado no card e nos detalhes.
+- Os cartões apresentam imagem principal, indicador de fotos adicionais, categoria, nome/descrição do serviço, localidade e profissional. A página de detalhes possui galeria, descrição, cidades, nome do profissional e WhatsApp. A branch `feat/avatar-publico-profissional` adiciona a fotografia do perfil nos cards compartilhados de destaque.
+- O contrato integrado em `dev` já fornece `priceMode`/`priceCents` e os cards/detalhes apresentam os preços públicos. A branch atual estende o payload com `professionalPhoto`, sem expor URLs ou IDs privados do Drive.
+- A rota pública dedicada `/profissionais/:professionalId` já apresenta os dados públicos e a foto do profissional; a branch atual reaproveita a mesma infraestrutura de entrega para mostrar o avatar nos cards de serviço.
 - O cache do catálogo compartilhado entre rotas é em memória, com validade de dois minutos; os skeletons são apresentados durante carregamentos iniciais. A rolagem suave entre rotas usa Lenis e respeita `prefers-reduced-motion`.
 - O gateway same-origin `/api/public-images` entrega imagens elegíveis do Drive após validação server-side. Pausa, suspensão, remoção ou inelegibilidade bloqueiam a imagem.
 
