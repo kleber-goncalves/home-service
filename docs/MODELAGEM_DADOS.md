@@ -4,14 +4,14 @@
 > **Data:** 2026-11-24  
 > **Status:** modelo lógico e esquema físico de 13 entidades e 109 campos como referência; implementação operacional parcial e integrada em `dev`. Estado operacional revisado em 04/12/2026 na seção 12.  
 > **Escopo:** inventário lógico, esquema físico das 13 abas, campos, relacionamentos, integridade, estados e estratégia de persistência do MVP acadêmico.  
-> **Importante:** este documento descreve o modelo lógico e o esquema físico de referência, não uma afirmação de que todas as 12 entidades já tenham fluxo operacional. O backend de demonstração em `dev` utiliza dez abas; `CONTROLE_AUTENTICACAO` e `DENUNCIAS` ainda não têm fluxos integrados. Imagens de serviços e fotos de perfil usam `IMAGENS` e Google Drive com rotas de upload/entrega já integradas. Consulte a seção 12 para separar o modelo aprovado do estado operacional.
+> **Importante:** este documento descreve o modelo lógico e o esquema físico de referência, não uma afirmação de que todas as 13 entidades já tenham fluxo operacional. O backend de demonstração em `dev` utiliza dez abas; `CONTROLE_AUTENTICACAO` e `DENUNCIAS` ainda não têm fluxos integrados. Imagens de serviços e fotos de perfil usam `IMAGENS` e Google Drive com rotas de upload/entrega já integradas. Consulte a seção 12 para separar o modelo aprovado do estado operacional.
 
 ## 1. Objetivo e limites
 
 Este documento consolida a modelagem lógica derivada da [Especificação funcional do MVP](./ESPECIFICACAO_MVP.md). O modelo contempla **13 entidades e 109 campos**, organizados em três grupos:
 
 - Acesso e autenticação: 5 entidades.
-- Catálogo e serviços: 5 entidades.
+- Catálogo e serviços: 6 entidades.
 - Governança: 2 entidades.
 
 A modelagem aprovada prevê **um único arquivo Google Sheets com 13 abas**, uma por entidade. A demonstração operacional utiliza dez delas; `CONTROLE_AUTENTICACAO` e `DENUNCIAS` permanecem sem fluxo integrado. O Google Drive armazena imagens; metadados e relacionamentos são mantidos na aba `IMAGENS`.
@@ -297,7 +297,7 @@ Histórico de eventos relevantes, somente por acréscimo pela aplicação (*appe
 | `id_usuario_ator` | UUID (FK) | Condicional | FK para `USUARIOS.id_usuario`; obrigatório para ator user/admin; nulo para system/visitor. |
 | `tipo_ator` | ENUM | Sim | `user`, `admin`, `system`, `visitor`; papel registrado representa o ator no momento do evento. |
 | `acao` | Texto controlado | Sim | Código de ação de catálogo controlado pelo backend. |
-| `entidade_afetada` | Texto controlado | Sim | Uma das 12 entidades ou `SISTEMA`. |
+| `entidade_afetada` | Texto controlado | Sim | Uma das 13 entidades ou `SISTEMA`. |
 | `id_registro_afetado` | UUID | Não | ID do registro alvo; nulo quando não há registro específico. |
 | `resultado` | ENUM | Sim | `success`, `failure`, `denied`. |
 | `detalhes` | Texto JSON até 1.000 | Não | Complemento estruturado e sanitizado, com lista de propriedades permitidas. |
