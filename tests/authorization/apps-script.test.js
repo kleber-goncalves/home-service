@@ -1170,6 +1170,141 @@ test("service.create grava múltiplas cidades na relação SERVICO_CIDADES", () 
     );
 });
 
+test("service.create persiste e expõe as cinco modalidades de preço em centavos", () => {
+    const harness = createHarness();
+    const cases = [
+        { mode: "fixed", cents: 15000, stored: 150 },
+        { mode: "starting_at", cents: 8990, stored: 89.9 },
+        { mode: "negotiable", cents: null, stored: "" },
+        { mode: "consultation", cents: null, stored: "" },
+        { mode: "not_informed", cents: null, stored: "" },
+    ];
+
+    cases.forEach(({ mode, cents, stored }) => {
+        const created = harness.call("service.create", {
+            tokenHash: TOKEN_HASH_A,
+            categoryId: CATEGORY_ID,
+            title: "Preço demonstrativo " + mode,
+            description: "Descrição válida para testar a modalidade de preço.",
+            cityIds: [CITY_ID],
+            priceMode: mode,
+            priceCents: cents,
+        });
+
+        assert.equal(created.ok, true, mode);
+        assert.equal(created.data.service.priceMode, mode);
+        assert.equal(created.data.service.priceCents, cents);
+
+        const row = harness.records("SERVICOS").find((service) => service.id_servico === created.data.service.id);
+        assert.equal(row.modalidade_preco, mode);
+        assert.equal(row.valor_preco, stored);
+
+        const listed = harness.call("service.listMine", { tokenHash: TOKEN_HASH_A });
+        const privateService = listed.data.services.find((service) => service.id === created.data.service.id);
+        assert.equal(privateService.priceMode, mode);
+        assert.equal(privateService.priceCents, cents);
+
+        const publicResult = harness.call("public.services", {});
+        assert.equal(publicResult.ok, true);
+        const publicService = publicResult.data.find((service) => service.id === created.data.service.id);
+        assert.equal(publicService.priceMode, mode);
+        assert.equal(publicService.priceCents, cents);
+        assert.equal(Object.hasOwn(publicService, "valor_preco"), false);
+    });
+});
+
+test("service.create rejeita modalidades e valores de preço inválidos sem gravar serviço", () => {
+    const cases = [
+        { priceMode: "unknown", priceCents: null },
+        { priceMode: "fixed", priceCents: null },
+        { priceMode: "starting_at", priceCents: -1 },
+        { priceMode: "fixed", priceCents: 1.5 },
+        { priceMode: "fixed", priceCents: 10000000000 },
+        { priceMode: "negotiable", priceCents: 100 },
+    ];
+
+    cases.forEach(({ priceMode, priceCents }) => {
+        const harness = createHarness();
+        const result = harness.call("service.create", {
+            tokenHash: TOKEN_HASH_A,
+            categoryId: CATEGORY_ID,
+            title: "Serviço com preço inválido",
+            description: "Descrição válida para testar valores rejeitados.",
+            cityIds: [CITY_ID],
+            priceMode,
+            priceCents,
+        });
+
+        assert.equal(result.ok, false, priceMode + ":" + priceCents);
+        assert.equal(result.error.code, "INVALID_PRICE");
+        assert.equal(harness.records("SERVICOS").length, 2);
+        assert.equal(harness.records("SERVICO_CIDADES").length, 0);
+        assert.equal(harness.records("AUDITORIA").length, 0);
+    });
+});
+
+test("service.update altera preço e preserva o preço quando uma chamada antiga não envia os campos", () => {
+    const harness = createHarness();
+    const created = harness.call("service.create", {
+        tokenHash: TOKEN_HASH_A,
+        categoryId: CATEGORY_ID,
+        title: "Serviço para editar preço",
+        description: "Descrição válida para testar atualização do preço.",
+        cityIds: [CITY_ID],
+        priceMode: "fixed",
+        priceCents: 25000,
+    });
+    assert.equal(created.ok, true);
+
+    const updated = harness.call("service.update", {
+        tokenHash: TOKEN_HASH_A,
+        serviceId: created.data.service.id,
+        categoryId: CATEGORY_ID,
+        title: "Serviço para editar preço",
+        description: "Descrição válida para testar atualização do preço.",
+        cityIds: [CITY_ID],
+        priceMode: "starting_at",
+        priceCents: 12990,
+    });
+    assert.equal(updated.ok, true);
+    assert.equal(updated.data.service.priceMode, "starting_at");
+    assert.equal(updated.data.service.priceCents, 12990);
+
+    let row = harness.records("SERVICOS").find((service) => service.id_servico === created.data.service.id);
+    assert.equal(row.modalidade_preco, "starting_at");
+    assert.equal(row.valor_preco, 129.9);
+
+    const legacyUpdate = harness.call("service.update", {
+        tokenHash: TOKEN_HASH_A,
+        serviceId: created.data.service.id,
+        categoryId: CATEGORY_ID,
+        title: "Serviço atualizado sem preço",
+        description: "Chamada antiga não deve zerar o preço existente.",
+        cityIds: [CITY_ID],
+    });
+    assert.equal(legacyUpdate.ok, true);
+    assert.equal(legacyUpdate.data.service.priceMode, "starting_at");
+    assert.equal(legacyUpdate.data.service.priceCents, 12990);
+
+    const switched = harness.call("service.update", {
+        tokenHash: TOKEN_HASH_A,
+        serviceId: created.data.service.id,
+        categoryId: CATEGORY_ID,
+        title: "Serviço atualizado sem preço",
+        description: "Agora o preço é combinado diretamente.",
+        cityIds: [CITY_ID],
+        priceMode: "negotiable",
+        priceCents: null,
+    });
+    assert.equal(switched.ok, true);
+    assert.equal(switched.data.service.priceMode, "negotiable");
+    assert.equal(switched.data.service.priceCents, null);
+
+    row = harness.records("SERVICOS").find((service) => service.id_servico === created.data.service.id);
+    assert.equal(row.modalidade_preco, "negotiable");
+    assert.equal(row.valor_preco, "");
+});
+
 test("service.create rejeita cidade vazia, duplicada ou inativa", () => {
     const cases = [
         { cityIds: [], code: "CITY_INVALID" },

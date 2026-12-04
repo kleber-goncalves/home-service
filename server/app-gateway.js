@@ -254,6 +254,7 @@ function mapAppsScriptError(output) {
         PASSWORD_RECORD_INVALID: [400, "Não foi possível preparar a senha."],
         CATEGORY_INVALID: [400, "Selecione uma categoria válida."],
         CITY_INVALID: [400, "Selecione uma cidade válida."],
+        INVALID_PRICE: [400, "Revise a modalidade e o valor do serviço."],
         SERVICE_NOT_FOUND: [404, "Serviço não encontrado."],
         SERVICE_STATE_LOCKED: [409, "Este serviço não pode mais ser alterado pelo profissional."],
         PROFILE_UNAVAILABLE: [409, "O perfil profissional não está disponível."],
@@ -609,6 +610,8 @@ export function createAppHandler({
                         title: payload.title,
                         description: payload.description,
                         cityIds: payload.cityIds,
+                        priceMode: payload.priceMode,
+                        priceCents: payload.priceCents,
                     });
                     forwardedPayload = {
                         ...service.toUpdatePayload(),

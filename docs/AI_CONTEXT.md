@@ -1,14 +1,24 @@
 # Conecta Local — Contexto técnico para IAs
+## Atualização — preço de serviços (branch feat/service-pricing, 2026-12-03)
+
+- A branch `feat/service-pricing`, criada a partir de `dev` (`d087d877c2dfab14477fcc2b427c00217d87cd47`), implementa preço de ponta a ponta no código, ainda sem merge. Não descrever como validado no Preview integrado.
+- As cinco modalidades são `fixed`, `starting_at`, `negotiable`, `consultation` e `not_informed`. Os valores são transportados como inteiro em centavos (`priceCents`) entre React, gateway e Apps Script; somente no Apps Script são convertidos para decimal na coluna existente `SERVICOS.valor_preco`. Nenhuma coluna nova é necessária.
+- `Servico` e o gateway encaminham somente campos de preço explicitamente recebidos. Isso preserva atualizações de clientes antigos que não enviem preço. O Apps Script também preserva preço existente em `service.update` quando nenhum dos campos de preço é fornecido.
+- `appNormalizeServicePrice_` valida modalidade, tipo inteiro seguro, não negatividade e máximo em centavos; modalidades monetárias exigem valor, as demais rejeitam valor numérico. A leitura privada e pública retorna `priceMode`/`priceCents`; a resposta pública não expõe a coluna `valor_preco` diretamente.
+- O formulário profissional, listagem privada, cartões de gestão, cartões públicos, destaques da Home e detalhe do serviço foram conectados à apresentação formatada em BRL. Serviços antigos/sem preço continuam como `not_informed` sem exibir valor fictício.
+- Testes adicionados para parser/formatação, mapeamento público, domínio, gateway e harness real de Apps Script com Sheets simulado. A CI ainda precisa confirmar a branch.
+- **Pendente antes de considerar concluído:** CI PASS; merge da PR para `dev`; sincronizar `apps-script/conecta-local/Code.gs` no projeto Apps Script e publicar nova versão da implantação Web App existente; validar criação, edição, listagem privada e `public.services` no Preview fixo de `dev`.
+
 ## Atualização — fotografia funcional e lacunas confirmadas (2026-12-03)
 
 - Base de referência verificada: `dev`, commit `2e15e1780545bfeb7178539e63c05ebbc62b44e4`; Preview Vercel `READY` no deployment `dpl_E88qGotTVjpT1Kdd6w6TL2GuCiXR`. `main` continua em `49354a46863d5a5eb36ce32e450b975d4087fe3b`.
 - PR #69 integrou rolagem suave ao topo entre rotas com Lenis. PR #70 integrou a busca lexical por relevância e sinônimos. As PRs #62–#68 adicionaram skeletons, cache do catálogo e preenchimento radial interativo.
 - A busca pública procura nos campos título, categoria, descrição, nome público do profissional e localidade. Usa vocabulário controlado para seis grupos (Limpeza, Elétrica, Hidráulica, Pintura, Jardinagem e Reformas), correspondência por prefixo, tolerância de uma edição em determinados termos e pontuação por campo. Não é busca semântica por IA.
 - Na área profissional, `ProfessionalServiceList` combina filtros de situação (`all`, `published`, `paused`, `draft`, `suspended`, `removed`), mas ainda não oferece campo de pesquisa textual.
-- **Preço ainda não está funcional de ponta a ponta.** O modelo e a aba `SERVICOS` preveem `modalidade_preco` e `valor_preco`; porém, `appCreateService_` grava `not_informed` e valor vazio, `appUpdateService_` não aceita/atualiza preço e `appGetPublicServices_` não inclui esses campos na resposta pública. O formulário profissional também não apresenta controles de preço. Não tratar os preços modelados como uma funcionalidade disponível.
+- **Preço — estado atual nesta branch:** os fluxos do formulário, gateway/domain, Apps Script, listagem privada e contrato público estão implementados em `feat/service-pricing`, mas ainda aguardam merge e validação integrada no Preview de `dev`. Até lá, o ambiente integrado continua sem essa funcionalidade.
 - A página `/servicos/:serviceId` mostra categoria, título, descrição, cidades, nome do profissional, galeria, contato via WhatsApp e agora inclui a seção compartilhada `FAQSection` abaixo dos detalhes (commit `e6a32b9`); ainda não exibe preço nem oferece uma página pública dedicada do profissional.
 - A criação atual de serviço publica o registro após a validação; a interface não possui ação de salvar rascunho. Os filtros de estado incluem `draft`, mas isso não significa que haja um fluxo de criação de rascunho disponível.
-- Próxima frente aprovada para planejamento: concluir preço de ponta a ponta; adicionar pesquisa local em Meus serviços sem requisições por tecla; e incluir preço nos detalhes. Não iniciar agenda, chat, pagamentos ou avaliações nesta fase.
+- Próxima frente após concluir o preço: adicionar pesquisa local em Meus serviços sem requisições por tecla. A exibição de preço em cards e detalhes já está no branch `feat/service-pricing`. Não iniciar agenda, chat, pagamentos ou avaliações nesta fase.
 
 
 ## Atualização — busca por relevância e sinônimos no catálogo público (2026-12-03)
@@ -529,10 +539,10 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 8fe4cc74c602f5b448d4eea4a8ede713a1da8e02
-- **Data do commit:** 2026-12-03T15:13:42-03:00
-- **Mensagem do commit:** Merge pull request #71 from kleber-goncalves/docs/atualizar-documentacao-2026-12-03
-- **Branch desta execução:** dev
+- **Commit de referência:** 0a8428e1d8c91678648f94d56afba33fb4a689ae
+- **Data do commit:** 2026-12-03T15:24:52-03:00
+- **Mensagem do commit:** docs(catalog): registrar apresentação de preço na branch
+- **Branch desta execução:** feat/service-pricing
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 16
 - **Dependências de runtime:** 8
@@ -558,7 +568,7 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 | npm run test:authorization | node --test tests/authorization/apps-script.test.js tests/authorization/gateway.test.js |
 | npm run test:images | node --test tests/images/upload-gateway.test.js tests/images/image-api.test.js tests/images/public-image-gateway.test.js tests/images/managed-image-gateway.test.js |
 | npm run test:public-catalog | node --test tests/public-catalog/public-catalog.test.js tests/public-catalog/public-catalog-cache.test.js |
-| npm run test:professional-services | node --test tests/professional-services/professional-service-utils.test.js |
+| npm run test:professional-services | node --test tests/professional-services/professional-service-utils.test.js tests/professional-services/service-pricing.test.js |
 | npm run test:ui-effects | node --test tests/ui/interactive-fill.test.js tests/ui/navigation-scroll.test.js |
 
 ### Variáveis declaradas no .env.example
@@ -668,6 +678,7 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 - src/lib/interactive-fill.js
 - src/lib/navigation.js
 - src/lib/public-catalog.js
+- src/lib/service-pricing.js
 - src/lib/utils.js
 - src/main.jsx
 - src/pages/AuthDemoPage.jsx
@@ -697,13 +708,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
-| 8fe4cc7 | 2026-12-03 | Merge pull request #71 from kleber-goncalves/docs/atualizar-documentacao-2026-12-03 |
-| 21bd88d | 2026-12-03 | docs(ai-context): atualizar snapshot automaticamente |
-| 82967d9 | 2026-12-03 | docs(ai-context): atualizar snapshot automaticamente |
-| 14c0136 | 2026-12-03 | docs(catalog): corrigir SHA do deployment de referência |
-| 28f1ee6 | 2026-12-03 | docs(prototype): incluir FAQ nos detalhes do serviço |
-| 10e5068 | 2026-12-03 | docs(ai-context): atualizar snapshot automaticamente |
-| d341b0b | 2026-12-03 | docs(ai-context): atualizar fotografia funcional mantendo snapshot atual |
-| 6bc9060 | 2026-12-03 | docs(design-system): atualizar base de referência |
+| 0a8428e | 2026-12-03 | docs(catalog): registrar apresentação de preço na branch |
+| 2189f6d | 2026-12-03 | docs(roadmap): atualizar estado da Etapa 8 |
+| 6bc5f37 | 2026-12-03 | docs(architecture): atualizar estado da implementação de preço |
+| d037f48 | 2026-12-03 | docs(prototype): atualizar descrição do preço por branch |
+| 0be8e68 | 2026-12-03 | docs(ai-context): atualizar snapshot automaticamente |
+| 097eb63 | 2026-12-03 | docs(data-model): atualizar estado de preço |
+| 56258e2 | 2026-12-03 | docs(ai-context): remover diagnóstico de preço superado |
+| 1797844 | 2026-12-03 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->

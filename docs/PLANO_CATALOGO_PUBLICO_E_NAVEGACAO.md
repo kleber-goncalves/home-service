@@ -33,7 +33,7 @@ A análise do código atual de `dev` confirma:
 - Os filtros de categoria e cidade continuam independentes e são combinados com a pesquisa textual. A cobertura por cidade considera as cidades associadas ao serviço; exemplos demonstrativos não recebem uma cidade real.
 - A operação `public.services` devolve no máximo 100 registros; o filtro ocorre localmente sobre essa coleção. Não há paginação de backend, geolocalização, cálculo de distância nem mecanismo externo de busca.
 - Os cartões apresentam imagem principal, indicador de fotos adicionais, categoria, nome/descrição do serviço, localidade e profissional. A página de detalhes possui galeria, descrição, cidades, nome do profissional e WhatsApp.
-- O contrato público ainda não fornece `modalidade_preco` e `valor_preco`; portanto, preço não aparece nos cartões nem nos detalhes. O modelo de dados prevê esses campos, mas o fluxo de criação/edição ainda não os configura.
+- O contrato integrado em `dev` ainda não fornece campos de preço. A branch `feat/service-pricing` adiciona `priceMode`/`priceCents` à resposta pública e apresentação nos cards/detalhes; aguarda merge e publicação da nova versão do Apps Script para validação integrada.
 - Não existe rota pública dedicada ao perfil do profissional. O nome público é apresentado no card e nos detalhes.
 - O cache do catálogo compartilhado entre rotas é em memória, com validade de dois minutos; os skeletons são apresentados durante carregamentos iniciais. A rolagem suave entre rotas usa Lenis e respeita `prefers-reduced-motion`.
 - O gateway same-origin `/api/public-images` entrega imagens elegíveis do Drive após validação server-side. Pausa, suspensão, remoção ou inelegibilidade bloqueiam a imagem.
@@ -128,7 +128,7 @@ Conteúdo atualmente apresentado:
 - Ação **Entrar em contato** pelo WhatsApp público cadastrado.
 - Seção de FAQ compartilhada abaixo do conteúdo do serviço, adicionada no commit `e6a32b9`.
 
-**Lacuna atual:** preço ainda não é retornado pelo contrato público, mesmo com campos previstos na modelagem. O detalhe não exibe modalidade ou valor até que o cadastro, a edição e a API pública sejam integrados.
+**Estado da branch de trabalho:** a apresentação de modalidade/valor já está implementada no detalhe e nos cards em `feat/service-pricing`; em `dev` integrado, continua pendente até merge e atualização/publicação do Apps Script.
 
 O acesso direto à URL funciona após recarregar a página. A implementação reutiliza o contrato de dados públicos existente sempre que ele atende à consulta. Só criar uma operação `public.service` por ID se a leitura do catálogo atual não for suficiente ou se o limite de 100 registros impedir localizar um serviço válido. A operação, se necessária, deverá retornar somente campos públicos e respeitar as mesmas regras de publicação e elegibilidade já aplicadas pelo backend.
 
@@ -199,7 +199,7 @@ Não alterar o esquema do Google Sheets nem a estrutura da aba `IMAGENS` apenas 
 
 **Atualização de 03/12/2026:** as etapas estruturais do catálogo e da galeria estão integradas; PR #70 adicionou busca por relevância/sinônimos, PR #69 adicionou rolagem suave entre rotas, PR #64 adicionou cache compartilhado do catálogo e PRs #62–#63 adicionaram skeletons. A busca continua local, sobre até 100 serviços carregados. Não reabrir essas entregas como funcionalidades novas sem bug reproduzível.
 
-**Próximas lacunas funcionais relacionadas a este plano:** (1) integrar preço no cadastro/edição e no contrato público; (2) exibir a modalidade/valor na página de detalhes; (3) avaliar perfil público dedicado em etapa separada. Preço ainda não está implementado de ponta a ponta.
+**Próximas lacunas funcionais relacionadas a este plano:** concluir merge e homologação integrada do preço em `feat/service-pricing`; depois avaliar perfil público dedicado em etapa separada. A pesquisa textual em Meus serviços pertence à gestão profissional, não a este plano público.
 
 **Histórico de implementação:** os passos originais de diagnóstico de imagem, preparação do modelo, rotas, catálogo, categorias, detalhes e homepage foram realizados e estão registrados na seção 7.1. A validação visual completa em diferentes viewports permanece pendente e será tratada no plano de redesign.
 
@@ -209,7 +209,7 @@ Não alterar o esquema do Google Sheets nem a estrutura da aba `IMAGENS` apenas 
 - Homepage com `HeroSearch`, destaques de categorias, seção de serviços e blocos institucionais/FAQ; a seleção visual de destaques não limita a quantidade de serviços cadastrados.
 - Catálogo `/servicos` com pesquisa lexical por relevância/sinônimos, filtros de categoria/cidade, contador, limpeza e estados de interface.
 - Página `/categorias` com categorias ativas.
-- Detalhes `/servicos/:serviceId` com categoria, nome, descrição, cidades, nome público do profissional, galeria de até cinco imagens, contato por WhatsApp e seção de FAQ compartilhada; preço ainda não está disponível na resposta pública.
+- Detalhes `/servicos/:serviceId` com categoria, nome, descrição, cidades, nome público do profissional, galeria de até cinco imagens, contato por WhatsApp e seção de FAQ compartilhada. A branch `feat/service-pricing` acrescenta a modalidade/valor; aguarda merge e atualização do Apps Script.
 - Modelo do catálogo preserva `images[]`, `categoryId`, IDs e cidades; os cartões exibem a imagem principal e a quantidade de fotos adicionais.
 - Placeholder neutro para imagens ausentes ou quebradas; exemplos demonstrativos são identificados e não entram na pesquisa real.
 - Rewrite SPA em `vercel.json` para suportar URLs diretas.

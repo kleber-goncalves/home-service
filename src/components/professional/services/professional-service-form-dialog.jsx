@@ -1,5 +1,6 @@
 import { useId, useState } from "react";
 import { Check, X } from "lucide-react";
+import { isServicePriceModeWithValue, SERVICE_PRICE_MODE_OPTIONS } from "@/lib/service-pricing";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -16,6 +17,8 @@ function serializeServiceForm(form) {
         title: String(form?.title || ""),
         categoryId: String(form?.categoryId || ""),
         description: String(form?.description || ""),
+        priceMode: String(form?.priceMode || "not_informed"),
+        priceValue: String(form?.priceValue || ""),
         cityIds: Array.isArray(form?.cityIds) ? [...form.cityIds].sort() : [],
     });
 }
@@ -188,6 +191,58 @@ export default function ProfessionalServiceFormDialog({
 
                             <div className="service-form-dialog__section-heading">
                                 <span>02</span>
+                                <div>
+                                    <h3>Preço do serviço</h3>
+                                    <p>Informe o valor ou como o cliente deve consultar o preço.</p>
+                                </div>
+                            </div>
+
+                            <div className="service-form-dialog__price-fields">
+                                <label htmlFor="service-form-price-mode">
+                                    Como deseja informar o preço?
+                                    <select
+                                        id="service-form-price-mode"
+                                        value={serviceForm.priceMode || "not_informed"}
+                                        onChange={(event) => onServiceFormChange("priceMode", event.target.value)}
+                                        disabled={busy}
+                                    >
+                                        {SERVICE_PRICE_MODE_OPTIONS.map((option) => (
+                                            <option key={option.value} value={option.value}>{option.label}</option>
+                                        ))}
+                                    </select>
+                                </label>
+
+                                {isServicePriceModeWithValue(serviceForm.priceMode) && (
+                                    <label htmlFor="service-form-price-value">
+                                        {serviceForm.priceMode === "starting_at" ? "Valor inicial (R$)" : "Preço (R$)"}
+                                        <Input
+                                            id="service-form-price-value"
+                                            type="text"
+                                            inputMode="decimal"
+                                            autoComplete="off"
+                                            value={serviceForm.priceValue || ""}
+                                            onChange={(event) => onServiceFormChange("priceValue", event.target.value)}
+                                            placeholder="Ex.: 150,00"
+                                            maxLength={11}
+                                            disabled={busy}
+                                        />
+                                        <small>Use vírgula para os centavos. Exemplo: 150,00.</small>
+                                    </label>
+                                )}
+
+                                {!isServicePriceModeWithValue(serviceForm.priceMode) && (
+                                    <p className="service-form-dialog__price-hint">
+                                        {serviceForm.priceMode === "negotiable"
+                                            ? "O cliente verá: Preço a combinar."
+                                            : serviceForm.priceMode === "consultation"
+                                                ? "O cliente verá: Sob consulta."
+                                                : "O preço não será exibido na vitrine pública."}
+                                    </p>
+                                )}
+                            </div>
+
+                            <div className="service-form-dialog__section-heading">
+                                <span>03</span>
                                 <div>
                                     <h3>Área de atendimento</h3>
                                     <p>Selecione todos os municípios onde você oferece este serviço.</p>

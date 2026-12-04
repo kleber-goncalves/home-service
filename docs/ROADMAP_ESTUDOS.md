@@ -18,7 +18,7 @@ O núcleo demonstrativo já está implementado na branch `dev`:
 
 Em 20/11/2026, o responsável confirmou a validação manual de fluxos principais no Preview atualizado. Depois disso, foram integrados catálogo público, conta/perfil, dashboard profissional, editor e gestão de imagens, skeletons, cache compartilhado do catálogo, interações Motion, rolagem suave entre rotas e busca inteligente. Em 03/12/2026, a branch `dev` está no commit `2e15e1780545bfeb7178539e63c05ebbc62b44e4`, com Preview READY no deployment `dpl_E88qGotTVjpT1Kdd6w6TL2GuCiXR`. As PRs #69 e #70 foram integradas em `dev`; a PR #70 adicionou busca lexical por relevância/sinônimos e a PR #69 a rolagem suave entre rotas. A POC-04 continua desabilitada e independente do login principal.
 
-**Lacunas funcionais verificadas no código:** o preço existe na modelagem, mas ainda não é configurável nem retornado publicamente; Meus serviços oferece filtros por situação, sem pesquisa textual; a página de detalhes não exibe preço e ainda não há perfil público dedicado do profissional. A criação atual publica o serviço após validação, sem fluxo de salvar rascunho. Os gráficos atuais do dashboard são de gestão do catálogo, não de audiência.
+**Lacunas funcionais verificadas no código integrado em `dev`:** Meus serviços oferece filtros por situação, sem pesquisa textual; ainda não há perfil público dedicado do profissional. O preço está implementado em código na branch `feat/service-pricing`, mas aguarda merge, sincronização/publicação do Apps Script e validação integrada para deixar de ser pendência operacional. A criação atual publica o serviço após validação, sem fluxo de salvar rascunho. Os gráficos atuais do dashboard são de gestão do catálogo, não de audiência.
 
 **Limite fixo do projeto nesta fase:** usar somente dados fictícios, manter o backend restrito ao Preview e preservar `main` como vitrine pública.
 
@@ -254,14 +254,14 @@ Não reabrir esta etapa sem um bug reproduzível ou mudança de requisito.
 
 ### Etapa 8 — Concluir a descoberta e a gestão dos serviços
 
-**Status: próxima frente funcional aprovada para planejamento em 03/12/2026; ainda não iniciada.**
+**Status: preço implementado em código na branch `feat/service-pricing` (03/12/2026); CI, merge e validação integrada ainda pendentes.**
 
 **Objetivo:** fechar lacunas pequenas da jornada principal sem transformar o Conecta Local em marketplace transacional.
 
-**Escopo proposto, nesta ordem:**
-1. **Preço de ponta a ponta:** disponibilizar modalidades `fixed`, `starting_at`, `negotiable`, `consultation` e `not_informed` no formulário profissional; validar e persistir no Apps Script; retornar somente os campos públicos permitidos e exibi-los no catálogo/detalhe conforme as regras de exibição. Os campos já existem em `SERVICOS`; não criar novas colunas. Cobrir create, update, listMine e public.services com testes.
-2. **Pesquisa em Meus serviços:** acrescentar pesquisa local por nome, categoria e cidade, combinada com os filtros de situação existentes. Reutilizar a lista já carregada, sem uma requisição ao backend por tecla.
-3. **Detalhes do serviço:** apresentar a modalidade/valor de preço de forma clara, manter galeria, área atendida e WhatsApp em evidência, e não inventar dados ausentes.
+**Escopo aprovado e estado atual:**
+1. **Preço de ponta a ponta — implementado em código na branch `feat/service-pricing`:** cinco modalidades, valores em centavos na fronteira, validação Apps Script, persistência nas colunas existentes, listagem privada, API pública sanitizada e exibição nos cards/detalhes. Testes foram adicionados para parser, domínio, gateway e Apps Script. Pendente CI, merge, sincronização/publicação da implantação Apps Script existente e validação manual no Preview fixo de `dev`.
+2. **Pesquisa em Meus serviços:** próxima implementação; acrescentar pesquisa local por nome, categoria e cidade combinada com os filtros de situação existentes, reutilizando a lista já carregada e sem requisição por tecla.
+3. **Detalhes do serviço:** exibição de preço já incluída na branch de preço; manter galeria, área atendida e WhatsApp em evidência e não inventar dados ausentes.
 
 **Critérios de conclusão:** validação server-side e testes para cada modalidade; compatibilidade com serviços antigos que permanecem `not_informed`; busca textual combinada com todos os estados; exibição pública somente dos campos que o backend retorna; CI e Preview READY. Executar validação manual no Preview e registrar os cenários efetivamente testados.
 

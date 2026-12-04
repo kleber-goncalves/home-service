@@ -8,6 +8,11 @@ import { Input } from "@/components/ui/input";
 import ProfessionalDashboardSkeleton from "@/components/professional/professional-dashboard-skeleton";
 import { appRequest } from "@/services/app-api";
 import { useAuth } from "@/hooks/use-auth";
+import {
+    formatServicePriceInput,
+    isServicePriceModeWithValue,
+    parseServicePriceInput,
+} from "@/lib/service-pricing";
 const ProfessionalDashboardPage = lazy(() => import("@/pages/ProfessionalDashboardPage"));
 
 const EMPTY_REGISTER = {
@@ -25,6 +30,8 @@ const EMPTY_SERVICE = {
     title: "",
     categoryId: "",
     description: "",
+    priceMode: "not_informed",
+    priceValue: "",
     cityIds: [],
 };
 
@@ -512,6 +519,8 @@ export default function AuthDemoPage({ initialMode = "login" }) {
             title: service.title,
             categoryId: service.categoryId || "",
             description: service.description,
+            priceMode: service.priceMode || "not_informed",
+            priceValue: formatServicePriceInput(service.priceCents),
             cityIds: Array.isArray(service.cityIds) ? service.cityIds.slice() : [],
         };
         setEditingServiceId(service.id);
@@ -523,7 +532,12 @@ export default function AuthDemoPage({ initialMode = "login" }) {
     }
 
     function updateServiceFormField(field, value) {
-        setNewService((current) => ({ ...current, [field]: value }));
+        setNewService((current) => {
+            if (field === "priceMode" && !isServicePriceModeWithValue(value)) {
+                return { ...current, priceMode: value, priceValue: "" };
+            }
+            return { ...current, [field]: value };
+        });
         setServiceFormError(null);
     }
 
@@ -554,6 +568,23 @@ export default function AuthDemoPage({ initialMode = "login" }) {
             return;
         }
 
+        const priceMode = newService.priceMode || "not_informed";
+        const parsedPrice = parseServicePriceInput(newService.priceValue);
+        if (!parsedPrice.valid) {
+            setServiceFormError({
+                title: "Revise o preço",
+                message: parsedPrice.message || "Informe um valor válido para o serviço.",
+            });
+            return;
+        }
+        if (isServicePriceModeWithValue(priceMode) && parsedPrice.cents === null) {
+            setServiceFormError({
+                title: "Informe o valor do serviço",
+                message: "Esta modalidade precisa de um valor em reais.",
+            });
+            return;
+        }
+
         const wasEditing = Boolean(editingServiceId);
         setBusy(true);
         setNotice(null);
@@ -564,6 +595,8 @@ export default function AuthDemoPage({ initialMode = "login" }) {
                 title: newService.title,
                 description: newService.description,
                 cityIds: newService.cityIds,
+                priceMode,
+                priceCents: isServicePriceModeWithValue(priceMode) ? parsedPrice.cents : null,
             };
             if (wasEditing) {
                 await appRequest("service.update", { serviceId: editingServiceId, ...payload }, csrfToken);

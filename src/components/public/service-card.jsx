@@ -2,10 +2,12 @@ import { ArrowRight, BriefcaseBusiness, Image as ImageIcon, MapPin } from "lucid
 import { Card, CardContent } from "@/components/ui/card";
 import AppLink from "@/components/public/app-link";
 import ServiceImage from "@/components/public/service-image";
+import { getServicePriceLabel } from "@/lib/service-pricing";
 export default function ServiceCard({ service }) {
     const image = service.images?.[0] || null;
     const additionalImages = Math.max(0, (service.images?.length || 0) - 1);
     const serviceHref = service.isDemo ? "/servicos" : `/servicos/${encodeURIComponent(service.id)}`;
+    const priceLabel = service.isDemo ? "" : getServicePriceLabel(service.priceMode, service.priceCents);
     return <Card className="catalog-service-card">
         <div className="catalog-service-media">
             <AppLink to={serviceHref} className="catalog-service-image-link" aria-label={service.isDemo ? "Ver catálogo de serviços" : `Ver detalhes de ${service.title}`}>
@@ -18,6 +20,7 @@ export default function ServiceCard({ service }) {
             <span className="catalog-service-category">{service.category}</span>
             <h3>{service.title}</h3>
             <p className="catalog-service-description">{service.description}</p>
+            {priceLabel && <p className="catalog-service-price">{priceLabel}</p>}
             <div className="catalog-service-meta">
                 <span><MapPin size={14} aria-hidden="true" />{service.cityLabel || "Localidade não informada"}</span>
                 {service.professionalName && <span><BriefcaseBusiness size={14} aria-hidden="true" />{service.professionalName}</span>}

@@ -10,6 +10,7 @@ import ScrollReveal from "@/components/ui/scroll-reveal";
 import { CatalogState } from "@/components/public/catalog-state";
 import { ServiceDetailSkeleton } from "@/components/public/catalog-skeletons";
 import { FAQSection } from "@/components/home/home-sections";
+import { getServicePriceLabel } from "@/lib/service-pricing";
 
 function createWhatsappUrl(phone, title) {
     const digits = String(phone || "").replace(/\D/g, "");
@@ -24,6 +25,9 @@ export default function ServiceDetailPage({ serviceId }) {
     const images = service?.images || [];
     const activeImage = images[activeIndex] || null;
     const whatsappUrl = service && !service.isDemo ? createWhatsappUrl(service.whatsapp, service.title) : null;
+    const priceLabel = service && !service.isDemo
+        ? getServicePriceLabel(service.priceMode, service.priceCents)
+        : "";
 
     return (
         <>
@@ -82,6 +86,12 @@ export default function ServiceDetailPage({ serviceId }) {
                                     {service.isDemo && <span className="service-detail-demo-badge">Exemplo fictício — não representa um cadastro real</span>}
                                     <h1>{service.title}</h1>
                                     <p className="service-detail-description">{service.description}</p>
+                                    {priceLabel && (
+                                        <p className="service-detail-price">
+                                            <strong>Preço</strong>
+                                            <span>{priceLabel}</span>
+                                        </p>
+                                    )}
                                     <div className="service-detail-meta">
                                         <div>
                                             <MapPin size={17} aria-hidden="true" />

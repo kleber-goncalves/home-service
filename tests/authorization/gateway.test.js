@@ -195,6 +195,8 @@ test("gateway permite service.update, mas encaminha apenas os campos editáveis 
         title: "Serviço atualizado",
         description: "Descrição atualizada no teste do gateway.",
         cityIds: ["city-a", "city-b"],
+        priceMode: "starting_at",
+        priceCents: 12550,
         tokenHash: "9".repeat(64),
         id_usuario: "user-b",
         id_profissional: "profile-b",
@@ -211,10 +213,39 @@ test("gateway permite service.update, mas encaminha apenas os campos editáveis 
         title: "Serviço atualizado",
         description: "Descrição atualizada no teste do gateway.",
         cityIds: ["city-a", "city-b"],
+        priceMode: "starting_at",
+        priceCents: 12550,
         tokenHash: createHash("sha256").update(SESSION_TOKEN, "utf8").digest("hex"),
     });
 });
 
+
+test("gateway não injeta modalidade ou valor em service.update de cliente legado", async () => {
+    let forwarded;
+    const handler = createHarness(async (_url, options) => {
+        const form = new URLSearchParams(options.body);
+        forwarded = JSON.parse(form.get("payload"));
+        return upstreamResponse(form);
+    });
+
+    const response = await handler(buildRequest("service.update", {
+        serviceId: "service-a",
+        categoryId: "category-a",
+        title: "Serviço legado atualizado",
+        description: "Atualização antiga sem campos de preço.",
+        cityIds: ["city-a"],
+    }));
+
+    assert.equal(response.status, 200);
+    assert.deepEqual(forwarded, {
+        serviceId: "service-a",
+        categoryId: "category-a",
+        title: "Serviço legado atualizado",
+        description: "Atualização antiga sem campos de preço.",
+        cityIds: ["city-a"],
+        tokenHash: createHash("sha256").update(SESSION_TOKEN, "utf8").digest("hex"),
+    });
+});
 
 test("gateway encaminha cityIds e remove identidade e estado forjados em service.create", async () => {
     let forwarded;
@@ -228,6 +259,8 @@ test("gateway encaminha cityIds e remove identidade e estado forjados em service
         title: "Serviço em dois municípios",
         description: "Descrição fictícia suficiente para validar o gateway.",
         cityIds: ["city-a", "city-b"],
+        priceMode: "fixed",
+        priceCents: 19900,
         tokenHash: "9".repeat(64),
         id_usuario: "user-b",
         id_profissional: "profile-b",
@@ -242,6 +275,8 @@ test("gateway encaminha cityIds e remove identidade e estado forjados em service
         title: "Serviço em dois municípios",
         description: "Descrição fictícia suficiente para validar o gateway.",
         cityIds: ["city-a", "city-b"],
+        priceMode: "fixed",
+        priceCents: 19900,
         tokenHash: createHash("sha256").update(SESSION_TOKEN, "utf8").digest("hex"),
     });
 });

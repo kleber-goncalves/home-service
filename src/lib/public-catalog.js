@@ -203,6 +203,8 @@ export function createDemoServices(categories = []) {
 
 const IMAGE_ID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const IMAGE_TYPES = new Set(["image/jpeg", "image/png", "image/webp"]);
+const PUBLIC_PRICE_MODES = new Set(["fixed", "starting_at", "negotiable", "consultation", "not_informed"]);
+const MAX_PUBLIC_PRICE_CENTS = 9_999_999_999;
 
 function mapPublicImage(image) {
     const id = String(image?.id || "");
@@ -245,6 +247,20 @@ export function mapPublicService(service) {
     const images = Array.isArray(service.images)
         ? service.images.map(mapPublicImage).filter(Boolean).sort((left, right) => left.order - right.order)
         : [];
+    let priceMode = String(service.priceMode || "not_informed");
+    let priceCents = null;
+    if (!PUBLIC_PRICE_MODES.has(priceMode)) {
+        priceMode = "not_informed";
+    } else if (priceMode === "fixed" || priceMode === "starting_at") {
+        if (typeof service.priceCents === "number"
+            && Number.isSafeInteger(service.priceCents)
+            && service.priceCents >= 0
+            && service.priceCents <= MAX_PUBLIC_PRICE_CENTS) {
+            priceCents = service.priceCents;
+        } else {
+            priceMode = "not_informed";
+        }
+    }
 
     return {
         id: String(service.id || ""),
@@ -257,6 +273,8 @@ export function mapPublicService(service) {
         cities,
         cityLabel: cities.length ? cityLabel(cities) : String(service.city || "Localidade não informada"),
         whatsapp: String(service.whatsapp || ""),
+        priceMode,
+        priceCents,
         images,
         isPersisted: true,
         isDemo: false,

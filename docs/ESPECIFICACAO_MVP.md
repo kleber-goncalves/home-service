@@ -37,7 +37,7 @@ A branch `dev` contém uma demonstração acadêmica funcional, com dados fictí
 - Dashboard com indicadores de gestão do catálogo, distribuição por categoria/cidade, situação e cobertura de imagens. Não representa audiência ou desempenho comercial.
 
 **Lacunas funcionais verificadas no código:**
-- Preço: o esquema prevê `modalidade_preco` e `valor_preco`, mas o formulário não permite preenchê-los; `appCreateService_` grava `not_informed`, `appUpdateService_` não os atualiza e `appGetPublicServices_` não os retorna. Portanto, preço ainda não é uma funcionalidade disponível de ponta a ponta.
+- Preço: a implementação está na branch `feat/service-pricing`, ainda sem merge. O formulário e a interface enviam modalidades e centavos; o gateway preserva allowlist e compatibilidade com clientes antigos; o Apps Script valida, grava nas colunas existentes, lê para a listagem privada e retorna campos públicos sanitizados. Após merge, ainda será necessário sincronizar/publicar o Apps Script e validar os fluxos integrados no Preview da `dev`.
 - A página de detalhes inclui a seção de FAQ compartilhada, mas não exibe preço; também não existe página pública dedicada ao perfil do profissional.
 - A lista Meus serviços ainda filtra somente por situação, sem pesquisa textual por nome/categoria/cidade.
 - Visualizações, cliques no WhatsApp e conversões não são coletados; os gráficos atuais não devem ser interpretados como métricas de audiência.
@@ -434,7 +434,7 @@ As provas de conceito de transporte, assinatura, armazenamento de senha e o flux
 12. **Limites operacionais:** não há auditoria independente, teste de carga ou aprovação de segurança para produção. Antes de qualquer uso fora da demonstração, seriam necessárias revisões de cotas, latência, concorrência, backup, monitoramento, privacidade, retenção e resposta a incidentes.
 13. **Busca inteligente — integrada pela PR #70:** pesquisa lexical por relevância, sinônimos, prefixos e tolerância limitada a erros; testes automatizados foram incluídos. Não é IA semântica e opera sobre a lista pública carregada no cliente.
 14. **Rolagem entre rotas — integrada pela PR #69:** usa Lenis para rolar suavemente ao topo em navegação programática e mantém tratamento separado para âncoras, movimento reduzido e histórico do navegador.
-15. **Preço — modelado, mas não integrado de ponta a ponta:** os campos existem na modelagem/aba, porém o formulário, as operações de criação/edição e a resposta pública ainda não permitem configurar e exibir os valores. Esta é uma próxima entrega funcional, não algo concluído.
+15. **Preço — implementação na branch `feat/service-pricing`, aguardando integração:** cinco modalidades, valores em centavos na fronteira da aplicação, validação server-side, persistência em `modalidade_preco`/`valor_preco`, leitura privada e exposição pública sanitizada foram adicionadas em código e testes. A conclusão operacional depende de CI, merge, sincronização/publicação da implantação Apps Script existente e validação manual integrada na `dev`.
 
 
 **Critério de bloqueio:** manter a demonstração restrita ao Preview, com dados fictícios. Não habilitar o backend em Production nem aceitar credenciais/dados pessoais reais. Registrar evidências por ambiente e data; não declarar testes manuais concluídos sem executá-los.
