@@ -11,8 +11,8 @@ const TOKEN_HASH_A = "1".repeat(64);
 const TOKEN_HASH_B = "2".repeat(64);
 const USER_A = "user-synthetic-a";
 const USER_B = "user-synthetic-b";
-const PROFILE_A = "professional-synthetic-a";
-const PROFILE_B = "professional-synthetic-b";
+const PROFILE_A = "00000000-0000-4000-8000-0000000000a1";
+const PROFILE_B = "00000000-0000-4000-8000-0000000000b1";
 const SERVICE_A = "service-synthetic-a";
 const SERVICE_B = "service-synthetic-b";
 const CATEGORY_ID = "category-synthetic";
@@ -161,7 +161,7 @@ function createHarness(options = {}) {
                 senha_salt: "0".repeat(32),
                 senha_algoritmo: "argon2id$v=19$m=19456,t=2,p=1",
                 papel: options.userARole || "professional",
-                status: "active",
+                status: options.userAStatus || "active",
                 email_verificado_em: sessionCreatedAt,
                 criado_em: sessionCreatedAt,
                 atualizado_em: sessionCreatedAt,
@@ -285,6 +285,7 @@ function createHarness(options = {}) {
                 atualizado_em: sessionCreatedAt,
                 publicado_em: sessionCreatedAt,
             },
+            ...(options.additionalServiceRecords || []),
         ],
         AUDITORIA: [],
     };
@@ -2086,4 +2087,135 @@ test("image.resolve.mine libera imagem privada somente ao profissional propriet�
     });
     assert.equal(denied.ok, false);
     assert.equal(denied.error.code, "IMAGE_NOT_FOUND");
+});
+
+
+test("public.professional retorna apenas dados públicos e serviços publicados do profissional ativo", () => {
+    const photoId = "00000000-0000-4000-8000-0000000000f1";
+    const harness = createHarness({
+        imageRecords: [{
+            id_imagem: photoId,
+            id_profissional: PROFILE_A,
+            id_servico: "",
+            id_arquivo_drive: "synthetic-profile-photo-file",
+            tipo_mime: "image/jpeg",
+            tamanho_bytes: 2048,
+            ordem_exibicao: 1,
+            status: "active",
+        }],
+        additionalServiceRecords: [
+            {
+                id_servico: "service-a-paused",
+                id_profissional: PROFILE_A,
+                id_categoria: CATEGORY_ID,
+                nome_servico: "Serviço pausado da conta A",
+                descricao: "Não deve aparecer no perfil público.",
+                modalidade_preco: "not_informed",
+                valor_preco: "",
+                status: "paused",
+                criado_em: "2026-11-20T11:00:00.000Z",
+                atualizado_em: "2026-11-20T11:00:00.000Z",
+                publicado_em: "2026-11-20T11:00:00.000Z",
+            },
+            {
+                id_servico: "service-a-draft",
+                id_profissional: PROFILE_A,
+                id_categoria: CATEGORY_ID,
+                nome_servico: "Rascunho da conta A",
+                descricao: "Não deve aparecer no perfil público.",
+                modalidade_preco: "not_informed",
+                valor_preco: "",
+                status: "draft",
+                criado_em: "2026-11-20T11:00:00.000Z",
+                atualizado_em: "2026-11-20T11:00:00.000Z",
+                publicado_em: "",
+            },
+        ],
+    });
+
+    const result = harness.call("public.professional", { professionalId: PROFILE_A });
+    assert.equal(result.ok, true);
+    assert.deepEqual(Object.keys(result.data.professional).sort(), [
+        "city", "id", "name", "neighborhoods", "photo", "presentation", "whatsapp",
+    ]);
+    assert.equal(result.data.professional.id, PROFILE_A);
+    assert.equal(result.data.professional.name, "Equipe A");
+    assert.equal(result.data.professional.presentation, "Perfil fictício A para testes de autorização.");
+    assert.equal(result.data.professional.city.name, "Cidade Fictícia");
+    assert.equal(result.data.professional.photo.id, photoId);
+    assert.equal(result.data.professional.photo.status, "active");
+    assert.equal(Object.hasOwn(result.data.professional, "email"), false);
+    assert.equal(Object.hasOwn(result.data.professional, "fullName"), false);
+    assert.equal(Object.hasOwn(result.data.professional, "idUsuario"), false);
+    assert.equal(result.data.totalServices, 1);
+    assert.equal(result.data.services.length, 1);
+    assert.equal(result.data.services[0].id, SERVICE_A);
+    assert.equal(result.data.services[0].professionalId, PROFILE_A);
+});
+
+test("public.professional pagina serviços publicados em blocos de até 12", () => {
+    const extraServices = Array.from({ length: 13 }, (_, index) => ({
+        id_servico: "service-a-page-" + index,
+        id_profissional: PROFILE_A,
+        id_categoria: CATEGORY_ID,
+        nome_servico: "Serviço adicional " + index,
+        descricao: "Serviço publicado para validar a paginação do perfil.",
+        modalidade_preco: "not_informed",
+        valor_preco: "",
+        status: "published",
+        criado_em: "2026-11-20T11:00:00.000Z",
+        atualizado_em: "2026-11-20T11:00:00.000Z",
+        publicado_em: "2026-11-20T11:00:00.000Z",
+    }));
+    const harness = createHarness({ additionalServiceRecords: extraServices });
+
+    const first = harness.call("public.professional", {
+        professionalId: PROFILE_A,
+        offset: 0,
+        limit: 12,
+    });
+    assert.equal(first.ok, true);
+    assert.equal(first.data.totalServices, 14);
+    assert.equal(first.data.services.length, 12);
+    assert.equal(first.data.nextOffset, 12);
+
+    const second = harness.call("public.professional", {
+        professionalId: PROFILE_A,
+        offset: first.data.nextOffset,
+        limit: 12,
+    });
+    assert.equal(second.ok, true);
+    assert.equal(second.data.services.length, 2);
+    assert.equal(second.data.nextOffset, null);
+    assert.equal(new Set([...first.data.services, ...second.data.services].map((item) => item.id)).size, 14);
+});
+
+test("public.professional não revela perfil nem serviços de conta inativa", () => {
+    const harness = createHarness({ userAStatus: "suspended" });
+    const result = harness.call("public.professional", { professionalId: PROFILE_A });
+
+    assert.equal(result.ok, true);
+    assert.deepEqual(result.data, {
+        professional: null,
+        services: [],
+        totalServices: 0,
+        nextOffset: null,
+    });
+});
+
+test("public.professional rejeita paginação acima do limite e campos extras", () => {
+    const harness = createHarness();
+    const invalidLimit = harness.call("public.professional", {
+        professionalId: PROFILE_A,
+        limit: 13,
+    });
+    const extraField = harness.call("public.professional", {
+        professionalId: PROFILE_A,
+        tokenHash: TOKEN_HASH_A,
+    });
+
+    assert.equal(invalidLimit.ok, false);
+    assert.equal(invalidLimit.error.code, "INVALID_INPUT");
+    assert.equal(extraField.ok, false);
+    assert.equal(extraField.error.code, "INVALID_INPUT");
 });
