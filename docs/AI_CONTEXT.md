@@ -581,9 +581,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 5ea26b97bc70ec4b8b77f357b2dd788414fb2617
-- **Data do commit:** 2026-12-04T17:14:45-03:00
-- **Mensagem do commit:** test: validate professional photo mapping
+- **Commit de referência:** e680a48da9bf129c20606f33f25925b58db559c5
+- **Data do commit:** 2026-12-04T17:15:27-03:00
+- **Mensagem do commit:** docs: atualizar plano do catálogo com avatar público
 - **Branch desta execução:** feat/avatar-publico-profissional
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 17
@@ -755,13 +755,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| e680a48 | 2026-12-04 | docs: atualizar plano do catálogo com avatar público |
+| f91c1cd | 2026-12-04 | docs: document public professional avatar implementation |
+| d7c8f27 | 2026-12-04 | docs(ai-context): atualizar snapshot automaticamente |
+| 6e909ac | 2026-12-04 | docs(ai-context): atualizar snapshot automaticamente |
 | 5ea26b9 | 2026-12-04 | test: validate professional photo mapping |
 | 1240bf4 | 2026-12-04 | test: cover safe public profile photo metadata |
 | 7555b4c | 2026-12-04 | docs(ai-context): atualizar snapshot automaticamente |
 | 5ec2985 | 2026-12-04 | style(ui): align avatar and professional name |
-| 82fa137 | 2026-12-04 | feat(ui): show professional avatar in featured service card |
-| 4d2d366 | 2026-12-04 | feat(catalog): map public professional photo |
-| ad2ad18 | 2026-12-04 | feat(apps-script): expose safe professional photo metadata |
-| dc9d9cb | 2026-12-04 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
