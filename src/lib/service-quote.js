@@ -13,18 +13,25 @@ const TIMEFRAME_LABELS = new Map(
     SERVICE_QUOTE_TIMEFRAME_OPTIONS.map((option) => [option.value, option.label]),
 );
 
+function stripControlCharacters(value, preserveNewlines = false) {
+    return Array.from(String(value ?? ""))
+        .filter((character) => {
+            const codePoint = character.codePointAt(0);
+            if (preserveNewlines && codePoint === 10) return true;
+            return codePoint > 31 && codePoint !== 127;
+        })
+        .join("");
+}
+
 function normalizeSingleLine(value, maxLength = 160) {
-    return String(value ?? "")
-        .replace(/[\u0000-\u001f\u007f]/g, " ")
+    return stripControlCharacters(value)
         .replace(/\s+/g, " ")
         .trim()
         .slice(0, maxLength);
 }
 
 function normalizeMultiline(value) {
-    return String(value ?? "")
-        .replace(/\r\n?/g, "\n")
-        .replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, "")
+    return stripControlCharacters(String(value ?? "").replace(/\r\n?/g, "\n"), true)
         .trim();
 }
 
