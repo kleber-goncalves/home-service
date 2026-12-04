@@ -290,13 +290,12 @@ export function mapPublicProfessional(professional) {
 
     const city = professional.city && typeof professional.city === "object"
         ? {
-            id: String(professional.city.id || ""),
             name: String(professional.city.name || ""),
             state: String(professional.city.state || ""),
         }
         : null;
     const photo = professional.photo && typeof professional.photo === "object"
-        ? mapPublicImage({ ...professional.photo, status: "active" })
+        ? mapPublicImage(professional.photo)
         : null;
 
     return {
