@@ -559,10 +559,10 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 3df5af19cc4fd81717f46f7b1d0bb619db6c122d
-- **Data do commit:** 2026-12-04T13:23:51-03:00
-- **Mensagem do commit:** Merge pull request #73 from kleber-goncalves/feat/local-service-search
-- **Branch desta execução:** dev
+- **Commit de referência:** 35219fedd14f5410c051577eb37b5749da2b1cb5
+- **Data do commit:** 2026-12-04T13:56:13-03:00
+- **Mensagem do commit:** docs(spec): definir perfil público do profissional
+- **Branch desta execução:** feat/public-professional-profile
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 16
 - **Dependências de runtime:** 8
@@ -728,13 +728,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| 35219fe | 2026-12-04 | docs(spec): definir perfil público do profissional |
+| 242a73a | 2026-12-04 | docs(ai-context): registrar perfil público em desenvolvimento |
+| faf23bf | 2026-12-04 | docs(ai-context): registrar validação integrada de preços e busca |
+| e23f3a4 | 2026-12-04 | docs(ai-context): atualizar snapshot automaticamente |
 | 3df5af1 | 2026-12-04 | Merge pull request #73 from kleber-goncalves/feat/local-service-search |
 | 1b6abcc | 2026-12-04 | docs(ai-context): atualizar snapshot automaticamente |
 | ad9eb15 | 2026-12-04 | fix: ajustar acessibilidade e imports dos testes de busca |
 | 61aa0b5 | 2026-12-04 | docs(ai-context): atualizar snapshot automaticamente |
-| 3ceb9af | 2026-12-04 | feat: adicionar busca local em meus serviços |
-| 419dde2 | 2026-12-04 | docs(ai-context): atualizar snapshot automaticamente |
-| 225c7ba | 2026-12-04 | Merge pull request #72 from kleber-goncalves/feat/service-pricing |
-| 0ee1f0e | 2026-12-03 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
