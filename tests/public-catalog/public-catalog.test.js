@@ -397,7 +397,7 @@ test("mapPublicProfessional retorna apenas campos públicos e converte foto para
         presentation: "Apresentação pública do profissional.",
         neighborhoods: "Centro e região norte",
         whatsapp: "5534999990001",
-        city: { id: "city-1", name: "Uberaba", state: "MG" },
+        city: { name: "Uberaba", state: "MG" },
         photo: {
             id: imageIds.first,
             order: 1,
@@ -415,7 +415,7 @@ test("mapPublicProfessional retorna apenas campos públicos e converte foto para
         presentation: "Apresentação pública do profissional.",
         neighborhoods: "Centro e região norte",
         whatsapp: "5534999990001",
-        city: { id: "city-1", name: "Uberaba", state: "MG" },
+        city: { name: "Uberaba", state: "MG" },
         photo: {
             id: imageIds.first,
             order: 1,
