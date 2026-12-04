@@ -23,8 +23,10 @@ function createWhatsappUrl(phone, professionalName) {
     return `https://wa.me/${digits}?text=${message}`;
 }
 
-function formatServiceCount(total) {
-    return `${new Intl.NumberFormat("pt-BR").format(total)} serviço${total === 1 ? "" : "s"} publicado${total === 1 ? "" : "s"}`;
+function formatServiceCount(total, mode) {
+    const count = new Intl.NumberFormat("pt-BR").format(total);
+    if (mode === "featured") return count + " serviço" + (total === 1 ? "" : "s") + " em destaque";
+    return count + " serviço" + (total === 1 ? "" : "s") + " publicado" + (total === 1 ? "" : "s");
 }
 
 export default function PublicProfessionalPage({ professionalId }) {
@@ -176,11 +178,11 @@ export default function PublicProfessionalPage({ professionalId }) {
                                 <section className="professional-public-services" aria-labelledby="professional-public-services-title">
                                     <div className="professional-public-services-heading">
                                         <div>
-                                            <span className="section-eyebrow">SERVIÇOS PUBLICADOS</span>
-                                            <h2 id="professional-public-services-title">Serviços oferecidos</h2>
-                                            <p>Conheça os serviços que este profissional disponibiliza no Conecta Local.</p>
+                                            <span className="section-eyebrow">{professional.serviceDisplayMode === "featured" ? "SERVIÇOS EM DESTAQUE" : "SERVIÇOS PUBLICADOS"}</span>
+                                            <h2 id="professional-public-services-title">{professional.serviceDisplayMode === "featured" ? "Serviços em destaque" : "Serviços oferecidos"}</h2>
+                                            <p>{professional.serviceDisplayMode === "featured" ? "Estes são os serviços escolhidos pelo profissional para aparecer em destaque." : "Conheça os serviços que este profissional disponibiliza no Conecta Local."}</p>
                                         </div>
-                                        <strong>{formatServiceCount(totalServices)}</strong>
+                                        <strong>{formatServiceCount(totalServices, professional.serviceDisplayMode)}</strong>
                                     </div>
 
                                     {services.length ? (
@@ -191,8 +193,8 @@ export default function PublicProfessionalPage({ professionalId }) {
                                         </div>
                                     ) : (
                                         <CatalogState>
-                                            <h3>Nenhum serviço publicado no momento.</h3>
-                                            <p>Este profissional ainda não possui serviços disponíveis na vitrine.</p>
+                                            <h3>{professional.serviceDisplayMode === "featured" ? "Nenhum serviço em destaque disponível." : "Nenhum serviço publicado no momento."}</h3>
+                                            <p>{professional.serviceDisplayMode === "featured" ? "Os serviços selecionados podem estar pausados ou indisponíveis no momento." : "Este profissional ainda não possui serviços disponíveis na vitrine."}</p>
                                         </CatalogState>
                                     )}
 
