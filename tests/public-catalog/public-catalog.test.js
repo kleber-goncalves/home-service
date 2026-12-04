@@ -393,6 +393,7 @@ test("mapPublicService preserva o UUID público do profissional e ignora identif
 test("mapPublicProfessional retorna apenas campos públicos e converte foto para o gateway interno", () => {
     const professional = mapPublicProfessional({
         id: "00000000-0000-4000-8000-0000000000a1",
+        serviceDisplayMode: "all",
         name: "Equipe de teste",
         presentation: "Apresentação pública do profissional.",
         neighborhoods: "Centro e região norte",
@@ -411,6 +412,7 @@ test("mapPublicProfessional retorna apenas campos públicos e converte foto para
 
     assert.deepEqual(professional, {
         id: "00000000-0000-4000-8000-0000000000a1",
+        serviceDisplayMode: "all",
         name: "Equipe de teste",
         presentation: "Apresentação pública do profissional.",
         neighborhoods: "Centro e região norte",
@@ -426,6 +428,13 @@ test("mapPublicProfessional retorna apenas campos públicos e converte foto para
     });
     assert.equal(Object.hasOwn(professional, "email"), false);
     assert.equal(Object.hasOwn(professional, "fullName"), false);
+});
+
+test("mapPublicProfessional reconhece o modo featured e mantém all como padrão seguro", () => {
+    const id = "00000000-0000-4000-8000-0000000000a1";
+    assert.equal(mapPublicProfessional({ id, serviceDisplayMode: "featured" }).serviceDisplayMode, "featured");
+    assert.equal(mapPublicProfessional({ id, serviceDisplayMode: "unknown" }).serviceDisplayMode, "all");
+    assert.equal(mapPublicProfessional({ id }).serviceDisplayMode, "all");
 });
 
 test("mapPublicProfessional retorna null para dados ou UUID inválidos", () => {
