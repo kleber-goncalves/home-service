@@ -5,6 +5,7 @@ import {
     getServiceActiveImages,
     getServiceLocationLabel,
     getServiceStatusCounts,
+    searchProfessionalServices,
 } from "../../src/components/professional/services/professional-service-utils.js";
 
 test("getServiceActiveImages mantém apenas imagens ativas e ordena pela ordem de exibição", () => {
@@ -78,8 +79,7 @@ test("getServiceStatusCounts contabiliza todos os estados conhecidos", () => {
 });
 
 
-test("searchProfessionalServices encontra por título e ignora maiúsculas e acentos", async () => {
-    const { searchProfessionalServices } = await import("../../src/components/professional/services/professional-service-utils.js");
+test("searchProfessionalServices encontra por título e ignora maiúsculas e acentos", () => {
     const services = [
         { id: "1", title: "Instalação hidráulica", category: "Hidráulica" },
         { id: "2", title: "Pintura residencial", category: "Pintura" },
@@ -91,8 +91,7 @@ test("searchProfessionalServices encontra por título e ignora maiúsculas e ace
     );
 });
 
-test("searchProfessionalServices combina termos em campos diferentes e pesquisa localidade", async () => {
-    const { searchProfessionalServices } = await import("../../src/components/professional/services/professional-service-utils.js");
+test("searchProfessionalServices combina termos em campos diferentes e pesquisa localidade", () => {
     const services = [
         {
             id: "1",
@@ -115,8 +114,7 @@ test("searchProfessionalServices combina termos em campos diferentes e pesquisa 
     );
 });
 
-test("searchProfessionalServices pesquisa descrição e situação em português", async () => {
-    const { searchProfessionalServices } = await import("../../src/components/professional/services/professional-service-utils.js");
+test("searchProfessionalServices pesquisa descrição e situação em português", () => {
     const services = [
         { id: "1", title: "Serviço residencial", description: "Limpeza pós-obra", status: "published" },
         { id: "2", title: "Serviço comercial", description: "Pintura de fachada", status: "paused" },
@@ -145,8 +143,7 @@ test("filterProfessionalServices combina a busca local com o filtro de situaçã
     );
 });
 
-test("searchProfessionalServices retorna vazio sem exigir consulta quando a lista é inválida", async () => {
-    const { searchProfessionalServices } = await import("../../src/components/professional/services/professional-service-utils.js");
+test("searchProfessionalServices retorna vazio sem exigir consulta quando a lista é inválida", () => {
 
     assert.deepEqual(searchProfessionalServices(null, "serviço"), []);
 });

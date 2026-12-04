@@ -72,7 +72,7 @@ export default function ProfessionalServiceList({
                             </button>
                         )}
                     </div>
-                    <p id="professional-service-search-hint">
+                    <p className="professional-service-search-hint" id="professional-service-search-hint">
                         A busca é local e não envia uma requisição a cada tecla.
                     </p>
                 </div>
