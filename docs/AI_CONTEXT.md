@@ -576,12 +576,12 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 5aad5646928e1b758c5b0088463f0b8425158b02
-- **Data do commit:** 2026-12-04T15:08:31-03:00
-- **Mensagem do commit:** Merge pull request #75 from kleber-goncalves/feat/public-profile-settings
-- **Branch desta execução:** dev
+- **Commit de referência:** e25fe3fa4f994a87418880fa08001bc3c336a169
+- **Data do commit:** 2026-12-04T15:40:56-03:00
+- **Mensagem do commit:** feat: preparar solicitação de orçamento pelo WhatsApp
+- **Branch desta execução:** feat/service-quote-whatsapp
 - **Projeto declarado:** home-service@0.0.0
-- **Scripts npm:** 16
+- **Scripts npm:** 17
 - **Dependências de runtime:** 8
 - **Dependências de desenvolvimento:** 11
 - **Workflows:** 2
@@ -607,6 +607,7 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 | npm run test:public-catalog | node --test tests/public-catalog/public-catalog.test.js tests/public-catalog/public-catalog-cache.test.js |
 | npm run test:professional-services | node --test tests/professional-services/professional-service-utils.test.js tests/professional-services/service-pricing.test.js |
 | npm run test:ui-effects | node --test tests/ui/interactive-fill.test.js tests/ui/navigation-scroll.test.js |
+| npm run test:service-quote | node --test tests/service-quote/service-quote.test.js |
 
 ### Variáveis declaradas no .env.example
 
@@ -693,6 +694,7 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 - src/components/public/catalog-state.jsx
 - src/components/public/service-card.jsx
 - src/components/public/service-image.jsx
+- src/components/public/service-quote-dialog.jsx
 - src/components/public/site-footer.jsx
 - src/components/ui/badge.jsx
 - src/components/ui/button.jsx
@@ -717,6 +719,7 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 - src/lib/navigation.js
 - src/lib/public-catalog.js
 - src/lib/service-pricing.js
+- src/lib/service-quote.js
 - src/lib/utils.js
 - src/main.jsx
 - src/pages/AuthDemoPage.jsx
@@ -747,13 +750,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| e25fe3f | 2026-12-04 | feat: preparar solicitação de orçamento pelo WhatsApp |
+| 8c63130 | 2026-12-04 | docs(ai-context): atualizar snapshot automaticamente |
 | 5aad564 | 2026-12-04 | Merge pull request #75 from kleber-goncalves/feat/public-profile-settings |
 | 9d3695c | 2026-12-04 | docs(ai-context): atualizar snapshot automaticamente |
 | 54534dd | 2026-12-04 | fix(a11y): align public profile mode buttons semantics |
 | 49f22df | 2026-12-04 | docs(ai-context): atualizar snapshot automaticamente |
 | 5ad55a8 | 2026-12-04 | test(profile): preserve featured relation IDs after reorder |
 | 9d75065 | 2026-12-04 | docs(ai-context): atualizar snapshot automaticamente |
-| b723a9a | 2026-12-04 | fix(profile): preserve featured relation rows when reordering |
-| 156d862 | 2026-12-04 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
