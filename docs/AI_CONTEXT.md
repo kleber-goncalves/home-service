@@ -549,10 +549,10 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 225c7baae797a39dbf20760f41e5569a865a92b1
-- **Data do commit:** 2026-12-04T13:10:53-03:00
-- **Mensagem do commit:** Merge pull request #72 from kleber-goncalves/feat/service-pricing
-- **Branch desta execução:** dev
+- **Commit de referência:** 3ceb9af38c53ec03c822af625916b9f56f75137d
+- **Data do commit:** 2026-12-04T13:21:42-03:00
+- **Mensagem do commit:** feat: adicionar busca local em meus serviços
+- **Branch desta execução:** feat/local-service-search
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 16
 - **Dependências de runtime:** 8
@@ -718,13 +718,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| 3ceb9af | 2026-12-04 | feat: adicionar busca local em meus serviços |
+| 419dde2 | 2026-12-04 | docs(ai-context): atualizar snapshot automaticamente |
 | 225c7ba | 2026-12-04 | Merge pull request #72 from kleber-goncalves/feat/service-pricing |
 | 0ee1f0e | 2026-12-03 | docs(ai-context): atualizar snapshot automaticamente |
 | 892a328 | 2026-12-03 | docs(ai-context): atualizar snapshot automaticamente |
 | 0a8428e | 2026-12-03 | docs(catalog): registrar apresentação de preço na branch |
 | 2189f6d | 2026-12-03 | docs(roadmap): atualizar estado da Etapa 8 |
 | 6bc5f37 | 2026-12-03 | docs(architecture): atualizar estado da implementação de preço |
-| d037f48 | 2026-12-03 | docs(prototype): atualizar descrição do preço por branch |
-| 0be8e68 | 2026-12-03 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
