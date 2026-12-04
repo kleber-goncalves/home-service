@@ -576,9 +576,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 1240bf46b7b467106bbaf1c309022746be51f847
-- **Data do commit:** 2026-12-04T17:14:43-03:00
-- **Mensagem do commit:** test: cover safe public profile photo metadata
+- **Commit de referência:** 5ea26b97bc70ec4b8b77f357b2dd788414fb2617
+- **Data do commit:** 2026-12-04T17:14:45-03:00
+- **Mensagem do commit:** test: validate professional photo mapping
 - **Branch desta execução:** feat/avatar-publico-profissional
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 17
@@ -750,6 +750,7 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| 5ea26b9 | 2026-12-04 | test: validate professional photo mapping |
 | 1240bf4 | 2026-12-04 | test: cover safe public profile photo metadata |
 | 7555b4c | 2026-12-04 | docs(ai-context): atualizar snapshot automaticamente |
 | 5ec2985 | 2026-12-04 | style(ui): align avatar and professional name |
@@ -757,6 +758,5 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 | 4d2d366 | 2026-12-04 | feat(catalog): map public professional photo |
 | ad2ad18 | 2026-12-04 | feat(apps-script): expose safe professional photo metadata |
 | dc9d9cb | 2026-12-04 | docs(ai-context): atualizar snapshot automaticamente |
-| f02dbe0 | 2026-12-04 | Merge branch 'dev' of https://github.com/kleber-goncalves/home-service into dev |
 
 <!-- END AUTO-GENERATED SECTION -->
