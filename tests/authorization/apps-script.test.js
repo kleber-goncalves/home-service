@@ -15,6 +15,10 @@ const PROFILE_A = "00000000-0000-4000-8000-0000000000a1";
 const PROFILE_B = "00000000-0000-4000-8000-0000000000b1";
 const SERVICE_A = "service-synthetic-a";
 const SERVICE_B = "service-synthetic-b";
+const FEATURED_SERVICE_A = "00000000-0000-4000-8000-0000000000c1";
+const FEATURED_SERVICE_B = "00000000-0000-4000-8000-0000000000c2";
+const FEATURED_SERVICE_C = "00000000-0000-4000-8000-0000000000c3";
+const FEATURED_SERVICE_FOREIGN = "00000000-0000-4000-8000-0000000000c4";
 const CATEGORY_ID = "category-synthetic";
 const CITY_ID = "city-synthetic";
 const CITY_ID_B = "city-synthetic-b";
@@ -33,7 +37,7 @@ const HEADERS = {
     PROFISSIONAIS: [
         "id_profissional", "id_usuario", "nome_completo", "nome_publico",
         "whatsapp", "apresentacao", "id_cidade_principal",
-        "bairros_regioes_atendidos", "criado_em", "atualizado_em",
+        "bairros_regioes_atendidos", "criado_em", "atualizado_em", "modo_exibicao_servicos",
     ],
     SESSOES: [
         "id_sessao", "id_usuario", "token_hash", "criado_em",
@@ -51,6 +55,7 @@ const HEADERS = {
         "status", "criado_em", "atualizado_em", "publicado_em",
     ],
     SERVICO_CIDADES: ["id_servico_cidade", "id_servico", "id_cidade", "criado_em"],
+    PERFIL_PUBLICO_SERVICOS: ["id_relacao", "id_profissional", "id_servico", "ordem_exibicao", "criado_em", "atualizado_em"],
     IMAGENS: [
         "id_imagem", "id_profissional", "id_servico", "id_arquivo_drive",
         "tipo_mime", "tamanho_bytes", "ordem_exibicao", "status",
@@ -191,6 +196,7 @@ function createHarness(options = {}) {
                 bairros_regioes_atendidos: "",
                 criado_em: sessionCreatedAt,
                 atualizado_em: sessionCreatedAt,
+                modo_exibicao_servicos: options.profileAMode || "all",
             },
             {
                 id_profissional: PROFILE_B,
@@ -203,6 +209,7 @@ function createHarness(options = {}) {
                 bairros_regioes_atendidos: "",
                 criado_em: sessionCreatedAt,
                 atualizado_em: sessionCreatedAt,
+                modo_exibicao_servicos: "all",
             },
         ],
         SESSOES: [
@@ -255,6 +262,7 @@ function createHarness(options = {}) {
             },
         ],
         SERVICO_CIDADES: options.serviceCityRecords || [],
+        PERFIL_PUBLICO_SERVICOS: options.publicProfileServiceRecords || [],
         IMAGENS: options.imageRecords || [],
         SERVICOS: [
             {
@@ -2090,6 +2098,109 @@ test("image.resolve.mine libera imagem privada somente ao profissional propriet�
 });
 
 
+
+test("configuração do perfil público inicia em todos e salva até três destaques na ordem escolhida", () => {
+    const harness = createHarness({ additionalServiceRecords: [{"id_servico":"00000000-0000-4000-8000-0000000000c1","id_profissional":"00000000-0000-4000-8000-0000000000a1","id_categoria":"category-synthetic","nome_servico":"Destaque Alfa","descricao":"Serviço publicado para destaque.","modalidade_preco":"not_informed","valor_preco":"","status":"published","criado_em":"2026-11-20T11:00:00.000Z","atualizado_em":"2026-11-20T11:00:00.000Z","publicado_em":"2026-11-20T11:00:00.000Z"},{"id_servico":"00000000-0000-4000-8000-0000000000c2","id_profissional":"00000000-0000-4000-8000-0000000000a1","id_categoria":"category-synthetic","nome_servico":"Destaque Beta","descricao":"Serviço publicado para destaque.","modalidade_preco":"not_informed","valor_preco":"","status":"published","criado_em":"2026-11-20T11:00:00.000Z","atualizado_em":"2026-11-20T11:00:00.000Z","publicado_em":"2026-11-20T11:00:00.000Z"},{"id_servico":"00000000-0000-4000-8000-0000000000c3","id_profissional":"00000000-0000-4000-8000-0000000000a1","id_categoria":"category-synthetic","nome_servico":"Destaque Gama","descricao":"Serviço publicado para destaque.","modalidade_preco":"not_informed","valor_preco":"","status":"published","criado_em":"2026-11-20T11:00:00.000Z","atualizado_em":"2026-11-20T11:00:00.000Z","publicado_em":"2026-11-20T11:00:00.000Z"},{"id_servico":"00000000-0000-4000-8000-0000000000c4","id_profissional":"00000000-0000-4000-8000-0000000000b1","id_categoria":"category-synthetic","nome_servico":"Serviço de outra conta","descricao":"Não pode ser selecionado pela conta A.","modalidade_preco":"not_informed","valor_preco":"","status":"published","criado_em":"2026-11-20T11:00:00.000Z","atualizado_em":"2026-11-20T11:00:00.000Z","publicado_em":"2026-11-20T11:00:00.000Z"}] });
+    const initial = harness.call("profile.publicSettings.get", { tokenHash: TOKEN_HASH_A });
+    assert.equal(initial.ok, true);
+    assert.equal(initial.data.mode, "all");
+    assert.deepEqual(initial.data.featuredServiceIds, []);
+
+    const saved = harness.call("profile.publicSettings.update", {
+        tokenHash: TOKEN_HASH_A, mode: "featured",
+        featuredServiceIds: [FEATURED_SERVICE_C, FEATURED_SERVICE_A, FEATURED_SERVICE_B],
+    });
+    assert.equal(saved.ok, true);
+    assert.deepEqual(saved.data.featuredServiceIds, [FEATURED_SERVICE_C, FEATURED_SERVICE_A, FEATURED_SERVICE_B]);
+
+    const settings = harness.call("profile.publicSettings.get", { tokenHash: TOKEN_HASH_A });
+    assert.equal(settings.data.mode, "featured");
+    assert.deepEqual(settings.data.featuredServiceIds, [FEATURED_SERVICE_C, FEATURED_SERVICE_A, FEATURED_SERVICE_B]);
+
+    const publicProfile = harness.call("public.professional", { professionalId: PROFILE_A });
+    assert.equal(publicProfile.ok, true);
+    assert.equal(publicProfile.data.professional.serviceDisplayMode, "featured");
+    assert.deepEqual(publicProfile.data.services.map((service) => service.id), [FEATURED_SERVICE_C, FEATURED_SERVICE_A, FEATURED_SERVICE_B]);
+    assert.equal(publicProfile.data.totalServices, 3);
+
+    const relationIdsBeforeReorder = Object.fromEntries(
+        harness.records("PERFIL_PUBLICO_SERVICOS")
+            .filter((item) => item.id_profissional === PROFILE_A)
+            .map((item) => [item.id_servico, item.id_relacao]),
+    );
+    const reordered = harness.call("profile.publicSettings.update", {
+        tokenHash: TOKEN_HASH_A,
+        mode: "featured",
+        featuredServiceIds: [FEATURED_SERVICE_B, FEATURED_SERVICE_C, FEATURED_SERVICE_A],
+    });
+    assert.equal(reordered.ok, true);
+
+    const relationsAfterReorder = harness.records("PERFIL_PUBLICO_SERVICOS")
+        .filter((item) => item.id_profissional === PROFILE_A);
+    const relationIdsAfterReorder = Object.fromEntries(
+        relationsAfterReorder.map((item) => [item.id_servico, item.id_relacao]),
+    );
+    assert.deepEqual(relationIdsAfterReorder, relationIdsBeforeReorder);
+    assert.deepEqual(
+        relationsAfterReorder
+            .sort((left, right) => left.ordem_exibicao - right.ordem_exibicao)
+            .map((item) => item.id_servico),
+        [FEATURED_SERVICE_B, FEATURED_SERVICE_C, FEATURED_SERVICE_A],
+    );
+
+    const updatedPublicProfile = harness.call("public.professional", { professionalId: PROFILE_A });
+    assert.deepEqual(
+        updatedPublicProfile.data.services.map((service) => service.id),
+        [FEATURED_SERVICE_B, FEATURED_SERVICE_C, FEATURED_SERVICE_A],
+    );
+});
+
+test("configuração não aceita serviços de outro profissional, duplicados ou mais de três destaques", () => {
+    const harness = createHarness({ additionalServiceRecords: [{"id_servico":"00000000-0000-4000-8000-0000000000c1","id_profissional":"00000000-0000-4000-8000-0000000000a1","id_categoria":"category-synthetic","nome_servico":"Destaque Alfa","descricao":"Serviço publicado para destaque.","modalidade_preco":"not_informed","valor_preco":"","status":"published","criado_em":"2026-11-20T11:00:00.000Z","atualizado_em":"2026-11-20T11:00:00.000Z","publicado_em":"2026-11-20T11:00:00.000Z"},{"id_servico":"00000000-0000-4000-8000-0000000000c2","id_profissional":"00000000-0000-4000-8000-0000000000a1","id_categoria":"category-synthetic","nome_servico":"Destaque Beta","descricao":"Serviço publicado para destaque.","modalidade_preco":"not_informed","valor_preco":"","status":"published","criado_em":"2026-11-20T11:00:00.000Z","atualizado_em":"2026-11-20T11:00:00.000Z","publicado_em":"2026-11-20T11:00:00.000Z"},{"id_servico":"00000000-0000-4000-8000-0000000000c3","id_profissional":"00000000-0000-4000-8000-0000000000a1","id_categoria":"category-synthetic","nome_servico":"Destaque Gama","descricao":"Serviço publicado para destaque.","modalidade_preco":"not_informed","valor_preco":"","status":"published","criado_em":"2026-11-20T11:00:00.000Z","atualizado_em":"2026-11-20T11:00:00.000Z","publicado_em":"2026-11-20T11:00:00.000Z"},{"id_servico":"00000000-0000-4000-8000-0000000000c4","id_profissional":"00000000-0000-4000-8000-0000000000b1","id_categoria":"category-synthetic","nome_servico":"Serviço de outra conta","descricao":"Não pode ser selecionado pela conta A.","modalidade_preco":"not_informed","valor_preco":"","status":"published","criado_em":"2026-11-20T11:00:00.000Z","atualizado_em":"2026-11-20T11:00:00.000Z","publicado_em":"2026-11-20T11:00:00.000Z"}] });
+    const foreign = harness.call("profile.publicSettings.update", {
+        tokenHash: TOKEN_HASH_A, mode: "featured", featuredServiceIds: [FEATURED_SERVICE_FOREIGN],
+    });
+    assert.equal(foreign.ok, false);
+    assert.equal(foreign.error.code, "SERVICE_NOT_FOUND");
+
+    const duplicate = harness.call("profile.publicSettings.update", {
+        tokenHash: TOKEN_HASH_A, mode: "featured", featuredServiceIds: [FEATURED_SERVICE_A, FEATURED_SERVICE_A],
+    });
+    assert.equal(duplicate.ok, false);
+    assert.equal(duplicate.error.code, "INVALID_FEATURED_SERVICES");
+
+    const tooMany = harness.call("profile.publicSettings.update", {
+        tokenHash: TOKEN_HASH_A, mode: "featured",
+        featuredServiceIds: [FEATURED_SERVICE_A, FEATURED_SERVICE_B, FEATURED_SERVICE_C, FEATURED_SERVICE_FOREIGN],
+    });
+    assert.equal(tooMany.ok, false);
+    assert.equal(tooMany.error.code, "INVALID_FEATURED_SERVICES");
+});
+
+test("serviço pausado previamente selecionado fica salvo, mas não aparece no perfil público", () => {
+    const pausedService = {
+        id_servico: FEATURED_SERVICE_A, id_profissional: PROFILE_A, id_categoria: CATEGORY_ID,
+        nome_servico: "Destaque temporariamente pausado", descricao: "Serviço selecionado e pausado.",
+        modalidade_preco: "not_informed", valor_preco: "", status: "paused",
+        criado_em: "2026-11-20T11:00:00.000Z", atualizado_em: "2026-11-20T11:00:00.000Z", publicado_em: "2026-11-20T11:00:00.000Z",
+    };
+    const relation = {
+        id_relacao: "relation-synthetic-a", id_profissional: PROFILE_A, id_servico: FEATURED_SERVICE_A,
+        ordem_exibicao: 1, criado_em: "2026-11-20T11:00:00.000Z", atualizado_em: "2026-11-20T11:00:00.000Z",
+    };
+    const harness = createHarness({
+        profileAMode: "featured",
+        additionalServiceRecords: [pausedService],
+        publicProfileServiceRecords: [relation],
+    });
+    const settings = harness.call("profile.publicSettings.get", { tokenHash: TOKEN_HASH_A });
+    assert.deepEqual(settings.data.featuredServiceIds, [FEATURED_SERVICE_A]);
+    const publicProfile = harness.call("public.professional", { professionalId: PROFILE_A });
+    assert.equal(publicProfile.ok, true);
+    assert.equal(publicProfile.data.totalServices, 0);
+    assert.deepEqual(publicProfile.data.services, []);
+});
+
 test("public.professional retorna apenas dados públicos e serviços publicados do profissional ativo", () => {
     const photoId = "00000000-0000-4000-8000-0000000000f1";
     const harness = createHarness({
@@ -2136,8 +2247,9 @@ test("public.professional retorna apenas dados públicos e serviços publicados 
     const result = harness.call("public.professional", { professionalId: PROFILE_A });
     assert.equal(result.ok, true);
     assert.deepEqual(Object.keys(result.data.professional).sort(), [
-        "city", "id", "name", "neighborhoods", "photo", "presentation", "whatsapp",
+        "city", "id", "name", "neighborhoods", "photo", "presentation", "serviceDisplayMode", "whatsapp",
     ]);
+    assert.equal(result.data.professional.serviceDisplayMode, "all");
     assert.equal(result.data.professional.id, PROFILE_A);
     assert.equal(result.data.professional.name, "Equipe A");
     assert.equal(result.data.professional.presentation, "Perfil fictício A para testes de autorização.");

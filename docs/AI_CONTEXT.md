@@ -1,15 +1,25 @@
 # Conecta Local — Contexto técnico para IAs
 
 
-## Atualização — perfil público do profissional (branch feat/public-professional-profile, 2026-12-04)
+## Atualização — configuração de exibição do perfil público (branch feat/public-profile-settings, 2026-12-04)
 
-- A nova frente adiciona a rota pública `/profissionais/:professionalId`, acessível pelo nome do profissional nos cards e na página de detalhes do serviço. A branch parte da `dev`; não considerar integrada até merge e validação manual no Preview.
-- O endpoint de leitura `public.professional` entrega uma projeção pública sanitizada do perfil ativo: nome público, apresentação, bairros/regiões, WhatsApp público, cidade principal e foto opcional. Nome completo, e-mail, telefone alternativo e ID de usuário nunca são retornados.
-- A operação retorna somente serviços publicados pertencentes ao profissional e à conta ativa. A resposta é paginada em até 12 serviços por chamada; rascunhos, pausados, suspensos e removidos não aparecem.
-- A foto pública de perfil reutiliza a rota same-origin `/api/public-images`; o Apps Script continua revalidando imagem ativa e conta profissional ativa. Nenhum acesso direto ao Drive é exposto.
-- Não há mudança de abas ou colunas no Sheets, autenticação ou autorização privada. O identificador público do perfil é o UUID de `PROFISSIONAIS.id_profissional`, usado também em links públicos.
-- Testes cobrem a projeção pública/privada, elegibilidade, paginação, limites do payload, UUID de perfil e encaminhamento limitado no gateway. Aguardando CI, Preview READY, sincronização/publicação do Apps Script existente e validação prática do responsável.
+- A PR #74 integrou à `dev` a rota pública `/profissionais/:professionalId` pelo merge commit `4ab0e69510dd4cfe0ddd3db5ee1877aeaad05f0c`. O usuário confirmou os testes práticos do perfil no Preview integrado.
+- A nova funcionalidade está sendo desenvolvida isoladamente na branch `feat/public-profile-settings`, criada a partir da `dev`. Não integrar à `dev` nem à `main` sem autorização explícita.
+- O painel adiciona a seção **Perfil público**, separada de **Meu perfil**. O profissional escolhe `all` (todos os serviços publicados e elegíveis) ou `featured` (até três serviços escolhidos manualmente, com ordem definida pelo profissional). Não existe classificação automática por procura ou popularidade.
+- O catálogo geral permanece inalterado. A preferência afeta somente a lista de serviços na página pública do profissional.
+- Persistência planejada: novo campo `PROFISSIONAIS.modo_exibicao_servicos` (`all`/`featured`, padrão `all`) e nova aba `PERFIL_PUBLICO_SERVICOS` com cabeçalhos `id_relacao`, `id_profissional`, `id_servico`, `ordem_exibicao`, `criado_em`, `atualizado_em`. O modelo lógico/físico passa a 13 entidades e 109 campos.
+- Operações privadas novas: `profile.publicSettings.get` e `profile.publicSettings.update`. O gateway deriva `tokenHash` da sessão HttpOnly e encaminha somente modo/IDs permitidos. O Apps Script determina o profissional a partir da sessão; o navegador nunca define identidade ou propriedade.
+- O Apps Script valida modo, UUIDs, limite de três, duplicidade, propriedade do serviço e estado publicado para novas seleções. Uma seleção já salva é mantida quando o serviço é pausado/suspenso/removido, mas esse serviço permanece oculto no perfil até voltar a publicado.
+- Perfis atuais e novos usam `all` por padrão. A página pública mantém a paginação existente no modo `all`; no modo `featured`, lista somente os destaques elegíveis e na ordem salva.
+- **Preparação manual após merge:** acrescentar a coluna `modo_exibicao_servicos` (após `atualizado_em`) na aba `PROFISSIONAIS`; criar a aba `PERFIL_PUBLICO_SERVICOS` com os seis cabeçalhos listados acima; sincronizar `apps-script/conecta-local/Code.gs` no projeto Apps Script existente e publicar nova versão da implantação Web App existente. Somente depois validar a integração no Preview de `dev`.
+- Enquanto PR, CI, Preview e validação manual não forem concluídos, não considerar a funcionalidade integrada. A `main` permanece inalterada.
 
+## Atualização — perfil público do profissional integrado à dev (PR #74, 2026-12-04)
+
+- A PR #74 integrou a rota pública `/profissionais/:professionalId` à `dev` pelo merge commit `4ab0e69510dd4cfe0ddd3db5ee1877aeaad05f0c`.
+- O endpoint `public.professional` entrega projeção pública sanitizada do perfil ativo: nome público, apresentação, bairros/regiões, WhatsApp público, cidade principal e foto opcional. Campos privados como nome completo, e-mail, telefone alternativo e ID de usuário não são retornados.
+- Somente serviços publicados pertencentes ao profissional e à conta ativa são exibidos; a resposta usa paginação de até 12 serviços. A foto é entregue por `/api/public-images`, sem expor URL/credenciais do Drive.
+- O usuário confirmou os testes práticos do perfil no Preview integrado de `dev`.
 
 ## Atualização — validação integrada de preços e busca local (2026-12-04)
 
@@ -559,10 +569,10 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 4ab0e69510dd4cfe0ddd3db5ee1877aeaad05f0c
-- **Data do commit:** 2026-12-04T14:29:16-03:00
-- **Mensagem do commit:** Merge pull request #74 from kleber-goncalves/feat/public-professional-profile
-- **Branch desta execução:** dev
+- **Commit de referência:** 54534dde33f9d7da57958fe536b2bd9c04faedd1
+- **Data do commit:** 2026-12-04T15:06:34-03:00
+- **Mensagem do commit:** fix(a11y): align public profile mode buttons semantics
+- **Branch desta execução:** feat/public-profile-settings
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 16
 - **Dependências de runtime:** 8
@@ -655,6 +665,7 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 - src/components/home/site-header.jsx
 - src/components/professional/professional-dashboard-skeleton.jsx
 - src/components/professional/profile-photo-manager.jsx
+- src/components/professional/public-profile-settings.jsx
 - src/components/professional/service-image-manager.jsx
 - src/components/professional/service-images/image-crop-canvas.jsx
 - src/components/professional/service-images/image-editor-controls.jsx
@@ -729,13 +740,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
-| 4ab0e69 | 2026-12-04 | Merge pull request #74 from kleber-goncalves/feat/public-professional-profile |
-| 87f689a | 2026-12-04 | docs(ai-context): atualizar snapshot automaticamente |
-| 8c8ce77 | 2026-12-04 | fix: evitar estado síncrono no effect do perfil |
-| 8d4b5ec | 2026-12-04 | docs(ai-context): atualizar snapshot automaticamente |
-| cca96d8 | 2026-12-04 | fix: corrigir strings da página de perfil público |
-| 1b9ef7f | 2026-12-04 | docs(ai-context): atualizar snapshot automaticamente |
-| 394fb14 | 2026-12-04 | docs(ai-context): atualizar snapshot automaticamente |
-| e1af960 | 2026-12-04 | test: confirmar projeção mínima do perfil público |
+| 54534dd | 2026-12-04 | fix(a11y): align public profile mode buttons semantics |
+| 49f22df | 2026-12-04 | docs(ai-context): atualizar snapshot automaticamente |
+| 5ad55a8 | 2026-12-04 | test(profile): preserve featured relation IDs after reorder |
+| 9d75065 | 2026-12-04 | docs(ai-context): atualizar snapshot automaticamente |
+| b723a9a | 2026-12-04 | fix(profile): preserve featured relation rows when reordering |
+| 156d862 | 2026-12-04 | docs(ai-context): atualizar snapshot automaticamente |
+| f843a97 | 2026-12-04 | docs(data): update next steps after public profile merge |
+| bb884b9 | 2026-12-04 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->

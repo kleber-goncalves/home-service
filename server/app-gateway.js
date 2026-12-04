@@ -36,6 +36,8 @@ const BROWSER_ACTIONS = new Set([
     "auth.email.change.start",
     "auth.email.change.confirm",
     "profile.update",
+    "profile.publicSettings.get",
+    "profile.publicSettings.update",
     "service.listMine",
     "service.create",
     "service.update",
@@ -257,6 +259,9 @@ function mapAppsScriptError(output) {
         CITY_INVALID: [400, "Selecione uma cidade válida."],
         INVALID_PRICE: [400, "Revise a modalidade e o valor do serviço."],
         SERVICE_NOT_FOUND: [404, "Serviço não encontrado."],
+        SERVICE_NOT_PUBLISHED: [409, "Somente serviços publicados podem ser adicionados aos destaques."],
+        INVALID_FEATURED_SERVICES: [400, "Escolha até três serviços diferentes."],
+        FEATURED_SERVICE_REQUIRED: [400, "Selecione ao menos um serviço publicado para usar os destaques."],
         SERVICE_STATE_LOCKED: [409, "Este serviço não pode mais ser alterado pelo profissional."],
         PROFILE_UNAVAILABLE: [409, "O perfil profissional não está disponível."],
         SESSION_INVALID: [401, "Entre novamente para continuar."],
@@ -370,7 +375,7 @@ export function createAppHandler({
         }
 
         const sessionToken = parseSessionCookie(request.headers.get("cookie"));
-        const protectedActions = new Set(["auth.me", "auth.logout", "auth.email.change.start", "auth.email.change.confirm", "profile.update", "service.listMine", "service.create", "service.update", "service.remove", "service.setStatus", "image.upload.start", "image.upload.status", "image.upload.cancel", "image.remove", "profile.photo.upload.start", "profile.photo.upload.status", "profile.photo.upload.cancel", "profile.photo.remove"]);
+        const protectedActions = new Set(["auth.me", "auth.logout", "auth.email.change.start", "auth.email.change.confirm", "profile.update", "profile.publicSettings.get", "profile.publicSettings.update", "service.listMine", "service.create", "service.update", "service.remove", "service.setStatus", "image.upload.start", "image.upload.status", "image.upload.cancel", "image.remove", "profile.photo.upload.start", "profile.photo.upload.status", "profile.photo.upload.cancel", "profile.photo.remove"]);
         if (protectedActions.has(action) && !sessionToken) {
             return fail(requestId, "SESSION_INVALID", "Entre novamente para continuar.", 401, clearSessionCookie());
         }
@@ -567,6 +572,14 @@ export function createAppHandler({
                             apresentacao: payload.apresentacao,
                             id_cidade_principal: payload.id_cidade_principal,
                             whatsapp: payload.whatsapp,
+                            tokenHash,
+                        };
+                    } else if (action === "profile.publicSettings.get") {
+                        forwardedPayload = { tokenHash };
+                    } else if (action === "profile.publicSettings.update") {
+                        forwardedPayload = {
+                            mode: payload.mode,
+                            featuredServiceIds: payload.featuredServiceIds,
                             tokenHash,
                         };
                     } else if (action === "image.upload.start") {
