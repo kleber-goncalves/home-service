@@ -300,6 +300,7 @@ export function mapPublicProfessional(professional) {
 
     return {
         id,
+        serviceDisplayMode: professional.serviceDisplayMode === "featured" ? "featured" : "all",
         name: String(professional.name || "Profissional"),
         presentation: String(professional.presentation || ""),
         neighborhoods: String(professional.neighborhoods || ""),
