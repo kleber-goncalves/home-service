@@ -2,7 +2,7 @@
 
 > **Versão:** 1.0  
 > **Data:** 2026-11-24  
-> **Status:** modelo lógico e esquema físico das 12 entidades aprovados como referência; implementação operacional parcial e integrada em `dev`. Estado operacional revisado em 03/12/2026 na seção 12.  
+> **Status:** modelo lógico e esquema físico de 13 entidades e 109 campos como referência; implementação operacional parcial e integrada em `dev`. Estado operacional revisado em 04/12/2026 na seção 12.  
 > **Escopo:** inventário lógico, esquema físico das 13 abas, campos, relacionamentos, integridade, estados e estratégia de persistência do MVP acadêmico.  
 > **Importante:** este documento descreve o modelo lógico e o esquema físico de referência, não uma afirmação de que todas as 12 entidades já tenham fluxo operacional. O backend de demonstração em `dev` utiliza dez abas; `CONTROLE_AUTENTICACAO` e `DENUNCIAS` ainda não têm fluxos integrados. Imagens de serviços e fotos de perfil usam `IMAGENS` e Google Drive com rotas de upload/entrega já integradas. Consulte a seção 12 para separar o modelo aprovado do estado operacional.
 
@@ -305,7 +305,7 @@ Histórico de eventos relevantes, somente por acréscimo pela aplicação (*appe
 
 **Regras:** apenas o backend grava; a interface administrativa permite consulta, não edição. Eventos não são atualizados nem apagados pela aplicação. Correções geram novo evento. A ação e a entidade afetada usam listas controladas; para `id_registro_afetado`, o backend valida o UUID segundo a entidade indicada, pois a referência polimórfica não possui uma FK relacional única.
 
- nunca registrar senha, hash de senha, salt, código de verificação, token, hash de token, segredo criptográfico, conteúdo integral de requisição ou dado pessoal desnecessário. `detalhes` pode guardar, por exemplo, status anterior/novo, justificativa sanitizada ou os UUIDs de uma associação removida.
+Nunca registrar senha, hash de senha, salt, código de verificação, token, hash de token, segredo criptográfico, conteúdo integral de requisição ou dado pessoal desnecessário. `detalhes` pode guardar, por exemplo, status anterior/novo, justificativa sanitizada ou os UUIDs de uma associação removida.
 
 ### 3.13. PERFIL_PUBLICO_SERVICOS
 
@@ -464,7 +464,7 @@ Não criar novas entidades para bairros, regiões, avaliações, favoritos, conv
 
 Esta seção registra o esquema físico aprovado e utilizado como referência para a planilha estrutural já criada do Conecta Local. Ela complementa o modelo lógico anterior: define nomes e ordem das colunas, tipo de célula no Google Sheets, valores controlados, campos opcionais e restrições operacionais.
 
-**Estado do modelo:** as 12 estruturas e os 102 campos permanecem como esquema conceitual de referência. A implementação operacional atual utiliza dez abas, com autenticação, serviços, cobertura por cidades, imagens e auditoria no backend da demonstração. As abas `CONTROLE_AUTENTICACAO` e `DENUNCIAS` não possuem fluxos integrados.
+**Estado do modelo:** as 13 estruturas e os 109 campos compõem o esquema lógico/físico de referência. A implementação integrada em `dev` utiliza dez abas; a branch `feat/public-profile-settings` acrescenta a 11ª aba operacional `PERFIL_PUBLICO_SERVICOS` e uma coluna em `PROFISSIONAIS`. As abas `CONTROLE_AUTENTICACAO` e `DENUNCIAS` não possuem fluxos integrados.
 
 ### 11.1. Convenções gerais do arquivo
 
