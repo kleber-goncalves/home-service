@@ -1,6 +1,16 @@
 # Conecta Local — Contexto técnico para IAs
 
 
+## Atualização — perfil público do profissional (branch feat/public-professional-profile, 2026-12-04)
+
+- A nova frente adiciona a rota pública `/profissionais/:professionalId`, acessível pelo nome do profissional nos cards e na página de detalhes do serviço. A branch parte da `dev`; não considerar integrada até merge e validação manual no Preview.
+- O endpoint de leitura `public.professional` entrega uma projeção pública sanitizada do perfil ativo: nome público, apresentação, bairros/regiões, WhatsApp público, cidade principal e foto opcional. Nome completo, e-mail, telefone alternativo e ID de usuário nunca são retornados.
+- A operação retorna somente serviços publicados pertencentes ao profissional e à conta ativa. A resposta é paginada em até 12 serviços por chamada; rascunhos, pausados, suspensos e removidos não aparecem.
+- A foto pública de perfil reutiliza a rota same-origin `/api/public-images`; o Apps Script continua revalidando imagem ativa e conta profissional ativa. Nenhum acesso direto ao Drive é exposto.
+- Não há mudança de abas ou colunas no Sheets, autenticação ou autorização privada. O identificador público do perfil é o UUID de `PROFISSIONAIS.id_profissional`, usado também em links públicos.
+- Testes cobrem a projeção pública/privada, elegibilidade, paginação, limites do payload, UUID de perfil e encaminhamento limitado no gateway. Aguardando CI, Preview READY, sincronização/publicação do Apps Script existente e validação prática do responsável.
+
+
 ## Atualização — validação integrada de preços e busca local (2026-12-04)
 
 - A PR #72 integrou os preços de serviços à branch `dev` pelo commit `225c7baae797a39dbf20760f41e5569a865a92b1`. O usuário sincronizou e publicou `apps-script/conecta-local/Code.gs` na implantação Web App existente e confirmou os testes práticos de criação, edição, listagem e apresentação dos preços no Preview de `dev`.
