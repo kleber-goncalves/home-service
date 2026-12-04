@@ -559,9 +559,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** a9950ae2cee61153bb2dcc2416b0423fadeb25b5
-- **Data do commit:** 2026-12-04T14:50:35-03:00
-- **Mensagem do commit:** feat(dashboard): add public profile settings component
+- **Commit de referência:** 7367475f010bed62808165cda43e829e4ed8ce43
+- **Data do commit:** 2026-12-04T14:51:12-03:00
+- **Mensagem do commit:** feat(dashboard): add public profile settings navigation
 - **Branch desta execução:** feat/public-profile-settings
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 16
@@ -730,13 +730,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| 7367475 | 2026-12-04 | feat(dashboard): add public profile settings navigation |
+| bfa72c0 | 2026-12-04 | docs(ai-context): atualizar snapshot automaticamente |
 | a9950ae | 2026-12-04 | feat(dashboard): add public profile settings component |
 | 6eed8c4 | 2026-12-04 | docs(ai-context): atualizar snapshot automaticamente |
 | 1bb7539 | 2026-12-04 | test(gateway): verify public profile settings authorization |
 | 812e183 | 2026-12-04 | docs(ai-context): atualizar snapshot automaticamente |
 | da5aa3f | 2026-12-04 | test(profile): cover service display preferences |
 | 2ca347f | 2026-12-04 | docs(ai-context): atualizar snapshot automaticamente |
-| 696b8a4 | 2026-12-04 | feat(gateway): authorize public profile settings actions |
-| aab489b | 2026-12-04 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
