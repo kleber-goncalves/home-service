@@ -25,7 +25,8 @@ A branch `dev` contém uma demonstração acadêmica funcional, com dados fictí
 - Busca textual local nos campos título, categoria, descrição, nome público do profissional e localidade; filtros por categoria e cidade.
 - PR #70 adicionou pontuação por relevância, vocabulário controlado de sinônimos para seis categorias, correspondência por prefixo e tolerância limitada a erros de digitação. A busca é lexical, não semântica por IA.
 - Catálogo usa os dados de `public.services` já carregados no frontend (até 100 registros retornados pela operação atual); não há mecanismo de busca externo, geolocalização ou paginação de backend.
-- Página de detalhes com categoria, título, descrição, nome público do profissional, municípios atendidos, galeria de até cinco imagens, contato por WhatsApp e seção de FAQ compartilhada.
+- Página de detalhes com categoria, título, descrição, nome público do profissional, municípios atendidos, galeria de até cinco imagens, preço, contato por WhatsApp e seção de FAQ compartilhada.
+- Perfil público em `/profissionais/:professionalId`, com nome público, apresentação, foto opcional, cidade principal, regiões atendidas, WhatsApp e serviços publicados do profissional. O nome nos cards e detalhes direciona para esse perfil. A implementação está em andamento na branch `feat/public-professional-profile`.
 - PR #69 integrou rolagem suave ao topo entre rotas com Lenis; âncoras, movimento reduzido e navegação do histórico têm tratamento próprio.
 - PRs #62–#64 integraram skeletons contextuais e cache em memória compartilhado do catálogo entre rotas.
 
@@ -33,13 +34,12 @@ A branch `dev` contém uma demonstração acadêmica funcional, com dados fictí
 - Cadastro e confirmação demonstrativa, login/logout e sessão por cookie HttpOnly; alteração de e-mail com reautenticação e código demonstrativo.
 - Edição do perfil, foto de perfil e gerenciamento dos próprios serviços e imagens.
 - Criação e edição de serviço com nome, categoria, descrição e cidades atendidas; a criação atual publica o serviço após a validação. Não há formulário/ação para salvar rascunho.
-- Pausar, republicar e remover logicamente os próprios serviços; filtros por situação em Meus serviços. Ainda não há pesquisa textual nessa lista.
+- Pausar, republicar e remover logicamente os próprios serviços; filtros por situação e pesquisa textual local em Meus serviços, sem requisição por tecla.
 - Dashboard com indicadores de gestão do catálogo, distribuição por categoria/cidade, situação e cobertura de imagens. Não representa audiência ou desempenho comercial.
 
-**Lacunas funcionais verificadas no código:**
-- Preço: a implementação está na branch `feat/service-pricing`, ainda sem merge. O formulário e a interface enviam modalidades e centavos; o gateway preserva allowlist e compatibilidade com clientes antigos; o Apps Script valida, grava nas colunas existentes, lê para a listagem privada e retorna campos públicos sanitizados. Após merge, ainda será necessário sincronizar/publicar o Apps Script e validar os fluxos integrados no Preview da `dev`.
-- A página de detalhes inclui a seção de FAQ compartilhada, mas não exibe preço; também não existe página pública dedicada ao perfil do profissional.
-- A lista Meus serviços ainda filtra somente por situação, sem pesquisa textual por nome/categoria/cidade.
+**Lacunas funcionais verificadas no código em 04/12/2026:**
+- Preço e busca local em Meus serviços estão integrados e validados no Preview de `dev` (PRs #72 e #73).
+- O perfil público do profissional está em implementação na branch `feat/public-professional-profile`; ainda depende de CI, merge, sincronização/publicação do Apps Script existente e validação manual no Preview.
 - Visualizações, cliques no WhatsApp e conversões não são coletados; os gráficos atuais não devem ser interpretados como métricas de audiência.
 - Envio real de e-mail, recuperação de senha, painel administrativo funcional, denúncias/moderação e gestão administrativa de categorias/cidades continuam pendentes.
 
@@ -90,10 +90,13 @@ A autorização deve ser verificada no Apps Script em toda operação protegida.
 - Ordenação por relevância (quando houver termo de pesquisa) e por data de publicação mais recente.
 - Não haverá filtro de preço obrigatório no escopo inicial.
 - Exibir somente serviços publicados e elegíveis: o profissional precisa estar ativo e o serviço não pode estar pausado, suspenso ou removido.
-- Perfis públicos devem mostrar somente os campos definidos como públicos.
+- Perfis públicos devem mostrar somente os campos definidos como públicos; nome completo, e-mail e telefone alternativo permanecem privados.
+- A consulta do perfil público retorna no máximo 12 serviços por página e permite carregar os seguintes sem ampliar indefinidamente a resposta do gateway.
 - O visitante poderá iniciar contato pelo WhatsApp do profissional. O sistema não deve inventar, completar ou divulgar um número alternativo não autorizado.
 
 ### 6.2. Perfil do profissional
+
+O visitante poderá abrir `/profissionais/:professionalId` a partir do nome público nos cartões e detalhes de serviços. A página apresenta somente os campos públicos definidos abaixo e a lista paginada de serviços publicados do profissional. A conta precisa estar ativa; serviços pausados, suspensos, removidos ou em rascunho não serão exibidos. A consulta retorna até 12 serviços por chamada.
 
 | Campo | Obrigatoriedade | Visibilidade |
 |---|---|---|

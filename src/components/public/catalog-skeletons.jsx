@@ -164,3 +164,26 @@ export function ServiceDetailSkeleton() {
         </LoadingRegion>
     );
 }
+
+
+export function PublicProfessionalSkeleton() {
+    return (
+        <LoadingRegion className="professional-public-skeleton" label="Carregando perfil profissional...">
+            <div className="professional-public-profile-card" aria-hidden="true">
+                <Skeleton className="professional-public-skeleton-photo" />
+                <div className="professional-public-skeleton-copy">
+                    <Skeleton className="catalog-skeleton-category" />
+                    <Skeleton className="professional-public-skeleton-title" />
+                    <Skeleton className="professional-public-skeleton-line" />
+                    <Skeleton className="professional-public-skeleton-line professional-public-skeleton-line--short" />
+                    <Skeleton className="professional-public-skeleton-button" />
+                </div>
+            </div>
+            <div className="home-featured-service-grid" aria-hidden="true">
+                <ServiceCardSkeleton />
+                <ServiceCardSkeleton />
+                <ServiceCardSkeleton />
+            </div>
+        </LoadingRegion>
+    );
+}

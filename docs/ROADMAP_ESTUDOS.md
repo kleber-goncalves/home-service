@@ -254,18 +254,34 @@ Não reabrir esta etapa sem um bug reproduzível ou mudança de requisito.
 
 ### Etapa 8 — Concluir a descoberta e a gestão dos serviços
 
-**Status: preço implementado em código na branch `feat/service-pricing` (03/12/2026); CI, merge e validação integrada ainda pendentes.**
+**Status: preço e busca local em Meus serviços concluídos e validados na `dev` em 04/12/2026. O perfil público do profissional foi separado como a próxima frente funcional na branch `feat/public-professional-profile`.**
 
 **Objetivo:** fechar lacunas pequenas da jornada principal sem transformar o Conecta Local em marketplace transacional.
 
 **Escopo aprovado e estado atual:**
-1. **Preço de ponta a ponta — implementado em código na branch `feat/service-pricing`:** cinco modalidades, valores em centavos na fronteira, validação Apps Script, persistência nas colunas existentes, listagem privada, API pública sanitizada e exibição nos cards/detalhes. Testes foram adicionados para parser, domínio, gateway e Apps Script. Pendente CI, merge, sincronização/publicação da implantação Apps Script existente e validação manual no Preview fixo de `dev`.
-2. **Pesquisa em Meus serviços:** próxima implementação; acrescentar pesquisa local por nome, categoria e cidade combinada com os filtros de situação existentes, reutilizando a lista já carregada e sem requisição por tecla.
-3. **Detalhes do serviço:** exibição de preço já incluída na branch de preço; manter galeria, área atendida e WhatsApp em evidência e não inventar dados ausentes.
+1. **Preço de ponta a ponta — concluído pela PR #72:** cinco modalidades, validação Apps Script, persistência nas colunas existentes, listagem privada, API pública sanitizada e exibição nos cards/detalhes. CI PASS, merge e testes manuais do responsável no Preview integrado concluídos.
+2. **Pesquisa em Meus serviços — concluída pela PR #73:** pesquisa local por nome, categoria, descrição, cidade/estado e situação, combinada com filtros e sem requisição por tecla. CI PASS, merge e validação manual no Preview integrado concluídos.
+3. **Perfil público do profissional — próxima frente:** rota pública, dados públicos sanitizados, foto opcional, WhatsApp e listagem paginada de serviços publicados. Implementação em andamento na branch `feat/public-professional-profile`.
 
 **Critérios de conclusão:** validação server-side e testes para cada modalidade; compatibilidade com serviços antigos que permanecem `not_informed`; busca textual combinada com todos os estados; exibição pública somente dos campos que o backend retorna; CI e Preview READY. Executar validação manual no Preview e registrar os cenários efetivamente testados.
 
-**Limites:** não criar agenda, calendário, chat, pagamento, contratação, avaliação, favoritos, perfil público dedicado ou analytics de audiência nesta etapa. Essas funcionalidades exigem decisões e modelos próprios e não são necessárias para fechar o fluxo básico atual.
+**Limites:** não criar agenda, calendário, chat, pagamento, contratação, avaliação, favoritos ou analytics de audiência nesta etapa. O perfil público do profissional foi antecipado para a frente funcional atual, sem exigir nova tabela/aba.
+
+
+
+### Frente funcional — perfil público do profissional (2026-12-04)
+
+**Status:** implementação em andamento na branch `feat/public-professional-profile`, derivada da `dev`. Não considerar integrada antes do merge e da validação manual no Preview.
+
+**Escopo:**
+- Rota pública `/profissionais/:professionalId` e navegação a partir do nome público nos cards e detalhes dos serviços.
+- Exibir nome público, apresentação, foto opcional, cidade principal, regiões atendidas e contato por WhatsApp.
+- Listar somente serviços publicados pertencentes ao profissional e à conta ativa.
+- Paginar a consulta em até 12 serviços por chamada.
+- Reutilizar a entrega protegida da foto de perfil pelo gateway same-origin.
+- Não criar novas tabelas/abas, calendário, avaliações, favoritos ou chat nesta etapa.
+
+**Validação necessária:** CI PASS, Preview READY, sincronização/publicação do `Code.gs` na implantação Apps Script existente e testes manuais de perfil ativo/inativo, foto com/sem imagem, navegação serviço → perfil e paginação.
 
 ## 4. Itens que devem ficar para depois
 
@@ -292,7 +308,7 @@ Reavaliar somente quando houver exigência acadêmica explícita ou uma necessid
 
 ## 6. Ordem prática recomendada
 
-1. **Próxima implementação:** executar a Etapa 8 em branches/PRs pequenas: preço de ponta a ponta, pesquisa local em Meus serviços e apresentação do preço na página de detalhes. Não iniciar agenda ou pagamentos.
+1. **Próxima implementação:** concluir o perfil público na branch `feat/public-professional-profile`; manter a Etapa 8 de preços/busca como concluída. Não iniciar agenda ou pagamentos.
 2. **Em paralelo:** manter a Etapa 6 — auditoria visual/performance — em andamento, com validação por viewport, acessibilidade e medições reais de Web Vitals. Não declarar medições sem executar.
 3. **Documentação:** manter sincronizados `AI_CONTEXT.md`, `README.md`, especificação, modelagem, roteiro de demonstração, este roadmap e os planos ativos. Os relatórios de auditoria pontuais devem permanecer identificados como snapshots históricos.
 4. **Pesquisa comunitária:** retomar a Etapa 7 somente após a orientação do professor do curso Técnico em Informática e confirmação do procedimento aplicável. A coleta permanece pendente.

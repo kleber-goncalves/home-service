@@ -27,6 +27,7 @@ const PASSWORD_ALGORITHM = "argon2id$v=19$m=19456,t=2,p=1";
 const BROWSER_ACTIONS = new Set([
     "public.catalog",
     "public.services",
+    "public.professional",
     "auth.register",
     "auth.verify",
     "auth.login",
@@ -543,7 +544,13 @@ export function createAppHandler({
                 }
             } else {
                 let forwardedPayload = { ...payload };
-                if (protectedActions.has(action)) {
+                if (action === "public.professional") {
+                    forwardedPayload = {
+                        professionalId: payload.professionalId,
+                        ...(payload.offset !== undefined ? { offset: payload.offset } : {}),
+                        ...(payload.limit !== undefined ? { limit: payload.limit } : {}),
+                    };
+                } else if (protectedActions.has(action)) {
                     const tokenHash = createHash("sha256").update(sessionToken, "utf8").digest("hex");
 
                     if (action === "auth.me" || action === "auth.logout" || action === "service.listMine") {

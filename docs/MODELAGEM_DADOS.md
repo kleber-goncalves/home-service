@@ -90,7 +90,7 @@ Armazena o perfil associado a uma conta profissional. Não duplica o estado da c
 
 **Integridade:** `PROFISSIONAIS.id_usuario` é único. Uma conta `professional` só poderá passar para `active` depois de existir exatamente um perfil válido. Uma conta `admin` não precisa de perfil. Mudanças de papel que deixem serviços ou propriedade em situação inconsistente serão bloqueadas até que exista procedimento seguro e auditado. Suspender/fechar a conta não apaga o perfil.
 
-A fotografia não é armazenada nesta entidade; será registrada em `IMAGENS`.
+A fotografia não é armazenada nesta entidade; será registrada em `IMAGENS`. A projeção pública do perfil pode retornar `nome_publico`, `apresentacao`, `bairros_regioes_atendidos`, `whatsapp` e a cidade principal. A foto ativa é localizada em `IMAGENS` por `id_profissional` com `id_servico` vazio. `nome_completo`, `telefone_alternativo` e dados de `USUARIOS` não integram a resposta pública.
 
 ### 3.3. SESSOES
 
@@ -724,9 +724,11 @@ O backend da demonstração integrado em `dev` utiliza dez abas:
 
 As abas `CONTROLE_AUTENTICACAO` e `DENUNCIAS` fazem parte do modelo aprovado, mas ainda não possuem fluxos operacionais integrados.
 
-**Preço — código implementado na branch `feat/service-pricing`, aguardando merge e validação integrada:** a estrutura existente de `SERVICOS` usa `modalidade_preco` e `valor_preco`; nenhuma coluna nova foi criada. O formulário envia cinco modalidades e valores inteiros em centavos (`priceCents`). O gateway/domain encaminha somente campos explicitamente enviados para preservar clientes antigos. O Apps Script valida o modo e a faixa, converte centavos em decimal para persistir nas colunas existentes e retorna `priceMode`/`priceCents` em listagem privada e catálogo público. A resposta pública não expõe `valor_preco` diretamente. Antes de considerar concluído, aguardar CI e merge, sincronizar/publicar a nova versão de `Code.gs` na implantação Web App existente e validar criação, edição, listagem e catálogo no Preview fixo de `dev`.
+**Preço — integrado e validado em `dev` pela PR #72 (04/12/2026):** a estrutura existente de `SERVICOS` usa `modalidade_preco` e `valor_preco`; nenhuma coluna nova foi criada. O formulário envia cinco modalidades e valores inteiros em centavos (`priceCents`). O gateway/domain encaminha somente campos explicitamente enviados para preservar clientes antigos. O Apps Script valida o modo e a faixa, converte centavos em decimal para persistir nas colunas existentes e retorna `priceMode`/`priceCents` em listagem privada e catálogo público. A resposta pública não expõe `valor_preco` diretamente. O responsável sincronizou/publicou o `Code.gs` na implantação Web App existente e confirmou os testes práticos no Preview integrado.
 
-A autenticação, sessões, autorização, ciclo de vida dos serviços, cobertura por cidades e imagens estão implementados em algum grau no protótipo. A busca inteligente e a rolagem suave entre rotas são funcionalidades de frontend integradas pelas PRs #70 e #69, respectivamente. Detalhes, evidências e limites estão em `docs/AI_CONTEXT.md`, `docs/ESPECIFICACAO_MVP.md` e nos planos específicos.
+**Perfil público — em implementação na branch `feat/public-professional-profile`:** a rota utiliza `PROFISSIONAIS.id_profissional` como identificador público opaco. O endpoint retorna apenas nome público, apresentação, regiões, WhatsApp público, cidade, foto ativa e serviços publicados do perfil. A foto é obtida por `IMAGENS` usando `id_profissional` preenchido e `id_servico` vazio. A resposta é paginada em até 12 serviços; não requer nova entidade, aba ou coluna. Campos privados de `PROFISSIONAIS` e `USUARIOS` não integram a projeção.
+
+A autenticação, sessões, autorização, ciclo de vida dos serviços, cobertura por cidades e imagens estão implementados em algum grau no protótipo. Preços (#72) e busca local em Meus serviços (#73) foram integrados à `dev`; o perfil público está em desenvolvimento na branch `feat/public-professional-profile`. A busca inteligente (#70) e a rolagem suave entre rotas (#69) também estão integradas. Detalhes, evidências e limites estão em `docs/AI_CONTEXT.md`, `docs/ESPECIFICACAO_MVP.md` e nos planos específicos.
 
 **Validações que continuam necessárias antes de qualquer uso real:**
 - revisão independente de segurança;
@@ -735,4 +737,4 @@ A autenticação, sessões, autorização, ciclo de vida dos serviços, cobertur
 - política de privacidade, retenção, backup e resposta a incidentes;
 - avaliação de arquitetura e infraestrutura caso o projeto deixe de ser demonstração acadêmica.
 
-**Próxima etapa de produto:** concluir merge, sincronização e homologação integrada da funcionalidade de preço implementada em `feat/service-pricing`; em seguida adicionar pesquisa textual local em Meus serviços. A exibição de preço nos cartões e detalhes já está no mesmo branch. O redesign visual/UX continua em paralelo, conforme `docs/PLANO_REDESIGN_INTERFACE.md`, e não exige alterar o modelo de dados. A pesquisa comunitária permanece separada e depende da orientação do professor/orientador.
+**Próxima etapa de produto:** concluir o perfil público do profissional na branch `feat/public-professional-profile`; depois avaliar rascunhos e publicação como próxima melhoria do painel profissional. Preços e busca local em Meus serviços já foram integrados e validados em `dev`. O redesign visual/UX continua em paralelo, conforme `docs/PLANO_REDESIGN_INTERFACE.md`, e não exige alterar o modelo de dados. A pesquisa comunitária permanece separada e depende da orientação do professor/orientador.

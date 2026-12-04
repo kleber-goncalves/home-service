@@ -40,6 +40,7 @@ var APP_PASSWORD_ALGORITHM = "argon2id$v=19$m=19456,t=2,p=1";
 var APP_ALLOWED_ACTIONS = [
     "public.catalog",
     "public.services",
+    "public.professional",
     "public.image.resolve",
     "image.resolve.mine",
     "auth.register",
@@ -195,6 +196,7 @@ function doPost(event) {
 function appDispatch_(action, payload, nowMs, secret) {
     if (action === "public.catalog") return appGetCatalog_();
     if (action === "public.services") return appGetPublicServices_();
+    if (action === "public.professional") return appGetPublicProfessional_(payload);
     if (action === "public.image.resolve") return appResolvePublicImage_(payload);
     if (action === "image.resolve.mine") return appResolveManagedImage_(payload, nowMs);
     if (action === "auth.register") return appRegister_(payload, nowMs, secret);
@@ -1428,6 +1430,7 @@ function appGetPublicServices_() {
             var servicePrice = appReadServicePrice_(service);
             return {
                 id: String(service.id_servico),
+                professionalId: String(profile.id_profissional),
                 categoryId: String(service.id_categoria),
                 title: String(service.nome_servico),
                 description: String(service.descricao),
@@ -1452,6 +1455,110 @@ function appGetPublicServices_() {
         });
 }
 
+
+function appGetPublicProfessional_(payload) {
+    var allowedKeys = ["professionalId", "offset", "limit"];
+    Object.keys(payload || {}).forEach(function (key) {
+        if (allowedKeys.indexOf(key) === -1) {
+            throw appFault_("INVALID_INPUT", "A consulta do perfil contém campos não permitidos.");
+        }
+    });
+
+    var profileId = String(payload.professionalId || "");
+    if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(profileId)) {
+        throw appFault_("INVALID_INPUT", "O perfil solicitado é inválido.");
+    }
+
+    var offset = payload.offset === undefined ? 0 : Number(payload.offset);
+    var limit = payload.limit === undefined ? 12 : Number(payload.limit);
+    if (!Number.isSafeInteger(offset) || offset < 0 || offset > 100000
+        || !Number.isSafeInteger(limit) || limit < 1 || limit > 12) {
+        throw appFault_("INVALID_INPUT", "A página solicitada é inválida.");
+    }
+
+    appEnsureSeedData_();
+    var profile = appFind_("PROFISSIONAIS", "id_profissional", profileId);
+    var user = profile ? appFind_("USUARIOS", "id_usuario", String(profile.id_usuario || "")) : null;
+    if (!profile || !user || String(user.status) !== "active") {
+        return { professional: null, services: [], totalServices: 0, nextOffset: null };
+    }
+
+    var city = appFind_("CIDADES", "id_cidade", String(profile.id_cidade_principal || ""));
+    var photo = appGetProfilePhoto_(profileId);
+    var publicProfile = {
+        id: profileId,
+        name: String(profile.nome_publico || ""),
+        presentation: String(profile.apresentacao || ""),
+        neighborhoods: String(profile.bairros_regioes_atendidos || ""),
+        whatsapp: String(profile.whatsapp || ""),
+        city: city ? {
+            name: String(city.nome),
+            state: String(city.uf)
+        } : null,
+        photo: photo ? {
+            id: String(photo.id_imagem),
+            order: 1,
+            mimeType: String(photo.tipo_mime || ""),
+            sizeBytes: Number(photo.tamanho_bytes),
+            status: "active"
+        } : null
+    };
+
+    var categories = appRecords_("CATEGORIAS");
+    var categoryById = {};
+    categories.forEach(function (item) { categoryById[String(item.id_categoria)] = item; });
+    var cityIndex = appBuildServiceCityIndex_();
+    var eligibleServices = appRecords_("SERVICOS")
+        .filter(function (service) {
+            return String(service.id_profissional) === profileId
+                && String(service.status) === "published"
+                && Boolean(categoryById[String(service.id_categoria)]);
+        })
+        .reverse();
+
+    var totalServices = eligibleServices.length;
+    var page = eligibleServices.slice(offset, offset + limit);
+    var services = page.map(function (service) {
+        var category = categoryById[String(service.id_categoria)];
+        var cityIds = appGetServiceCityIds_(service.id_servico, profile.id_cidade_principal, cityIndex);
+        var cities = appGetServiceCities_(cityIds, cityIndex);
+        var servicePrice = appReadServicePrice_(service);
+        return {
+            id: String(service.id_servico),
+            professionalId: profileId,
+            categoryId: String(service.id_categoria),
+            title: String(service.nome_servico),
+            description: String(service.descricao),
+            category: String(category.nome),
+            professional: String(profile.nome_publico),
+            cityIds: cityIds,
+            cities: cities,
+            city: appServiceCityLabel_(cities),
+            whatsapp: String(profile.whatsapp || ""),
+            priceMode: servicePrice.priceMode,
+            priceCents: servicePrice.priceCents,
+            images: appGetServiceImages_(String(service.id_servico), true).map(function (image) {
+                return {
+                    id: image.id,
+                    order: image.order,
+                    mimeType: image.mimeType,
+                    sizeBytes: image.sizeBytes,
+                    status: image.status
+                };
+            })
+        };
+    });
+
+    var nextOffset = offset + services.length < totalServices
+        ? offset + services.length
+        : null;
+    return {
+        professional: publicProfile,
+        services: services,
+        totalServices: totalServices,
+        nextOffset: nextOffset
+    };
+}
 
 /* ------------------------ Imagens no Google Drive ------------------------ */
 

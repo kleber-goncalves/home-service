@@ -508,6 +508,35 @@ test("gateway reautentica a conta, não encaminha a senha ao Apps Script e só e
     assert.match(response.headers.get("set-cookie") || "", /HttpOnly/);
 });
 
+test("gateway permite consulta pública de profissional e encaminha somente parâmetros permitidos", async () => {
+    let forwarded;
+    const handler = createHarness(async (_url, options) => {
+        const form = new URLSearchParams(options.body);
+        forwarded = {
+            action: form.get("action"),
+            payload: JSON.parse(form.get("payload")),
+        };
+        return upstreamResponse(form);
+    });
+
+    const response = await handler(buildRequest("public.professional", {
+        professionalId: "00000000-0000-4000-8000-0000000000a1",
+        offset: 12,
+        limit: 12,
+        tokenHash: "9".repeat(64),
+        id_usuario: "attacker-user",
+        email: "private@example.test",
+    }));
+
+    assert.equal(response.status, 200);
+    assert.equal(forwarded.action, "public.professional");
+    assert.deepEqual(forwarded.payload, {
+        professionalId: "00000000-0000-4000-8000-0000000000a1",
+        offset: 12,
+        limit: 12,
+    });
+});
+
 test("gateway não cria solicitação de troca de e-mail quando a senha atual está incorreta", async () => {
     const actions = [];
     const handler = createHarness(async (_url, options) => {

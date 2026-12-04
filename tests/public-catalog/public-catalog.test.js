@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { createDemoCategories, createDemoServices, filterPublicServices, mapPublicService } from "../../src/lib/public-catalog.js";
+import { createDemoCategories, createDemoServices, filterPublicServices, mapPublicProfessional, mapPublicService } from "../../src/lib/public-catalog.js";
 
 const imageIds = {
     first: "00000000-0000-4000-8000-000000000001",
@@ -372,4 +372,63 @@ test("mantém exemplos na busca textual e por categoria, mas nunca os associa a 
         filterPublicServices(demoServices, { city: "Capelinha - MG" }),
         [],
     );
+});
+
+
+test("mapPublicService preserva o UUID público do profissional e ignora identificadores inválidos", () => {
+    const valid = mapPublicService({
+        id: "service-profile",
+        professionalId: "00000000-0000-4000-8000-0000000000a1",
+        professional: "Equipe de teste",
+    });
+    const invalid = mapPublicService({
+        id: "service-profile-invalid",
+        professionalId: "id-interno-forjado",
+    });
+
+    assert.equal(valid.professionalId, "00000000-0000-4000-8000-0000000000a1");
+    assert.equal(invalid.professionalId, "");
+});
+
+test("mapPublicProfessional retorna apenas campos públicos e converte foto para o gateway interno", () => {
+    const professional = mapPublicProfessional({
+        id: "00000000-0000-4000-8000-0000000000a1",
+        name: "Equipe de teste",
+        presentation: "Apresentação pública do profissional.",
+        neighborhoods: "Centro e região norte",
+        whatsapp: "5534999990001",
+        city: { name: "Uberaba", state: "MG" },
+        photo: {
+            id: imageIds.first,
+            order: 1,
+            mimeType: "image/jpeg",
+            sizeBytes: 2048,
+            status: "active",
+        },
+        email: "nao-deve-ser-exposto@example.test",
+        fullName: "Nome privado",
+    });
+
+    assert.deepEqual(professional, {
+        id: "00000000-0000-4000-8000-0000000000a1",
+        name: "Equipe de teste",
+        presentation: "Apresentação pública do profissional.",
+        neighborhoods: "Centro e região norte",
+        whatsapp: "5534999990001",
+        city: { name: "Uberaba", state: "MG" },
+        photo: {
+            id: imageIds.first,
+            order: 1,
+            mimeType: "image/jpeg",
+            sizeBytes: 2048,
+            url: "/api/public-images?id=" + imageIds.first,
+        },
+    });
+    assert.equal(Object.hasOwn(professional, "email"), false);
+    assert.equal(Object.hasOwn(professional, "fullName"), false);
+});
+
+test("mapPublicProfessional retorna null para dados ou UUID inválidos", () => {
+    assert.equal(mapPublicProfessional(null), null);
+    assert.equal(mapPublicProfessional({ id: "not-a-uuid", name: "Perfil inválido" }), null);
 });
