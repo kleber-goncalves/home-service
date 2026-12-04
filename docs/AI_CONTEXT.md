@@ -559,9 +559,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 1bb7539a941dd228e38f3932cad76363fee72e0d
-- **Data do commit:** 2026-12-04T14:48:27-03:00
-- **Mensagem do commit:** test(gateway): verify public profile settings authorization
+- **Commit de referência:** a9950ae2cee61153bb2dcc2416b0423fadeb25b5
+- **Data do commit:** 2026-12-04T14:50:35-03:00
+- **Mensagem do commit:** feat(dashboard): add public profile settings component
 - **Branch desta execução:** feat/public-profile-settings
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 16
@@ -655,6 +655,7 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 - src/components/home/site-header.jsx
 - src/components/professional/professional-dashboard-skeleton.jsx
 - src/components/professional/profile-photo-manager.jsx
+- src/components/professional/public-profile-settings.jsx
 - src/components/professional/service-image-manager.jsx
 - src/components/professional/service-images/image-crop-canvas.jsx
 - src/components/professional/service-images/image-editor-controls.jsx
@@ -729,13 +730,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| a9950ae | 2026-12-04 | feat(dashboard): add public profile settings component |
+| 6eed8c4 | 2026-12-04 | docs(ai-context): atualizar snapshot automaticamente |
 | 1bb7539 | 2026-12-04 | test(gateway): verify public profile settings authorization |
 | 812e183 | 2026-12-04 | docs(ai-context): atualizar snapshot automaticamente |
 | da5aa3f | 2026-12-04 | test(profile): cover service display preferences |
 | 2ca347f | 2026-12-04 | docs(ai-context): atualizar snapshot automaticamente |
 | 696b8a4 | 2026-12-04 | feat(gateway): authorize public profile settings actions |
 | aab489b | 2026-12-04 | docs(ai-context): atualizar snapshot automaticamente |
-| 8630b6a | 2026-12-04 | feat(profile): persist public service display settings |
-| c06b696 | 2026-12-04 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
