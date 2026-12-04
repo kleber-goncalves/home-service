@@ -244,14 +244,19 @@ summary:focus-visible {
 
 
 .ui-button--outline:hover:not(:disabled) {
-    background: #f2f7ff;
+    color: #b42318;
+    background: #fff;
+    border: 1px solid #f3d5d2;
 }
 .ui-button--ghost {
-    color: var(--brand);
-    background: transparent;
+     color: #b42318;
+    background: #fff;
+    border: 1px solid #f3d5d2;
 }
 .ui-button--ghost:hover:not(:disabled) {
-    background: #eff5ff;
+    color: #fff;
+    background: #fff5f4;
+    border-color: #eab8b3;
 }
 .ui-input {
     width: 100%;
@@ -9062,7 +9067,7 @@ summary:focus-visible {
     border: 1px solid #f3d5d2;
 }
 .professional-service-card-actions .professional-service-remove-action:hover {
-    color: #912018;
+    color: #fff;
     background: #fff5f4;
     border-color: #eab8b3;
 }

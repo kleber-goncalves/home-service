@@ -258,7 +258,7 @@ export default function ProfessionalDashboardPage({ currentUser, csrfToken, serv
                                 <Button type="button" onClick={toggleServiceForm} disabled={busy}>
                                     <Plus size={16} aria-hidden="true" /> Novo serviço
                                 </Button>
-                                <Button type="button" variant="outline" onClick={refreshServices} disabled={busy}>
+                                <Button type="button" onClick={refreshServices} disabled={busy}>
                                     <RefreshCw size={15} aria-hidden="true" /> Atualizar lista
                                 </Button>
                             </div>

@@ -37,7 +37,7 @@ export default function ServiceImageCard({ image, serviceTitle, busy = false, on
                 {!image.url && <small>Visível publicamente quando o serviço for publicado.</small>}
             </div>
             <div className="demo-service-image-actions">
-                <Button type="button" variant="outline" size="sm" disabled={busy} onClick={onEdit} aria-label={"Editar imagem " + image.order}>
+                <Button type="button"  size="sm" disabled={busy} onClick={onEdit} aria-label={"Editar imagem " + image.order}>
                     {busy ? <LoaderCircle size={15} className="animate-spin" aria-hidden="true" /> : <Pencil size={15} aria-hidden="true" />}
                     Editar
                 </Button>
