@@ -1,6 +1,6 @@
 # Solicitação de orçamento pelo WhatsApp
 
-> **Status:** implementação na branch \`feat/service-quote-whatsapp\`; ainda não integrada à \`dev\`.
+> **Status:** implementação na branch `feat/service-quote-whatsapp`; ainda não integrada à `dev`.
 
 ## 1. Objetivo
 
@@ -14,7 +14,7 @@ O Conecta Local não manterá histórico de solicitações, caixa de entrada, no
 
 ## 3. Pontos de entrada
 
-- Na página pública de detalhes \`/servicos/:serviceId\`, o CTA será **Solicitar orçamento** e abrirá o formulário contextualizado.
+- Na página pública de detalhes `/servicos/:serviceId`, o CTA será **Solicitar orçamento** e abrirá o formulário contextualizado.
 - O perfil público do profissional continuará com o contato geral pelo WhatsApp. Para pedir orçamento de um serviço específico, o visitante acessará os detalhes daquele serviço.
 - Os cartões do catálogo permanecerão focados em descoberta e navegação, sem formulário ou coleta de dados.
 
@@ -39,7 +39,7 @@ O formulário não solicita nome, telefone, e-mail, CPF, endereço residencial c
 2. O modal apresenta o serviço e permite preencher os dados complementares.
 3. O frontend valida cidade e descrição e prepara uma mensagem com serviço, profissional, preço anunciado (quando disponível), cidade, bairro/região (quando informado), prazo (quando informado), descrição e link do serviço.
 4. Uma etapa de revisão apresenta a mensagem em campo editável.
-5. **Continuar no WhatsApp** abre \`https://wa.me/<número>?text=<mensagem-codificada>\` em nova aba.
+5. **Continuar no WhatsApp** abre `https://wa.me/<número>?text=<mensagem-codificada>` em nova aba.
 6. A mensagem não é enviada automaticamente. O visitante ainda precisa conferi-la e tocar em enviar no WhatsApp.
 
 Serviços demonstrativos não podem iniciar solicitação. O botão também não é disponibilizado quando não existe WhatsApp brasileiro válido ou município de atendimento associado.
@@ -47,7 +47,7 @@ Serviços demonstrativos não podem iniciar solicitação. O botão também não
 ## 6. Privacidade e arquitetura
 
 - Dados complementares ficam apenas no estado temporário do componente React.
-- Não usar \`localStorage\`, \`sessionStorage\`, cookies, analytics ou endpoint para persistir a solicitação.
+- Não usar `localStorage`, `sessionStorage`, cookies, analytics ou endpoint para persistir a solicitação.
 - Não enviar conteúdo do formulário ao Gateway, Apps Script, Sheets ou Drive.
 - A URL de serviço é construída a partir da origem atual e do ID do serviço, sem incluir parâmetros de pesquisa ou dados do formulário.
 - O link usa codificação de URL; o WhatsApp só é aberto por ação explícita do visitante.
@@ -67,4 +67,4 @@ Serviços demonstrativos não podem iniciar solicitação. O botão também não
 
 Os testes unitários do helper cobrem normalização de telefone, seleção de cidades, limites dos campos, mensagem, campos opcionais, URL codificada e rejeição de dados ausentes. A validação automatizada da interface verifica a etapa de revisão editável, o encaminhamento por link e a ausência de persistência/chamadas de API.
 
-A validação manual final deve ocorrer no Preview integrado da branch \`dev\`, após merge e sem alterar a \`main\`.
+A validação manual final deve ocorrer no Preview integrado da branch `dev`, após merge e sem alterar a `main`.

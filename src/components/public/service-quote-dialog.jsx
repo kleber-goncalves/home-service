@@ -166,14 +166,17 @@ export default function ServiceQuoteDialog({ service, priceLabel = "" }) {
                                 </div>
 
                                 <div className="service-quote-dialog__fields">
-                                    <label className="service-quote-dialog__field" htmlFor={cityFieldId}>
-                                        <span>Cidade de atendimento <strong>Obrigatória</strong></span>
-                                        {cities.length === 1 ? (
-                                            <div className="service-quote-dialog__fixed-value" id={cityFieldId}>
+                                    {cities.length === 1 ? (
+                                        <div className="service-quote-dialog__field">
+                                            <span>Cidade de atendimento <strong>Obrigatória</strong></span>
+                                            <div className="service-quote-dialog__fixed-value">
                                                 {cities[0].label}
                                                 <small>Única cidade associada a este serviço.</small>
                                             </div>
-                                        ) : (
+                                        </div>
+                                    ) : (
+                                        <label className="service-quote-dialog__field" htmlFor={cityFieldId}>
+                                            <span>Cidade de atendimento <strong>Obrigatória</strong></span>
                                             <select
                                                 id={cityFieldId}
                                                 value={form.cityId}
@@ -185,8 +188,8 @@ export default function ServiceQuoteDialog({ service, priceLabel = "" }) {
                                                     <option key={city.id} value={city.id}>{city.label}</option>
                                                 ))}
                                             </select>
-                                        )}
-                                    </label>
+                                        </label>
+                                    )}
 
                                     <label className="service-quote-dialog__field" htmlFor={neighborhoodFieldId}>
                                         <span>Bairro ou região <small>Opcional</small></span>
