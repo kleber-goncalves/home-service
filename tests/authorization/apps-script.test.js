@@ -1383,6 +1383,77 @@ test("catálogo público usa cidades vinculadas e preserva serviço publicado co
     assert.equal(serviceA.city, "Outra Cidade Fictícia - MG");
 });
 
+test("catálogo público inclui metadados da foto de perfil sem expor o arquivo do Drive", () => {
+    const profilePhotoId = "00000000-0000-4000-8000-0000000000d1";
+    const privateDriveFileId = "private-drive-file-id-must-not-leak";
+    const harness = createHarness({
+        imageRecords: [
+            {
+                id_imagem: profilePhotoId,
+                id_profissional: PROFILE_A,
+                id_servico: "",
+                id_arquivo_drive: privateDriveFileId,
+                tipo_mime: "image/jpeg",
+                tamanho_bytes: 2048,
+                ordem_exibicao: 1,
+                status: "active",
+                criado_em: new Date(NOW - 60_000).toISOString(),
+                atualizado_em: new Date(NOW - 60_000).toISOString(),
+            },
+            {
+                id_imagem: "00000000-0000-4000-8000-0000000000d2",
+                id_profissional: PROFILE_B,
+                id_servico: "",
+                id_arquivo_drive: "inactive-profile-photo-file",
+                tipo_mime: "image/jpeg",
+                tamanho_bytes: 2048,
+                ordem_exibicao: 1,
+                status: "removed",
+                criado_em: new Date(NOW - 60_000).toISOString(),
+                atualizado_em: new Date(NOW - 60_000).toISOString(),
+            },
+        ],
+    });
+
+    const result = harness.call("public.services", {});
+    assert.equal(result.ok, true);
+
+    const serviceA = result.data.find((service) => service.id === SERVICE_A);
+    const serviceB = result.data.find((service) => service.id === SERVICE_B);
+    assert.deepEqual(serviceA.professionalPhoto, {
+        id: profilePhotoId,
+        order: 1,
+        mimeType: "image/jpeg",
+        sizeBytes: 2048,
+        status: "active",
+    });
+    assert.equal(serviceB.professionalPhoto, null);
+    assert.equal(JSON.stringify(serviceA).includes(privateDriveFileId), false);
+    assert.equal(JSON.stringify(serviceA).includes("drive.google.com"), false);
+});
+
+test("catálogo público omite foto de perfil quando há mais de uma foto ativa", () => {
+    const harness = createHarness({
+        imageRecords: [1, 2].map((index) => ({
+            id_imagem: "00000000-0000-4000-8000-0000000000d" + index,
+            id_profissional: PROFILE_A,
+            id_servico: "",
+            id_arquivo_drive: "private-profile-photo-" + index,
+            tipo_mime: "image/jpeg",
+            tamanho_bytes: 2048,
+            ordem_exibicao: 1,
+            status: "active",
+            criado_em: new Date(NOW - 60_000).toISOString(),
+            atualizado_em: new Date(NOW - 60_000).toISOString(),
+        })),
+    });
+
+    const result = harness.call("public.services", {});
+    assert.equal(result.ok, true);
+    const serviceA = result.data.find((service) => service.id === SERVICE_A);
+    assert.equal(serviceA.professionalPhoto, null);
+});
+
 test("papel diferente de professional não autoriza editar ou remover serviços", () => {
     for (const action of ["service.update", "service.remove"]) {
         const harness = createHarness({ userARole: "admin" });

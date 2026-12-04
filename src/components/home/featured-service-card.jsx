@@ -10,12 +10,13 @@ import {
     MapPin,
     Paintbrush,
     Wrench,
+    UserRound,
     Zap,
 } from "lucide-react";
 import AppLink from "@/components/public/app-link";
 import InteractiveFillLink from "@/components/ui/interactive-fill-link";
 import ServiceImage from "@/components/public/service-image";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import useScrollReveal from "@/hooks/use-scroll-reveal";
 import { getServicePriceLabel } from "@/lib/service-pricing";
 
@@ -35,6 +36,27 @@ function CategoryIcon({ category = "" }) {
     if (/domestic|residencial|casa/.test(normalized)) return <House size={54} strokeWidth={1.25} aria-hidden="true" />;
 
     return <BriefcaseBusiness size={54} strokeWidth={1.25} aria-hidden="true" />;
+}
+
+function ProfessionalAvatar({ photo }) {
+    const photoUrl = photo?.url || "";
+    const [failedPhotoUrl, setFailedPhotoUrl] = useState("");
+
+    return (
+        <span className="account-avatar" aria-hidden="true">
+            <UserRound size={18} />
+            {photoUrl && failedPhotoUrl !== photoUrl && (
+                <img
+                    className="account-avatar-image"
+                    src={photoUrl}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                    onError={() => setFailedPhotoUrl(photoUrl)}
+                />
+            )}
+        </span>
+    );
 }
 
 export default function HomeFeaturedServiceCard({ service, demoHref = "/servicos" }) {
@@ -92,9 +114,9 @@ export default function HomeFeaturedServiceCard({ service, demoHref = "/servicos
                             <strong>
                                 
                                 {service.professionalId && !service.isDemo ? (
-                                    <AppLink to={`/profissionais/${encodeURIComponent(service.professionalId)}`} className="professional-profile-inline-link flex gap-2">
-                                        <BriefcaseBusiness size={14} aria-hidden="true" />
-                                        {professionalName}
+                                    <AppLink to={`/profissionais/${encodeURIComponent(service.professionalId)}`} className="professional-profile-inline-link">
+                                        <ProfessionalAvatar photo={service.professionalPhoto} />
+                                        <span>{professionalName}</span>
                                     </AppLink>
                                 ) : (
                                     professionalName

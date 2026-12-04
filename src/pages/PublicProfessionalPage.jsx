@@ -9,7 +9,7 @@ import HomeFeaturedServiceCard from "@/components/home/featured-service-card";
 import { Button } from "@/components/ui/button";
 import { CatalogState, CatalogInlineState } from "@/components/public/catalog-state";
 import { PublicProfessionalSkeleton } from "@/components/public/catalog-skeletons";
-import { mapPublicProfessional, mapPublicService } from "@/lib/public-catalog";
+import { mapPublicProfessional, mapPublicProfessionalServices } from "@/lib/public-catalog";
 import { appRequest } from "@/services/app-api";
 
 const PAGE_SIZE = 12;
@@ -49,9 +49,7 @@ export default function PublicProfessionalPage({ professionalId }) {
                     return;
                 }
 
-                const mappedServices = Array.isArray(result.services)
-                    ? result.services.map(mapPublicService)
-                    : [];
+                const mappedServices = mapPublicProfessionalServices(result.services, mappedProfessional);
                 setProfessional(mappedProfessional);
                 setServices(mappedServices);
                 setTotalServices(Number.isSafeInteger(result.totalServices) ? result.totalServices : mappedServices.length);
@@ -77,9 +75,7 @@ export default function PublicProfessionalPage({ professionalId }) {
                 offset: nextOffset,
                 limit: PAGE_SIZE,
             });
-            const newServices = Array.isArray(result.services)
-                ? result.services.map(mapPublicService)
-                : [];
+            const newServices = mapPublicProfessionalServices(result.services, professional);
             setServices((current) => {
                 const existingIds = new Set(current.map((service) => service.id));
                 return [...current, ...newServices.filter((service) => !existingIds.has(service.id))];

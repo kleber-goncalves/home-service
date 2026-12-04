@@ -344,6 +344,25 @@ function appGetProfilePhoto_(profileId) {
     return rows.length === 1 ? rows[0] : null;
 }
 
+// Creates one index for public catalog responses instead of scanning IMAGENS per service.
+function appBuildPublicProfilePhotoIndex_() {
+    var rowsByProfileId = {};
+    appRecords_("IMAGENS").forEach(function (item) {
+        var profileId = String(item.id_profissional || "");
+        if (!profileId || String(item.id_servico || "") !== "" || String(item.status) !== "active") return;
+        if (!rowsByProfileId[profileId]) rowsByProfileId[profileId] = [];
+        rowsByProfileId[profileId].push(item);
+    });
+
+    var index = {};
+    Object.keys(rowsByProfileId).forEach(function (profileId) {
+        var rows = rowsByProfileId[profileId];
+        if (rows.length !== 1 || Number(rows[0].ordem_exibicao) !== 1) return;
+        index[profileId] = rows[0];
+    });
+    return index;
+}
+
 function appImageProxyUrl_(imageId) {
     return "/api/public-images?id=" + encodeURIComponent(String(imageId));
 }
@@ -1571,6 +1590,7 @@ function appGetPublicServices_() {
     var categoryById = {};
     var profileById = {};
     var cityIndex = appBuildServiceCityIndex_();
+    var profilePhotoById = appBuildPublicProfilePhotoIndex_();
     users.forEach(function (item) { usersById[String(item.id_usuario)] = item; });
     categories.forEach(function (item) { categoryById[String(item.id_categoria)] = item; });
     profiles.forEach(function (item) { profileById[String(item.id_profissional)] = item; });
@@ -1590,6 +1610,7 @@ function appGetPublicServices_() {
             var cityIds = appGetServiceCityIds_(service.id_servico, profile.id_cidade_principal, cityIndex);
             var cities = appGetServiceCities_(cityIds, cityIndex);
             var servicePrice = appReadServicePrice_(service);
+            var professionalPhoto = profilePhotoById[String(profile.id_profissional)] || null;
             return {
                 id: String(service.id_servico),
                 professionalId: String(profile.id_profissional),
@@ -1598,6 +1619,13 @@ function appGetPublicServices_() {
                 description: String(service.descricao),
                 category: String(category.nome),
                 professional: String(profile.nome_publico),
+                professionalPhoto: professionalPhoto ? {
+                    id: String(professionalPhoto.id_imagem),
+                    order: Number(professionalPhoto.ordem_exibicao),
+                    mimeType: String(professionalPhoto.tipo_mime || ""),
+                    sizeBytes: Number(professionalPhoto.tamanho_bytes),
+                    status: String(professionalPhoto.status || "")
+                } : null,
                 cityIds: cityIds,
                 cities: cities,
                 city: appServiceCityLabel_(cities),

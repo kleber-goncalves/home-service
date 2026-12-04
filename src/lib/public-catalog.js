@@ -248,6 +248,7 @@ export function mapPublicService(service) {
     const images = Array.isArray(service.images)
         ? service.images.map(mapPublicImage).filter(Boolean).sort((left, right) => left.order - right.order)
         : [];
+    const professionalPhoto = mapPublicImage(service.professionalPhoto);
     let priceMode = String(service.priceMode || "not_informed");
     let priceCents = null;
     if (!PUBLIC_PRICE_MODES.has(priceMode)) {
@@ -271,6 +272,7 @@ export function mapPublicService(service) {
         title: String(service.title || "Serviço sem título"),
         description: String(service.description || ""),
         professionalName: String(service.professional || "Profissional"),
+        professionalPhoto,
         cityIds: Array.isArray(service.cityIds) ? service.cityIds.map(String) : [],
         cities,
         cityLabel: cities.length ? cityLabel(cities) : String(service.city || "Localidade não informada"),
@@ -308,6 +310,18 @@ export function mapPublicProfessional(professional) {
         city,
         photo,
     };
+}
+
+export function mapPublicProfessionalServices(services, professional) {
+    const professionalPhoto = professional?.photo
+        ? mapPublicImage({ ...professional.photo, status: "active" })
+        : null;
+
+    if (!Array.isArray(services)) return [];
+    return services.map((service) => ({
+        ...mapPublicService(service),
+        professionalPhoto,
+    }));
 }
 
 function getServiceSearchFields(service, serviceCities) {
