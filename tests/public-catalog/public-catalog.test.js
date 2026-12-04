@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { createDemoCategories, createDemoServices, filterPublicServices, mapPublicProfessional, mapPublicService } from "../../src/lib/public-catalog.js";
+import { createDemoCategories, createDemoServices, filterPublicServices, mapPublicProfessional, mapPublicProfessionalServices, mapPublicService } from "../../src/lib/public-catalog.js";
 
 const imageIds = {
     first: "00000000-0000-4000-8000-000000000001",
@@ -458,6 +458,35 @@ test("mapPublicProfessional retorna apenas campos públicos e converte foto para
     });
     assert.equal(Object.hasOwn(professional, "email"), false);
     assert.equal(Object.hasOwn(professional, "fullName"), false);
+});
+
+test("mapPublicProfessionalServices aplica a foto pública já mapeada aos cards do perfil", () => {
+    const professional = mapPublicProfessional({
+        id: "00000000-0000-4000-8000-0000000000a1",
+        name: "Equipe de teste",
+        photo: {
+            id: imageIds.first,
+            order: 1,
+            mimeType: "image/jpeg",
+            sizeBytes: 2048,
+            status: "active",
+        },
+    });
+    const services = mapPublicProfessionalServices([
+        { id: "service-profile-a", professional: "Equipe de teste" },
+        { id: "service-profile-b", professional: "Equipe de teste" },
+    ], professional);
+    const withoutPhoto = mapPublicProfessional({
+        id: "00000000-0000-4000-8000-0000000000a1",
+        name: "Equipe sem foto",
+    });
+    const servicesWithoutPhoto = mapPublicProfessionalServices([
+        { id: "service-profile-c", professional: "Equipe sem foto" },
+    ], withoutPhoto);
+
+    assert.equal(services.length, 2);
+    assert.equal(services.every((service) => service.professionalPhoto?.id === imageIds.first), true);
+    assert.equal(servicesWithoutPhoto[0].professionalPhoto, null);
 });
 
 test("mapPublicProfessional reconhece o modo featured e mantém all como padrão seguro", () => {
