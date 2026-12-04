@@ -576,9 +576,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** c0f1edb8008ab28f80d77c4ab4e1e106f4061de1
-- **Data do commit:** 2026-12-04T15:48:12-03:00
-- **Mensagem do commit:** Merge pull request #76 from kleber-goncalves/feat/service-quote-whatsapp
+- **Commit de referência:** c4d44cb43140271f949f92cd7451b1413f179d64
+- **Data do commit:** 2026-12-04T16:17:29-03:00
+- **Mensagem do commit:** fix: remover variante de botão desnecessária em ServiceImageCard e ProfessionalDashboardPage
 - **Branch desta execução:** dev
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 17
@@ -750,13 +750,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| c4d44cb | 2026-12-04 | fix: remover variante de botão desnecessária em ServiceImageCard e ProfessionalDashboardPage |
+| 2d24bb2 | 2026-12-04 | docs(ai-context): atualizar snapshot automaticamente |
 | c0f1edb | 2026-12-04 | Merge pull request #76 from kleber-goncalves/feat/service-quote-whatsapp |
 | f1ffa48 | 2026-12-04 | docs(ai-context): atualizar snapshot automaticamente |
 | c19927c | 2026-12-04 | fix: normalizar caracteres sem regex de controle |
 | a2d8b4e | 2026-12-04 | docs(ai-context): atualizar snapshot automaticamente |
 | bbb2462 | 2026-12-04 | fix: normalizar rótulo da cidade na validação do orçamento |
 | 3713729 | 2026-12-04 | docs(ai-context): atualizar snapshot automaticamente |
-| b97ca06 | 2026-12-04 | fix: ajustar rótulo da cidade e formatação do plano |
-| 784e88f | 2026-12-04 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
