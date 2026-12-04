@@ -1,4 +1,14 @@
 # Conecta Local — Contexto técnico para IAs
+
+
+## Atualização — estado após integração de preços e busca local (2026-12-04)
+
+- A PR #72 integrou preços de serviços à branch dev pelo commit de merge 225c7baae797a39dbf20760f41e5569a865a92b1. A funcionalidade usa as cinco modalidades já documentadas e reutiliza as colunas existentes da planilha.
+- O usuário sincronizou e publicou a atualização do Apps Script e confirmou que os testes práticos do fluxo de preços funcionaram no ambiente de Preview de dev. Não tratar isso como publicação em produção: a branch main permanece preservada.
+- Base de desenvolvimento antes desta nova frente: dev em 419dde21a3ca720b1b0d5b7495debe62a174f3c0; main permanece em 49354a46863d5a5eb36ce32e450b975d4087fe3b.
+- A busca textual local em Meus serviços está sendo implementada na branch feat/local-service-search, criada diretamente a partir da dev acima. A implementação combina pesquisa e filtro por situação no frontend; não deve fazer chamadas ao Apps Script por tecla.
+- O escopo de busca contempla título, categoria, descrição, cidades/estado e situação. A normalização ignora acentos e caixa; consultas com vários termos exigem que todos apareçam nos campos pesquisáveis.
+- Testes automatizados cobrem busca por título, descrição, localidade, situação, normalização de acentos/caixa e combinação com os filtros. Enquanto a PR não for integrada, não descrever essa busca como disponível na dev.
 ## Atualização — preço de serviços (branch feat/service-pricing, 2026-12-03)
 
 - A branch `feat/service-pricing`, criada a partir de `dev` (`d087d877c2dfab14477fcc2b427c00217d87cd47`), implementa preço de ponta a ponta no código, ainda sem merge. Não descrever como validado no Preview integrado.
