@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
-import { ArrowUpRight, BriefcaseBusiness, Check, ChevronRight, Info, LayoutDashboard, LogOut, Mail, MapPin, Pencil, Plus, RefreshCw, ShieldCheck, UserRound, Wrench, X } from "lucide-react";
+import { ArrowUpRight, BriefcaseBusiness, Check, ChevronRight, Globe2, Info, LayoutDashboard, LogOut, Mail, MapPin, Pencil, Plus, RefreshCw, ShieldCheck, UserRound, Wrench, X } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
@@ -9,11 +9,13 @@ import { Input } from "@/components/ui/input";
 import ProfessionalServiceList from "@/components/professional/services/professional-service-list";
 import ProfessionalServiceFormDialog from "@/components/professional/services/professional-service-form-dialog";
 import ProfilePhotoManager from "@/components/professional/profile-photo-manager";
+import PublicProfileSettings from "@/components/professional/public-profile-settings";
 
 const NAV_ITEMS = [
     { id: "overview", label: "Visão geral", icon: LayoutDashboard },
     { id: "services", label: "Meus serviços", icon: BriefcaseBusiness },
     { id: "profile", label: "Meu perfil", icon: UserRound },
+    { id: "publicProfile", label: "Perfil público", icon: Globe2 },
     { id: "account", label: "Conta e segurança", icon: ShieldCheck },
 ];
 
@@ -156,6 +158,11 @@ export default function ProfessionalDashboardPage({ currentUser, csrfToken, serv
             eyebrow: "IDENTIDADE PROFISSIONAL",
             title: "Meu perfil",
             description: "Mantenha suas informações profissionais atualizadas para os clientes.",
+        },
+        publicProfile: {
+            eyebrow: "SUA VITRINE NO CONECTA LOCAL",
+            title: "Perfil público",
+            description: "Escolha como os clientes verão seus serviços quando visitarem seu perfil.",
         },
         account: {
             eyebrow: "ACESSO E PROTEÇÃO",
@@ -520,6 +527,12 @@ export default function ProfessionalDashboardPage({ currentUser, csrfToken, serv
                                     </>
                                 )}
                             </section>
+                        </section>
+                    )}
+
+                    {activeSection === "publicProfile" && (
+                        <section className="professional-dashboard-section" aria-label="Configurações do perfil público">
+                            <PublicProfileSettings currentUser={currentUser} csrfToken={csrfToken} services={serviceList} />
                         </section>
                     )}
 
