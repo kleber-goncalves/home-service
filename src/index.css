@@ -5292,9 +5292,9 @@ summary:focus-visible {
 }
 
 .home-featured-service-meta {
-    display: grid;
+    display: flex;
     min-width: 0;
-    gap: 9px;
+    gap: 31px;
 }
 
 .home-featured-service-meta-item {
@@ -5314,11 +5314,16 @@ summary:focus-visible {
     min-width: 0;
     align-items: flex-start;
     gap: 5px;
-    color: #3e4a56;
+    color: #000000;
     font-size: 0.72rem;
     font-weight: 650;
     line-height: 1.4;
     overflow-wrap: anywhere;
+    border: 1px solid #2563eb;
+    border-radius: 12px;
+    width: fit-content;
+    padding: 3px 5px;
+    background-color: #c4d6ff1e;
 }
 
 .home-featured-service-meta-item strong svg {

@@ -54,28 +54,13 @@ export default function HomeFeaturedServiceCard({ service, demoHref = "/servicos
     return (
         <article ref={cardRef} className="home-featured-service-card">
             <div className="home-featured-service-media">
-                <AppLink
-                    to={serviceHref}
-                    className="home-featured-service-image-link"
-                    aria-label={service.isDemo
-                        ? "Consultar catálogo de serviços de demonstração"
-                        : `Ver detalhes de ${service.title}`}
-                >
-                    <ServiceImage
-                        image={image}
-                        alt={image ? `Imagem do serviço ${service.title}` : `Imagem indisponível para ${service.title}`}
-                        className="home-featured-service-image"
-                    />
+                <AppLink to={serviceHref} className="home-featured-service-image-link" aria-label={service.isDemo ? "Consultar catálogo de serviços de demonstração" : `Ver detalhes de ${service.title}`}>
+                    <ServiceImage image={image} alt={image ? `Imagem do serviço ${service.title}` : `Imagem indisponível para ${service.title}`} className="home-featured-service-image" />
                 </AppLink>
-                {service.isDemo && (
-                    <span className="home-featured-service-demo-tag">
-                        Exemplo ilustrativo
-                    </span>
-                )}
+                {service.isDemo && <span className="home-featured-service-demo-tag">Exemplo ilustrativo</span>}
                 {additionalImages > 0 && (
                     <span className="home-featured-service-photo-count">
-                        <ImageIcon size={13} aria-hidden="true" />
-                        +{additionalImages} {additionalImages === 1 ? "foto" : "fotos"}
+                        <ImageIcon size={13} aria-hidden="true" />+{additionalImages} {additionalImages === 1 ? "foto" : "fotos"}
                     </span>
                 )}
             </div>
@@ -83,24 +68,15 @@ export default function HomeFeaturedServiceCard({ service, demoHref = "/servicos
             <div className="home-featured-service-content">
                 <div className="home-featured-service-title-row">
                     <div className="home-featured-service-title-copy">
-                        <span className="home-featured-service-category">
-                            {service.category}
-                        </span>
-                        <h3>
-                            {service.title}
-                        </h3>
+                        <span className="home-featured-service-category">{service.category}</span>
+                        <h3>{service.title}</h3>
                     </div>
                     <span className="home-featured-service-icon" aria-hidden="true">
                         <CategoryIcon category={service.category} />
                     </span>
                 </div>
 
-                {service.description && (
-                    <p className="home-featured-service-description">
-                        {service.description}
-                    </p>
-                )}
-                {priceLabel && <p className="home-featured-service-price">{priceLabel}</p>}
+                {service.description && <p className="home-featured-service-description">{service.description}</p>}
 
                 <div className="home-featured-service-footer">
                     <div className="home-featured-service-meta">
@@ -119,14 +95,15 @@ export default function HomeFeaturedServiceCard({ service, demoHref = "/servicos
                                     <AppLink to={`/profissionais/${encodeURIComponent(service.professionalId)}`} className="professional-profile-inline-link">
                                         {professionalName}
                                     </AppLink>
-                                ) : professionalName}
+                                ) : (
+                                    professionalName
+                                )}
                             </strong>
                         </div>
                     </div>
-                    <InteractiveFillLink
-                        to={serviceHref}
-                        className="home-featured-service-action"
-                    >
+                    {priceLabel && <p className="home-featured-service-price">{priceLabel}</p>}
+
+                    <InteractiveFillLink to={serviceHref} className="home-featured-service-action">
                         {service.isDemo ? "Ver catálogo" : "Ver detalhes"}
                         <ArrowUpRight size={16} aria-hidden="true" />
                     </InteractiveFillLink>
