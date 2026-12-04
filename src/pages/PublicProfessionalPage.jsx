@@ -18,13 +18,13 @@ function createWhatsappUrl(phone, professionalName) {
     const digits = String(phone || "").replace(/\D/g, "");
     if (!/^55\d{10,11}$/.test(digits)) return null;
     const message = encodeURIComponent(
-        \`Olá! Encontrei seu perfil, \${professionalName}, no Conecta Local e gostaria de mais informações sobre seus serviços.\`,
+        `Olá! Encontrei seu perfil, ${professionalName}, no Conecta Local e gostaria de mais informações sobre seus serviços.`,
     );
-    return \`https://wa.me/\${digits}?text=\${message}\`;
+    return `https://wa.me/${digits}?text=${message}`;
 }
 
 function formatServiceCount(total) {
-    return \`\${new Intl.NumberFormat("pt-BR").format(total)} serviço\${total === 1 ? "" : "s"} publicado\${total === 1 ? "" : "s"}\`;
+    return `${new Intl.NumberFormat("pt-BR").format(total)} serviço${total === 1 ? "" : "s"} publicado${total === 1 ? "" : "s"}`;
 }
 
 export default function PublicProfessionalPage({ professionalId }) {
@@ -140,7 +140,7 @@ export default function PublicProfessionalPage({ professionalId }) {
                                         {professional.photo ? (
                                             <ServiceImage
                                                 image={professional.photo}
-                                                alt={\`Foto de perfil de \${professional.name}\`}
+                                                alt={`Foto de perfil de ${professional.name}`}
                                                 className="professional-public-photo"
                                                 loading="eager"
                                             />
