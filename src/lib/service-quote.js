@@ -75,6 +75,18 @@ export function validateServiceQuote({ cityId, cities, neighborhood, description
         };
     }
 
+    const cityLabel = normalizeSingleLine(
+        selectedCity.label || [selectedCity.name, selectedCity.state].filter(Boolean).join(" - "),
+        100,
+    );
+    if (!cityLabel) {
+        return {
+            valid: false,
+            field: "city",
+            message: "A cidade selecionada não possui um nome válido.",
+        };
+    }
+
     if (String(neighborhood ?? "").trim().length > SERVICE_QUOTE_MAX_NEIGHBORHOOD_LENGTH) {
         return {
             valid: false,
@@ -100,7 +112,7 @@ export function validateServiceQuote({ cityId, cities, neighborhood, description
         };
     }
 
-    return { valid: true, city: selectedCity };
+    return { valid: true, city: { ...selectedCity, label: cityLabel } };
 }
 
 export function buildServiceQuoteMessage({
