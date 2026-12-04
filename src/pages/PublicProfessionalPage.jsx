@@ -38,13 +38,6 @@ export default function PublicProfessionalPage({ professionalId }) {
 
     useEffect(() => {
         let cancelled = false;
-        setStatus("loading");
-        setProfessional(null);
-        setServices([]);
-        setTotalServices(0);
-        setNextOffset(null);
-        setLoadMoreError(false);
-
         appRequest("public.professional", { professionalId, offset: 0, limit: PAGE_SIZE })
             .then((result) => {
                 if (cancelled) return;
