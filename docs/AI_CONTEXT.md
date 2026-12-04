@@ -559,9 +559,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 3cca1600c0ce151343d45ab03c9453f5e812066d
-- **Data do commit:** 2026-12-04T14:53:40-03:00
-- **Mensagem do commit:** test(profile): set featured mode in paused selection case
+- **Commit de referência:** 0d88fea89e9f1729eba6eac0e2ebea0f1209906e
+- **Data do commit:** 2026-12-04T14:56:09-03:00
+- **Mensagem do commit:** docs(data): model public profile service preferences
 - **Branch desta execução:** feat/public-profile-settings
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 16
@@ -730,13 +730,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| 0d88fea | 2026-12-04 | docs(data): model public profile service preferences |
+| 0658920 | 2026-12-04 | docs(ai-context): atualizar snapshot automaticamente |
 | 3cca160 | 2026-12-04 | test(profile): set featured mode in paused selection case |
 | 7341318 | 2026-12-04 | docs(ai-context): atualizar snapshot automaticamente |
 | eca46a5 | 2026-12-04 | style(dashboard): add public profile display controls |
 | 2a0c68e | 2026-12-04 | docs(ai-context): atualizar snapshot automaticamente |
 | b6d3fa1 | 2026-12-04 | feat(public-profile): respect selected service display mode |
 | cc6074f | 2026-12-04 | docs(ai-context): atualizar snapshot automaticamente |
-| f43705f | 2026-12-04 | feat(public-profile): map service display mode |
-| c62666c | 2026-12-04 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
