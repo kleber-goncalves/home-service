@@ -569,9 +569,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 4a0f68f7c9add3d5fc598b33de2cba85163f7bf6
-- **Data do commit:** 2026-12-04T14:59:29-03:00
-- **Mensagem do commit:** docs(data): reconcile entity group and audit counts
+- **Commit de referência:** f843a9742ad8b061b06089491edfa86ec0a4285e
+- **Data do commit:** 2026-12-04T15:04:45-03:00
+- **Mensagem do commit:** docs(data): update next steps after public profile merge
 - **Branch desta execução:** feat/public-profile-settings
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 16
@@ -740,13 +740,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| f843a97 | 2026-12-04 | docs(data): update next steps after public profile merge |
+| bb884b9 | 2026-12-04 | docs(ai-context): atualizar snapshot automaticamente |
 | 4a0f68f | 2026-12-04 | docs(data): reconcile entity group and audit counts |
 | 1936b21 | 2026-12-04 | docs(ai-context): atualizar snapshot automaticamente |
 | 5990be6 | 2026-12-04 | docs(data): reconcile public profile schema totals |
 | f93c2a8 | 2026-12-04 | docs(ai-context): atualizar snapshot automaticamente |
 | c9afd46 | 2026-12-04 | test(public-profile): cover service display mode mapping |
 | 1514e60 | 2026-12-04 | docs(ai-context): record public profile configuration design |
-| a0ec331 | 2026-12-04 | docs(ai-context): atualizar snapshot automaticamente |
-| 2b4e48e | 2026-12-04 | fix(dashboard): avoid synchronous state updates in effect |
 
 <!-- END AUTO-GENERATED SECTION -->
