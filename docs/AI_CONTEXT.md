@@ -576,9 +576,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 5ec298543ba2fa1a62e4973d818a1a54f4e2de2a
-- **Data do commit:** 2026-12-04T17:14:28-03:00
-- **Mensagem do commit:** style(ui): align avatar and professional name
+- **Commit de referência:** 1240bf46b7b467106bbaf1c309022746be51f847
+- **Data do commit:** 2026-12-04T17:14:43-03:00
+- **Mensagem do commit:** test: cover safe public profile photo metadata
 - **Branch desta execução:** feat/avatar-publico-profissional
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 17
@@ -750,13 +750,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| 1240bf4 | 2026-12-04 | test: cover safe public profile photo metadata |
+| 7555b4c | 2026-12-04 | docs(ai-context): atualizar snapshot automaticamente |
 | 5ec2985 | 2026-12-04 | style(ui): align avatar and professional name |
 | 82fa137 | 2026-12-04 | feat(ui): show professional avatar in featured service card |
 | 4d2d366 | 2026-12-04 | feat(catalog): map public professional photo |
 | ad2ad18 | 2026-12-04 | feat(apps-script): expose safe professional photo metadata |
 | dc9d9cb | 2026-12-04 | docs(ai-context): atualizar snapshot automaticamente |
 | f02dbe0 | 2026-12-04 | Merge branch 'dev' of https://github.com/kleber-goncalves/home-service into dev |
-| bf96a26 | 2026-12-04 | fix: ajustar layout e estilos do componente HomeFeaturedServiceCard |
-| 33e26bb | 2026-12-04 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
