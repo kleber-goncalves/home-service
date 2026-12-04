@@ -254,9 +254,9 @@ summary:focus-visible {
     border: 1px solid #f3d5d2;
 }
 .ui-button--ghost:hover:not(:disabled) {
-    color: #fff;
-    background: #fff5f4;
-    border-color: #eab8b3;
+   color: #fff;
+    background: #b42318;
+    border: 1px solid #f3d5d2;
 }
 .ui-input {
     width: 100%;
@@ -10199,7 +10199,7 @@ summary:focus-visible {
 .home-featured-service-price,
 .professional-service-card-price {
     margin: 10px 0 0;
-    font-size: 0.9rem;
+    font-size: 1.33rem;
 }
 .category-featured-price {
     margin: 9px 0 0;
