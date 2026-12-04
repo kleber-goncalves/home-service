@@ -6,7 +6,7 @@
 - A implementação está isolada na branch `feat/avatar-publico-profissional`, baseada no head atual da `dev` (`dc9d9cb`). A `main` não foi alterada.
 - O catálogo público passa a receber `professionalPhoto` junto de cada serviço, com metadados da única foto de perfil ativa do profissional. O Apps Script constrói o índice de fotos uma vez por resposta, sem consultar a aba `IMAGENS` novamente para cada serviço.
 - A resposta não inclui ID do arquivo do Drive nem URL externa. O frontend reutiliza `mapPublicImage()` e a entrega same-origin existente em `/api/public-images`, que mantém a validação server-side.
-- `HomeFeaturedServiceCard` reutiliza as classes de avatar do cabeçalho, apresenta `UserRound` quando não há foto ou quando a imagem falha e mantém o link para o perfil público. O card é compartilhado entre a Home e o perfil público do profissional.
+- `HomeFeaturedServiceCard` reutiliza as classes de avatar do cabeçalho, apresenta `UserRound` quando não há foto ou quando a imagem falha e mantém o link para o perfil público. Na Home, a foto vem de `public.services`; no perfil público, ela é reaproveitada de `professional.photo` já retornada por `public.professional` e distribuída aos cards por `mapPublicProfessionalServices()`, sem nova requisição.
 - Não são criados endpoints, abas, colunas, permissões adicionais do Drive ou alterações no Gateway. Após integração, será necessário sincronizar o `Code.gs` e publicar nova versão do Web App existente antes da homologação integrada.
 
 ## Atualização — solicitação de orçamento pelo WhatsApp (PR #76, 2026-12-04)
