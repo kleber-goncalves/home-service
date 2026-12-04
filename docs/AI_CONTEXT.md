@@ -576,8 +576,8 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 41d0e060ace213c5bbab4d42c0cf63233fa488bf
-- **Data do commit:** 2026-12-04T16:46:30-03:00
+- **Commit de referência:** f02dbe07074903cd1cd589eff0b26cb8bf73de58
+- **Data do commit:** 2026-12-04T17:08:49-03:00
 - **Mensagem do commit:** Merge branch 'dev' of https://github.com/kleber-goncalves/home-service into dev
 - **Branch desta execução:** dev
 - **Projeto declarado:** home-service@0.0.0
@@ -750,13 +750,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| f02dbe0 | 2026-12-04 | Merge branch 'dev' of https://github.com/kleber-goncalves/home-service into dev |
+| bf96a26 | 2026-12-04 | fix: ajustar layout e estilos do componente HomeFeaturedServiceCard |
+| 33e26bb | 2026-12-04 | docs(ai-context): atualizar snapshot automaticamente |
 | 41d0e06 | 2026-12-04 | Merge branch 'dev' of https://github.com/kleber-goncalves/home-service into dev |
 | 9bcdd96 | 2026-12-04 | fix: ajustar layout e estilo do componente HomeFeaturedServiceCard |
 | b129975 | 2026-12-04 | docs(ai-context): atualizar snapshot automaticamente |
 | 692af30 | 2026-12-04 | Merge branch 'dev' of https://github.com/kleber-goncalves/home-service into dev |
 | 6455466 | 2026-12-04 | fix: atualizar estilos de botão e ajustar tamanho da fonte em preços |
-| 32c91a7 | 2026-12-04 | docs(ai-context): atualizar snapshot automaticamente |
-| c4d44cb | 2026-12-04 | fix: remover variante de botão desnecessária em ServiceImageCard e ProfessionalDashboardPage |
-| 2d24bb2 | 2026-12-04 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
