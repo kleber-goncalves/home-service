@@ -138,9 +138,9 @@ export default function PublicProfileSettings({ currentUser, csrfToken, services
                 )}
             </div>
 
-            <div className="public-profile-mode-options" role="radiogroup" aria-label="Modo de exibição dos serviços">
+            <div className="public-profile-mode-options" role="group" aria-label="Modo de exibição dos serviços">
                 <button type="button" className={"public-profile-mode-option" + (mode === "all" ? " is-selected" : "")}
-                    role="radio" aria-checked={mode === "all"} onClick={() => { setMode("all"); setFeedback(null); }} disabled={saving}>
+                    aria-pressed={mode === "all"} onClick={() => { setMode("all"); setFeedback(null); }} disabled={saving}>
                     <span className="public-profile-mode-icon"><Globe2 size={20} aria-hidden="true" /></span>
                     <span className="public-profile-mode-copy">
                         <strong>Mostrar todos</strong>
@@ -149,7 +149,7 @@ export default function PublicProfileSettings({ currentUser, csrfToken, services
                     <span className="public-profile-mode-check" aria-hidden="true">{mode === "all" ? <Check size={16} /> : null}</span>
                 </button>
                 <button type="button" className={"public-profile-mode-option" + (mode === "featured" ? " is-selected" : "")}
-                    role="radio" aria-checked={mode === "featured"} onClick={() => { setMode("featured"); setFeedback(null); }} disabled={saving}>
+                    aria-pressed={mode === "featured"} onClick={() => { setMode("featured"); setFeedback(null); }} disabled={saving}>
                     <span className="public-profile-mode-icon"><Star size={20} aria-hidden="true" /></span>
                     <span className="public-profile-mode-copy">
                         <strong>Mostrar somente os destaques</strong>
