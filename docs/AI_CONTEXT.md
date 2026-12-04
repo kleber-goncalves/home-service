@@ -581,10 +581,10 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** b5933dae27f6f9d4ccf6c6eaf72e2336ff67759d
-- **Data do commit:** 2026-12-04T17:17:27-03:00
-- **Mensagem do commit:** docs: clarify avatar source for public profile
-- **Branch desta execução:** feat/avatar-publico-profissional
+- **Commit de referência:** a803871c73a9e7172bda49d7598d5db257b5b265
+- **Data do commit:** 2026-12-04T17:19:33-03:00
+- **Mensagem do commit:** Merge pull request #77 from kleber-goncalves/feat/avatar-publico-profissional
+- **Branch desta execução:** dev
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 17
 - **Dependências de runtime:** 8
@@ -755,13 +755,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| a803871 | 2026-12-04 | Merge pull request #77 from kleber-goncalves/feat/avatar-publico-profissional |
+| 230e48c | 2026-12-04 | docs(ai-context): atualizar snapshot automaticamente |
 | b5933da | 2026-12-04 | docs: clarify avatar source for public profile |
 | 8167216 | 2026-12-04 | docs: explain photo reuse on public professional page |
 | 3aa2b0b | 2026-12-04 | test: cover public profile card photo reuse |
 | 9542a59 | 2026-12-04 | fix(ui): carry professional avatar into public profile service cards |
 | ca54f97 | 2026-12-04 | fix(catalog): reuse public profile photo in service cards |
 | c0e035d | 2026-12-04 | docs(ai-context): atualizar snapshot automaticamente |
-| e680a48 | 2026-12-04 | docs: atualizar plano do catálogo com avatar público |
-| f91c1cd | 2026-12-04 | docs: document public professional avatar implementation |
 
 <!-- END AUTO-GENERATED SECTION -->
