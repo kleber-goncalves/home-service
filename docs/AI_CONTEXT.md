@@ -1,18 +1,25 @@
 # Conecta Local — Contexto técnico para IAs
 
 
-## Atualização — configuração de exibição do perfil público (branch feat/public-profile-settings, 2026-12-04)
+## Atualização — solicitação de orçamento pelo WhatsApp (branch feat/service-quote-whatsapp, 2026-12-04)
 
-- A PR #74 integrou à `dev` a rota pública `/profissionais/:professionalId` pelo merge commit `4ab0e69510dd4cfe0ddd3db5ee1877aeaad05f0c`. O usuário confirmou os testes práticos do perfil no Preview integrado.
-- A nova funcionalidade está sendo desenvolvida isoladamente na branch `feat/public-profile-settings`, criada a partir da `dev`. Não integrar à `dev` nem à `main` sem autorização explícita.
-- O painel adiciona a seção **Perfil público**, separada de **Meu perfil**. O profissional escolhe `all` (todos os serviços publicados e elegíveis) ou `featured` (até três serviços escolhidos manualmente, com ordem definida pelo profissional). Não existe classificação automática por procura ou popularidade.
-- O catálogo geral permanece inalterado. A preferência afeta somente a lista de serviços na página pública do profissional.
-- Persistência planejada: novo campo `PROFISSIONAIS.modo_exibicao_servicos` (`all`/`featured`, padrão `all`) e nova aba `PERFIL_PUBLICO_SERVICOS` com cabeçalhos `id_relacao`, `id_profissional`, `id_servico`, `ordem_exibicao`, `criado_em`, `atualizado_em`. O modelo lógico/físico passa a 13 entidades e 109 campos.
-- Operações privadas novas: `profile.publicSettings.get` e `profile.publicSettings.update`. O gateway deriva `tokenHash` da sessão HttpOnly e encaminha somente modo/IDs permitidos. O Apps Script determina o profissional a partir da sessão; o navegador nunca define identidade ou propriedade.
-- O Apps Script valida modo, UUIDs, limite de três, duplicidade, propriedade do serviço e estado publicado para novas seleções. Uma seleção já salva é mantida quando o serviço é pausado/suspenso/removido, mas esse serviço permanece oculto no perfil até voltar a publicado.
-- Perfis atuais e novos usam `all` por padrão. A página pública mantém a paginação existente no modo `all`; no modo `featured`, lista somente os destaques elegíveis e na ordem salva.
-- **Preparação manual após merge:** acrescentar a coluna `modo_exibicao_servicos` (após `atualizado_em`) na aba `PROFISSIONAIS`; criar a aba `PERFIL_PUBLICO_SERVICOS` com os seis cabeçalhos listados acima; sincronizar `apps-script/conecta-local/Code.gs` no projeto Apps Script existente e publicar nova versão da implantação Web App existente. Somente depois validar a integração no Preview de `dev`.
-- Enquanto PR, CI, Preview e validação manual não forem concluídos, não considerar a funcionalidade integrada. A `main` permanece inalterada.
+- A solicitação de orçamento foi aprovada como fluxo de pré-atendimento da opção A: organizar os dados no frontend e encaminhar ao WhatsApp; não registrar pedidos no Conecta Local.
+- A implementação está isolada na branch `feat/service-quote-whatsapp`, criada a partir do head da `dev`. Não integrar à `dev` ou à `main` sem o fluxo normal de validação e aprovação.
+- Na página `/servicos/:serviceId`, o CTA contextualizado substitui o contato genérico por **Solicitar orçamento**. O perfil público conserva o contato geral por WhatsApp; os cartões do catálogo não recebem formulário.
+- O formulário utiliza dados do serviço (título, profissional, preço público quando exibido, cidades, WhatsApp e link do detalhe) e pede cidade de atendimento, bairro/região opcional, prazo opcional e descrição obrigatória.
+- Uma cidade única é pré-selecionada; quando há várias cidades associadas, o visitante escolhe uma delas. Bairro/região tem limite de 80 caracteres; descrição, de 10 a 600. Não solicitar endereço completo ou dados pessoais adicionais.
+- Uma etapa de revisão oferece mensagem editável antes de abrir `wa.me`. O WhatsApp não envia automaticamente; o visitante confirma o envio. Fotos podem ser anexadas diretamente na conversa.
+- Dados do formulário permanecem somente no estado temporário do componente. Não há nova operação no Gateway ou Apps Script, nova aba no Sheets, upload no Drive, histórico, analytics ou armazenamento.
+- Serviços fictícios, WhatsApp brasileiro inválido ou ausência de cidade de atendimento não habilitam a solicitação.
+- Plano e critérios: `docs/PLANO_SOLICITACAO_ORCAMENTO_WHATSAPP.md`; helper e testes em `src/lib/service-quote.js` e `tests/service-quote/service-quote.test.js`.
+
+## Atualização — personalização do perfil público integrada à dev (PR #75, 2026-12-04)
+
+- A PR #75 integrou a configuração de exibição dos serviços à `dev` pelo merge commit `5aad5646928e1b758c5b0088463f0b8425158b02`; o usuário confirmou a atualização da planilha, sincronização/publicação do Apps Script e os testes reais da aba Perfil público.
+- A seção **Perfil público** do painel permite escolher `all` (todos os serviços publicados e elegíveis) ou `featured` (até três serviços selecionados manualmente e ordenados pelo profissional). Não existe classificação automática por popularidade.
+- A preferência afeta somente a vitrine do perfil público. O catálogo geral permanece inalterado.
+- A persistência usa `PROFISSIONAIS.modo_exibicao_servicos` e a aba `PERFIL_PUBLICO_SERVICOS`. O Apps Script deriva o profissional da sessão autenticada, valida propriedade/estado dos serviços e preserva relações quando um serviço deixa de estar publicado.
+- A `main` permaneceu no commit `49354a46863d5a5eb36ce32e450b975d4087fe3b`, sem alterações.
 
 ## Atualização — perfil público do profissional integrado à dev (PR #74, 2026-12-04)
 

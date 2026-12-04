@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowLeft, BriefcaseBusiness, MapPin, MessageCircle, ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowLeft, BriefcaseBusiness, MapPin, ChevronLeft, ChevronRight } from "lucide-react";
 import SiteHeader from "@/components/home/site-header";
 import SiteFooter from "@/components/public/site-footer";
 import ServiceImage from "@/components/public/service-image";
@@ -11,20 +11,14 @@ import { CatalogState } from "@/components/public/catalog-state";
 import { ServiceDetailSkeleton } from "@/components/public/catalog-skeletons";
 import { FAQSection } from "@/components/home/home-sections";
 import { getServicePriceLabel } from "@/lib/service-pricing";
+import ServiceQuoteDialog from "@/components/public/service-quote-dialog";
 
-function createWhatsappUrl(phone, title) {
-    const digits = String(phone || "").replace(/\D/g, "");
-    if (!/^55\d{10,11}$/.test(digits)) return null;
-    const message = encodeURIComponent(`Olá! Vi o serviço "${title}" no Conecta Local e gostaria de mais informações.`);
-    return `https://wa.me/${digits}?text=${message}`;
-}
 export default function ServiceDetailPage({ serviceId }) {
     const catalog = usePublicCatalog();
     const [activeIndex, setActiveIndex] = useState(0);
     const service = catalog.services.find((item) => item.id === serviceId);
     const images = service?.images || [];
     const activeImage = images[activeIndex] || null;
-    const whatsappUrl = service && !service.isDemo ? createWhatsappUrl(service.whatsapp, service.title) : null;
     const priceLabel = service && !service.isDemo
         ? getServicePriceLabel(service.priceMode, service.priceCents)
         : "";
@@ -112,12 +106,10 @@ export default function ServiceDetailPage({ serviceId }) {
                                             </span>
                                         </div>
                                     </div>
-                                    {whatsappUrl ? (
-                                        <InteractiveFillLink className="service-contact-button" href={whatsappUrl} target="_blank" rel="noreferrer">
-                                            <MessageCircle size={18} aria-hidden="true" /> Entrar em contato pelo WhatsApp
-                                        </InteractiveFillLink>
+                                    {service.isDemo ? (
+                                        <p className="service-contact-unavailable">Este é um exemplo fictício: não existe profissional real nem canal de contato associado.</p>
                                     ) : (
-                                        <p className="service-contact-unavailable">{service.isDemo ? "Este é um exemplo fictício: não existe profissional real nem canal de contato associado." : "Este serviço ainda não possui um WhatsApp público disponível."}</p>
+                                        <ServiceQuoteDialog service={service} priceLabel={priceLabel} />
                                     )}
                                     <p className="service-detail-note">{service.isDemo ? "Conteúdo demonstrativo com imagem e informações fictícias, sem vínculo com um profissional real." : "As informações exibidas são as informações públicas disponibilizadas pelo profissional."}</p>
                                 </section>
