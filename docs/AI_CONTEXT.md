@@ -559,9 +559,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 696b8a4f7534a96a70f374296972759fe00d94c6
-- **Data do commit:** 2026-12-04T14:46:44-03:00
-- **Mensagem do commit:** feat(gateway): authorize public profile settings actions
+- **Commit de referência:** da5aa3f8ce7152344ed1699555a5c9f0bfd3ee7e
+- **Data do commit:** 2026-12-04T14:47:41-03:00
+- **Mensagem do commit:** test(profile): cover service display preferences
 - **Branch desta execução:** feat/public-profile-settings
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 16
@@ -729,13 +729,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| da5aa3f | 2026-12-04 | test(profile): cover service display preferences |
+| 2ca347f | 2026-12-04 | docs(ai-context): atualizar snapshot automaticamente |
 | 696b8a4 | 2026-12-04 | feat(gateway): authorize public profile settings actions |
 | aab489b | 2026-12-04 | docs(ai-context): atualizar snapshot automaticamente |
 | 8630b6a | 2026-12-04 | feat(profile): persist public service display settings |
 | c06b696 | 2026-12-04 | docs(ai-context): atualizar snapshot automaticamente |
 | 4ab0e69 | 2026-12-04 | Merge pull request #74 from kleber-goncalves/feat/public-professional-profile |
 | 87f689a | 2026-12-04 | docs(ai-context): atualizar snapshot automaticamente |
-| 8c8ce77 | 2026-12-04 | fix: evitar estado síncrono no effect do perfil |
-| 8d4b5ec | 2026-12-04 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
