@@ -12,7 +12,7 @@
 - A operação `public.services` passa a incluir metadados da fotografia ativa do perfil associado a cada serviço. O Apps Script monta um índice único das imagens de perfil por resposta; somente uma foto ativa, de ordem 1, é considerada elegível.
 - A resposta pública inclui somente ID da imagem, ordem, MIME, tamanho e estado. Nunca expõe o ID do arquivo ou uma URL do Google Drive. A camada React valida os metadados com `mapPublicImage()` e usa a rota same-origin `/api/public-images`.
 - `HomeFeaturedServiceCard` mostra avatar circular de 32 px ao lado do nome do profissional. Sem foto ou em erro de carregamento, apresenta o ícone `UserRound`. O link continua levando a `/profissionais/:professionalId`.
-- O card é compartilhado pela Home e pelo perfil público do profissional; ambos recebem a foto pelo mesmo payload do catálogo. Não há endpoint, coluna, aba, permissão de Drive ou alteração no Gateway.
+- O card é compartilhado pela Home e pelo perfil público do profissional. Na Home, a foto vem de `public.services`; no perfil público, é reaproveitada de `professional.photo` já carregada e distribuída aos cards por `mapPublicProfessionalServices()`. Não há endpoint, coluna, aba, permissão de Drive ou alteração no Gateway.
 - Após a integração à `dev`, sincronizar o `Code.gs` com o projeto Apps Script existente, publicar nova versão da implantação Web App e validar foto ativa, ausência de foto, foto removida/ambígua e erro HTTP no Preview integrado.
 
 ## 1. Objetivo
