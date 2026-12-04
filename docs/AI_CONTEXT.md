@@ -569,10 +569,10 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 54534dde33f9d7da57958fe536b2bd9c04faedd1
-- **Data do commit:** 2026-12-04T15:06:34-03:00
-- **Mensagem do commit:** fix(a11y): align public profile mode buttons semantics
-- **Branch desta execução:** feat/public-profile-settings
+- **Commit de referência:** 5aad5646928e1b758c5b0088463f0b8425158b02
+- **Data do commit:** 2026-12-04T15:08:31-03:00
+- **Mensagem do commit:** Merge pull request #75 from kleber-goncalves/feat/public-profile-settings
+- **Branch desta execução:** dev
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 16
 - **Dependências de runtime:** 8
@@ -740,13 +740,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| 5aad564 | 2026-12-04 | Merge pull request #75 from kleber-goncalves/feat/public-profile-settings |
+| 9d3695c | 2026-12-04 | docs(ai-context): atualizar snapshot automaticamente |
 | 54534dd | 2026-12-04 | fix(a11y): align public profile mode buttons semantics |
 | 49f22df | 2026-12-04 | docs(ai-context): atualizar snapshot automaticamente |
 | 5ad55a8 | 2026-12-04 | test(profile): preserve featured relation IDs after reorder |
 | 9d75065 | 2026-12-04 | docs(ai-context): atualizar snapshot automaticamente |
 | b723a9a | 2026-12-04 | fix(profile): preserve featured relation rows when reordering |
 | 156d862 | 2026-12-04 | docs(ai-context): atualizar snapshot automaticamente |
-| f843a97 | 2026-12-04 | docs(data): update next steps after public profile merge |
-| bb884b9 | 2026-12-04 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
