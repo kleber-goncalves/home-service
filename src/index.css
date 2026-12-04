@@ -10247,6 +10247,10 @@ summary:focus-visible {
 
 /* Public professional profile */
 .professional-profile-inline-link {
+    display: inline-flex;
+    min-width: 0;
+    align-items: center;
+    gap: 8px;
     color: inherit;
     text-decoration: underline;
     text-decoration-color: #bfd2f2;
