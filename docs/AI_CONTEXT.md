@@ -1,23 +1,23 @@
 # Conecta Local — Contexto técnico para IAs
 
 
-## Atualização — estado após integração de preços e busca local (2026-12-04)
+## Atualização — validação integrada de preços e busca local (2026-12-04)
 
-- A PR #72 integrou preços de serviços à branch dev pelo commit de merge 225c7baae797a39dbf20760f41e5569a865a92b1. A funcionalidade usa as cinco modalidades já documentadas e reutiliza as colunas existentes da planilha.
-- O usuário sincronizou e publicou a atualização do Apps Script e confirmou que os testes práticos do fluxo de preços funcionaram no ambiente de Preview de dev. Não tratar isso como publicação em produção: a branch main permanece preservada.
-- Base de desenvolvimento antes desta nova frente: dev em 419dde21a3ca720b1b0d5b7495debe62a174f3c0; main permanece em 49354a46863d5a5eb36ce32e450b975d4087fe3b.
-- A busca textual local em Meus serviços está sendo implementada na branch feat/local-service-search, criada diretamente a partir da dev acima. A implementação combina pesquisa e filtro por situação no frontend; não deve fazer chamadas ao Apps Script por tecla.
-- O escopo de busca contempla título, categoria, descrição, cidades/estado e situação. A normalização ignora acentos e caixa; consultas com vários termos exigem que todos apareçam nos campos pesquisáveis.
-- Testes automatizados cobrem busca por título, descrição, localidade, situação, normalização de acentos/caixa e combinação com os filtros. Enquanto a PR não for integrada, não descrever essa busca como disponível na dev.
+- A PR #72 integrou os preços de serviços à branch `dev` pelo commit `225c7baae797a39dbf20760f41e5569a865a92b1`. O usuário sincronizou e publicou `apps-script/conecta-local/Code.gs` na implantação Web App existente e confirmou os testes práticos de criação, edição, listagem e apresentação dos preços no Preview de `dev`.
+- A PR #73 integrou a busca textual local em **Meus serviços** pelo commit `3df5af19cc4fd81717f46f7b1d0bb619db6c122d`. O usuário confirmou que os testes manuais da funcionalidade no Preview atualizado de `dev` foram concluídos com sucesso.
+- A busca pesquisa título, categoria, descrição, cidades/estado e situação; ignora diferenças de acentuação e caixa; aceita vários termos e combina a consulta com os filtros de situação. O processamento ocorre em memória no frontend, sem requisições ao Apps Script por tecla.
+- A CI da PR #73 concluiu com sucesso: testes, auditoria bloqueante de dependências, ESLint, validação do registro de ocorrências e build de produção. A Preview da branch foi `READY`, e o Preview integrado de `dev` foi validado manualmente pelo usuário.
+- Estado do repositório após as integrações: `dev` avançou para `e23f3a419ef01caf97ebbe2efd9e16d49cd34e15` após a atualização automática do snapshot do AI_CONTEXT; `main` permanece em `49354a46863d5a5eb36ce32e450b975d4087fe3b`, sem alterações.
+- Preços e busca local estão concluídos e validados no ambiente integrado de `dev`. Não tratar isso como publicação em produção: `main` continua separada e preservada.
 ## Atualização — preço de serviços (branch feat/service-pricing, 2026-12-03)
 
-- A branch `feat/service-pricing`, criada a partir de `dev` (`d087d877c2dfab14477fcc2b427c00217d87cd47`), implementa preço de ponta a ponta no código, ainda sem merge. Não descrever como validado no Preview integrado.
+- A implementação de preços foi integrada à `dev` pela PR #72 (merge `225c7baae797a39dbf20760f41e5569a865a92b1`). Após a sincronização e publicação do Apps Script existente, o usuário confirmou os testes práticos no Preview integrado.
 - As cinco modalidades são `fixed`, `starting_at`, `negotiable`, `consultation` e `not_informed`. Os valores são transportados como inteiro em centavos (`priceCents`) entre React, gateway e Apps Script; somente no Apps Script são convertidos para decimal na coluna existente `SERVICOS.valor_preco`. Nenhuma coluna nova é necessária.
 - `Servico` e o gateway encaminham somente campos de preço explicitamente recebidos. Isso preserva atualizações de clientes antigos que não enviem preço. O Apps Script também preserva preço existente em `service.update` quando nenhum dos campos de preço é fornecido.
 - `appNormalizeServicePrice_` valida modalidade, tipo inteiro seguro, não negatividade e máximo em centavos; modalidades monetárias exigem valor, as demais rejeitam valor numérico. A leitura privada e pública retorna `priceMode`/`priceCents`; a resposta pública não expõe a coluna `valor_preco` diretamente.
 - O formulário profissional, listagem privada, cartões de gestão, cartões públicos, destaques da Home e detalhe do serviço foram conectados à apresentação formatada em BRL. Serviços antigos/sem preço continuam como `not_informed` sem exibir valor fictício.
-- Testes adicionados para parser/formatação, mapeamento público, domínio, gateway e harness real de Apps Script com Sheets simulado. A CI ainda precisa confirmar a branch.
-- **Pendente antes de considerar concluído:** CI PASS; merge da PR para `dev`; sincronizar `apps-script/conecta-local/Code.gs` no projeto Apps Script e publicar nova versão da implantação Web App existente; validar criação, edição, listagem privada e `public.services` no Preview fixo de `dev`.
+- Os testes automatizados de preço cobrem parser/formatação, mapeamento público, domínio, gateway e harness de Apps Script com Sheets simulado; a CI da PR #72 passou e o usuário confirmou a validação manual integrada.
+- **Concluído em 2026-12-04:** CI PASS; merge da PR #72 em `dev`; sincronização/publicação do código Apps Script na implantação Web App existente; testes práticos de criação, edição, listagem privada e apresentação pública de preços confirmados pelo usuário no Preview de `dev`.
 
 ## Atualização — fotografia funcional e lacunas confirmadas (2026-12-03)
 
@@ -25,10 +25,10 @@
 - PR #69 integrou rolagem suave ao topo entre rotas com Lenis. PR #70 integrou a busca lexical por relevância e sinônimos. As PRs #62–#68 adicionaram skeletons, cache do catálogo e preenchimento radial interativo.
 - A busca pública procura nos campos título, categoria, descrição, nome público do profissional e localidade. Usa vocabulário controlado para seis grupos (Limpeza, Elétrica, Hidráulica, Pintura, Jardinagem e Reformas), correspondência por prefixo, tolerância de uma edição em determinados termos e pontuação por campo. Não é busca semântica por IA.
 - Na área profissional, `ProfessionalServiceList` combina filtros de situação (`all`, `published`, `paused`, `draft`, `suspended`, `removed`), mas ainda não oferece campo de pesquisa textual.
-- **Preço — estado atual nesta branch:** os fluxos do formulário, gateway/domain, Apps Script, listagem privada e contrato público estão implementados em `feat/service-pricing`, mas ainda aguardam merge e validação integrada no Preview de `dev`. Até lá, o ambiente integrado continua sem essa funcionalidade.
+- **Preço — situação na data deste registro (2026-12-03):** os fluxos estavam implementados em `feat/service-pricing` e aguardavam merge. Posteriormente, a PR #72 foi integrada à `dev` em 2026-12-04 e a validação prática integrada foi confirmada pelo usuário.
 - A página `/servicos/:serviceId` mostra categoria, título, descrição, cidades, nome do profissional, galeria, contato via WhatsApp e agora inclui a seção compartilhada `FAQSection` abaixo dos detalhes (commit `e6a32b9`); ainda não exibe preço nem oferece uma página pública dedicada do profissional.
 - A criação atual de serviço publica o registro após a validação; a interface não possui ação de salvar rascunho. Os filtros de estado incluem `draft`, mas isso não significa que haja um fluxo de criação de rascunho disponível.
-- Próxima frente após concluir o preço: adicionar pesquisa local em Meus serviços sem requisições por tecla. A exibição de preço em cards e detalhes já está no branch `feat/service-pricing`. Não iniciar agenda, chat, pagamentos ou avaliações nesta fase.
+- A busca local em Meus serviços, planejada neste registro, foi concluída na PR #73 e validada manualmente pelo usuário no Preview integrado de `dev` em 2026-12-04. Agenda, chat, pagamentos e avaliações continuam fora do escopo atual.
 
 
 ## Atualização — busca por relevância e sinônimos no catálogo público (2026-12-03)
