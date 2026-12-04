@@ -138,6 +138,56 @@ test("gateway encaminha somente os campos editáveis do perfil e deriva a sessã
     });
 });
 
+
+test("gateway encaminha configurações do perfil público com sessão derivada e campos permitidos", async () => {
+    let forwarded;
+    const handler = createHarness(async (_url, options) => {
+        const form = new URLSearchParams(options.body);
+        forwarded = { action: form.get("action"), payload: JSON.parse(form.get("payload")) };
+        return upstreamResponse(form);
+    });
+    const serviceIds = [
+        "00000000-0000-4000-8000-0000000000c1",
+        "00000000-0000-4000-8000-0000000000c2",
+    ];
+    const response = await handler(buildRequest("profile.publicSettings.update", {
+        mode: "featured",
+        featuredServiceIds: serviceIds,
+        tokenHash: "9".repeat(64),
+        id_usuario: "attacker-user",
+        id_profissional: "attacker-profile",
+        papel: "admin",
+        email: "private@example.test",
+    }));
+    assert.equal(response.status, 200);
+    assert.equal(forwarded.action, "profile.publicSettings.update");
+    assert.deepEqual(forwarded.payload, {
+        mode: "featured",
+        featuredServiceIds: serviceIds,
+        tokenHash: createHash("sha256").update(SESSION_TOKEN, "utf8").digest("hex"),
+    });
+});
+
+test("gateway consulta configurações privadas sem aceitar identidade informada pelo navegador", async () => {
+    let forwarded;
+    const handler = createHarness(async (_url, options) => {
+        const form = new URLSearchParams(options.body);
+        forwarded = { action: form.get("action"), payload: JSON.parse(form.get("payload")) };
+        return upstreamResponse(form);
+    });
+    const response = await handler(buildRequest("profile.publicSettings.get", {
+        tokenHash: "9".repeat(64),
+        id_usuario: "attacker-user",
+        id_profissional: "attacker-profile",
+        email: "private@example.test",
+    }));
+    assert.equal(response.status, 200);
+    assert.equal(forwarded.action, "profile.publicSettings.get");
+    assert.deepEqual(forwarded.payload, {
+        tokenHash: createHash("sha256").update(SESSION_TOKEN, "utf8").digest("hex"),
+    });
+});
+
 test("gateway não expõe session.create nem operações internas na allowlist do navegador", async () => {
     let fetchCalled = false;
     const handler = createHarness(async () => {
