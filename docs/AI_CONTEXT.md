@@ -559,9 +559,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 6a72478a633795dffd007e27d4f7fec6b5f901aa
-- **Data do commit:** 2026-12-04T14:00:55-03:00
-- **Mensagem do commit:** fix: reduzir campos públicos do perfil
+- **Commit de referência:** e1af960555efe6ebe3cce1a714c55d62e2ea15ea
+- **Data do commit:** 2026-12-04T14:01:00-03:00
+- **Mensagem do commit:** test: confirmar projeção mínima do perfil público
 - **Branch desta execução:** feat/public-professional-profile
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 16
@@ -729,13 +729,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| e1af960 | 2026-12-04 | test: confirmar projeção mínima do perfil público |
+| a3f90ee | 2026-12-04 | fix: validar status da foto no perfil público |
 | 6a72478 | 2026-12-04 | fix: reduzir campos públicos do perfil |
 | 4d1b704 | 2026-12-04 | docs(ai-context): atualizar snapshot automaticamente |
 | 4a28e14 | 2026-12-04 | docs(ai-context): atualizar snapshot automaticamente |
 | 504a7bc | 2026-12-04 | test: validar mapeamento do perfil público |
 | 81d721c | 2026-12-04 | test: validar allowlist da consulta de perfil público |
 | f1967f3 | 2026-12-04 | test: cobrir projeção pública e paginação do profissional |
-| eb3bb7c | 2026-12-04 | docs(ai-context): atualizar snapshot automaticamente |
-| e350b56 | 2026-12-04 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
