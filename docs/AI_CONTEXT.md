@@ -576,9 +576,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** c4d44cb43140271f949f92cd7451b1413f179d64
-- **Data do commit:** 2026-12-04T16:17:29-03:00
-- **Mensagem do commit:** fix: remover variante de botão desnecessária em ServiceImageCard e ProfessionalDashboardPage
+- **Commit de referência:** 692af30b81a8e048f3918a59994ff5e549c9e2e8
+- **Data do commit:** 2026-12-04T16:30:43-03:00
+- **Mensagem do commit:** Merge branch 'dev' of https://github.com/kleber-goncalves/home-service into dev
 - **Branch desta execução:** dev
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 17
@@ -750,13 +750,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| 692af30 | 2026-12-04 | Merge branch 'dev' of https://github.com/kleber-goncalves/home-service into dev |
+| 6455466 | 2026-12-04 | fix: atualizar estilos de botão e ajustar tamanho da fonte em preços |
+| 32c91a7 | 2026-12-04 | docs(ai-context): atualizar snapshot automaticamente |
 | c4d44cb | 2026-12-04 | fix: remover variante de botão desnecessária em ServiceImageCard e ProfessionalDashboardPage |
 | 2d24bb2 | 2026-12-04 | docs(ai-context): atualizar snapshot automaticamente |
 | c0f1edb | 2026-12-04 | Merge pull request #76 from kleber-goncalves/feat/service-quote-whatsapp |
 | f1ffa48 | 2026-12-04 | docs(ai-context): atualizar snapshot automaticamente |
 | c19927c | 2026-12-04 | fix: normalizar caracteres sem regex de controle |
-| a2d8b4e | 2026-12-04 | docs(ai-context): atualizar snapshot automaticamente |
-| bbb2462 | 2026-12-04 | fix: normalizar rótulo da cidade na validação do orçamento |
-| 3713729 | 2026-12-04 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
