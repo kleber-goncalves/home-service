@@ -2122,7 +2122,37 @@ test("configuração do perfil público inicia em todos e salva até três desta
     assert.equal(publicProfile.data.professional.serviceDisplayMode, "featured");
     assert.deepEqual(publicProfile.data.services.map((service) => service.id), [FEATURED_SERVICE_C, FEATURED_SERVICE_A, FEATURED_SERVICE_B]);
     assert.equal(publicProfile.data.totalServices, 3);
-    assert.equal(harness.records("PERFIL_PUBLICO_SERVICOS").filter((item) => item.id_profissional === PROFILE_A).length, 3);
+
+    const relationIdsBeforeReorder = Object.fromEntries(
+        harness.records("PERFIL_PUBLICO_SERVICOS")
+            .filter((item) => item.id_profissional === PROFILE_A)
+            .map((item) => [item.id_servico, item.id_relacao]),
+    );
+    const reordered = harness.call("profile.publicSettings.update", {
+        tokenHash: TOKEN_HASH_A,
+        mode: "featured",
+        featuredServiceIds: [FEATURED_SERVICE_B, FEATURED_SERVICE_C, FEATURED_SERVICE_A],
+    });
+    assert.equal(reordered.ok, true);
+
+    const relationsAfterReorder = harness.records("PERFIL_PUBLICO_SERVICOS")
+        .filter((item) => item.id_profissional === PROFILE_A);
+    const relationIdsAfterReorder = Object.fromEntries(
+        relationsAfterReorder.map((item) => [item.id_servico, item.id_relacao]),
+    );
+    assert.deepEqual(relationIdsAfterReorder, relationIdsBeforeReorder);
+    assert.deepEqual(
+        relationsAfterReorder
+            .sort((left, right) => left.ordem_exibicao - right.ordem_exibicao)
+            .map((item) => item.id_servico),
+        [FEATURED_SERVICE_B, FEATURED_SERVICE_C, FEATURED_SERVICE_A],
+    );
+
+    const updatedPublicProfile = harness.call("public.professional", { professionalId: PROFILE_A });
+    assert.deepEqual(
+        updatedPublicProfile.data.services.map((service) => service.id),
+        [FEATURED_SERVICE_B, FEATURED_SERVICE_C, FEATURED_SERVICE_A],
+    );
 });
 
 test("configuração não aceita serviços de outro profissional, duplicados ou mais de três destaques", () => {
