@@ -74,32 +74,33 @@ export default function HomeFeaturedServiceCard({ service, demoHref = "/servicos
                 {service.description && <p className="home-featured-service-description">{service.description}</p>}
 
                 <div className="home-featured-service-footer">
-                    <div className="home-featured-service-meta">
-                        <div className="home-featured-service-meta-item">
-                            <span>Profissional</span>
-                            <strong className="prof">
-                                {service.professionalId && !service.isDemo ? (
-                                    <AppLink to={`/profissionais/${encodeURIComponent(service.professionalId)}`} className="professional-profile-inline-link">
-                                        <ProfessionalAvatar photo={service.professionalPhoto} />
-                                        <span>{professionalName}</span>
-                                    </AppLink>
-                                ) : (
-                                    professionalName
-                                )}
-                            </strong>
+                    <div className="home-featured-service-info">
+                            <div className="home-featured-service-meta">
+                            <div className="home-featured-service-meta-item">
+                                <span>Profissional</span>
+                                <strong className="prof">
+                                    {service.professionalId && !service.isDemo ? (
+                                        <AppLink to={`/profissionais/${encodeURIComponent(service.professionalId)}`} className="professional-profile-inline-link">
+                                            <ProfessionalAvatar photo={service.professionalPhoto} />
+                                            <span>{professionalName}</span>
+                                        </AppLink>
+                                    ) : (
+                                        professionalName
+                                    )}
+                                </strong>
+                            </div>
+                            <div className="home-featured-service-meta-item">
+                                <span>Atendimento</span>
+                                <strong className="atend">
+                                    <MapPin size={14} aria-hidden="true" />
+                                    {location}
+                                </strong>
+                            </div>
                         </div>
-                        <div className="home-featured-service-meta-item">
-                            <span>Atendimento</span>
-                            <strong className="atend">
-                                <MapPin size={14} aria-hidden="true" />
-                                {location}
-                            </strong>
-                        </div>
-                    </div>
 
-                    {priceLabel && <p className="home-featured-service-price">{priceLabel}</p>}
+                            {priceLabel && <p className="home-featured-service-price">{priceLabel}</p>}
 
-                    <InteractiveFillLink to={serviceHref} className="home-featured-service-action pt-8">
+                    <InteractiveFillLink to={serviceHref} className="home-featured-service-action">
                         {service.isDemo ? "Ver catálogo" : "Ver detalhes"}
                         <ArrowUpRight size={16} aria-hidden="true" />
                     </InteractiveFillLink>

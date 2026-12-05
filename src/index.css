@@ -5278,10 +5278,21 @@ summary:focus-visible {
 }
 
 .home-featured-service-footer {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    flex-direction: column;
+    padding-top: 17px;
+}
+
+.home-featured-service-info {
     display: grid;
     min-width: 0;
-    margin-top: auto;
-    padding-top: 17px;
+    gap: 10px;
+}
+
+.home-featured-service-info .home-featured-service-price {
+    margin: 0;
 }
 
 .home-featured-service-meta {
@@ -5345,7 +5356,9 @@ summary:focus-visible {
 
 .home-featured-service-action {
     display: inline-flex;
-    justify-self: end;
+    align-self: flex-end;
+    margin-top: auto;
+    padding-top: 16px;
     align-items: center;
     gap: 4px;
     color: var(--brand);
