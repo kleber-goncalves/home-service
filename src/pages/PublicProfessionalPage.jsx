@@ -129,12 +129,7 @@ export default function PublicProfessionalPage({ professionalId }) {
                                 <section className="professional-public-profile-card" aria-labelledby="professional-public-name">
                                     <div className="professional-public-photo-wrap">
                                         {professional.photo ? (
-                                            <ServiceImage
-                                                image={professional.photo}
-                                                alt={`Foto de perfil de ${professional.name}`}
-                                                className="professional-public-photo"
-                                                loading="eager"
-                                            />
+                                            <ServiceImage image={professional.photo} alt={`Foto de perfil de ${professional.name}`} className="professional-public-photo" loading="eager" />
                                         ) : (
                                             <div className="professional-public-photo-placeholder" aria-hidden="true">
                                                 <UserRound size={42} strokeWidth={1.5} />
@@ -143,38 +138,35 @@ export default function PublicProfessionalPage({ professionalId }) {
                                     </div>
 
                                     <div className="professional-public-profile-copy">
-                                        <span className="section-eyebrow">PERFIL PROFISSIONAL</span>
                                         <h1 id="professional-public-name">{professional.name}</h1>
                                         <div className="professional-public-meta">
-                                            <span><MapPin size={16} aria-hidden="true" />{cityLabel}</span>
-                                            <span><BriefcaseBusiness size={16} aria-hidden="true" />{formatServiceCount(totalServices)}</span>
+                                            <span>
+                                                <MapPin size={16} aria-hidden="true" />
+                                                {cityLabel}
+                                            </span>
+                                            <span>
+                                                <BriefcaseBusiness size={16} aria-hidden="true" />
+                                                {formatServiceCount(totalServices)}
+                                            </span>
                                         </div>
-                                        {professional.presentation && (
-                                            <p className="professional-public-presentation">{professional.presentation}</p>
-                                        )}
+                                        {professional.presentation && <p className="professional-public-presentation">{professional.presentation}</p>}
                                         {professional.neighborhoods && (
                                             <p className="professional-public-neighborhoods">
                                                 <strong>Regiões atendidas:</strong> {professional.neighborhoods}
                                             </p>
                                         )}
-                                        {whatsappUrl && (
-                                            <InteractiveFillLink
-                                                className="professional-public-contact"
-                                                href={whatsappUrl}
-                                                target="_blank"
-                                                rel="noreferrer"
-                                            >
-                                                <MessageCircle size={18} aria-hidden="true" />
-                                                Entrar em contato pelo WhatsApp
-                                            </InteractiveFillLink>
-                                        )}
                                     </div>
+                                    {whatsappUrl && (
+                                        <InteractiveFillLink className="professional-public-contact" href={whatsappUrl} target="_blank" rel="noreferrer">
+                                            <MessageCircle size={18} aria-hidden="true" />
+                                            Entrar em contato pelo WhatsApp
+                                        </InteractiveFillLink>
+                                    )}
                                 </section>
 
                                 <section className="professional-public-services" aria-labelledby="professional-public-services-title">
                                     <div className="professional-public-services-heading">
                                         <div>
-                                            <span className="section-eyebrow">{professional.serviceDisplayMode === "featured" ? "SERVIÇOS EM DESTAQUE" : "SERVIÇOS PUBLICADOS"}</span>
                                             <h2 id="professional-public-services-title">{professional.serviceDisplayMode === "featured" ? "Serviços em destaque" : "Serviços oferecidos"}</h2>
                                             <p>{professional.serviceDisplayMode === "featured" ? "Estes são os serviços escolhidos pelo profissional para aparecer em destaque." : "Conheça os serviços que este profissional disponibiliza no Conecta Local."}</p>
                                         </div>
@@ -194,11 +186,7 @@ export default function PublicProfessionalPage({ professionalId }) {
                                         </CatalogState>
                                     )}
 
-                                    {loadMoreError && (
-                                        <CatalogInlineState className="catalog-inline-state--error">
-                                            Não foi possível carregar os próximos serviços.
-                                        </CatalogInlineState>
-                                    )}
+                                    {loadMoreError && <CatalogInlineState className="catalog-inline-state--error">Não foi possível carregar os próximos serviços.</CatalogInlineState>}
                                     {nextOffset !== null && (
                                         <div className="professional-public-load-more">
                                             <Button type="button" variant="outline" onClick={loadMoreServices} disabled={loadingMore}>
