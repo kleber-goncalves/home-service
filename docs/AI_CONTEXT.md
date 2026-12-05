@@ -581,10 +581,10 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 1f0e60818d560956f6fb6c6d3ce04872daf9be6e
-- **Data do commit:** 2026-12-05T19:40:53-03:00
-- **Mensagem do commit:** feat(ui): add shadcn-style select component
-- **Branch desta execução:** feat/select-shadcn-ui
+- **Commit de referência:** a71045fbc22f56182679b37e98ecea8cd36c8745
+- **Data do commit:** 2026-12-05T19:56:23-03:00
+- **Mensagem do commit:** feat(ui): padronizar selects com Radix e estilo shadcn
+- **Branch desta execução:** dev
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 17
 - **Dependências de runtime:** 9
@@ -757,7 +757,7 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
-| 1f0e608 | 2026-12-05 | feat(ui): add shadcn-style select component |
+| a71045f | 2026-12-05 | feat(ui): padronizar selects com Radix e estilo shadcn |
 | cf3fe5d | 2026-12-05 | docs(ai-context): atualizar snapshot automaticamente |
 | 99d6d6d | 2026-12-05 | fix(ui): corrigir estrutura JSX dos cards de serviço |
 | 9aef324 | 2026-12-05 | docs(ai-context): atualizar snapshot automaticamente |
