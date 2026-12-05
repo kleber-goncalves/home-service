@@ -581,9 +581,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 3241656941f75994e364a6ba259a619f4e49397d
-- **Data do commit:** 2026-12-05T17:05:41-03:00
-- **Mensagem do commit:** Merge branch 'dev' of https://github.com/kleber-goncalves/home-service into dev
+- **Commit de referência:** 913158d01eadefbb1583f9efb1e179b6817d69bb
+- **Data do commit:** 2026-12-05T17:11:33-03:00
+- **Mensagem do commit:** fix(ui): equilibrar conteúdo e rodapé dos cards de serviço
 - **Branch desta execução:** dev
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 17
@@ -755,13 +755,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| 913158d | 2026-12-05 | fix(ui): equilibrar conteúdo e rodapé dos cards de serviço |
+| 5680490 | 2026-12-05 | docs(ai-context): atualizar snapshot automaticamente |
 | 3241656 | 2026-12-05 | Merge branch 'dev' of https://github.com/kleber-goncalves/home-service into dev |
 | e9d3870 | 2026-12-05 | style: adicionar variante 'ghost' ao botão de logout e ajustar estilos de alinhamento |
 | d1995b3 | 2026-12-05 | docs(ai-context): atualizar snapshot automaticamente |
 | 929efae | 2026-12-05 | Merge branch 'dev' of https://github.com/kleber-goncalves/home-service into dev |
 | d9d8b00 | 2026-12-05 | style: substituir botão HTML por componente Button na seção de cabeçalho e ajustar estilos de hover |
 | 28d30aa | 2026-12-05 | docs(ai-context): atualizar snapshot automaticamente |
-| ca48c2f | 2026-12-05 | Merge branch 'dev' of https://github.com/kleber-goncalves/home-service into dev |
-| d068911 | 2026-12-05 | style: ajustar classes e variantes de botão na interface do usuário |
 
 <!-- END AUTO-GENERATED SECTION -->
