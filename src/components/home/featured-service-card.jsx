@@ -1,18 +1,4 @@
-import {
-    ArrowUpRight,
-    BriefcaseBusiness,
-    Brush,
-    Droplets,
-    Hammer,
-    House,
-    Image as ImageIcon,
-    Leaf,
-    MapPin,
-    Paintbrush,
-    Wrench,
-    UserRound,
-    Zap,
-} from "lucide-react";
+import { ArrowUpRight, BriefcaseBusiness, Brush, Droplets, Hammer, House, Image as ImageIcon, Leaf, MapPin, Paintbrush, Wrench, UserRound, Zap } from "lucide-react";
 import AppLink from "@/components/public/app-link";
 import InteractiveFillLink from "@/components/ui/interactive-fill-link";
 import ServiceImage from "@/components/public/service-image";
@@ -45,16 +31,7 @@ function ProfessionalAvatar({ photo }) {
     return (
         <span className="account-avatar" aria-hidden="true">
             <UserRound size={18} />
-            {photoUrl && failedPhotoUrl !== photoUrl && (
-                <img
-                    className="account-avatar-image"
-                    src={photoUrl}
-                    alt=""
-                    loading="lazy"
-                    decoding="async"
-                    onError={() => setFailedPhotoUrl(photoUrl)}
-                />
-            )}
+            {photoUrl && failedPhotoUrl !== photoUrl && <img className="account-avatar-image" src={photoUrl} alt="" loading="lazy" decoding="async" onError={() => setFailedPhotoUrl(photoUrl)} />}
         </span>
     );
 }
@@ -64,12 +41,8 @@ export default function HomeFeaturedServiceCard({ service, demoHref = "/servicos
     useScrollReveal(cardRef, { y: 28, duration: 0.98, start: "top 90%" });
     const image = service.images?.[0] || null;
     const additionalImages = Math.max(0, (service.images?.length || 0) - 1);
-    const serviceHref = service.isDemo
-        ? demoHref
-        : `/servicos/${encodeURIComponent(service.id)}`;
-    const location = service.isDemo
-        ? "Sem localidade real"
-        : (service.cityLabel || "Localidade não informada");
+    const serviceHref = service.isDemo ? demoHref : `/servicos/${encodeURIComponent(service.id)}`;
+    const location = service.isDemo ? "Sem localidade real" : service.cityLabel || "Localidade não informada";
     const professionalName = service.professionalName || "Profissional não informado";
     const priceLabel = service.isDemo ? "" : getServicePriceLabel(service.priceMode, service.priceCents);
 
@@ -103,16 +76,8 @@ export default function HomeFeaturedServiceCard({ service, demoHref = "/servicos
                 <div className="home-featured-service-footer">
                     <div className="home-featured-service-meta">
                         <div className="home-featured-service-meta-item">
-                            <span>Atendimento</span>
-                            <strong>
-                                <MapPin size={14} aria-hidden="true" />
-                                {location}
-                            </strong>
-                        </div>
-                        <div className="home-featured-service-meta-item">
                             <span>Profissional</span>
-                            <strong>
-                                
+                            <strong className="prof">
                                 {service.professionalId && !service.isDemo ? (
                                     <AppLink to={`/profissionais/${encodeURIComponent(service.professionalId)}`} className="professional-profile-inline-link">
                                         <ProfessionalAvatar photo={service.professionalPhoto} />
@@ -123,7 +88,15 @@ export default function HomeFeaturedServiceCard({ service, demoHref = "/servicos
                                 )}
                             </strong>
                         </div>
+                        <div className="home-featured-service-meta-item">
+                            <span>Atendimento</span>
+                            <strong className="atend">
+                                <MapPin size={14} aria-hidden="true" />
+                                {location}
+                            </strong>
+                        </div>
                     </div>
+
                     {priceLabel && <p className="home-featured-service-price">{priceLabel}</p>}
 
                     <InteractiveFillLink to={serviceHref} className="home-featured-service-action pt-8">

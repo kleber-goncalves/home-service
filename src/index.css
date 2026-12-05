@@ -5309,7 +5309,7 @@ summary:focus-visible {
     line-height: 1.3;
 }
 
-.home-featured-service-meta-item strong {
+.home-featured-service-meta-item .atend {
     display: flex;
     min-width: 0;
     align-items: flex-start;
@@ -5320,6 +5320,23 @@ summary:focus-visible {
     line-height: 1.4;
     overflow-wrap: anywhere;
     border: 1px solid #2563eb;
+    border-radius: 12px;
+    width: fit-content;
+    padding: 3px 5px;
+    background-color: #c4d6ff1e;
+}
+
+.home-featured-service-meta-item .prof {
+    display: flex;
+    min-width: 0;
+    align-items: flex-start;
+    gap: 5px;
+    color: #000000;
+    font-size: 0.72rem;
+    font-weight: 650;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+   
     border-radius: 12px;
     width: fit-content;
     padding: 3px 5px;
