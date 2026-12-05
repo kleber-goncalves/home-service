@@ -490,6 +490,7 @@ summary:focus-visible {
     font-size: 0.82rem;
     font-weight: 700;
     text-align: left;
+    
 }
 
 .account-menu-dropdown button:disabled {
@@ -10115,9 +10116,11 @@ summary:focus-visible {
     --ui-fill-background: #1558d6;
     --ui-fill-foreground: #fff;
 }
-.ui-interactive-fill-link.sair_minha_conta {
-    --ui-fill-background: #b42318;
-    --ui-fill-foreground: #fff;
+
+button.ui-button.ui-button--primary.ui-button--default.sair_minha_conta {
+    text-align: start;
+    display: flex;
+    justify-content: flex-start;
 }
 
 .ui-interactive-fill-link.catalog-back-link {

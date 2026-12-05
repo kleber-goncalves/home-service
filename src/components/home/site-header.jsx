@@ -242,7 +242,8 @@ export default function SiteHeader({ active = "" }) {
                                             <UserRound size={16} aria-hidden="true" />
                                             Minha conta
                                         </AppLink>
-                                        <Button type="button" className="sair_minha_conta" role="menuitem" onClick={handleLogout} disabled={logoutPending}>
+                                        <Button type="button" variant="ghost"
+                                         className="sair_minha_conta" role="menuitem" onClick={handleLogout} disabled={logoutPending}>
                                             <LogOut size={16} aria-hidden="true" />
                                             {logoutPending ? "Saindo..." : "Sair"}
                                         </Button>
