@@ -75,7 +75,7 @@ export default function HomeFeaturedServiceCard({ service, demoHref = "/servicos
 
                 <div className="home-featured-service-footer">
                     <div className="home-featured-service-info">
-                            <div className="home-featured-service-meta">
+                        <div className="home-featured-service-meta">
                             <div className="home-featured-service-meta-item">
                                 <span>Profissional</span>
                                 <strong className="prof">
@@ -98,7 +98,8 @@ export default function HomeFeaturedServiceCard({ service, demoHref = "/servicos
                             </div>
                         </div>
 
-                            {priceLabel && <p className="home-featured-service-price">{priceLabel}</p>}
+                        {priceLabel && <p className="home-featured-service-price">{priceLabel}</p>}
+                    </div>
 
                     <InteractiveFillLink to={serviceHref} className="home-featured-service-action">
                         {service.isDemo ? "Ver catálogo" : "Ver detalhes"}
