@@ -67,45 +67,25 @@ export default function ImageEditorDialog({
                 <DialogHeader className="image-editor-header">
                     <div>
                         <DialogTitle id={titleId}>{title}</DialogTitle>
-                        <DialogDescription>
-                            Ajuste o enquadramento sem alterar a imagem original até confirmar.
-                        </DialogDescription>
+                        <DialogDescription>Ajuste o enquadramento sem alterar a imagem original até confirmar.</DialogDescription>
                     </div>
-                    <Button
-                        type="button"
-                        variant="ghost"
-                        size="sm"
-                        aria-label="Fechar editor"
-                        onClick={() => onOpenChange(false)}
-                        disabled={saving}
-                    >
+                    <Button type="button" variant="ghost" size="sm" aria-label="Fechar editor" onClick={() => onOpenChange(false)} disabled={saving}>
                         <X size={18} aria-hidden="true" />
                     </Button>
                 </DialogHeader>
 
                 {file && (
                     <div className="image-editor-layout">
-                        <ImageCropCanvas
-                            file={file}
-                            aspectRatio={aspectRatio}
-                            zoom={zoom}
-                            rotation={rotation}
-                            resetVersion={resetVersion}
-                            exportRef={exportRef}
-                        />
-                        <ImageEditorControls
-                            zoom={zoom}
-                            aspectRatio={aspectRatio}
-                            onZoomChange={setZoom}
-                            onRotate={(degrees) => setRotation((current) => current + degrees)}
-                            onReset={resetEditor}
-                            onAspectRatioChange={setAspectRatio}
-                            disabled={saving}
-                        />
+                        <ImageCropCanvas file={file} aspectRatio={aspectRatio} zoom={zoom} rotation={rotation} resetVersion={resetVersion} exportRef={exportRef} />
+                        <ImageEditorControls zoom={zoom} aspectRatio={aspectRatio} onZoomChange={setZoom} onRotate={(degrees) => setRotation((current) => current + degrees)} onReset={resetEditor} onAspectRatioChange={setAspectRatio} disabled={saving} />
                     </div>
                 )}
 
-                {error && <p className="image-editor-error" role="alert">{error}</p>}
+                {error && (
+                    <p className="image-editor-error" role="alert">
+                        {error}
+                    </p>
+                )}
                 {saving && (
                     <div className="image-editor-upload-progress">
                         <div className="demo-service-image-progress" role="progressbar" aria-label="Progresso da substituição" aria-valuemin="0" aria-valuemax="100" aria-valuenow={progress}>
@@ -117,11 +97,11 @@ export default function ImageEditorDialog({
 
                 <DialogFooter className="image-editor-footer">
                     {saving ? (
-                        <Button type="button" variant="secondary" onClick={onCancel}>
+                        <Button type="button" variant="ghost" onClick={onCancel}>
                             <X size={16} aria-hidden="true" /> Interromper envio
                         </Button>
                     ) : (
-                        <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
+                        <Button type="button" variant="ghost" onClick={() => onOpenChange(false)}>
                             Cancelar
                         </Button>
                     )}

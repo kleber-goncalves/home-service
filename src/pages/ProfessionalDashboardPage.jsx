@@ -451,7 +451,7 @@ export default function ProfessionalDashboardPage({ currentUser, csrfToken, serv
                                     <div className="demo-profile-heading-actions">
                                         <span className="demo-status-label">Conta ativa</span>
                                         {isEditingProfile ? (
-                                            <Button type="button" variant="secondary" size="sm" onClick={cancelProfileEditing} disabled={busy}>
+                                            <Button type="button" variant="ghost" size="sm" onClick={cancelProfileEditing} disabled={busy}>
                                                 <X size={14} aria-hidden="true" /> Cancelar
                                             </Button>
                                         ) : (
@@ -495,7 +495,7 @@ export default function ProfessionalDashboardPage({ currentUser, csrfToken, serv
                                             <textarea id="profile-presentation" name="presentation" rows={4} minLength={10} maxLength={500} value={profileForm.presentation} onChange={updateProfileField} required />
                                         </label>
                                         <div className="demo-profile-form-actions">
-                                            <Button type="button" variant="secondary" onClick={cancelProfileEditing} disabled={busy}>
+                                            <Button type="button" variant="ghost" onClick={cancelProfileEditing} disabled={busy}>
                                                 Cancelar
                                             </Button>
                                             <Button type="submit" disabled={busy || !catalog.cities.length}>
@@ -567,7 +567,7 @@ export default function ProfessionalDashboardPage({ currentUser, csrfToken, serv
                                                 <h3 id="email-change-heading">{pendingEmailChange ? "Confirmar novo endereço" : "Alterar e-mail de acesso"}</h3>
                                             </div>
                                             <button type="button" className="auth-demo-text-button" onClick={closeEmailChange} disabled={busy}>
-                                                Fechar
+                                                
                                             </button>
                                         </div>
 
@@ -583,7 +583,7 @@ export default function ProfessionalDashboardPage({ currentUser, csrfToken, serv
                                                     <Input id="email-change-new-address" name="newEmail" type="email" autoComplete="email" value={emailChangeForm.newEmail} onChange={updateEmailChangeField} maxLength={254} placeholder="novo-endereco@exemplo.invalid" required />
                                                 </label>
                                                 <div className="demo-profile-form-actions">
-                                                    <Button type="button" variant="secondary" onClick={closeEmailChange} disabled={busy}>
+                                                    <Button type="button" variant="ghost" onClick={closeEmailChange} disabled={busy}>
                                                         Cancelar
                                                     </Button>
                                                     <Button type="submit" disabled={busy}>

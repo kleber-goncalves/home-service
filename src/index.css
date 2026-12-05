@@ -253,11 +253,7 @@ summary:focus-visible {
     background: #fff;
     border: 1px solid #f3d5d2;
 }
-.ui-button--ghost:hover:not(:disabled) {
-   color: #fff;
-    background: #b42318;
-    border: 1px solid #f3d5d2;
-}
+
 .ui-input {
     width: 100%;
     min-width: 0;
