@@ -4,6 +4,13 @@ import { isServicePriceModeWithValue, SERVICE_PRICE_MODE_OPTIONS } from "@/lib/s
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
+    Select,
+    SelectContent,
+    SelectItem,
+    SelectTrigger,
+    SelectValue,
+} from "@/components/ui/select";
+import {
     Dialog,
     DialogContent,
     DialogDescription,
@@ -150,22 +157,13 @@ export default function ProfessionalServiceFormDialog({
                                 </label>
                                 <label htmlFor="service-form-category">
                                     Categoria
-                                    <select
-                                        id="service-form-category"
-                                        value={serviceForm.categoryId}
-                                        onChange={(event) => onServiceFormChange("categoryId", event.target.value)}
-                                        required
-                                        disabled={busy}
-                                    >
-                                        {editingService && !categories.some((category) => category.id === editingService.categoryId) && (
-                                            <option value={editingService.categoryId}>
-                                                {editingService.category} (inativa)
-                                            </option>
-                                        )}
-                                        {categories.map((category) => (
-                                            <option key={category.id} value={category.id}>{category.name}</option>
-                                        ))}
-                                    </select>
+                                    <Select value={serviceForm.categoryId} onValueChange={(value) => onServiceFormChange("categoryId", value)} required disabled={busy}>
+                                        <SelectTrigger id="service-form-category"><SelectValue placeholder="Selecione uma categoria" /></SelectTrigger>
+                                        <SelectContent>
+                                            {editingService && !categories.some((category) => category.id === editingService.categoryId) && <SelectItem value={editingService.categoryId}>{editingService.category} (inativa)</SelectItem>}
+                                            {categories.map((category) => <SelectItem key={category.id} value={category.id}>{category.name}</SelectItem>)}
+                                        </SelectContent>
+                                    </Select>
                                     {!categories.length && !editingService && (
                                         <small className="service-form-dialog__category-empty">
                                             Não há categorias ativas no catálogo. O cadastro ficará indisponível até que uma categoria seja disponibilizada.
@@ -200,16 +198,10 @@ export default function ProfessionalServiceFormDialog({
                             <div className="service-form-dialog__price-fields">
                                 <label htmlFor="service-form-price-mode">
                                     Como deseja informar o preço?
-                                    <select
-                                        id="service-form-price-mode"
-                                        value={serviceForm.priceMode || "not_informed"}
-                                        onChange={(event) => onServiceFormChange("priceMode", event.target.value)}
-                                        disabled={busy}
-                                    >
-                                        {SERVICE_PRICE_MODE_OPTIONS.map((option) => (
-                                            <option key={option.value} value={option.value}>{option.label}</option>
-                                        ))}
-                                    </select>
+                                    <Select value={serviceForm.priceMode || "not_informed"} onValueChange={(value) => onServiceFormChange("priceMode", value)} disabled={busy}>
+                                        <SelectTrigger id="service-form-price-mode"><SelectValue placeholder="Selecione a modalidade" /></SelectTrigger>
+                                        <SelectContent>{SERVICE_PRICE_MODE_OPTIONS.map((option) => <SelectItem key={option.value} value={option.value}>{option.label}</SelectItem>)}</SelectContent>
+                                    </Select>
                                 </label>
 
                                 {isServicePriceModeWithValue(serviceForm.priceMode) && (

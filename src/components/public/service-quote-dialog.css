@@ -117,7 +117,7 @@
     font-weight: 600;
 }
 .service-quote-dialog__field input,
-.service-quote-dialog__field select,
+.service-quote-dialog__field .ui-select-trigger,
 .service-quote-dialog__field textarea {
     width: 100%;
     min-width: 0;
@@ -132,7 +132,7 @@
     line-height: 1.5;
 }
 .service-quote-dialog__field input,
-.service-quote-dialog__field select {
+.service-quote-dialog__field .ui-select-trigger {
     min-height: 44px;
 }
 .service-quote-dialog__field textarea {
@@ -144,7 +144,7 @@
     color: #9aa7b7;
 }
 .service-quote-dialog__field input:focus-visible,
-.service-quote-dialog__field select:focus-visible,
+.service-quote-dialog__field .ui-select-trigger:focus-visible,
 .service-quote-dialog__field textarea:focus-visible {
     outline: 3px solid rgb(37 99 235 / 25%);
     outline-offset: 2px;

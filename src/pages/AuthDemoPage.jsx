@@ -5,6 +5,13 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import {
+    Select,
+    SelectContent,
+    SelectItem,
+    SelectTrigger,
+    SelectValue,
+} from "@/components/ui/select";
 import ProfessionalDashboardSkeleton from "@/components/professional/professional-dashboard-skeleton";
 import { appRequest } from "@/services/app-api";
 import { useAuth } from "@/hooks/use-auth";
@@ -155,14 +162,19 @@ export default function AuthDemoPage({ initialMode = "login" }) {
         setNotice(null);
     }
 
+    function updateRegisterFieldValue(name, value) {
+        setRegisterForm((current) => ({ ...current, [name]: value }));
+        setNotice(null);
+    }
+
     function updateLoginField(event) {
         const { name, value } = event.target;
         setLoginForm((current) => ({ ...current, [name]: value }));
         setNotice(null);
     }
 
-    function updateProfileField(event) {
-        const { name, value } = event.target;
+    function updateProfileField(eventOrValue) {
+        const { name, value } = eventOrValue.target || eventOrValue;
         setProfileForm((current) => ({ ...current, [name]: value }));
         setNotice(null);
     }
@@ -893,10 +905,12 @@ export default function AuthDemoPage({ initialMode = "login" }) {
                                         </div>
                                         <div className="auth-demo-field">
                                             <label htmlFor="register-city">Cidade principal</label>
-                                            <select id="register-city" name="cityId" value={registerForm.cityId} onChange={updateRegisterField} disabled={!catalogReady || !catalog.cities.length} required>
-                                                <option value="">Selecione sua cidade</option>
-                                                {catalog.cities.map((city) => <option key={city.id} value={city.id}>{city.name} - {city.state}</option>)}
-                                            </select>
+                                            <Select name="cityId" value={registerForm.cityId} onValueChange={(value) => updateRegisterFieldValue("cityId", value)} disabled={!catalogReady || !catalog.cities.length} required>
+                                                <SelectTrigger id="register-city"><SelectValue placeholder="Selecione sua cidade" /></SelectTrigger>
+                                                <SelectContent>
+                                                    {catalog.cities.map((city) => <SelectItem key={city.id} value={city.id}>{city.name} - {city.state}</SelectItem>)}
+                                                </SelectContent>
+                                            </Select>
                                             {catalogReady && !catalog.cities.length && (
                                                 <p className="auth-demo-hint">Nenhuma cidade está disponível no catálogo neste momento.</p>
                                             )}

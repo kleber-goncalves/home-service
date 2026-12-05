@@ -11,6 +11,13 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import {
+    Select,
+    SelectContent,
+    SelectItem,
+    SelectTrigger,
+    SelectValue,
+} from "@/components/ui/select";
+import {
     buildServiceQuoteMessage,
     createServiceQuoteWhatsappUrl,
     getServiceQuoteCities,
@@ -177,17 +184,10 @@ export default function ServiceQuoteDialog({ service, priceLabel = "" }) {
                                     ) : (
                                         <label className="service-quote-dialog__field" htmlFor={cityFieldId}>
                                             <span>Cidade de atendimento <strong>Obrigatória</strong></span>
-                                            <select
-                                                id={cityFieldId}
-                                                value={form.cityId}
-                                                onChange={(event) => updateField("cityId", event.target.value)}
-                                                required
-                                            >
-                                                <option value="">Selecione a cidade</option>
-                                                {cities.map((city) => (
-                                                    <option key={city.id} value={city.id}>{city.label}</option>
-                                                ))}
-                                            </select>
+                                            <Select value={form.cityId} onValueChange={(value) => updateField("cityId", value)} required>
+                                                <SelectTrigger id={cityFieldId}><SelectValue placeholder="Selecione a cidade" /></SelectTrigger>
+                                                <SelectContent>{cities.map((city) => <SelectItem key={city.id} value={city.id}>{city.label}</SelectItem>)}</SelectContent>
+                                            </Select>
                                         </label>
                                     )}
 
@@ -206,16 +206,10 @@ export default function ServiceQuoteDialog({ service, priceLabel = "" }) {
 
                                     <label className="service-quote-dialog__field" htmlFor={timeframeFieldId}>
                                         <span>Quando pretende realizar? <small>Opcional</small></span>
-                                        <select
-                                            id={timeframeFieldId}
-                                            value={form.timeframe}
-                                            onChange={(event) => updateField("timeframe", event.target.value)}
-                                        >
-                                            <option value="">Sem preferência</option>
-                                            {SERVICE_QUOTE_TIMEFRAME_OPTIONS.map((option) => (
-                                                <option key={option.value} value={option.value}>{option.label}</option>
-                                            ))}
-                                        </select>
+                                        <Select value={form.timeframe} onValueChange={(value) => updateField("timeframe", value)}>
+                                            <SelectTrigger id={timeframeFieldId}><SelectValue placeholder="Sem preferência" /></SelectTrigger>
+                                            <SelectContent>{SERVICE_QUOTE_TIMEFRAME_OPTIONS.map((option) => <SelectItem key={option.value} value={option.value}>{option.label}</SelectItem>)}</SelectContent>
+                                        </Select>
                                     </label>
                                 </div>
 
