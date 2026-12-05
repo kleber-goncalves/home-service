@@ -788,7 +788,6 @@ export default function AuthDemoPage({ initialMode = "login" }) {
                         <div className="auth-demo-card-heading">
                             <span className="auth-demo-icon"><LockKeyhole size={20} aria-hidden="true" /></span>
                             <div>
-                                <span className="section-eyebrow">Conecta Local</span>
                                 <h2>{isVerify ? "Confirmar cadastro" : isRegister ? "Criar conta profissional" : "Entrar na conta"}</h2>
                             </div>
                         </div>

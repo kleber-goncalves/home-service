@@ -109,7 +109,7 @@ export default function ProfessionalServiceList({
                     </p>
                     <Button
                         type="button"
-                        variant="outline"
+                        variant="primary"
                         size="sm"
                         onClick={() => {
                             setSearchQuery("");

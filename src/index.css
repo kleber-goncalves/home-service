@@ -76,7 +76,7 @@ img {
     display: block;
     max-width: 100%;
 }
-button:focus-visible,
+/* button:focus-visible,
 a:focus-visible,
 input:focus-visible,
 select:focus-visible,
@@ -84,7 +84,7 @@ textarea:focus-visible,
 summary:focus-visible {
     outline: 3px solid var(--color-focus);
     outline-offset: 3px;
-}
+} */
 ::selection {
     color: #fff;
     background: #1558d6;
@@ -271,10 +271,10 @@ summary:focus-visible {
     color: #8795a9;
     opacity: 1;
 }
-.ui-input:focus-visible {
+/* .ui-input:focus-visible {
     outline: 3px solid var(--color-focus);
     outline-offset: 2px;
-}
+} */
 .ui-card {
     overflow: hidden;
     background: #fff;
@@ -10052,8 +10052,8 @@ summary:focus-visible {
 }
 
 .ui-button--ghost {
-    --ui-fill-background: #e9f1ff;
-    --ui-fill-foreground: #102849;
+    --ui-fill-background: #b42318;
+    --ui-fill-foreground: #ffffff;
 }
 
 .ui-button.professional-service-remove-action {
@@ -10119,6 +10119,12 @@ summary:focus-visible {
 .ui-interactive-fill-link.professional-profile-inline-link {
     --ui-fill-background: #1558d6;
     --ui-fill-foreground: #fff;
+}
+
+.ui-interactive-fill-link.catalog-back-link {
+    --ui-fill-background: transparent;
+    --ui-fill-foreground: #000;
+    text-decoration: underline #bfd2f2;
 }
 
 

@@ -11,6 +11,7 @@ import { CatalogState, CatalogInlineState } from "@/components/public/catalog-st
 import { PublicProfessionalSkeleton } from "@/components/public/catalog-skeletons";
 import { mapPublicProfessional, mapPublicProfessionalServices } from "@/lib/public-catalog";
 import { appRequest } from "@/services/app-api";
+import { FAQSection } from "@/components/home/home-sections";
 
 const PAGE_SIZE = 12;
 
@@ -199,6 +200,7 @@ export default function PublicProfessionalPage({ professionalId }) {
                         )}
                     </div>
                 </section>
+                <FAQSection/>
             </main>
             <SiteFooter />
         </>
