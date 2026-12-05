@@ -4,6 +4,13 @@ import SiteHeader from "@/components/home/site-header";
 import SiteFooter from "@/components/public/site-footer";
 import HomeFeaturedServiceCard from "@/components/home/featured-service-card";
 import { Button } from "@/components/ui/button";
+import {
+    Select,
+    SelectContent,
+    SelectItem,
+    SelectTrigger,
+    SelectValue,
+} from "@/components/ui/select";
 import usePublicCatalog from "@/hooks/use-public-catalog";
 import { filterPublicServices } from "@/lib/public-catalog";
 import { FAQSection } from "@/components/home/home-sections";
@@ -122,17 +129,10 @@ export default function ServicesPage() {
 
                                 <label className="services-page-filter-field">
                                     <span>Categoria</span>
-                                    <select
-                                        value={filters.categoryId}
-                                        onChange={(event) => updateFilter("categoryId", event.target.value)}
-                                    >
-                                        <option value="">Todas as categorias</option>
-                                        {catalog.categories.map((category) => (
-                                            <option value={category.id} key={category.id}>
-                                                {category.name}
-                                            </option>
-                                        ))}
-                                    </select>
+                                    <Select value={filters.categoryId} onValueChange={(value) => updateFilter("categoryId", value)}>
+                                        <SelectTrigger id="services-category"><SelectValue placeholder="Todas as categorias" /></SelectTrigger>
+                                        <SelectContent>{catalog.categories.map((category) => <SelectItem value={category.id} key={category.id}>{category.name}</SelectItem>)}</SelectContent>
+                                    </Select>
                                 </label>
 
                                 <label className="services-page-filter-field">
