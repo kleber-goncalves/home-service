@@ -7,6 +7,7 @@ import InteractiveFillLink from "@/components/ui/interactive-fill-link";
 import { Input } from "@/components/ui/input";
 import { useAuth } from "@/hooks/use-auth";
 import { navigateTo } from "@/lib/navigation";
+import { Button } from "../ui/button";
 
 function HeaderSearch({ id, className, query, onQueryChange, onSubmit }) {
     return (
@@ -241,10 +242,10 @@ export default function SiteHeader({ active = "" }) {
                                             <UserRound size={16} aria-hidden="true" />
                                             Minha conta
                                         </AppLink>
-                                        <button type="button" className="sair_minha_conta" role="menuitem" onClick={handleLogout} disabled={logoutPending}>
+                                        <Button type="button" className="sair_minha_conta" role="menuitem" onClick={handleLogout} disabled={logoutPending}>
                                             <LogOut size={16} aria-hidden="true" />
                                             {logoutPending ? "Saindo..." : "Sair"}
-                                        </button>
+                                        </Button>
                                         {logoutError && <p className="account-menu-error" role="status">{logoutError}</p>}
                                     </div>
                                 )}

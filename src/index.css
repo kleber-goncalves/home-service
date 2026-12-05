@@ -491,11 +491,7 @@ summary:focus-visible {
     font-weight: 700;
     text-align: left;
 }
-.account-menu-dropdown a:hover,
-.account-menu-dropdown button:hover:not(:disabled) {
-    color: var(--brand);
-    background: #f1f6ff;
-}
+
 .account-menu-dropdown button:disabled {
     cursor: wait;
     opacity: 0.6;
