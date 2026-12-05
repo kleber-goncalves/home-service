@@ -7229,9 +7229,9 @@ summary:focus-visible {
     align-items: center;
     gap: 11px;
     padding: 0 10px;
-    color: #617083;
+    color: #b42318;
     background: transparent;
-    border: 1px solid #e7ebef;
+    border: 1px solid #f3d5d2;
     border-radius: 9px;
     font: inherit;
     font-size: 0.69rem;
@@ -7239,9 +7239,8 @@ summary:focus-visible {
     text-align: left;
 }
 .professional-dashboard-logout:hover:not(:disabled) {
-    color: #a23d3d;
-    background: #fff9f9;
-    border-color: #efdada;
+    color: #fff;
+    background: #b42318;
 }
 .professional-dashboard-logout:disabled {
     opacity: 0.55;
@@ -10114,6 +10113,14 @@ summary:focus-visible {
 
 .ui-interactive-fill-link.professional-profile-inline-link {
     --ui-fill-background: #1558d6;
+    --ui-fill-foreground: #fff;
+}
+.ui-interactive-fill-link.minha_conta {
+    --ui-fill-background: #1558d6;
+    --ui-fill-foreground: #fff;
+}
+.ui-interactive-fill-link.sair_minha_conta {
+    --ui-fill-background: #b42318;
     --ui-fill-foreground: #fff;
 }
 

@@ -232,6 +232,7 @@ export default function SiteHeader({ active = "" }) {
                                         <AppLink
                                             to="/?auth=demo"
                                             role="menuitem"
+                                            className="minha_conta"
                                             onClick={() => {
                                                 setAccountMenuOpen(false);
                                                 setMenuOpen(false);
@@ -240,7 +241,7 @@ export default function SiteHeader({ active = "" }) {
                                             <UserRound size={16} aria-hidden="true" />
                                             Minha conta
                                         </AppLink>
-                                        <button type="button" role="menuitem" onClick={handleLogout} disabled={logoutPending}>
+                                        <button type="button" className="sair_minha_conta" role="menuitem" onClick={handleLogout} disabled={logoutPending}>
                                             <LogOut size={16} aria-hidden="true" />
                                             {logoutPending ? "Saindo..." : "Sair"}
                                         </button>

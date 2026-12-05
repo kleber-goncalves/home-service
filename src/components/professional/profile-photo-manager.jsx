@@ -127,7 +127,6 @@ export default function ProfilePhotoManager({ user, csrfToken, onPhotoChange }) 
 
             <div className="demo-profile-photo-content">
                 <div>
-                    <span className="section-eyebrow">Imagem da conta</span>
                     <h3 id="profile-photo-heading">Foto de perfil</h3>
                     <p>Adicione uma foto para identificar sua conta. JPG, PNG ou WebP, até 5 MB.</p>
                 </div>

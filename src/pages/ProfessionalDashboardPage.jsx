@@ -445,7 +445,7 @@ export default function ProfessionalDashboardPage({ currentUser, csrfToken, serv
                             <section className="demo-panel demo-profile-panel">
                                 <div className="demo-panel-heading">
                                     <div>
-                                        <span className="section-eyebrow">Seu perfil</span>
+
                                         <h2>Informações profissionais</h2>
                                     </div>
                                     <div className="demo-profile-heading-actions">

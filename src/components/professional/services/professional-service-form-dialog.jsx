@@ -284,7 +284,7 @@ export default function ProfessionalServiceFormDialog({
                         </div>
 
                         <DialogFooter className="service-form-dialog__footer">
-                            <Button type="button" variant="outline" onClick={requestClose} disabled={busy}>
+                            <Button type="button" variant="ghost" onClick={requestClose} disabled={busy}>
                                 Cancelar
                             </Button>
                             <Button type="submit" disabled={busy}>
