@@ -581,9 +581,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 404a31978b04ced63e7e3eae8af05236a4081a45
-- **Data do commit:** 2026-12-05T14:54:43-03:00
-- **Mensagem do commit:** Merge branch 'dev' of https://github.com/kleber-goncalves/home-service into dev
+- **Commit de referência:** bec934c193ab827efdbce87df2447898d376a795
+- **Data do commit:** 2026-12-05T15:29:44-03:00
+- **Mensagem do commit:** style: alterar variante do botão para primário na lista de serviços profissionais feat: adicionar seção de FAQ na página profissional pública refactor: remover texto desnecessário na página de demonstração de autenticação
 - **Branch desta execução:** dev
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 17
@@ -755,13 +755,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| bec934c | 2026-12-05 | style: alterar variante do botão para primário na lista de serviços profissionais feat: adicionar seção de FAQ na página profissional pública refactor: remover texto desnecessário na página de demonstração de autenticação |
+| cdd5be6 | 2026-12-05 | docs(ai-context): atualizar snapshot automaticamente |
 | 404a319 | 2026-12-05 | Merge branch 'dev' of https://github.com/kleber-goncalves/home-service into dev |
 | 85e24dc | 2026-12-05 | style: ajustar estilos de exibição e layout do perfil profissional |
 | 28d1aa6 | 2026-12-05 | docs(ai-context): atualizar snapshot automaticamente |
 | cfd1874 | 2026-12-05 | style: ajustar padding e bordas para links de perfil profissional |
 | 05a6f86 | 2026-12-05 | docs(ai-context): atualizar snapshot automaticamente |
 | 3cc1c7d | 2026-12-05 | refactor: simplificar importações e ajustar estilos de exibição para itens de meta |
-| f9a0920 | 2026-12-04 | docs(ai-context): atualizar snapshot automaticamente |
-| a803871 | 2026-12-04 | Merge pull request #77 from kleber-goncalves/feat/avatar-publico-profissional |
 
 <!-- END AUTO-GENERATED SECTION -->
