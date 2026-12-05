@@ -5339,7 +5339,7 @@ summary:focus-visible {
    
     border-radius: 12px;
     width: fit-content;
-    padding: 3px 5px;
+    padding: 3px 3px 5px 0px;
     background-color: #c4d6ff1e;
 }
 
@@ -10115,6 +10115,11 @@ summary:focus-visible {
     --ui-fill-foreground: #102849;
 }
 
+.ui-interactive-fill-link.professional-profile-inline-link {
+    --ui-fill-background: #1558d6;
+    --ui-fill-foreground: #fff;
+}
+
 
 .ui-interactive-fill-position {
     position: absolute;
@@ -10273,6 +10278,8 @@ summary:focus-visible {
     text-decoration-color: #bfd2f2;
     text-underline-offset: 3px;
     transition: color 160ms ease, text-decoration-color 160ms ease;
+    border-radius: 26px;
+    padding: 3px 3px 4px 0;
 }
 .professional-profile-inline-link:hover {
     color: var(--brand);
