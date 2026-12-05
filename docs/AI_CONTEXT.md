@@ -581,9 +581,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 17e7f7f86d52070bff9fd35276479005db9e8d64
-- **Data do commit:** 2026-12-05T15:50:19-03:00
-- **Mensagem do commit:** style: ajustar variantes de botões e simplificar código nos componentes de edição de imagem e painel profissional
+- **Commit de referência:** ca48c2f0af6047f1fa52febd84676e46ce898bae
+- **Data do commit:** 2026-12-05T16:17:05-03:00
+- **Mensagem do commit:** Merge branch 'dev' of https://github.com/kleber-goncalves/home-service into dev
 - **Branch desta execução:** dev
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 17
@@ -755,13 +755,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| ca48c2f | 2026-12-05 | Merge branch 'dev' of https://github.com/kleber-goncalves/home-service into dev |
+| d068911 | 2026-12-05 | style: ajustar classes e variantes de botão na interface do usuário |
+| ed3641e | 2026-12-05 | docs(ai-context): atualizar snapshot automaticamente |
 | 17e7f7f | 2026-12-05 | style: ajustar variantes de botões e simplificar código nos componentes de edição de imagem e painel profissional |
 | 8f81cdd | 2026-12-05 | docs(ai-context): atualizar snapshot automaticamente |
 | bec934c | 2026-12-05 | style: alterar variante do botão para primário na lista de serviços profissionais feat: adicionar seção de FAQ na página profissional pública refactor: remover texto desnecessário na página de demonstração de autenticação |
 | cdd5be6 | 2026-12-05 | docs(ai-context): atualizar snapshot automaticamente |
 | 404a319 | 2026-12-05 | Merge branch 'dev' of https://github.com/kleber-goncalves/home-service into dev |
-| 85e24dc | 2026-12-05 | style: ajustar estilos de exibição e layout do perfil profissional |
-| 28d1aa6 | 2026-12-05 | docs(ai-context): atualizar snapshot automaticamente |
-| cfd1874 | 2026-12-05 | style: ajustar padding e bordas para links de perfil profissional |
 
 <!-- END AUTO-GENERATED SECTION -->
