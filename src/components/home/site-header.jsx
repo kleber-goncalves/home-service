@@ -204,6 +204,7 @@ export default function SiteHeader({ active = "" }) {
                                     ref={accountTriggerRef}
                                     type="button"
                                     className="account-menu-trigger"
+                                    aria-label="Abrir menu da conta"
                                     aria-haspopup="menu"
                                     aria-expanded={accountMenuOpen}
                                     aria-controls="account-menu-dropdown"
