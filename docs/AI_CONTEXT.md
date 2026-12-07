@@ -581,9 +581,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** a71045fbc22f56182679b37e98ecea8cd36c8745
-- **Data do commit:** 2026-12-05T19:56:23-03:00
-- **Mensagem do commit:** feat(ui): padronizar selects com Radix e estilo shadcn
+- **Commit de referência:** efc0826089f8a21f24c6e8b5920048675074acb2
+- **Data do commit:** 2026-12-07T15:43:42-03:00
+- **Mensagem do commit:** feat: integrate Radix UI Select component across various forms
 - **Branch desta execução:** dev
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 17
@@ -757,13 +757,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| efc0826 | 2026-12-07 | feat: integrate Radix UI Select component across various forms |
+| 85a2271 | 2026-12-07 | Add logo image for AgiPerto with location icon |
+| 9019f6f | 2026-12-05 | docs(ai-context): atualizar snapshot automaticamente |
 | a71045f | 2026-12-05 | feat(ui): padronizar selects com Radix e estilo shadcn |
 | cf3fe5d | 2026-12-05 | docs(ai-context): atualizar snapshot automaticamente |
 | 99d6d6d | 2026-12-05 | fix(ui): corrigir estrutura JSX dos cards de serviço |
 | 9aef324 | 2026-12-05 | docs(ai-context): atualizar snapshot automaticamente |
 | 913158d | 2026-12-05 | fix(ui): equilibrar conteúdo e rodapé dos cards de serviço |
-| 5680490 | 2026-12-05 | docs(ai-context): atualizar snapshot automaticamente |
-| 3241656 | 2026-12-05 | Merge branch 'dev' of https://github.com/kleber-goncalves/home-service into dev |
-| e9d3870 | 2026-12-05 | style: adicionar variante 'ghost' ao botão de logout e ajustar estilos de alinhamento |
 
 <!-- END AUTO-GENERATED SECTION -->
