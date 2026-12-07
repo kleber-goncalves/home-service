@@ -11159,3 +11159,186 @@ button.ui-button.ui-button--primary.ui-button--default.sair_minha_conta {
         padding: 0 10px;
     }
 }
+
+
+/* Navegação mobile — agrupamento visual, largura compacta e foco acessível. */
+@media (max-width: 960px) {
+    .site-header .mobile-nav {
+        gap: 16px;
+        padding-right: clamp(16px, 4vw, 24px);
+        padding-left: clamp(16px, 4vw, 24px);
+    }
+
+    .site-header .mobile-nav.is-open {
+        max-height: 720px;
+        padding-top: 15px;
+        padding-bottom: 20px;
+    }
+
+    .site-header .mobile-nav-group {
+        display: grid;
+        min-width: 0;
+        gap: 8px;
+    }
+
+    .site-header .mobile-nav-group-label {
+        color: #8794a5;
+        font-size: 0.68rem;
+        font-weight: 800;
+        letter-spacing: 0.075em;
+        line-height: 1.2;
+        text-transform: uppercase;
+    }
+
+    .site-header .mobile-nav-links {
+        display: grid;
+        gap: 7px;
+    }
+
+    .site-header .mobile-services-menu {
+        overflow: hidden;
+        background: #fff;
+        border: 1px solid #e2e9f2;
+        border-radius: 12px;
+    }
+
+    .site-header .mobile-services-menu > summary {
+        min-height: 48px;
+        padding: 0 14px;
+        color: #263d5b;
+        background: #f8faff;
+        font-size: 0.9rem;
+        font-weight: 750;
+    }
+
+    .site-header .mobile-services-dropdown {
+        gap: 4px;
+        padding: 5px 8px 8px 14px;
+    }
+
+    .site-header .mobile-services-dropdown a {
+        min-height: 42px;
+        padding: 0 11px;
+        font-size: 0.84rem;
+    }
+
+    .site-header .mobile-services-dropdown a[aria-current="page"] {
+        color: var(--brand);
+        background: #f1f6ff;
+    }
+
+    .site-header .mobile-nav-link {
+        display: flex;
+        min-height: 48px;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 0 14px;
+        color: #263d5b;
+        border: 1px solid #e2e9f2;
+        border-radius: 12px;
+        font-size: 0.9rem;
+        font-weight: 750;
+    }
+
+    .site-header .mobile-nav-link--professional {
+        color: var(--brand);
+        background: #f1f6ff;
+        border-color: #d9e6f7;
+    }
+
+    .site-header .mobile-nav-group--account {
+        padding-top: 14px;
+        border-top: 1px solid #e8eef6;
+    }
+
+    .site-header .mobile-nav-auth-actions {
+        gap: 9px;
+        margin-top: 0;
+    }
+
+    .site-header .mobile-nav-auth-link {
+        min-height: 46px;
+        border-radius: 10px;
+        font-size: 0.88rem;
+    }
+
+    .site-header .mobile-nav .header-search-field {
+        min-height: 48px;
+        border-radius: 11px;
+    }
+
+    .site-header .mobile-nav .header-search-input {
+        min-height: 46px;
+        font-size: 0.9rem;
+    }
+
+    .site-header .mobile-menu-toggle:focus-visible,
+    .site-header .mobile-nav a:focus-visible,
+    .site-header .mobile-nav summary:focus-visible,
+    .site-header .account-menu-trigger:focus-visible {
+        outline: 3px solid rgba(21, 88, 214, 0.35);
+        outline-offset: 3px;
+    }
+}
+
+@media (max-width: 640px) {
+    .site-header .nav-shell {
+        min-height: 68px;
+        gap: 10px;
+    }
+
+    .site-header .brand {
+        min-width: 0;
+        gap: 8px;
+    }
+
+    .site-header .brand-mark {
+        width: 36px;
+        height: 36px;
+    }
+
+    .site-header .brande-contect-txt {
+        min-width: 0;
+    }
+
+    .site-header .brand-txt {
+        font-size: 0.65rem;
+        white-space: nowrap;
+    }
+
+    .site-header .mobile-menu-toggle {
+        width: 42px;
+        height: 42px;
+    }
+}
+
+@media (max-width: 380px) {
+    .site-header .brand-txt {
+        display: none;
+    }
+
+    .site-header .account-menu-trigger {
+        width: 40px;
+        min-width: 40px;
+        max-width: 40px;
+        min-height: 40px;
+        justify-content: center;
+        padding: 4px;
+    }
+
+    .site-header .account-menu-name,
+    .site-header .account-menu-trigger > svg:last-child {
+        display: none;
+    }
+
+    .site-header .account-avatar {
+        width: 30px;
+        height: 30px;
+    }
+
+    .site-header .mobile-menu-toggle {
+        width: 40px;
+        height: 40px;
+    }
+}
