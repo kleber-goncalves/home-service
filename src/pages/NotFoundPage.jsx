@@ -10,7 +10,7 @@ export default function NotFoundPage() {
             <main className="public-page" id="conteudo" tabIndex="-1">
                 <CatalogState as="section" className="catalog-not-found">
                     <h1>Página não encontrada</h1>
-                    <p>O endereço acessado não corresponde a uma página pública do AgilPerto.</p>
+                    <p>O endereço acessado não corresponde a uma página pública do AgiPerto.</p>
                     <AppLink to="/" className="catalog-service-link">
                         Voltar ao início
                     </AppLink>

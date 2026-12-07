@@ -141,7 +141,7 @@ export default function ServiceQuoteDialog({ service, priceLabel = "" }) {
                 <DialogContent className="service-quote-dialog__content">
                     <DialogHeader className="service-quote-dialog__header">
                         <div>
-                            <span className="service-quote-dialog__eyebrow">PRÉ-ATENDIMENTO · CONECTA LOCAL</span>
+                            <span className="service-quote-dialog__eyebrow">PRÉ-ATENDIMENTO · AgiPerto</span>
                             <DialogTitle id={titleId}>
                                 {stage === "form" ? "Solicitar orçamento" : "Revise sua mensagem"}
                             </DialogTitle>
@@ -233,7 +233,7 @@ export default function ServiceQuoteDialog({ service, priceLabel = "" }) {
                                 {error ? <div className="service-quote-dialog__error" role="alert">{error}</div> : null}
 
                                 <p className="service-quote-dialog__privacy">
-                                    Essas informações serão usadas somente para montar a mensagem. O Conecta Local não salva a solicitação.
+                                    Essas informações serão usadas somente para montar a mensagem. O AgiPerto não salva a solicitação.
                                 </p>
                             </div>
 

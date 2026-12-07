@@ -18,10 +18,7 @@ export default function HomePage() {
     const catalog = usePublicCatalog();
     const [query, setQuery] = useState("");
     const [city, setCity] = useState("");
-    const featuredServices = [
-        ...catalog.realServices.slice(0, 3),
-        ...catalog.demoServices.slice(0, 3),
-    ];
+    const featuredServices = [...catalog.realServices.slice(0, 3), ...catalog.demoServices.slice(0, 3)];
 
     function submitSearch(event) {
         event.preventDefault();
@@ -45,7 +42,7 @@ export default function HomePage() {
                     <div className=" w-full px-4 sm:px-6 lg:px-29">
                         <ScrollReveal y="24" start="top 92%" duration="0.92" as="div" className="home-featured-services-heading">
                             <h2 id="home-services-title">Serviços para conhecer</h2>
-                            <p>Explore serviços publicados e exemplos ilustrativos do AgilPerto.</p>
+                            <p>Explore serviços publicados e exemplos ilustrativos do AgiPerto.</p>
                         </ScrollReveal>
 
                         {!catalog.loading && catalog.error && <CatalogInlineState className="catalog-inline-state--error">Não foi possível atualizar os cadastros reais agora; os exemplos fictícios continuam disponíveis.</CatalogInlineState>}

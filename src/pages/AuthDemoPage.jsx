@@ -1,25 +1,13 @@
 import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import ScrollReveal from "@/components/ui/scroll-reveal";
-import {
-    ArrowLeft, ArrowRight, Check, Info, LockKeyhole, Mail, ShieldCheck,
-} from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, Info, LockKeyhole, Mail, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import {
-    Select,
-    SelectContent,
-    SelectItem,
-    SelectTrigger,
-    SelectValue,
-} from "@/components/ui/select";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import ProfessionalDashboardSkeleton from "@/components/professional/professional-dashboard-skeleton";
 import { appRequest } from "@/services/app-api";
 import { useAuth } from "@/hooks/use-auth";
-import {
-    formatServicePriceInput,
-    isServicePriceModeWithValue,
-    parseServicePriceInput,
-} from "@/lib/service-pricing";
+import { formatServicePriceInput, isServicePriceModeWithValue, parseServicePriceInput } from "@/lib/service-pricing";
 const ProfessionalDashboardPage = lazy(() => import("@/pages/ProfessionalDashboardPage"));
 
 const EMPTY_REGISTER = {
@@ -60,19 +48,8 @@ function getPasswordValidation(password) {
     return hasControlCharacter ? "A senha não pode conter caracteres de controle." : "";
 }
 
-
 export default function AuthDemoPage({ initialMode = "login" }) {
-    const {
-        user: currentUser,
-        csrfToken,
-        services,
-        setServices,
-        updateUser,
-        establishSession,
-        clearSession,
-        logout: logoutSession,
-        isLoading: authLoading,
-    } = useAuth();
+    const { user: currentUser, csrfToken, services, setServices, updateUser, establishSession, clearSession, logout: logoutSession, isLoading: authLoading } = useAuth();
     const [mode, setMode] = useState(initialMode === "register" ? "register" : "login");
     const [registerStep, setRegisterStep] = useState(1);
     const [catalog, setCatalog] = useState({ categories: [], cities: [] });
@@ -103,18 +80,9 @@ export default function AuthDemoPage({ initialMode = "login" }) {
     const [pendingEmailChange, setPendingEmailChange] = useState(null);
     const [emailChangeCodeInput, setEmailChangeCodeInput] = useState("");
 
-    const activeServices = useMemo(
-        () => services.filter((service) => service.status === "published").length,
-        [services],
-    );
-    const pausedServices = useMemo(
-        () => services.filter((service) => service.status === "paused").length,
-        [services],
-    );
-    const removedServices = useMemo(
-        () => services.filter((service) => service.status === "removed").length,
-        [services],
-    );
+    const activeServices = useMemo(() => services.filter((service) => service.status === "published").length, [services]);
+    const pausedServices = useMemo(() => services.filter((service) => service.status === "paused").length, [services]);
+    const removedServices = useMemo(() => services.filter((service) => service.status === "removed").length, [services]);
     const editingService = services.find((service) => service.id === editingServiceId) || null;
 
     useEffect(() => {
@@ -153,7 +121,9 @@ export default function AuthDemoPage({ initialMode = "login" }) {
         }
 
         initialize();
-        return () => { active = false; };
+        return () => {
+            active = false;
+        };
     }, []);
 
     function updateRegisterField(event) {
@@ -345,13 +315,17 @@ export default function AuthDemoPage({ initialMode = "login" }) {
         setBusy(true);
         setNotice(null);
         try {
-            const result = await appRequest("profile.update", {
-                nome_completo: profileForm.fullName,
-                nome_publico: profileForm.publicName,
-                whatsapp: profileForm.whatsapp,
-                apresentacao: profileForm.presentation,
-                id_cidade_principal: profileForm.cityId,
-            }, csrfToken);
+            const result = await appRequest(
+                "profile.update",
+                {
+                    nome_completo: profileForm.fullName,
+                    nome_publico: profileForm.publicName,
+                    whatsapp: profileForm.whatsapp,
+                    apresentacao: profileForm.presentation,
+                    id_cidade_principal: profileForm.cityId,
+                },
+                csrfToken,
+            );
 
             if (!result?.user || result.user.idUsuario !== currentUser?.idUsuario) {
                 throw new Error("O servidor não confirmou a atualização do seu perfil.");
@@ -374,7 +348,6 @@ export default function AuthDemoPage({ initialMode = "login" }) {
             setBusy(false);
         }
     }
-
 
     function openEmailChange() {
         setEmailChangeForm({ currentPassword: "", newEmail: pendingEmailChange?.email || "" });
@@ -401,10 +374,14 @@ export default function AuthDemoPage({ initialMode = "login" }) {
         setBusy(true);
         setNotice(null);
         try {
-            const result = await appRequest("auth.email.change.start", {
-                currentPassword: emailChangeForm.currentPassword,
-                newEmail: emailChangeForm.newEmail,
-            }, csrfToken);
+            const result = await appRequest(
+                "auth.email.change.start",
+                {
+                    currentPassword: emailChangeForm.currentPassword,
+                    newEmail: emailChangeForm.newEmail,
+                },
+                csrfToken,
+            );
 
             if (!result?.requested || !result.pendingEmail || !result.verificationCode) {
                 throw new Error("O servidor não confirmou a criação do código.");
@@ -443,9 +420,13 @@ export default function AuthDemoPage({ initialMode = "login" }) {
         setBusy(true);
         setNotice(null);
         try {
-            const result = await appRequest("auth.email.change.confirm", {
-                code: emailChangeCodeInput,
-            }, csrfToken);
+            const result = await appRequest(
+                "auth.email.change.confirm",
+                {
+                    code: emailChangeCodeInput,
+                },
+                csrfToken,
+            );
 
             if (!result?.changed || !result.requiresLogin || !result.email) {
                 throw new Error("O servidor não confirmou a alteração do e-mail.");
@@ -506,7 +487,7 @@ export default function AuthDemoPage({ initialMode = "login" }) {
         setNewService({
             ...EMPTY_SERVICE,
             categoryId: catalog.categories[0]?.id || "",
-            cityIds: catalog.cities.some((city) => city.id === currentUser?.cityId) ? [currentUser.cityId] : (catalog.cities[0]?.id ? [catalog.cities[0].id] : []),
+            cityIds: catalog.cities.some((city) => city.id === currentUser?.cityId) ? [currentUser.cityId] : catalog.cities[0]?.id ? [catalog.cities[0].id] : [],
         });
     }
 
@@ -517,7 +498,7 @@ export default function AuthDemoPage({ initialMode = "login" }) {
         const initialForm = {
             ...EMPTY_SERVICE,
             categoryId: catalog.categories[0]?.id || "",
-            cityIds: catalog.cities.some((city) => city.id === currentUser?.cityId) ? [currentUser.cityId] : (catalog.cities[0]?.id ? [catalog.cities[0].id] : []),
+            cityIds: catalog.cities.some((city) => city.id === currentUser?.cityId) ? [currentUser.cityId] : catalog.cities[0]?.id ? [catalog.cities[0].id] : [],
         };
         setNewService(initialForm);
         setInitialServiceForm(initialForm);
@@ -556,9 +537,7 @@ export default function AuthDemoPage({ initialMode = "login" }) {
     function toggleServiceCity(cityId) {
         setNewService((current) => ({
             ...current,
-            cityIds: current.cityIds.includes(cityId)
-                ? current.cityIds.filter((id) => id !== cityId)
-                : [...current.cityIds, cityId],
+            cityIds: current.cityIds.includes(cityId) ? current.cityIds.filter((id) => id !== cityId) : [...current.cityIds, cityId],
         }));
         setServiceFormError(null);
     }
@@ -620,9 +599,7 @@ export default function AuthDemoPage({ initialMode = "login" }) {
             setServices(latest.services || []);
 
             cancelServiceForm();
-            setNotice(wasEditing
-                ? { title: "Serviço atualizado", message: "As alterações foram confirmadas e salvas na planilha.", tone: "info" }
-                : { title: "Serviço salvo na planilha", message: "O serviço foi cadastrado e já pode aparecer na vitrine pública.", tone: "info" });
+            setNotice(wasEditing ? { title: "Serviço atualizado", message: "As alterações foram confirmadas e salvas na planilha.", tone: "info" } : { title: "Serviço salvo na planilha", message: "O serviço foi cadastrado e já pode aparecer na vitrine pública.", tone: "info" });
         } catch (error) {
             setServiceFormError({
                 title: wasEditing ? "Não foi possível atualizar" : "Não foi possível salvar",
@@ -634,17 +611,19 @@ export default function AuthDemoPage({ initialMode = "login" }) {
     }
 
     async function removeService(service) {
-        const confirmed = window.confirm(
-            "Remover logicamente o serviço “" + service.title + "”? O registro será preservado no histórico e deixará de aparecer na vitrine.",
-        );
+        const confirmed = window.confirm("Remover logicamente o serviço “" + service.title + "”? O registro será preservado no histórico e deixará de aparecer na vitrine.");
         if (!confirmed) return;
 
         setBusy(true);
         setNotice(null);
         try {
-            await appRequest("service.remove", {
-                serviceId: service.id,
-            }, csrfToken);
+            await appRequest(
+                "service.remove",
+                {
+                    serviceId: service.id,
+                },
+                csrfToken,
+            );
             const latest = await appRequest("service.listMine", {}, csrfToken);
             setServices(latest.services || []);
             setNotice({
@@ -665,10 +644,14 @@ export default function AuthDemoPage({ initialMode = "login" }) {
         setBusy(true);
         setNotice(null);
         try {
-            await appRequest("service.setStatus", {
-                serviceId: service.id,
-                status: nextStatus,
-            }, csrfToken);
+            await appRequest(
+                "service.setStatus",
+                {
+                    serviceId: service.id,
+                    status: nextStatus,
+                },
+                csrfToken,
+            );
             const latest = await appRequest("service.listMine", {}, csrfToken);
             setServices(latest.services || []);
         } catch (error) {
@@ -697,7 +680,7 @@ export default function AuthDemoPage({ initialMode = "login" }) {
             <main className="auth-demo-page">
                 <div className="auth-demo-shell">
                     <div className="auth-demo-card">
-                        <span className="section-eyebrow">AgilPerto</span>
+                        <span className="section-eyebrow">AgiPerto</span>
                         <h2>Conectando ao cadastro...</h2>
                         <p>Carregando a planilha e verificando sua sessão.</p>
                     </div>
@@ -708,59 +691,56 @@ export default function AuthDemoPage({ initialMode = "login" }) {
 
     if (currentUser) {
         return (
-            <Suspense
-                fallback={<ProfessionalDashboardSkeleton />}
-            >
-            <ProfessionalDashboardPage
-                currentUser={currentUser}
-                csrfToken={csrfToken}
-                services={services}
-                setServices={setServices}
-                activeServices={activeServices}
-                pausedServices={pausedServices}
-                removedServices={removedServices}
-                notice={notice}
-                busy={busy}
-                isEditingProfile={isEditingProfile}
-                cancelProfileEditing={cancelProfileEditing}
-                startEditingProfile={startEditingProfile}
-                updateProfilePhoto={updateProfilePhoto}
-                saveProfile={saveProfile}
-                profileForm={profileForm}
-                updateProfileField={updateProfileField}
-                catalog={catalog}
-                isEmailChangeOpen={isEmailChangeOpen}
-                openEmailChange={openEmailChange}
-                closeEmailChange={closeEmailChange}
-                requestEmailChange={requestEmailChange}
-                pendingEmailChange={pendingEmailChange}
-                emailChangeForm={emailChangeForm}
-                updateEmailChangeField={updateEmailChangeField}
-                confirmEmailChange={confirmEmailChange}
-                emailChangeCodeInput={emailChangeCodeInput}
-                setEmailChangeCodeInput={setEmailChangeCodeInput}
-                requestAnotherEmailCode={requestAnotherEmailCode}
-                toggleServiceForm={toggleServiceForm}
-                showServiceForm={showServiceForm}
-                cancelServiceForm={cancelServiceForm}
-                saveService={saveService}
-                serviceFormError={serviceFormError}
-                initialServiceForm={initialServiceForm}
-                editingServiceId={editingServiceId}
-                newService={newService}
-                editingService={editingService}
-                updateServiceFormField={updateServiceFormField}
-                toggleServiceCity={toggleServiceCity}
-                startEditingService={startEditingService}
-                toggleService={toggleService}
-                removeService={removeService}
-                refreshServices={refreshServices}
-                logout={logout}
-            />
+            <Suspense fallback={<ProfessionalDashboardSkeleton />}>
+                <ProfessionalDashboardPage
+                    currentUser={currentUser}
+                    csrfToken={csrfToken}
+                    services={services}
+                    setServices={setServices}
+                    activeServices={activeServices}
+                    pausedServices={pausedServices}
+                    removedServices={removedServices}
+                    notice={notice}
+                    busy={busy}
+                    isEditingProfile={isEditingProfile}
+                    cancelProfileEditing={cancelProfileEditing}
+                    startEditingProfile={startEditingProfile}
+                    updateProfilePhoto={updateProfilePhoto}
+                    saveProfile={saveProfile}
+                    profileForm={profileForm}
+                    updateProfileField={updateProfileField}
+                    catalog={catalog}
+                    isEmailChangeOpen={isEmailChangeOpen}
+                    openEmailChange={openEmailChange}
+                    closeEmailChange={closeEmailChange}
+                    requestEmailChange={requestEmailChange}
+                    pendingEmailChange={pendingEmailChange}
+                    emailChangeForm={emailChangeForm}
+                    updateEmailChangeField={updateEmailChangeField}
+                    confirmEmailChange={confirmEmailChange}
+                    emailChangeCodeInput={emailChangeCodeInput}
+                    setEmailChangeCodeInput={setEmailChangeCodeInput}
+                    requestAnotherEmailCode={requestAnotherEmailCode}
+                    toggleServiceForm={toggleServiceForm}
+                    showServiceForm={showServiceForm}
+                    cancelServiceForm={cancelServiceForm}
+                    saveService={saveService}
+                    serviceFormError={serviceFormError}
+                    initialServiceForm={initialServiceForm}
+                    editingServiceId={editingServiceId}
+                    newService={newService}
+                    editingService={editingService}
+                    updateServiceFormField={updateServiceFormField}
+                    toggleServiceCity={toggleServiceCity}
+                    startEditingService={startEditingService}
+                    toggleService={toggleService}
+                    removeService={removeService}
+                    refreshServices={refreshServices}
+                    logout={logout}
+                />
             </Suspense>
         );
     }
-
 
     const isRegister = mode === "register";
     const isVerify = mode === "verify";
@@ -770,15 +750,15 @@ export default function AuthDemoPage({ initialMode = "login" }) {
             <div className="auth-demo-shell">
                 <ScrollReveal as="a" className="auth-back-link" href="/" y={10} duration={0.38}>
                     <ArrowLeft size={16} aria-hidden="true" />
-                    Voltar ao AgilPerto
+                    Voltar ao AgiPerto
                 </ScrollReveal>
 
                 <ScrollReveal as="div" className="auth-demo-grid" staggerChildren stagger={0.08}>
                     <section className="auth-demo-intro" aria-labelledby="auth-demo-heading">
-                        <a className="brand auth-demo-brand" href="/" aria-label="AgilPerto — início">
+                        <a className="brand auth-demo-brand" href="/" aria-label="AgiPerto — início">
                             <img className="brand-mark" src="/Logo AgiPerto com Ícone de Localização-sm-fund-soz.png" alt="" srcset="" />
                             <div className="brande-contect-txt">
-                                <span className="brand-name">AgilPerto</span>
+                                <span className="brand-name">AgiPerto</span>
                                 <span className="brand-txt">Agilidade que aproxima.</span>
                             </div>
                         </a>
@@ -898,11 +878,13 @@ export default function AuthDemoPage({ initialMode = "login" }) {
                                             <label htmlFor="register-city">Cidade principal</label>
                                             <select id="register-city" name="cityId" value={registerForm.cityId} onChange={updateRegisterField} disabled={!catalogReady || !catalog.cities.length} required>
                                                 <option value="">Selecione sua cidade</option>
-                                                {catalog.cities.map((city) => <option key={city.id} value={city.id}>{city.name} - {city.state}</option>)}
+                                                {catalog.cities.map((city) => (
+                                                    <option key={city.id} value={city.id}>
+                                                        {city.name} - {city.state}
+                                                    </option>
+                                                ))}
                                             </select>
-                                            {catalogReady && !catalog.cities.length && (
-                                                <p className="auth-demo-hint">Nenhuma cidade está disponível no catálogo neste momento.</p>
-                                            )}
+                                            {catalogReady && !catalog.cities.length && <p className="auth-demo-hint">Nenhuma cidade está disponível no catálogo neste momento.</p>}
                                         </div>
                                     </ScrollReveal>
                                 )}
@@ -970,7 +952,7 @@ export default function AuthDemoPage({ initialMode = "login" }) {
                         )}
 
                         <div className="auth-demo-footer">
-                            <span>AgilPerto</span>
+                            <span>AgiPerto</span>
                             <span>Protótipo acadêmico · Google Sheets</span>
                         </div>
                     </section>

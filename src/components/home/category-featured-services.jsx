@@ -2,19 +2,7 @@ import { useLayoutEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useReducedMotion } from "framer-motion";
-import {
-    BriefcaseBusiness,
-    Brush,
-    Droplets,
-    Hammer,
-    House,
-    Leaf,
-    MapPin,
-    MessageCircle,
-    Paintbrush,
-    Wrench,
-    Zap,
-} from "lucide-react";
+import { BriefcaseBusiness, Brush, Droplets, Hammer, House, Leaf, MapPin, MessageCircle, Paintbrush, Wrench, Zap } from "lucide-react";
 import AppLink from "@/components/public/app-link";
 import ServiceImage from "@/components/public/service-image";
 import ScrollReveal from "@/components/ui/scroll-reveal";
@@ -50,7 +38,7 @@ function createWhatsappUrl(phone, title) {
     const digits = String(phone || "").replace(/\D/g, "");
     if (!/^55\d{10,11}$/.test(digits)) return null;
 
-    const message = encodeURIComponent(`Olá! Vi o serviço "${title}" no AgilPerto e gostaria de mais informações.`);
+    const message = encodeURIComponent(`Olá! Vi o serviço "${title}" no AgiPerto e gostaria de mais informações.`);
 
     return `https://wa.me/${digits}?text=${message}`;
 }
@@ -59,21 +47,18 @@ function serviceLocationTags(service) {
     const cities = Array.isArray(service.cities) ? service.cities : [];
 
     if (cities.length) {
-        return cities.slice(0, 4).map((city) => ({
-            key: city.id || `${city.name}-${city.state}`,
-            label: [city.name, city.state].filter(Boolean).join(" - "),
-        })).concat(
-            cities.length > 4
-                ? [{ key: "more-cities", label: `+${cities.length - 4} localidades` }]
-                : [],
-        );
+        return cities
+            .slice(0, 4)
+            .map((city) => ({
+                key: city.id || `${city.name}-${city.state}`,
+                label: [city.name, city.state].filter(Boolean).join(" - "),
+            }))
+            .concat(cities.length > 4 ? [{ key: "more-cities", label: `+${cities.length - 4} localidades` }] : []);
     }
 
     if (service.isDemo) return [];
 
-    return service.cityLabel
-        ? [{ key: "service-location", label: service.cityLabel }]
-        : [];
+    return service.cityLabel ? [{ key: "service-location", label: service.cityLabel }] : [];
 }
 
 function ServiceFacts({ service, categoryName }) {
@@ -87,11 +72,11 @@ function ServiceFacts({ service, categoryName }) {
                 <span className="category-featured-tag">{categoryName}</span>
                 <span className="category-featured-tag">{service.isDemo ? "Exemplo fictício" : "Cadastro publicado"}</span>
                 {locationTags.map((location) => (
-                    <span className="category-featured-tag" key={location.key}>{location.label}</span>
+                    <span className="category-featured-tag" key={location.key}>
+                        {location.label}
+                    </span>
                 ))}
-                {service.isDemo
-                    ? <span className="category-featured-tag">Sem contato real</span>
-                    : whatsappUrl && <span className="category-featured-tag">WhatsApp disponível</span>}
+                {service.isDemo ? <span className="category-featured-tag">Sem contato real</span> : whatsappUrl && <span className="category-featured-tag">WhatsApp disponível</span>}
             </div>
         </aside>
     );
@@ -123,7 +108,6 @@ function ServiceSummary({ service }) {
             </div>
 
             {service.isDemo ? (
-                
                 <AppLink to={serviceHref} className="category-featured-contact">
                     Ver serviços disponíveis
                 </AppLink>
@@ -227,16 +211,8 @@ function FeaturedServicePanel({ service, categoryName }) {
     return (
         <div ref={gridRef} className="category-featured-grid" aria-live="polite">
             <ServiceFacts service={service} categoryName={categoryName} />
-            <figure
-                className="category-featured-card category-featured-media"
-                data-category-card="center"
-            >
-                <ServiceImage
-                    image={image}
-                    alt={image ? `Imagem do serviço ${service.title}` : `Imagem indisponível para ${service.title}`}
-                    className="category-featured-image"
-                    loading="eager"
-                />
+            <figure className="category-featured-card category-featured-media" data-category-card="center">
+                <ServiceImage image={image} alt={image ? `Imagem do serviço ${service.title}` : `Imagem indisponível para ${service.title}`} className="category-featured-image" loading="eager" />
             </figure>
             <ServiceSummary service={service} />
         </div>
@@ -246,21 +222,12 @@ function FeaturedServicePanel({ service, categoryName }) {
 export default function CategoryFeaturedServices({ categories = [], services = [], loading = false, error = false }) {
     const [selectedCategoryId, setSelectedCategoryId] = useState("");
 
-    const firstCategoryWithService = categories.find((category) =>
-        services.some((service) => service.categoryId === category.id),
-    );
-    const selectedCategory = categories.find((category) => category.id === selectedCategoryId)
-        || firstCategoryWithService
-        || categories[0]
-        || null;
+    const firstCategoryWithService = categories.find((category) => services.some((service) => service.categoryId === category.id));
+    const selectedCategory = categories.find((category) => category.id === selectedCategoryId) || firstCategoryWithService || categories[0] || null;
 
     // Prefer a real published service. When a category has no published entry, show its local example.
-    const categoryServices = selectedCategory
-        ? services.filter((service) => service.categoryId === selectedCategory.id)
-        : [];
-    const featuredService = categoryServices.find((service) => !service.isDemo)
-        || categoryServices.find((service) => service.isDemo)
-        || null;
+    const categoryServices = selectedCategory ? services.filter((service) => service.categoryId === selectedCategory.id) : [];
+    const featuredService = categoryServices.find((service) => !service.isDemo) || categoryServices.find((service) => service.isDemo) || null;
 
     return (
         <section className="category-featured-section" id="servicos-por-categoria" aria-labelledby="category-featured-title">

@@ -18,7 +18,7 @@ const PAGE_SIZE = 12;
 function createWhatsappUrl(phone, professionalName) {
     const digits = String(phone || "").replace(/\D/g, "");
     if (!/^55\d{10,11}$/.test(digits)) return null;
-    const message = encodeURIComponent(`Olá! Encontrei seu perfil, ${professionalName}, no AgilPerto e gostaria de mais informações sobre seus serviços.`);
+    const message = encodeURIComponent(`Olá! Encontrei seu perfil, ${professionalName}, no AgiPerto e gostaria de mais informações sobre seus serviços.`);
     return `https://wa.me/${digits}?text=${message}`;
 }
 
@@ -88,12 +88,8 @@ export default function PublicProfessionalPage({ professionalId }) {
         }
     }
 
-    const whatsappUrl = professional
-        ? createWhatsappUrl(professional.whatsapp, professional.name)
-        : null;
-    const cityLabel = professional?.city
-        ? [professional.city.name, professional.city.state].filter(Boolean).join(" - ")
-        : "Localidade não informada";
+    const whatsappUrl = professional ? createWhatsappUrl(professional.whatsapp, professional.name) : null;
+    const cityLabel = professional?.city ? [professional.city.name, professional.city.state].filter(Boolean).join(" - ") : "Localidade não informada";
 
     return (
         <>
@@ -118,7 +114,7 @@ export default function PublicProfessionalPage({ professionalId }) {
                         ) : status === "not-found" || !professional ? (
                             <CatalogState>
                                 <h1>Profissional não encontrado</h1>
-                                <p>Este perfil pode estar indisponível ou não possuir uma conta ativa no AgilPerto.</p>
+                                <p>Este perfil pode estar indisponível ou não possuir uma conta ativa no AgiPerto.</p>
                                 <InteractiveFillLink to="/servicos" className="catalog-service-link">
                                     Explorar serviços
                                 </InteractiveFillLink>
@@ -167,7 +163,7 @@ export default function PublicProfessionalPage({ professionalId }) {
                                     <div className="professional-public-services-heading">
                                         <div>
                                             <h2 id="professional-public-services-title">{professional.serviceDisplayMode === "featured" ? "Serviços em destaque" : "Serviços oferecidos"}</h2>
-                                            <p>{professional.serviceDisplayMode === "featured" ? "Estes são os serviços escolhidos pelo profissional para aparecer em destaque." : "Conheça os serviços que este profissional disponibiliza no AgilPerto."}</p>
+                                            <p>{professional.serviceDisplayMode === "featured" ? "Estes são os serviços escolhidos pelo profissional para aparecer em destaque." : "Conheça os serviços que este profissional disponibiliza no AgiPerto."}</p>
                                         </div>
                                         <strong>{formatServiceCount(totalServices, professional.serviceDisplayMode)}</strong>
                                     </div>

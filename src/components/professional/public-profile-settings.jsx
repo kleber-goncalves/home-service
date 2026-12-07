@@ -24,8 +24,7 @@ export default function PublicProfileSettings({ currentUser, csrfToken, services
             .then((result) => {
                 if (!active) return;
                 setMode(result?.mode === "featured" ? "featured" : "all");
-                setFeaturedServiceIds(Array.isArray(result?.featuredServiceIds)
-                    ? result.featuredServiceIds.filter((id) => typeof id === "string") : []);
+                setFeaturedServiceIds(Array.isArray(result?.featuredServiceIds) ? result.featuredServiceIds.filter((id) => typeof id === "string") : []);
                 setLoadState("ready");
             })
             .catch((error) => {
@@ -33,7 +32,9 @@ export default function PublicProfileSettings({ currentUser, csrfToken, services
                 setFeedback({ tone: "warning", message: error.message || "Não foi possível carregar as configurações." });
                 setLoadState("error");
             });
-        return () => { active = false; };
+        return () => {
+            active = false;
+        };
     }, [csrfToken, reloadKey]);
 
     const serviceList = Array.isArray(services) ? services : [];
@@ -41,9 +42,7 @@ export default function PublicProfileSettings({ currentUser, csrfToken, services
     const publishedServices = useMemo(() => serviceList.filter((service) => service.status === "published"), [serviceList]);
     const selectedServices = featuredServiceIds.map((id) => ({ id, service: serviceById.get(id) || null }));
     const publishedSelectedCount = featuredServiceIds.filter((id) => serviceById.get(id)?.status === "published").length;
-    const publicProfileUrl = currentUser?.idProfissional
-        ? "/profissionais/" + encodeURIComponent(currentUser.idProfissional)
-        : null;
+    const publicProfileUrl = currentUser?.idProfissional ? "/profissionais/" + encodeURIComponent(currentUser.idProfissional) : null;
 
     function toggleFeaturedService(serviceId, checked) {
         setFeedback(null);
@@ -51,9 +50,7 @@ export default function PublicProfileSettings({ currentUser, csrfToken, services
             setFeedback({ tone: "warning", message: "Você pode selecionar no máximo três serviços em destaque." });
             return;
         }
-        setFeaturedServiceIds((current) => checked
-            ? (current.includes(serviceId) ? current : [...current, serviceId])
-            : current.filter((id) => id !== serviceId));
+        setFeaturedServiceIds((current) => (checked ? (current.includes(serviceId) ? current : [...current, serviceId]) : current.filter((id) => id !== serviceId)));
     }
 
     function moveFeaturedService(serviceId, direction) {
@@ -97,7 +94,9 @@ export default function PublicProfileSettings({ currentUser, csrfToken, services
     if (loadState === "loading") {
         return (
             <section className="demo-panel public-profile-settings-panel" aria-label="Configurações do perfil público">
-                <p className="public-profile-settings-loading" role="status">Carregando suas configurações...</p>
+                <p className="public-profile-settings-loading" role="status">
+                    Carregando suas configurações...
+                </p>
             </section>
         );
     }
@@ -107,7 +106,7 @@ export default function PublicProfileSettings({ currentUser, csrfToken, services
             <section className="demo-panel public-profile-settings-panel" aria-labelledby="public-profile-settings-title">
                 <div className="demo-panel-heading">
                     <div>
-                        <span className="section-eyebrow">SUA VITRINE NO AgilPerto</span>
+                        <span className="section-eyebrow">SUA VITRINE NO AgiPerto</span>
                         <h2 id="public-profile-settings-title">Perfil público</h2>
                     </div>
                 </div>
@@ -133,7 +132,7 @@ export default function PublicProfileSettings({ currentUser, csrfToken, services
         <section className="demo-panel public-profile-settings-panel" aria-labelledby="public-profile-settings-title">
             <div className="demo-panel-heading">
                 <div>
-                    <span className="section-eyebrow">SUA VITRINE NO AgilPerto</span>
+                    <span className="section-eyebrow">SUA VITRINE NO AgiPerto</span>
                     <h2 id="public-profile-settings-title">Como seus serviços aparecem</h2>
                     <p>Escolha quais serviços os clientes encontrarão quando visitarem seu perfil.</p>
                 </div>

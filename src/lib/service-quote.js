@@ -9,9 +9,7 @@ export const SERVICE_QUOTE_TIMEFRAME_OPTIONS = [
     { value: "flexible", label: "Sem prazo definido" },
 ];
 
-const TIMEFRAME_LABELS = new Map(
-    SERVICE_QUOTE_TIMEFRAME_OPTIONS.map((option) => [option.value, option.label]),
-);
+const TIMEFRAME_LABELS = new Map(SERVICE_QUOTE_TIMEFRAME_OPTIONS.map((option) => [option.value, option.label]));
 
 function stripControlCharacters(value, preserveNewlines = false) {
     return Array.from(String(value ?? ""))
@@ -24,15 +22,11 @@ function stripControlCharacters(value, preserveNewlines = false) {
 }
 
 function normalizeSingleLine(value, maxLength = 160) {
-    return stripControlCharacters(value)
-        .replace(/\s+/g, " ")
-        .trim()
-        .slice(0, maxLength);
+    return stripControlCharacters(value).replace(/\s+/g, " ").trim().slice(0, maxLength);
 }
 
 function normalizeMultiline(value) {
-    return stripControlCharacters(String(value ?? "").replace(/\r\n?/g, "\n"), true)
-        .trim();
+    return stripControlCharacters(String(value ?? "").replace(/\r\n?/g, "\n"), true).trim();
 }
 
 export function normalizeWhatsappPhone(phone) {
@@ -48,7 +42,7 @@ export function getServiceQuoteCities(service) {
         const id = normalizeSingleLine(city?.id, 80);
         const name = normalizeSingleLine(city?.name, 80);
         const state = normalizeSingleLine(city?.state, 2).toUpperCase();
-        const key = id || (name + "|" + state);
+        const key = id || name + "|" + state;
 
         if (!name || !key || seen.has(key)) return cities;
         seen.add(key);
@@ -82,10 +76,7 @@ export function validateServiceQuote({ cityId, cities, neighborhood, description
         };
     }
 
-    const cityLabel = normalizeSingleLine(
-        selectedCity.label || [selectedCity.name, selectedCity.state].filter(Boolean).join(" - "),
-        100,
-    );
+    const cityLabel = normalizeSingleLine(selectedCity.label || [selectedCity.name, selectedCity.state].filter(Boolean).join(" - "), 100);
     if (!cityLabel) {
         return {
             valid: false,
@@ -122,15 +113,7 @@ export function validateServiceQuote({ cityId, cities, neighborhood, description
     return { valid: true, city: { ...selectedCity, label: cityLabel } };
 }
 
-export function buildServiceQuoteMessage({
-    service,
-    city,
-    neighborhood = "",
-    timeframe = "",
-    description = "",
-    priceLabel = "",
-    serviceUrl = "",
-} = {}) {
+export function buildServiceQuoteMessage({ service, city, neighborhood = "", timeframe = "", description = "", priceLabel = "", serviceUrl = "" } = {}) {
     if (!service || typeof service !== "object") {
         throw new TypeError("O serviço da solicitação é obrigatório.");
     }
@@ -143,21 +126,13 @@ export function buildServiceQuoteMessage({
     const normalizedPrice = normalizeSingleLine(priceLabel, 80);
     const validServiceUrl = /^https?:\/\//i.test(String(serviceUrl)) ? String(serviceUrl).trim() : "";
 
-    if (!title || !cityLabel || normalizedDescription.length < SERVICE_QUOTE_MIN_DESCRIPTION_LENGTH
-        || normalizedDescription.length > SERVICE_QUOTE_MAX_DESCRIPTION_LENGTH) {
+    if (!title || !cityLabel || normalizedDescription.length < SERVICE_QUOTE_MIN_DESCRIPTION_LENGTH || normalizedDescription.length > SERVICE_QUOTE_MAX_DESCRIPTION_LENGTH) {
         throw new TypeError("Informe serviço, cidade e uma descrição válida para montar a solicitação.");
     }
 
-    const serviceDetails = [
-        "Serviço: " + title,
-        professional ? "Profissional: " + professional : "",
-        normalizedPrice ? "Preço anunciado: " + normalizedPrice : "",
-        "Cidade: " + cityLabel,
-        normalizedNeighborhood ? "Bairro/região: " + normalizedNeighborhood : "",
-        TIMEFRAME_LABELS.has(timeframe) ? "Prazo desejado: " + TIMEFRAME_LABELS.get(timeframe) : "",
-    ].filter(Boolean);
+    const serviceDetails = ["Serviço: " + title, professional ? "Profissional: " + professional : "", normalizedPrice ? "Preço anunciado: " + normalizedPrice : "", "Cidade: " + cityLabel, normalizedNeighborhood ? "Bairro/região: " + normalizedNeighborhood : "", TIMEFRAME_LABELS.has(timeframe) ? "Prazo desejado: " + TIMEFRAME_LABELS.get(timeframe) : ""].filter(Boolean);
 
-    const sections = ["Olá! Encontrei este serviço no AgilPerto e gostaria de solicitar um orçamento.", serviceDetails.join("\n"), "Descrição:\n" + normalizedDescription, validServiceUrl ? "Link do serviço: " + validServiceUrl : "", "Obrigado(a)!"].filter(Boolean);
+    const sections = ["Olá! Encontrei este serviço no AgiPerto e gostaria de solicitar um orçamento.", serviceDetails.join("\n"), "Descrição:\n" + normalizedDescription, validServiceUrl ? "Link do serviço: " + validServiceUrl : "", "Obrigado(a)!"].filter(Boolean);
 
     return sections.join("\n\n");
 }

@@ -13,14 +13,7 @@ function formatCount(value) {
     return new Intl.NumberFormat("pt-BR").format(value);
 }
 
-export default function LocalServiceOverview({
-    realServices = [],
-    demoServices = [],
-    categories = [],
-    cities = [],
-    loading = false,
-    error = false,
-}) {
+export default function LocalServiceOverview({ realServices = [], demoServices = [], categories = [], cities = [], loading = false, error = false }) {
     const introTrackRef = useRef(null);
     const galleryRef = useRef(null);
     const prefersReducedMotion = useReducedMotion();
@@ -29,9 +22,7 @@ export default function LocalServiceOverview({
         offset: ["start start", "end end"],
     });
 
-    const photoServices = [...realServices, ...demoServices]
-        .filter((service) => service?.images?.some((image) => image?.url))
-        .slice(0, 3);
+    const photoServices = [...realServices, ...demoServices].filter((service) => service?.images?.some((image) => image?.url)).slice(0, 3);
     const photoServiceKey = photoServices.map((service) => service.id).join("|");
     const galleryCenterIndex = Math.min(1, photoServices.length - 1);
 
@@ -140,7 +131,7 @@ export default function LocalServiceOverview({
                     <div className="home-local-overview-intro">
                         <div className="home-local-overview-copy">
                             <h2 id="home-local-overview-title">
-                                <TextRevealByWord progress={scrollYProgress} reducedMotion={prefersReducedMotion} lines={["Encontre serviços para cuidar da casa e da rotina", "sem complicar o caminho.", "Explore categorias, conheça exemplos de demonstração e consulte os serviços publicados no AgilPerto."]} lineClassName="home-local-overview-line" />
+                                <TextRevealByWord progress={scrollYProgress} reducedMotion={prefersReducedMotion} lines={["Encontre serviços para cuidar da casa e da rotina", "sem complicar o caminho.", "Explore categorias, conheça exemplos de demonstração e consulte os serviços publicados no AgiPerto."]} lineClassName="home-local-overview-line" />
                             </h2>
                         </div>
 

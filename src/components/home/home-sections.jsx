@@ -19,32 +19,39 @@ function SectionHeading({ eyebrow, title, description, align = "left" }) {
 export function CategorySection({ selectedCategory, onSelect, catalogCategories = [] }) {
     const displayedCategories = catalogCategories.length
         ? catalogCategories.map((category) => ({
-            id: category.id,
-            label: category.name,
-            Icon: BriefcaseBusiness,
-        }))
+              id: category.id,
+              label: category.name,
+              Icon: BriefcaseBusiness,
+          }))
         : categories.map((category) => ({
-            id: category.id,
-            label: category.label,
-            Icon: category.icon,
-        }));
+              id: category.id,
+              label: category.label,
+              Icon: category.icon,
+          }));
 
     return (
         <section className="category-section" id="categorias" aria-labelledby="category-title">
             <div className="category-inner mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
                 <div className="category-heading">
                     <span className="section-eyebrow">Encontre por categoria</span>
-                    <h2 className="sr-only" id="category-title">Explore os tipos de serviço</h2>
+                    <h2 className="sr-only" id="category-title">
+                        Explore os tipos de serviço
+                    </h2>
                 </div>
                 <div className="category-scroller" aria-label="Filtrar serviços por categoria">
-                    <button type="button" className={`category-chip ${selectedCategory === "todas" ? "is-active" : ""}`} aria-pressed={selectedCategory === "todas"} onClick={() => onSelect("todas")}>Todas</button>
+                    <button type="button" className={`category-chip ${selectedCategory === "todas" ? "is-active" : ""}`} aria-pressed={selectedCategory === "todas"} onClick={() => onSelect("todas")}>
+                        Todas
+                    </button>
                     {displayedCategories.map(({ id, label, Icon }) => (
                         <button type="button" className={`category-chip ${selectedCategory === label ? "is-active" : ""}`} key={id} aria-pressed={selectedCategory === label} onClick={() => onSelect(label)}>
-                            <Icon size={18} strokeWidth={1.9} aria-hidden="true" />{label}
+                            <Icon size={18} strokeWidth={1.9} aria-hidden="true" />
+                            {label}
                         </button>
                     ))}
                 </div>
-                <a className="category-more" href="#profissionais">Ver serviços <ArrowRight size={15} aria-hidden="true" /></a>
+                <a className="category-more" href="#profissionais">
+                    Ver serviços <ArrowRight size={15} aria-hidden="true" />
+                </a>
             </div>
         </section>
     );
@@ -75,62 +82,63 @@ function ProfessionalCard({ professional }) {
                     </div>
                 )}
                 {contactUrl ? (
-                    <a className="professional-card-link" href={contactUrl} target="_blank" rel="noreferrer">Entrar em contato <ArrowRight size={15} aria-hidden="true" /></a>
+                    <a className="professional-card-link" href={contactUrl} target="_blank" rel="noreferrer">
+                        Entrar em contato <ArrowRight size={15} aria-hidden="true" />
+                    </a>
                 ) : (
-                    <a className="professional-card-link" href="/servicos">Ver serviços <ArrowRight size={15} aria-hidden="true" /></a>
+                    <a className="professional-card-link" href="/servicos">
+                        Ver serviços <ArrowRight size={15} aria-hidden="true" />
+                    </a>
                 )}
             </CardContent>
         </Card>
     );
 }
 
-export function ProfessionalSection({
-    professionals,
-    hasSearched,
-    query,
-    city,
-    selectedCategory,
-    onClearFilters,
-    hasRealServices = false,
-}) {
+export function ProfessionalSection({ professionals, hasSearched, query, city, selectedCategory, onClearFilters, hasRealServices = false }) {
     const hasFilters = hasSearched || selectedCategory !== "todas" || Boolean(city.trim());
     return (
         <section className="professionals-section section-space" id="profissionais" aria-labelledby="professionals-title">
             <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
                 <div className="professionals-topline">
-                    <SectionHeading
-                        eyebrow={hasRealServices ? "Serviços cadastrados" : "Possibilidades para sua região"}
-                        title={hasRealServices ? "Serviços de profissionais da região" : "Conheça como os perfis serão apresentados"}
-                        description={hasRealServices
-                            ? "Encontre serviços cadastrados por profissionais e entre em contato diretamente."
-                            : "Estes exemplos ilustram a apresentação da plataforma. Cadastre um profissional para publicar serviços reais."}
-                    />
-                    <span className="demo-disclaimer"><span aria-hidden="true" />{hasRealServices ? "Dados da planilha" : "Conteúdo de exemplo"}</span>
+                    <SectionHeading eyebrow={hasRealServices ? "Serviços cadastrados" : "Possibilidades para sua região"} title={hasRealServices ? "Serviços de profissionais da região" : "Conheça como os perfis serão apresentados"} description={hasRealServices ? "Encontre serviços cadastrados por profissionais e entre em contato diretamente." : "Estes exemplos ilustram a apresentação da plataforma. Cadastre um profissional para publicar serviços reais."} />
+                    <span className="demo-disclaimer">
+                        <span aria-hidden="true" />
+                        {hasRealServices ? "Dados da planilha" : "Conteúdo de exemplo"}
+                    </span>
                 </div>
                 {hasFilters && (
                     <div className="results-feedback" aria-live="polite">
                         <div>
-                            <strong>{professionals.length} serviço{professionals.length === 1 ? "" : "s"} encontrado{professionals.length === 1 ? "" : "s"}</strong>
+                            <strong>
+                                {professionals.length} serviço{professionals.length === 1 ? "" : "s"} encontrado{professionals.length === 1 ? "" : "s"}
+                            </strong>
                             <span>
                                 {query.trim() ? ` Busca por “${query.trim()}”.` : selectedCategory !== "todas" ? ` Categoria: ${selectedCategory}.` : ""}
                                 {city.trim() ? ` Localidade: ${city.trim()}.` : ""}
                             </span>
                         </div>
-                        <Button variant="ghost" size="sm" onClick={onClearFilters}>Limpar filtros</Button>
+                        <Button variant="ghost" size="sm" onClick={onClearFilters}>
+                            Limpar filtros
+                        </Button>
                     </div>
                 )}
                 {professionals.length ? (
-                    <div className="professional-grid">{professionals.map((person) => <ProfessionalCard key={person.id} professional={person} />)}</div>
+                    <div className="professional-grid">
+                        {professionals.map((person) => (
+                            <ProfessionalCard key={person.id} professional={person} />
+                        ))}
+                    </div>
                 ) : (
                     <div className="empty-results">
                         <h3>Nenhum serviço encontrado</h3>
                         <p>Tente outra palavra, cidade ou categoria.</p>
-                        <Button variant="outline" onClick={onClearFilters}>Limpar busca</Button>
+                        <Button variant="outline" onClick={onClearFilters}>
+                            Limpar busca
+                        </Button>
                     </div>
                 )}
-                {!hasRealServices && (
-                    <p className="photo-credit-note">As imagens e os perfis mostrados são ilustrativos; ainda não há serviços publicados na planilha.</p>
-                )}
+                {!hasRealServices && <p className="photo-credit-note">As imagens e os perfis mostrados são ilustrativos; ainda não há serviços publicados na planilha.</p>}
             </div>
         </section>
     );
@@ -163,7 +171,7 @@ export function PopularServices() {
                     <div className="popular-aside">
                         <span className="popular-aside-number">01 / 03</span>
                         <h3>Encontre o serviço certo para sua necessidade.</h3>
-                        <p>Pesquise por categoria e conheça a proposta do AgilPerto.</p>
+                        <p>Pesquise por categoria e conheça a proposta do AgiPerto.</p>
                         <a href="#categorias" className="text-link">
                             Explorar categorias <ArrowRight size={16} aria-hidden="true" />
                         </a>
@@ -179,7 +187,7 @@ export function AboutSection() {
         <section className="about-section section-space" id="sobre">
             <div className="mx-auto grid w-full max-w-7xl px-4 sm:px-6 lg:px-8">
                 <div className="about-copy">
-                    <SectionHeading eyebrow="Sobre o AgilPerto" title="Uma ponte entre quem precisa e quem sabe fazer." description="O AgilPerto nasce com uma ideia simples: organizar a descoberta de serviços e dar mais visibilidade a profissionais autônomos e pequenos empreendedores da região." />
+                    <SectionHeading eyebrow="Sobre o AgiPerto" title="Uma ponte entre quem precisa e quem sabe fazer." description="O AgiPerto nasce com uma ideia simples: organizar a descoberta de serviços e dar mais visibilidade a profissionais autônomos e pequenos empreendedores da região." />
                     <div className="about-points">
                         <div>
                             <span className="about-point-icon">
@@ -247,7 +255,7 @@ export function ProfessionalsCTA() {
                             Para quem oferece serviços
                         </span>
                         <h2>Seu trabalho merece ser encontrado.</h2>
-                        <p>O AgilPerto oferece uma vitrine demonstrativa para organizar serviços por categoria e região e aproximar moradores e profissionais.</p>
+                        <p>O AgiPerto oferece uma vitrine demonstrativa para organizar serviços por categoria e região e aproximar moradores e profissionais.</p>
                         <a className="cta-button" href="/?auth=demo&mode=register">
                             Abrir cadastro demonstrativo <ArrowRight size={17} />
                         </a>
@@ -307,7 +315,9 @@ export function FAQSection() {
 
 export function SiteFooter() {
     const links = [
-        ["Início", "#inicio"], ["Categorias", "#categorias"], ["Sobre", "#sobre"],
+        ["Início", "#inicio"],
+        ["Categorias", "#categorias"],
+        ["Sobre", "#sobre"],
         ["Perguntas frequentes", "#perguntas"],
     ];
     return (
@@ -318,7 +328,7 @@ export function SiteFooter() {
                         <a className="brand brand--footer" href="#inicio">
                             <img className="brand-mark" src="/Logo AgiPerto com Ícone de Localização-sm-fund-soz.png" alt="" srcset="" />
                             <div className="brande-contect-txt">
-                                <span className="brand-name">AgilPerto</span>
+                                <span className="brand-name">AgiPerto</span>
                                 <span className="brand-txt">Agilidade que aproxima.</span>
                             </div>
                         </a>
@@ -336,7 +346,7 @@ export function SiteFooter() {
                     </a>
                 </div>
                 <div className="footer-bottom">
-                    <span>© {new Date().getFullYear()} AgilPerto.</span>
+                    <span>© {new Date().getFullYear()} AgiPerto.</span>
                     <span>Projeto acadêmico — versão demonstrativa.</span>
                 </div>
             </div>

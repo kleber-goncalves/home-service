@@ -2,12 +2,7 @@ import { useLayoutEffect, useRef } from "react";
 import { useReducedMotion, useScroll } from "framer-motion";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import {
-    ArrowUpRight,
-    BriefcaseBusiness,
-    Compass,
-    Layers3,
-} from "lucide-react";
+import { ArrowUpRight, BriefcaseBusiness, Compass, Layers3 } from "lucide-react";
 import AppLink from "@/components/public/app-link";
 import InteractiveFillLink from "@/components/ui/interactive-fill-link";
 import TextRevealByWord from "@/components/ui/text-reveal";
@@ -138,10 +133,10 @@ export default function SiteFooter() {
                 <div className="footer-top">
                     <div className="footer-intro">
                         <div className="footer-brand-reveal" data-footer-reveal>
-                            <AppLink to="/" className="brand brand--footer" aria-label="AgilPerto — início">
+                            <AppLink to="/" className="brand brand--footer" aria-label="AgiPerto — início">
                                 <img className="brand-mark" src="/Logo AgiPerto com Ícone de Localização-sm-fund-soz.png" alt="" srcset="" />
                                 <div className="brande-contect-txt">
-                                    <span className="brand-name">AgilPerto</span>
+                                    <span className="brand-name">AgiPerto</span>
                                     <span className="brand-txt">Agilidade que aproxima.</span>
                                 </div>
                             </AppLink>
@@ -206,7 +201,7 @@ export default function SiteFooter() {
                     ))}
 
                     <div className="footer-nav-column footer-information">
-                        <h3 data-footer-reveal>Sobre o AgilPerto</h3>
+                        <h3 data-footer-reveal>Sobre o AgiPerto</h3>
 
                         <ul>
                             {projectInformation.map(({ label, icon: Icon }) => (
@@ -222,7 +217,7 @@ export default function SiteFooter() {
                 </nav>
 
                 <div className="footer-legal">
-                    <span data-footer-reveal>© {new Date().getFullYear()} AgilPerto.</span>
+                    <span data-footer-reveal>© {new Date().getFullYear()} AgiPerto.</span>
                     <span data-footer-reveal>Feito para aproximar pessoas e serviços da região.</span>
                 </div>
             </div>

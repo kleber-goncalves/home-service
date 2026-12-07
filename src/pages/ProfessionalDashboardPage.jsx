@@ -6,13 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { DonutChart, HorizontalBarChart } from "@/components/ui/chart";
 import { Input } from "@/components/ui/input";
-import {
-    Select,
-    SelectContent,
-    SelectItem,
-    SelectTrigger,
-    SelectValue,
-} from "@/components/ui/select";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import ProfessionalServiceList from "@/components/professional/services/professional-service-list";
 import ProfessionalServiceFormDialog from "@/components/professional/services/professional-service-form-dialog";
 import ProfilePhotoManager from "@/components/professional/profile-photo-manager";
@@ -154,7 +148,7 @@ export default function ProfessionalDashboardPage({ currentUser, csrfToken, serv
         overview: {
             eyebrow: "ÁREA PROFISSIONAL",
             title: "Olá, " + (currentUser.publicName || "profissional") + "!",
-            description: "Acompanhe seus serviços e gerencie sua presença no AgilPerto.",
+            description: "Acompanhe seus serviços e gerencie sua presença no AgiPerto.",
         },
         services: {
             eyebrow: "GESTÃO DO NEGÓCIO",
@@ -167,7 +161,7 @@ export default function ProfessionalDashboardPage({ currentUser, csrfToken, serv
             description: "Mantenha suas informações profissionais atualizadas para os clientes.",
         },
         publicProfile: {
-            eyebrow: "SUA VITRINE NO AgilPerto",
+            eyebrow: "SUA VITRINE NO AgiPerto",
             title: "Perfil público",
             description: "Escolha como os clientes verão seus serviços quando visitarem seu perfil.",
         },
@@ -202,10 +196,10 @@ export default function ProfessionalDashboardPage({ currentUser, csrfToken, serv
             {mobileMenuOpen && <button className="professional-dashboard-overlay" type="button" aria-label="Fechar menu de navegação" onClick={() => setMobileMenuOpen(false)} />}
 
             <aside className={"professional-dashboard-sidebar" + (mobileMenuOpen ? " is-open" : "")} aria-label="Navegação da área profissional">
-                <a className="professional-dashboard-brand" href="/" aria-label="AgilPerto — início">
+                <a className="professional-dashboard-brand" href="/" aria-label="AgiPerto — início">
                     <img className="professional-dashboard-brand-mark" src="/Logo AgiPerto com Ícone de Localização-sm-fund-soz.png" alt="" srcset="" />
                     <div className="brande-contect-txt">
-                        <span className="brand-name">AgilPerto</span>
+                        <span className="brand-name">AgiPerto</span>
                         <span className="brand-txt">Agilidade que aproxima.</span>
                     </div>
                 </a>
@@ -236,7 +230,7 @@ export default function ProfessionalDashboardPage({ currentUser, csrfToken, serv
                     <LogOut size={17} aria-hidden="true" />
                     <span>{busy ? "Aguarde..." : "Sair da conta"}</span>
                 </button>
-                <div className="professional-dashboard-sidebar-foot">AgilPerto · Protótipo acadêmico</div>
+                <div className="professional-dashboard-sidebar-foot">AgiPerto · Protótipo acadêmico</div>
             </aside>
 
             <div className="professional-dashboard-main">
@@ -485,9 +479,15 @@ export default function ProfessionalDashboardPage({ currentUser, csrfToken, serv
                                             <label htmlFor="profile-city">
                                                 Cidade principal
                                                 <Select name="cityId" value={profileForm.cityId} onValueChange={(value) => updateProfileField({ name: "cityId", value })} required>
-                                                    <SelectTrigger id="profile-city"><SelectValue placeholder="Selecione sua cidade" /></SelectTrigger>
+                                                    <SelectTrigger id="profile-city">
+                                                        <SelectValue placeholder="Selecione sua cidade" />
+                                                    </SelectTrigger>
                                                     <SelectContent>
-                                                        {catalog.cities.map((city) => <SelectItem key={city.id} value={city.id}>{city.name} - {city.state}</SelectItem>)}
+                                                        {catalog.cities.map((city) => (
+                                                            <SelectItem key={city.id} value={city.id}>
+                                                                {city.name} - {city.state}
+                                                            </SelectItem>
+                                                        ))}
                                                     </SelectContent>
                                                 </Select>
                                             </label>
@@ -619,7 +619,7 @@ export default function ProfessionalDashboardPage({ currentUser, csrfToken, serv
                     )}
 
                     <footer className="professional-dashboard-footer">
-                        <span>AgilPerto</span>
+                        <span>AgiPerto</span>
                         <span>Protótipo acadêmico · Indicadores calculados a partir dos serviços da conta</span>
                     </footer>
                 </div>

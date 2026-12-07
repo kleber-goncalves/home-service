@@ -1,7 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import {
-    ArrowRight, ChevronDown, LogOut, Menu, Search, UserPlus, UserRound, X,
-} from "lucide-react";
+import { ArrowRight, ChevronDown, LogOut, Menu, Search, UserPlus, UserRound, X } from "lucide-react";
 import AppLink from "@/components/public/app-link";
 import InteractiveFillLink from "@/components/ui/interactive-fill-link";
 import { Input } from "@/components/ui/input";
@@ -11,24 +9,10 @@ import { Button } from "../ui/button";
 
 function HeaderSearch({ id, className, query, onQueryChange, onSubmit }) {
     return (
-        <form
-            className={className}
-            role="search"
-            aria-label="Buscar serviços no catálogo"
-            onSubmit={onSubmit}
-        >
+        <form className={className} role="search" aria-label="Buscar serviços no catálogo" onSubmit={onSubmit}>
             <label className="header-search-field" htmlFor={id}>
                 <Search size={20} aria-hidden="true" />
-                <Input
-                    id={id}
-                    className="header-search-input"
-                    type="search"
-                    name="q"
-                    placeholder="Buscar serviços..."
-                    autoComplete="off"
-                    value={query}
-                    onChange={(event) => onQueryChange(event.target.value)}
-                />
+                <Input id={id} className="header-search-input" type="search" name="q" placeholder="Buscar serviços..." autoComplete="off" value={query} onChange={(event) => onQueryChange(event.target.value)} />
             </label>
         </form>
     );
@@ -37,9 +21,7 @@ function HeaderSearch({ id, className, query, onQueryChange, onSubmit }) {
 export default function SiteHeader({ active = "" }) {
     const { user, isLoading, logout } = useAuth();
     const [menuOpen, setMenuOpen] = useState(false);
-    const [headerQuery, setHeaderQuery] = useState(
-        () => new URLSearchParams(window.location.search).get("q") || ""
-    );
+    const [headerQuery, setHeaderQuery] = useState(() => new URLSearchParams(window.location.search).get("q") || "");
     const [accountMenuOpen, setAccountMenuOpen] = useState(false);
     const [logoutPending, setLogoutPending] = useState(false);
     const [logoutError, setLogoutError] = useState("");
@@ -64,9 +46,7 @@ export default function SiteHeader({ active = "" }) {
                 return;
             }
 
-            const menuItems = Array.from(
-                accountMenuRef.current.querySelectorAll('[role="menuitem"]:not(:disabled)')
-            );
+            const menuItems = Array.from(accountMenuRef.current.querySelectorAll('[role="menuitem"]:not(:disabled)'));
             if (!menuItems.length) return;
 
             const activeIndex = menuItems.indexOf(document.activeElement);
@@ -75,9 +55,7 @@ export default function SiteHeader({ active = "" }) {
             if (event.key === "ArrowDown") {
                 nextIndex = activeIndex < 0 ? 0 : (activeIndex + 1) % menuItems.length;
             } else if (event.key === "ArrowUp") {
-                nextIndex = activeIndex < 0
-                    ? menuItems.length - 1
-                    : (activeIndex - 1 + menuItems.length) % menuItems.length;
+                nextIndex = activeIndex < 0 ? menuItems.length - 1 : (activeIndex - 1 + menuItems.length) % menuItems.length;
             } else if (event.key === "Home") {
                 nextIndex = 0;
             } else if (event.key === "End") {
@@ -154,10 +132,10 @@ export default function SiteHeader({ active = "" }) {
             </a>
             <header className="site-header">
                 <div className="nav-shell flex w-full items-center px-4 sm:px-6 lg:px-8">
-                    <AppLink to="/" className="brand" aria-label="AgilPerto — início">
+                    <AppLink to="/"  className="brand" aria-label="AgiPerto — início">
                         <img className="brand-mark" src="/Logo AgiPerto com Ícone de Localização-sm-fund-soz.png" alt="" srcset="" />
                         <div className="brande-contect-txt">
-                            <span className="brand-name">AgilPerto</span>
+                            <span className="brand-name">AgiPerto</span>
                             <span className="brand-txt">Agilidade que aproxima.</span>
                         </div>
                     </AppLink>
