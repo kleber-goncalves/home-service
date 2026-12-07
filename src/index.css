@@ -11171,6 +11171,10 @@ button.ui-button.ui-button--primary.ui-button--default.sair_minha_conta {
 
     .site-header .mobile-nav.is-open {
         max-height: 720px;
+        max-height: min(720px, calc(100vh - 72px));
+        max-height: min(720px, calc(100dvh - 72px));
+        overflow-y: auto;
+        overscroll-behavior: contain;
         padding-top: 15px;
         padding-bottom: 20px;
     }
