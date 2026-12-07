@@ -11101,3 +11101,61 @@ button.ui-button.ui-button--primary.ui-button--default.sair_minha_conta {
     .footer-information li > span,
     .footer-legal { font-size: 0.75rem; line-height: 1.5; }
 }
+
+
+/* Hero search — mobile: serviço em destaque, localização e ação na segunda linha. */
+@media (max-width: 620px) {
+    .hero-search-form {
+        grid-template-columns: minmax(0, 1fr) 96px;
+        grid-template-areas:
+            "service service"
+            "location submit";
+        gap: 7px;
+        padding: 8px;
+    }
+
+    .hero-search-form > .search-field:not(.search-field--location) {
+        grid-area: service;
+    }
+
+    .hero-search-form > .search-divider {
+        display: none;
+    }
+
+    .hero-search-form > .search-field--location {
+        grid-area: location;
+        min-height: 62px;
+        gap: 6px;
+        padding: 8px 6px;
+        overflow: hidden;
+    }
+
+    .hero-search-form > .search-field--location > svg {
+        width: 17px;
+        height: 17px;
+        flex: 0 0 auto;
+    }
+
+    .hero-search-form > .search-field--location .search-field-copy {
+        gap: 3px;
+    }
+
+    .hero-search-form > .search-field--location .search-field-copy > span {
+        font-size: 0.7rem;
+        line-height: 1.2;
+        white-space: nowrap;
+    }
+
+    .hero-search-form > .search-field--location .ui-input {
+        font-size: 0.8rem;
+    }
+
+    .hero-search-form > .search-submit {
+        grid-area: submit;
+        width: 100%;
+        min-width: 0;
+        min-height: 54px;
+        margin-top: 0;
+        padding: 0 10px;
+    }
+}
