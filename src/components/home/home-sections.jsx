@@ -147,7 +147,14 @@ export function PopularServices() {
                         <p>Uma vitrine organizada para facilitar a descoberta de soluções para sua casa e sua rotina.</p>
                     </div>
                     <ul className="popular-list">
-                        {popularServices.map((service) => <li key={service}><span className="popular-check"><Check size={14} aria-hidden="true" /></span>{service}</li>)}
+                        {popularServices.map((service) => (
+                            <li key={service}>
+                                <span className="popular-check">
+                                    <Check size={14} aria-hidden="true" />
+                                </span>
+                                {service}
+                            </li>
+                        ))}
                     </ul>
                     <div className="popular-image">
                         <img src="https://images.pexels.com/photos/32588548/pexels-photo-32588548.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Profissional realizando um reparo hidráulico." loading="lazy" />
@@ -156,8 +163,10 @@ export function PopularServices() {
                     <div className="popular-aside">
                         <span className="popular-aside-number">01 / 03</span>
                         <h3>Encontre o serviço certo para sua necessidade.</h3>
-                        <p>Pesquise por categoria e conheça a proposta do Conecta Local.</p>
-                        <a href="#categorias" className="text-link">Explorar categorias <ArrowRight size={16} aria-hidden="true" /></a>
+                        <p>Pesquise por categoria e conheça a proposta do AgilPerto.</p>
+                        <a href="#categorias" className="text-link">
+                            Explorar categorias <ArrowRight size={16} aria-hidden="true" />
+                        </a>
                     </div>
                 </div>
             </div>
@@ -170,13 +179,39 @@ export function AboutSection() {
         <section className="about-section section-space" id="sobre">
             <div className="mx-auto grid w-full max-w-7xl px-4 sm:px-6 lg:px-8">
                 <div className="about-copy">
-                    <SectionHeading eyebrow="Sobre o Conecta Local" title="Uma ponte entre quem precisa e quem sabe fazer." description="O Conecta Local nasce com uma ideia simples: organizar a descoberta de serviços e dar mais visibilidade a profissionais autônomos e pequenos empreendedores da região." />
+                    <SectionHeading eyebrow="Sobre o AgilPerto" title="Uma ponte entre quem precisa e quem sabe fazer." description="O AgilPerto nasce com uma ideia simples: organizar a descoberta de serviços e dar mais visibilidade a profissionais autônomos e pequenos empreendedores da região." />
                     <div className="about-points">
-                        <div><span className="about-point-icon"><MapPin size={19} /></span><span><strong>Olhar local</strong><small>Serviços organizados por região e área de atendimento.</small></span></div>
-                        <div><span className="about-point-icon"><Users size={19} /></span><span><strong>Mais visibilidade</strong><small>Um espaço para apresentar serviços de forma clara.</small></span></div>
-                        <div><span className="about-point-icon"><House size={19} /></span><span><strong>Contato direto</strong><small>A proposta é aproximar pessoas e profissionais.</small></span></div>
+                        <div>
+                            <span className="about-point-icon">
+                                <MapPin size={19} />
+                            </span>
+                            <span>
+                                <strong>Olhar local</strong>
+                                <small>Serviços organizados por região e área de atendimento.</small>
+                            </span>
+                        </div>
+                        <div>
+                            <span className="about-point-icon">
+                                <Users size={19} />
+                            </span>
+                            <span>
+                                <strong>Mais visibilidade</strong>
+                                <small>Um espaço para apresentar serviços de forma clara.</small>
+                            </span>
+                        </div>
+                        <div>
+                            <span className="about-point-icon">
+                                <House size={19} />
+                            </span>
+                            <span>
+                                <strong>Contato direto</strong>
+                                <small>A proposta é aproximar pessoas e profissionais.</small>
+                            </span>
+                        </div>
                     </div>
-                    <a className="text-link" href="/servicos">Explorar serviços <ArrowUpRight size={16} aria-hidden="true" /></a>
+                    <a className="text-link" href="/servicos">
+                        Explorar serviços <ArrowUpRight size={16} aria-hidden="true" />
+                    </a>
                 </div>
                 <div className="about-gallery" aria-label="Imagens ilustrativas de serviços">
                     <figure className="about-gallery-main">
@@ -191,7 +226,10 @@ export function AboutSection() {
                         <img src="https://images.pexels.com/photos/27176054/pexels-photo-27176054.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Mãos com luvas cuidando de plantas no jardim." loading="lazy" />
                         <figcaption>Jardinagem</figcaption>
                     </figure>
-                    <div className="about-gallery-note"><strong>Conexões que começam perto.</strong><span>Imagem e composição demonstrativas.</span></div>
+                    <div className="about-gallery-note">
+                        <strong>Conexões que começam perto.</strong>
+                        <span>Imagem e composição demonstrativas.</span>
+                    </div>
                 </div>
             </div>
         </section>
@@ -204,11 +242,19 @@ export function ProfessionalsCTA() {
             <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
                 <div className="professionals-cta-card">
                     <div className="professionals-cta-copy">
-                        <span className="cta-eyebrow"><BriefcaseBusiness size={16} />Para quem oferece serviços</span>
+                        <span className="cta-eyebrow">
+                            <BriefcaseBusiness size={16} />
+                            Para quem oferece serviços
+                        </span>
                         <h2>Seu trabalho merece ser encontrado.</h2>
-                        <p>O Conecta Local oferece uma vitrine demonstrativa para organizar serviços por categoria e região e aproximar moradores e profissionais.</p>
-                        <a className="cta-button" href="/?auth=demo&mode=register">Abrir cadastro demonstrativo <ArrowRight size={17} /></a>
-                        <span className="cta-note"><CheckCircle2 size={15} />Interface de cadastro em demonstração; sem envio de dados</span>
+                        <p>O AgilPerto oferece uma vitrine demonstrativa para organizar serviços por categoria e região e aproximar moradores e profissionais.</p>
+                        <a className="cta-button" href="/?auth=demo&mode=register">
+                            Abrir cadastro demonstrativo <ArrowRight size={17} />
+                        </a>
+                        <span className="cta-note">
+                            <CheckCircle2 size={15} />
+                            Interface de cadastro em demonstração; sem envio de dados
+                        </span>
                     </div>
                     <div className="professionals-cta-image">
                         <img src="https://images.pexels.com/photos/27928762/pexels-photo-27928762.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Imagem ilustrativa de profissional executando um serviço." loading="lazy" />
@@ -269,15 +315,30 @@ export function SiteFooter() {
             <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
                 <div className="footer-main">
                     <div className="footer-brand-block">
-                        <a className="brand brand--footer" href="#inicio"><span className="brand-mark"><House size={21} /></span><span className="brand-name">Conecta <strong>Local</strong></span></a>
+                        <a className="brand brand--footer" href="#inicio">
+                            <img className="brand-mark" src="/Logo AgiPerto com Ícone de Localização-sm-fund-soz.png" alt="" srcset="" />
+                            <div className="brande-contect-txt">
+                                <span className="brand-name">AgilPerto</span>
+                                <span className="brand-txt">Agilidade que aproxima.</span>
+                            </div>
+                        </a>
                         <p>Conectando pessoas e serviços na sua região.</p>
                     </div>
                     <nav className="footer-nav" aria-label="Navegação do rodapé">
-                        {links.map(([label, href]) => <a href={href} key={href}>{label}</a>)}
+                        {links.map(([label, href]) => (
+                            <a href={href} key={href}>
+                                {label}
+                            </a>
+                        ))}
                     </nav>
-                    <a className="footer-repository-link" href="https://github.com/kleber-goncalves/home-service" target="_blank" rel="noreferrer">Conheça o projeto <ArrowUpRight size={15} /></a>
+                    <a className="footer-repository-link" href="https://github.com/kleber-goncalves/home-service" target="_blank" rel="noreferrer">
+                        Conheça o projeto <ArrowUpRight size={15} />
+                    </a>
                 </div>
-                <div className="footer-bottom"><span>© {new Date().getFullYear()} Conecta Local.</span><span>Projeto acadêmico — versão demonstrativa.</span></div>
+                <div className="footer-bottom">
+                    <span>© {new Date().getFullYear()} AgilPerto.</span>
+                    <span>Projeto acadêmico — versão demonstrativa.</span>
+                </div>
             </div>
         </footer>
     );

@@ -45,7 +45,7 @@ export default function HomePage() {
                     <div className=" w-full px-4 sm:px-6 lg:px-29">
                         <ScrollReveal y="24" start="top 92%" duration="0.92" as="div" className="home-featured-services-heading">
                             <h2 id="home-services-title">Serviços para conhecer</h2>
-                            <p>Explore serviços publicados e exemplos ilustrativos do Conecta Local.</p>
+                            <p>Explore serviços publicados e exemplos ilustrativos do AgilPerto.</p>
                         </ScrollReveal>
 
                         {!catalog.loading && catalog.error && <CatalogInlineState className="catalog-inline-state--error">Não foi possível atualizar os cadastros reais agora; os exemplos fictícios continuam disponíveis.</CatalogInlineState>}
@@ -65,7 +65,7 @@ export default function HomePage() {
                             </div>
                         )}
 
-                        <div  className="home-featured-services-all">
+                        <div className="home-featured-services-all">
                             <AppLink to="/servicos" className="category-featured-contact">
                                 <p>Ver todos os serviços</p> <ArrowRight size={16} aria-hidden="true" />
                             </AppLink>

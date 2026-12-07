@@ -6,7 +6,6 @@ import {
     ArrowUpRight,
     BriefcaseBusiness,
     Compass,
-    House,
     Layers3,
 } from "lucide-react";
 import AppLink from "@/components/public/app-link";
@@ -139,13 +138,12 @@ export default function SiteFooter() {
                 <div className="footer-top">
                     <div className="footer-intro">
                         <div className="footer-brand-reveal" data-footer-reveal>
-                            <AppLink to="/" className="brand brand--footer" aria-label="Conecta Local — início">
-                                <span className="brand-mark" aria-hidden="true">
-                                    <House size={21} />
-                                </span>
-                                <span className="brand-name">
-                                    Conecta <strong>Local</strong>
-                                </span>
+                            <AppLink to="/" className="brand brand--footer" aria-label="AgilPerto — início">
+                                <img className="brand-mark" src="/Logo AgiPerto com Ícone de Localização-sm-fund-soz.png" alt="" srcset="" />
+                                <div className="brande-contect-txt">
+                                    <span className="brand-name">AgilPerto</span>
+                                    <span className="brand-txt">Agilidade que aproxima.</span>
+                                </div>
                             </AppLink>
                         </div>
 
@@ -168,13 +166,9 @@ export default function SiteFooter() {
                             Comece por aqui
                         </span>
 
-                        <h3 data-footer-reveal>
-                            O que você precisa hoje?
-                        </h3>
+                        <h3 data-footer-reveal>O que você precisa hoje?</h3>
 
-                        <p data-footer-reveal>
-                            Explore os serviços disponíveis ou conheça a área demonstrativa destinada aos profissionais.
-                        </p>
+                        <p data-footer-reveal>Explore os serviços disponíveis ou conheça a área demonstrativa destinada aos profissionais.</p>
 
                         <div className="footer-cta-actions">
                             <InteractiveFillLink data-footer-reveal to="/servicos" className="footer-action footer-action--primary">
@@ -192,9 +186,7 @@ export default function SiteFooter() {
                 <nav ref={directoryRef} className="footer-directory" aria-label="Links do rodapé">
                     {footerGroups.map((group) => (
                         <div className="footer-nav-column" key={group.title}>
-                            <h3 data-footer-reveal>
-                                {group.title}
-                            </h3>
+                            <h3 data-footer-reveal>{group.title}</h3>
 
                             <ul>
                                 {group.links.map((link) => (
@@ -214,9 +206,7 @@ export default function SiteFooter() {
                     ))}
 
                     <div className="footer-nav-column footer-information">
-                        <h3 data-footer-reveal>
-                            Sobre o Conecta Local
-                        </h3>
+                        <h3 data-footer-reveal>Sobre o AgilPerto</h3>
 
                         <ul>
                             {projectInformation.map(({ label, icon: Icon }) => (
@@ -232,7 +222,7 @@ export default function SiteFooter() {
                 </nav>
 
                 <div className="footer-legal">
-                    <span data-footer-reveal>© {new Date().getFullYear()} Conecta Local.</span>
+                    <span data-footer-reveal>© {new Date().getFullYear()} AgilPerto.</span>
                     <span data-footer-reveal>Feito para aproximar pessoas e serviços da região.</span>
                 </div>
             </div>

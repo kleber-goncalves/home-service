@@ -114,13 +114,7 @@ export default function ServiceQuoteDialog({ service, priceLabel = "" }) {
                     Solicitar orçamento
                 </Button>
             ) : (
-                <p className="service-contact-unavailable">
-                    {service?.isDemo
-                        ? "Este é um exemplo fictício: não existe profissional real nem canal de contato associado."
-                        : !phone
-                            ? "Este serviço ainda não possui um WhatsApp público válido."
-                            : "Este serviço ainda não possui uma cidade de atendimento disponível para a solicitação."}
-                </p>
+                <p className="service-contact-unavailable">{service?.isDemo ? "Este é um exemplo fictício: não existe profissional real nem canal de contato associado." : !phone ? "Este serviço ainda não possui um WhatsApp público válido." : "Este serviço ainda não possui uma cidade de atendimento disponível para a solicitação."}</p>
             )}
 
             <Dialog
@@ -134,23 +128,11 @@ export default function ServiceQuoteDialog({ service, priceLabel = "" }) {
                 <DialogContent className="service-quote-dialog__content">
                     <DialogHeader className="service-quote-dialog__header">
                         <div>
-                            <span className="service-quote-dialog__eyebrow">PRÉ-ATENDIMENTO · CONECTA LOCAL</span>
-                            <DialogTitle id={titleId}>
-                                {stage === "form" ? "Solicitar orçamento" : "Revise sua mensagem"}
-                            </DialogTitle>
-                            <DialogDescription id={descriptionId}>
-                                {stage === "form"
-                                    ? "Conte o que você precisa para o profissional receber sua mensagem com mais contexto."
-                                    : "Confira o texto. Você pode editá-lo antes de continuar para o WhatsApp."}
-                            </DialogDescription>
+                            <span className="service-quote-dialog__eyebrow">PRÉ-ATENDIMENTO · AgilPerto</span>
+                            <DialogTitle id={titleId}>{stage === "form" ? "Solicitar orçamento" : "Revise sua mensagem"}</DialogTitle>
+                            <DialogDescription id={descriptionId}>{stage === "form" ? "Conte o que você precisa para o profissional receber sua mensagem com mais contexto." : "Confira o texto. Você pode editá-lo antes de continuar para o WhatsApp."}</DialogDescription>
                         </div>
-                        <Button
-                            type="button"
-                            variant="ghost"
-                            size="sm"
-                            aria-label="Fechar solicitação de orçamento"
-                            onClick={closeDialog}
-                        >
+                        <Button type="button" variant="ghost" size="sm" aria-label="Fechar solicitação de orçamento" onClick={closeDialog}>
                             <X size={18} aria-hidden="true" />
                         </Button>
                     </DialogHeader>
@@ -168,7 +150,9 @@ export default function ServiceQuoteDialog({ service, priceLabel = "" }) {
                                 <div className="service-quote-dialog__fields">
                                     {cities.length === 1 ? (
                                         <div className="service-quote-dialog__field">
-                                            <span>Cidade de atendimento <strong>Obrigatória</strong></span>
+                                            <span>
+                                                Cidade de atendimento <strong>Obrigatória</strong>
+                                            </span>
                                             <div className="service-quote-dialog__fixed-value">
                                                 {cities[0].label}
                                                 <small>Única cidade associada a este serviço.</small>
@@ -176,75 +160,66 @@ export default function ServiceQuoteDialog({ service, priceLabel = "" }) {
                                         </div>
                                     ) : (
                                         <label className="service-quote-dialog__field" htmlFor={cityFieldId}>
-                                            <span>Cidade de atendimento <strong>Obrigatória</strong></span>
-                                            <select
-                                                id={cityFieldId}
-                                                value={form.cityId}
-                                                onChange={(event) => updateField("cityId", event.target.value)}
-                                                required
-                                            >
+                                            <span>
+                                                Cidade de atendimento <strong>Obrigatória</strong>
+                                            </span>
+                                            <select id={cityFieldId} value={form.cityId} onChange={(event) => updateField("cityId", event.target.value)} required>
                                                 <option value="">Selecione a cidade</option>
                                                 {cities.map((city) => (
-                                                    <option key={city.id} value={city.id}>{city.label}</option>
+                                                    <option key={city.id} value={city.id}>
+                                                        {city.label}
+                                                    </option>
                                                 ))}
                                             </select>
                                         </label>
                                     )}
 
                                     <label className="service-quote-dialog__field" htmlFor={neighborhoodFieldId}>
-                                        <span>Bairro ou região <small>Opcional</small></span>
-                                        <Input
-                                            id={neighborhoodFieldId}
-                                            value={form.neighborhood}
-                                            onChange={(event) => updateField("neighborhood", event.target.value)}
-                                            placeholder="Ex.: Centro, São Benedito..."
-                                            autoComplete="off"
-                                            maxLength={SERVICE_QUOTE_MAX_NEIGHBORHOOD_LENGTH}
-                                        />
+                                        <span>
+                                            Bairro ou região <small>Opcional</small>
+                                        </span>
+                                        <Input id={neighborhoodFieldId} value={form.neighborhood} onChange={(event) => updateField("neighborhood", event.target.value)} placeholder="Ex.: Centro, São Benedito..." autoComplete="off" maxLength={SERVICE_QUOTE_MAX_NEIGHBORHOOD_LENGTH} />
                                         <small>Não informe endereço completo.</small>
                                     </label>
 
                                     <label className="service-quote-dialog__field" htmlFor={timeframeFieldId}>
-                                        <span>Quando pretende realizar? <small>Opcional</small></span>
-                                        <select
-                                            id={timeframeFieldId}
-                                            value={form.timeframe}
-                                            onChange={(event) => updateField("timeframe", event.target.value)}
-                                        >
+                                        <span>
+                                            Quando pretende realizar? <small>Opcional</small>
+                                        </span>
+                                        <select id={timeframeFieldId} value={form.timeframe} onChange={(event) => updateField("timeframe", event.target.value)}>
                                             <option value="">Sem preferência</option>
                                             {SERVICE_QUOTE_TIMEFRAME_OPTIONS.map((option) => (
-                                                <option key={option.value} value={option.value}>{option.label}</option>
+                                                <option key={option.value} value={option.value}>
+                                                    {option.label}
+                                                </option>
                                             ))}
                                         </select>
                                     </label>
                                 </div>
 
                                 <label className="service-quote-dialog__field" htmlFor={needFieldId}>
-                                    <span>O que você precisa? <strong>Obrigatório</strong></span>
-                                    <textarea
-                                        id={needFieldId}
-                                        value={form.description}
-                                        onChange={(event) => updateField("description", event.target.value)}
-                                        placeholder="Explique brevemente o que precisa ser feito e algum detalhe importante."
-                                        minLength={10}
-                                        maxLength={SERVICE_QUOTE_MAX_DESCRIPTION_LENGTH}
-                                        rows={5}
-                                        required
-                                    />
+                                    <span>
+                                        O que você precisa? <strong>Obrigatório</strong>
+                                    </span>
+                                    <textarea id={needFieldId} value={form.description} onChange={(event) => updateField("description", event.target.value)} placeholder="Explique brevemente o que precisa ser feito e algum detalhe importante." minLength={10} maxLength={SERVICE_QUOTE_MAX_DESCRIPTION_LENGTH} rows={5} required />
                                     <small className="service-quote-dialog__counter">
                                         {form.description.length} de {SERVICE_QUOTE_MAX_DESCRIPTION_LENGTH} caracteres · mínimo de 10
                                     </small>
                                 </label>
 
-                                {error ? <div className="service-quote-dialog__error" role="alert">{error}</div> : null}
+                                {error ? (
+                                    <div className="service-quote-dialog__error" role="alert">
+                                        {error}
+                                    </div>
+                                ) : null}
 
-                                <p className="service-quote-dialog__privacy">
-                                    Essas informações serão usadas somente para montar a mensagem. O Conecta Local não salva a solicitação.
-                                </p>
+                                <p className="service-quote-dialog__privacy">Essas informações serão usadas somente para montar a mensagem. O AgilPerto não salva a solicitação.</p>
                             </div>
 
                             <DialogFooter className="service-quote-dialog__footer">
-                                <Button type="button" variant="outline" onClick={closeDialog}>Cancelar</Button>
+                                <Button type="button" variant="outline" onClick={closeDialog}>
+                                    Cancelar
+                                </Button>
                                 <Button type="submit">Revisar mensagem</Button>
                             </DialogFooter>
                         </form>
@@ -257,18 +232,9 @@ export default function ServiceQuoteDialog({ service, priceLabel = "" }) {
                                 </div>
                                 <label className="service-quote-dialog__field" htmlFor={messageFieldId}>
                                     <span>Mensagem para o profissional</span>
-                                    <textarea
-                                        id={messageFieldId}
-                                        value={message}
-                                        onChange={(event) => setMessage(event.target.value)}
-                                        rows={13}
-                                        maxLength={1800}
-                                        required
-                                    />
+                                    <textarea id={messageFieldId} value={message} onChange={(event) => setMessage(event.target.value)} rows={13} maxLength={1800} required />
                                 </label>
-                                <p className="service-quote-dialog__privacy">
-                                    O WhatsApp será aberto em outra aba. A mensagem só será enviada quando você tocar em enviar no próprio WhatsApp.
-                                </p>
+                                <p className="service-quote-dialog__privacy">O WhatsApp será aberto em outra aba. A mensagem só será enviada quando você tocar em enviar no próprio WhatsApp.</p>
                             </div>
 
                             <DialogFooter className="service-quote-dialog__footer">
@@ -277,17 +243,14 @@ export default function ServiceQuoteDialog({ service, priceLabel = "" }) {
                                     Voltar
                                 </Button>
                                 {whatsappUrl ? (
-                                    <a
-                                        className="service-quote-dialog__whatsapp-link"
-                                        href={whatsappUrl}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                    >
+                                    <a className="service-quote-dialog__whatsapp-link" href={whatsappUrl} target="_blank" rel="noopener noreferrer">
                                         <MessageCircle size={18} aria-hidden="true" />
                                         Continuar no WhatsApp
                                     </a>
                                 ) : (
-                                    <Button type="button" disabled>Mensagem vazia</Button>
+                                    <Button type="button" disabled>
+                                        Mensagem vazia
+                                    </Button>
                                 )}
                             </DialogFooter>
                         </section>

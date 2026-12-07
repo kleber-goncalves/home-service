@@ -1,7 +1,7 @@
 import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import ScrollReveal from "@/components/ui/scroll-reveal";
 import {
-    ArrowLeft, ArrowRight, Check, Info, LockKeyhole, Mail, ShieldCheck, UserRound,
+    ArrowLeft, ArrowRight, Check, Info, LockKeyhole, Mail, ShieldCheck,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -685,7 +685,7 @@ export default function AuthDemoPage({ initialMode = "login" }) {
             <main className="auth-demo-page">
                 <div className="auth-demo-shell">
                     <div className="auth-demo-card">
-                        <span className="section-eyebrow">Conecta Local</span>
+                        <span className="section-eyebrow">AgilPerto</span>
                         <h2>Conectando ao cadastro...</h2>
                         <p>Carregando a planilha e verificando sua sessão.</p>
                     </div>
@@ -758,26 +758,21 @@ export default function AuthDemoPage({ initialMode = "login" }) {
             <div className="auth-demo-shell">
                 <ScrollReveal as="a" className="auth-back-link" href="/" y={10} duration={0.38}>
                     <ArrowLeft size={16} aria-hidden="true" />
-                    Voltar ao Conecta Local
+                    Voltar ao AgilPerto
                 </ScrollReveal>
 
                 <ScrollReveal as="div" className="auth-demo-grid" staggerChildren stagger={0.08}>
                     <section className="auth-demo-intro" aria-labelledby="auth-demo-heading">
-                        <a className="brand auth-demo-brand" href="/" aria-label="Conecta Local — início">
-                            <span className="brand-mark"><UserRound size={21} aria-hidden="true" /></span>
-                            <span className="brand-name">Conecta <strong>Local</strong></span>
+                        <a className="brand auth-demo-brand" href="/" aria-label="AgilPerto — início">
+                            <img className="brand-mark" src="/Logo AgiPerto com Ícone de Localização-sm-fund-soz.png" alt="" srcset="" />
+                            <div className="brande-contect-txt">
+                                <span className="brand-name">AgilPerto</span>
+                                <span className="brand-txt">Agilidade que aproxima.</span>
+                            </div>
                         </a>
                         <span className="auth-demo-eyebrow">Área do profissional</span>
-                        <h1 id="auth-demo-heading">
-                            {isVerify ? "Confirme seu cadastro." : isRegister ? "Seu próximo passo começa aqui." : "Bom ter você de volta."}
-                        </h1>
-                        <p>
-                            {isVerify
-                                ? "Ative sua conta demonstrativa para acessar a área profissional."
-                                : isRegister
-                                    ? "Cadastre seu perfil e comece a apresentar seus serviços na plataforma."
-                                    : "Entre na sua conta e gerencie o perfil e os serviços cadastrados."}
-                        </p>
+                        <h1 id="auth-demo-heading">{isVerify ? "Confirme seu cadastro." : isRegister ? "Seu próximo passo começa aqui." : "Bom ter você de volta."}</h1>
+                        <p>{isVerify ? "Ative sua conta demonstrativa para acessar a área profissional." : isRegister ? "Cadastre seu perfil e comece a apresentar seus serviços na plataforma." : "Entre na sua conta e gerencie o perfil e os serviços cadastrados."}</p>
                         <div className="auth-demo-benefit">
                             <ShieldCheck size={20} aria-hidden="true" />
                             <span>Projeto acadêmico com dados de demonstração.</span>
@@ -786,7 +781,9 @@ export default function AuthDemoPage({ initialMode = "login" }) {
 
                     <section className="auth-demo-card" aria-label={isRegister ? "Cadastro profissional" : isVerify ? "Confirmação de e-mail" : "Login profissional"}>
                         <div className="auth-demo-card-heading">
-                            <span className="auth-demo-icon"><LockKeyhole size={20} aria-hidden="true" /></span>
+                            <span className="auth-demo-icon">
+                                <LockKeyhole size={20} aria-hidden="true" />
+                            </span>
                             <div>
                                 <h2>{isVerify ? "Confirmar cadastro" : isRegister ? "Criar conta profissional" : "Entrar na conta"}</h2>
                             </div>
@@ -796,9 +793,7 @@ export default function AuthDemoPage({ initialMode = "login" }) {
                             <nav className="auth-register-progress" aria-label="Progresso do cadastro">
                                 <div className="auth-register-progress-heading">
                                     <span>Etapa {registerStep} de 3</span>
-                                    <strong>
-                                        {registerStep === 1 ? "Seus dados" : registerStep === 2 ? "Contato e perfil" : "Segurança da conta"}
-                                    </strong>
+                                    <strong>{registerStep === 1 ? "Seus dados" : registerStep === 2 ? "Contato e perfil" : "Segurança da conta"}</strong>
                                 </div>
                                 <ol className="auth-register-progress-list">
                                     {[
@@ -806,18 +801,8 @@ export default function AuthDemoPage({ initialMode = "login" }) {
                                         { id: 2, label: "Contato e perfil" },
                                         { id: 3, label: "Segurança" },
                                     ].map((step) => (
-                                        <li
-                                            key={step.id}
-                                            className={[
-                                                "auth-register-progress-step",
-                                                registerStep === step.id ? "is-current" : "",
-                                                registerStep > step.id ? "is-complete" : "",
-                                            ].filter(Boolean).join(" ")}
-                                            aria-current={registerStep === step.id ? "step" : undefined}
-                                        >
-                                            <span className="auth-register-progress-number">
-                                                {registerStep > step.id ? <Check size={14} aria-hidden="true" /> : step.id}
-                                            </span>
+                                        <li key={step.id} className={["auth-register-progress-step", registerStep === step.id ? "is-current" : "", registerStep > step.id ? "is-complete" : ""].filter(Boolean).join(" ")} aria-current={registerStep === step.id ? "step" : undefined}>
+                                            <span className="auth-register-progress-number">{registerStep > step.id ? <Check size={14} aria-hidden="true" /> : step.id}</span>
                                             <span className="auth-register-progress-label">{step.label}</span>
                                         </li>
                                     ))}
@@ -827,7 +812,9 @@ export default function AuthDemoPage({ initialMode = "login" }) {
 
                         <div className="auth-demo-warning" role="note">
                             <Info size={17} aria-hidden="true" />
-                            <p><strong>Protótipo acadêmico:</strong> use dados fictícios. O cadastro, o hash de senha, a sessão e os serviços são gravados na planilha do projeto. O código de confirmação é mostrado na tela; nenhum e-mail é enviado.</p>
+                            <p>
+                                <strong>Protótipo acadêmico:</strong> use dados fictícios. O cadastro, o hash de senha, a sessão e os serviços são gravados na planilha do projeto. O código de confirmação é mostrado na tela; nenhum e-mail é enviado.
+                            </p>
                         </div>
 
                         {notice && (
@@ -846,8 +833,12 @@ export default function AuthDemoPage({ initialMode = "login" }) {
                                 </div>
                                 <label htmlFor="verification-code">Digite os seis números</label>
                                 <Input id="verification-code" inputMode="numeric" autoComplete="one-time-code" maxLength={6} value={verificationCodeInput} onChange={(event) => setVerificationCodeInput(event.target.value.replace(/\D/g, "").slice(0, 6))} placeholder="000000" required />
-                                <Button type="submit" className="auth-demo-submit" disabled={busy}>{busy ? "Confirmando..." : "Confirmar cadastro"} <ArrowRight size={17} aria-hidden="true" /></Button>
-                                <button className="auth-demo-text-button" type="button" onClick={() => switchMode("login")}>Voltar para entrar</button>
+                                <Button type="submit" className="auth-demo-submit" disabled={busy}>
+                                    {busy ? "Confirmando..." : "Confirmar cadastro"} <ArrowRight size={17} aria-hidden="true" />
+                                </Button>
+                                <button className="auth-demo-text-button" type="button" onClick={() => switchMode("login")}>
+                                    Voltar para entrar
+                                </button>
                             </form>
                         ) : isRegister ? (
                             <form className="auth-demo-form auth-register-form" onSubmit={handleRegistrationStepSubmit}>
@@ -895,11 +886,13 @@ export default function AuthDemoPage({ initialMode = "login" }) {
                                             <label htmlFor="register-city">Cidade principal</label>
                                             <select id="register-city" name="cityId" value={registerForm.cityId} onChange={updateRegisterField} disabled={!catalogReady || !catalog.cities.length} required>
                                                 <option value="">Selecione sua cidade</option>
-                                                {catalog.cities.map((city) => <option key={city.id} value={city.id}>{city.name} - {city.state}</option>)}
+                                                {catalog.cities.map((city) => (
+                                                    <option key={city.id} value={city.id}>
+                                                        {city.name} - {city.state}
+                                                    </option>
+                                                ))}
                                             </select>
-                                            {catalogReady && !catalog.cities.length && (
-                                                <p className="auth-demo-hint">Nenhuma cidade está disponível no catálogo neste momento.</p>
-                                            )}
+                                            {catalogReady && !catalog.cities.length && <p className="auth-demo-hint">Nenhuma cidade está disponível no catálogo neste momento.</p>}
                                         </div>
                                     </ScrollReveal>
                                 )}
@@ -930,13 +923,16 @@ export default function AuthDemoPage({ initialMode = "login" }) {
                                         </Button>
                                     )}
                                     <Button type="submit" className="auth-demo-submit auth-register-continue" disabled={busy}>
-                                        {registerStep === 3
-                                            ? (busy ? "Gravando cadastro..." : "Criar minha conta")
-                                            : "Continuar"}
+                                        {registerStep === 3 ? (busy ? "Gravando cadastro..." : "Criar minha conta") : "Continuar"}
                                         <ArrowRight size={17} aria-hidden="true" />
                                     </Button>
                                 </div>
-                                <p className="auth-demo-switch">Já tem uma conta? <button className="auth-demo-text-button" type="button" onClick={() => switchMode("login")}>Entrar</button></p>
+                                <p className="auth-demo-switch">
+                                    Já tem uma conta?{" "}
+                                    <button className="auth-demo-text-button" type="button" onClick={() => switchMode("login")}>
+                                        Entrar
+                                    </button>
+                                </p>
                             </form>
                         ) : (
                             <form className="auth-demo-form" onSubmit={submitLogin}>
@@ -954,12 +950,17 @@ export default function AuthDemoPage({ initialMode = "login" }) {
                                 <Button type="submit" className="auth-demo-submit" disabled={busy}>
                                     {busy ? "Entrando..." : "Entrar na área profissional"} <ArrowRight size={17} aria-hidden="true" />
                                 </Button>
-                                <p className="auth-demo-switch">Ainda não tem conta? <button className="auth-demo-text-button" type="button" onClick={() => switchMode("register")}>Criar conta</button></p>
+                                <p className="auth-demo-switch">
+                                    Ainda não tem conta?{" "}
+                                    <button className="auth-demo-text-button" type="button" onClick={() => switchMode("register")}>
+                                        Criar conta
+                                    </button>
+                                </p>
                             </form>
                         )}
 
                         <div className="auth-demo-footer">
-                            <span>Conecta Local</span>
+                            <span>AgilPerto</span>
                             <span>Protótipo acadêmico · Google Sheets</span>
                         </div>
                     </section>

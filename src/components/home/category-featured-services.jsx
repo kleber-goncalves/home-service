@@ -50,9 +50,7 @@ function createWhatsappUrl(phone, title) {
     const digits = String(phone || "").replace(/\D/g, "");
     if (!/^55\d{10,11}$/.test(digits)) return null;
 
-    const message = encodeURIComponent(
-        `Olá! Vi o serviço "${title}" no Conecta Local e gostaria de mais informações.`,
-    );
+    const message = encodeURIComponent(`Olá! Vi o serviço "${title}" no AgilPerto e gostaria de mais informações.`);
 
     return `https://wa.me/${digits}?text=${message}`;
 }

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import {
-    ArrowRight, ChevronDown, House, LogOut, Menu, Search, UserPlus, UserRound, X,
+    ArrowRight, ChevronDown, LogOut, Menu, Search, UserPlus, UserRound, X,
 } from "lucide-react";
 import AppLink from "@/components/public/app-link";
 import InteractiveFillLink from "@/components/ui/interactive-fill-link";
@@ -149,16 +149,21 @@ export default function SiteHeader({ active = "" }) {
 
     return (
         <>
-            <a className="skip-link" href="#conteudo">Pular para o conteúdo</a>
+            <a className="skip-link" href="#conteudo">
+                Pular para o conteúdo
+            </a>
             <header className="site-header">
                 <div className="nav-shell flex w-full items-center px-4 sm:px-6 lg:px-8">
-                    <AppLink to="/" className="brand" aria-label="Conecta Local — início">
-                        <span className="brand-mark" aria-hidden="true"><House size={22} strokeWidth={2.4} /></span>
-                        <span className="brand-name">Conecta <strong>Local</strong></span>
+                    <AppLink to="/" className="brand" aria-label="AgilPerto — início">
+                        <img className="brand-mark" src="/Logo AgiPerto com Ícone de Localização-sm-fund-soz.png" alt="" srcset="" />
+                        <div className="brande-contect-txt">
+                            <span className="brand-name">AgilPerto</span>
+                            <span className="brand-txt">Agilidade que aproxima.</span>
+                        </div>
                     </AppLink>
 
                     <nav className="desktop-nav" aria-label="Navegação principal">
-                                        <details
+                        <details
                             className="desktop-services-menu"
                             onBlur={(event) => {
                                 if (!event.currentTarget.contains(event.relatedTarget)) {
@@ -171,37 +176,21 @@ export default function SiteHeader({ active = "" }) {
                                 <ChevronDown size={15} aria-hidden="true" />
                             </summary>
                             <div className="services-menu-dropdown">
-                                <AppLink
-                                    to="/servicos"
-                                    className="services-menu-item-dropdown"
-                                    aria-current={active === "servicos" ? "page" : undefined}
-                                    onClick={closeServicesDropdown}
-                                >
+                                <AppLink to="/servicos" className="services-menu-item-dropdown" aria-current={active === "servicos" ? "page" : undefined} onClick={closeServicesDropdown}>
                                     Todos os serviços
                                 </AppLink>
-                                <AppLink
-                                    to="/categorias"
-                                    className="services-menu-item-dropdown"
-                                    aria-current={active === "categorias" ? "page" : undefined}
-                                    onClick={closeServicesDropdown}
-                                >
+                                <AppLink to="/categorias" className="services-menu-item-dropdown" aria-current={active === "categorias" ? "page" : undefined} onClick={closeServicesDropdown}>
                                     Categorias
                                 </AppLink>
                             </div>
                         </details>
 
-                        <AppLink  to="/?auth=demo&mode=register" className="desktop-provider-link">
+                        <AppLink to="/?auth=demo&mode=register" className="desktop-provider-link">
                             Seja um profissional
                         </AppLink>
                     </nav>
 
-                    <HeaderSearch
-                        id="desktop-header-search"
-                        className="header-search desktop-header-search"
-                        query={headerQuery}
-                        onQueryChange={setHeaderQuery}
-                        onSubmit={submitHeaderSearch}
-                    />
+                    <HeaderSearch id="desktop-header-search" className="header-search desktop-header-search" query={headerQuery} onQueryChange={setHeaderQuery} onSubmit={submitHeaderSearch} />
 
                     <div className="header-account-area">
                         {isLoading ? (
@@ -242,12 +231,15 @@ export default function SiteHeader({ active = "" }) {
                                             <UserRound size={16} aria-hidden="true" />
                                             Minha conta
                                         </AppLink>
-                                        <Button type="button" variant="ghost"
-                                         className="sair_minha_conta" role="menuitem" onClick={handleLogout} disabled={logoutPending}>
+                                        <Button type="button" variant="ghost" className="sair_minha_conta" role="menuitem" onClick={handleLogout} disabled={logoutPending}>
                                             <LogOut size={16} aria-hidden="true" />
                                             {logoutPending ? "Saindo..." : "Sair"}
                                         </Button>
-                                        {logoutError && <p className="account-menu-error" role="status">{logoutError}</p>}
+                                        {logoutError && (
+                                            <p className="account-menu-error" role="status">
+                                                {logoutError}
+                                            </p>
+                                        )}
                                     </div>
                                 )}
                             </div>
@@ -265,24 +257,12 @@ export default function SiteHeader({ active = "" }) {
                         )}
                     </div>
 
-                    <button
-                        type="button"
-                        className="mobile-menu-toggle"
-                        aria-label={menuOpen ? "Fechar menu" : "Abrir menu"}
-                        aria-expanded={menuOpen}
-                        aria-controls="mobile-navigation"
-                        onClick={() => setMenuOpen((current) => !current)}
-                    >
+                    <button type="button" className="mobile-menu-toggle" aria-label={menuOpen ? "Fechar menu" : "Abrir menu"} aria-expanded={menuOpen} aria-controls="mobile-navigation" onClick={() => setMenuOpen((current) => !current)}>
                         {menuOpen ? <X size={23} aria-hidden="true" /> : <Menu size={23} aria-hidden="true" />}
                     </button>
                 </div>
 
-                <nav
-                    id="mobile-navigation"
-                    className={"mobile-nav" + (menuOpen ? " is-open" : "")}
-                    aria-label="Navegação móvel"
-                    aria-hidden={!menuOpen}
-                >
+                <nav id="mobile-navigation" className={"mobile-nav" + (menuOpen ? " is-open" : "")} aria-label="Navegação móvel" aria-hidden={!menuOpen}>
                     <details className="mobile-services-menu">
                         <summary>
                             Serviços
@@ -302,33 +282,23 @@ export default function SiteHeader({ active = "" }) {
                         Seja um profissional <ArrowRight size={15} aria-hidden="true" />
                     </AppLink>
 
-                    <HeaderSearch
-                        id="mobile-header-search"
-                        className="header-search mobile-header-search"
-                        query={headerQuery}
-                        onQueryChange={setHeaderQuery}
-                        onSubmit={submitHeaderSearch}
-                    />
+                    <HeaderSearch id="mobile-header-search" className="header-search mobile-header-search" query={headerQuery} onQueryChange={setHeaderQuery} onSubmit={submitHeaderSearch} />
 
                     {!isLoading && !user && (
                         <div className="mobile-nav-auth-actions" aria-label="Acesso à conta">
-                            <InteractiveFillLink
-                                className="mobile-nav-auth-link mobile-nav-auth-link--secondary"
-                                to="/?auth=demo&mode=login"
-                                onClick={closeMobileMenu}
-                            >
+                            <InteractiveFillLink className="mobile-nav-auth-link mobile-nav-auth-link--secondary" to="/?auth=demo&mode=login" onClick={closeMobileMenu}>
                                 Entrar
                             </InteractiveFillLink>
-                            <InteractiveFillLink
-                                className="mobile-nav-auth-link"
-                                to="/?auth=demo&mode=register"
-                                onClick={closeMobileMenu}
-                            >
+                            <InteractiveFillLink className="mobile-nav-auth-link" to="/?auth=demo&mode=register" onClick={closeMobileMenu}>
                                 Criar conta
                             </InteractiveFillLink>
                         </div>
                     )}
-                    {logoutError && <p className="account-menu-error" role="status">{logoutError}</p>}
+                    {logoutError && (
+                        <p className="account-menu-error" role="status">
+                            {logoutError}
+                        </p>
+                    )}
                 </nav>
             </header>
         </>

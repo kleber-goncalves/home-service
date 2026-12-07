@@ -157,13 +157,7 @@ export function buildServiceQuoteMessage({
         TIMEFRAME_LABELS.has(timeframe) ? "Prazo desejado: " + TIMEFRAME_LABELS.get(timeframe) : "",
     ].filter(Boolean);
 
-    const sections = [
-        "Olá! Encontrei este serviço no Conecta Local e gostaria de solicitar um orçamento.",
-        serviceDetails.join("\n"),
-        "Descrição:\n" + normalizedDescription,
-        validServiceUrl ? "Link do serviço: " + validServiceUrl : "",
-        "Obrigado(a)!",
-    ].filter(Boolean);
+    const sections = ["Olá! Encontrei este serviço no AgilPerto e gostaria de solicitar um orçamento.", serviceDetails.join("\n"), "Descrição:\n" + normalizedDescription, validServiceUrl ? "Link do serviço: " + validServiceUrl : "", "Obrigado(a)!"].filter(Boolean);
 
     return sections.join("\n\n");
 }

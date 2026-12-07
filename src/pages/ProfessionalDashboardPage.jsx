@@ -147,7 +147,7 @@ export default function ProfessionalDashboardPage({ currentUser, csrfToken, serv
         overview: {
             eyebrow: "ÁREA PROFISSIONAL",
             title: "Olá, " + (currentUser.publicName || "profissional") + "!",
-            description: "Acompanhe seus serviços e gerencie sua presença no Conecta Local.",
+            description: "Acompanhe seus serviços e gerencie sua presença no AgilPerto.",
         },
         services: {
             eyebrow: "GESTÃO DO NEGÓCIO",
@@ -160,7 +160,7 @@ export default function ProfessionalDashboardPage({ currentUser, csrfToken, serv
             description: "Mantenha suas informações profissionais atualizadas para os clientes.",
         },
         publicProfile: {
-            eyebrow: "SUA VITRINE NO CONECTA LOCAL",
+            eyebrow: "SUA VITRINE NO AgilPerto",
             title: "Perfil público",
             description: "Escolha como os clientes verão seus serviços quando visitarem seu perfil.",
         },
@@ -195,13 +195,12 @@ export default function ProfessionalDashboardPage({ currentUser, csrfToken, serv
             {mobileMenuOpen && <button className="professional-dashboard-overlay" type="button" aria-label="Fechar menu de navegação" onClick={() => setMobileMenuOpen(false)} />}
 
             <aside className={"professional-dashboard-sidebar" + (mobileMenuOpen ? " is-open" : "")} aria-label="Navegação da área profissional">
-                <a className="professional-dashboard-brand" href="/" aria-label="Conecta Local — início">
-                    <span className="professional-dashboard-brand-mark">
-                        <BriefcaseBusiness size={19} aria-hidden="true" />
-                    </span>
-                    <span>
-                        Conecta <strong>Local</strong>
-                    </span>
+                <a className="professional-dashboard-brand" href="/" aria-label="AgilPerto — início">
+                    <img className="professional-dashboard-brand-mark" src="/Logo AgiPerto com Ícone de Localização-sm-fund-soz.png" alt="" srcset="" />
+                    <div className="brande-contect-txt">
+                        <span className="brand-name">AgilPerto</span>
+                        <span className="brand-txt">Agilidade que aproxima.</span>
+                    </div>
                 </a>
 
                 <div className="professional-dashboard-nav-heading">MENU PRINCIPAL</div>
@@ -230,12 +229,10 @@ export default function ProfessionalDashboardPage({ currentUser, csrfToken, serv
                     <LogOut size={17} aria-hidden="true" />
                     <span>{busy ? "Aguarde..." : "Sair da conta"}</span>
                 </button>
-                <div className="professional-dashboard-sidebar-foot">Conecta Local · Protótipo acadêmico</div>
+                <div className="professional-dashboard-sidebar-foot">AgilPerto · Protótipo acadêmico</div>
             </aside>
 
             <div className="professional-dashboard-main">
-
-
                 <div ref={dashboardContentRef} className="professional-dashboard-content" id="professional-dashboard-content" tabIndex="-1">
                     <div className="professional-dashboard-page-heading">
                         <div>
@@ -445,7 +442,6 @@ export default function ProfessionalDashboardPage({ currentUser, csrfToken, serv
                             <section className="demo-panel demo-profile-panel">
                                 <div className="demo-panel-heading">
                                     <div>
-
                                         <h2>Informações profissionais</h2>
                                     </div>
                                     <div className="demo-profile-heading-actions">
@@ -566,9 +562,7 @@ export default function ProfessionalDashboardPage({ currentUser, csrfToken, serv
                                                 <span className="section-eyebrow">Segurança da conta</span>
                                                 <h3 id="email-change-heading">{pendingEmailChange ? "Confirmar novo endereço" : "Alterar e-mail de acesso"}</h3>
                                             </div>
-                                            <button type="button" className="auth-demo-text-button" onClick={closeEmailChange} disabled={busy}>
-                                                
-                                            </button>
+                                            <button type="button" className="auth-demo-text-button" onClick={closeEmailChange} disabled={busy}></button>
                                         </div>
 
                                         {!pendingEmailChange ? (
@@ -619,7 +613,7 @@ export default function ProfessionalDashboardPage({ currentUser, csrfToken, serv
                     )}
 
                     <footer className="professional-dashboard-footer">
-                        <span>Conecta Local</span>
+                        <span>AgilPerto</span>
                         <span>Protótipo acadêmico · Indicadores calculados a partir dos serviços da conta</span>
                     </footer>
                 </div>

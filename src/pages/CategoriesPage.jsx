@@ -18,15 +18,10 @@ export default function CategoriesPage() {
                     <div className="w-full px-4 sm:px-6 lg:px-29">
                         <div className="categories-page-heading">
                             <ScrollReveal as="div" className="categories-page-heading-copy">
-                                <h1 id="categories-page-title">
-                                    Encontre o serviço certo para o que você precisa.
-                                </h1>
+                                <h1 id="categories-page-title">Encontre o serviço certo para o que você precisa.</h1>
                             </ScrollReveal>
                             <ScrollReveal as="div" className="categories-page-heading-aside" delay={0.06}>
-                                <p>
-                                    Escolha uma categoria e descubra serviços publicados e exemplos
-                                    ilustrativos reunidos no Conecta Local.
-                                </p>
+                                <p>Escolha uma categoria e descubra serviços publicados e exemplos ilustrativos reunidos no AgilPerto.</p>
                             </ScrollReveal>
                         </div>
                     </div>

@@ -107,16 +107,22 @@ export default function PublicProfileSettings({ currentUser, csrfToken, services
             <section className="demo-panel public-profile-settings-panel" aria-labelledby="public-profile-settings-title">
                 <div className="demo-panel-heading">
                     <div>
-                        <span className="section-eyebrow">SUA VITRINE NO CONECTA LOCAL</span>
+                        <span className="section-eyebrow">SUA VITRINE NO AgilPerto</span>
                         <h2 id="public-profile-settings-title">Perfil público</h2>
                     </div>
                 </div>
-                <p className="public-profile-settings-feedback is-warning" role="alert">{feedback?.message}</p>
-                <Button type="button" variant="outline" onClick={() => {
-                    setLoadState("loading");
-                    setFeedback(null);
-                    setReloadKey((value) => value + 1);
-                }}>
+                <p className="public-profile-settings-feedback is-warning" role="alert">
+                    {feedback?.message}
+                </p>
+                <Button
+                    type="button"
+                    variant="outline"
+                    onClick={() => {
+                        setLoadState("loading");
+                        setFeedback(null);
+                        setReloadKey((value) => value + 1);
+                    }}
+                >
                     <RefreshCw size={15} aria-hidden="true" /> Tentar novamente
                 </Button>
             </section>
@@ -127,7 +133,7 @@ export default function PublicProfileSettings({ currentUser, csrfToken, services
         <section className="demo-panel public-profile-settings-panel" aria-labelledby="public-profile-settings-title">
             <div className="demo-panel-heading">
                 <div>
-                    <span className="section-eyebrow">SUA VITRINE NO CONECTA LOCAL</span>
+                    <span className="section-eyebrow">SUA VITRINE NO AgilPerto</span>
                     <h2 id="public-profile-settings-title">Como seus serviços aparecem</h2>
                     <p>Escolha quais serviços os clientes encontrarão quando visitarem seu perfil.</p>
                 </div>
@@ -139,23 +145,47 @@ export default function PublicProfileSettings({ currentUser, csrfToken, services
             </div>
 
             <div className="public-profile-mode-options" role="group" aria-label="Modo de exibição dos serviços">
-                <button type="button" className={"public-profile-mode-option" + (mode === "all" ? " is-selected" : "")}
-                    aria-pressed={mode === "all"} onClick={() => { setMode("all"); setFeedback(null); }} disabled={saving}>
-                    <span className="public-profile-mode-icon"><Globe2 size={20} aria-hidden="true" /></span>
+                <button
+                    type="button"
+                    className={"public-profile-mode-option" + (mode === "all" ? " is-selected" : "")}
+                    aria-pressed={mode === "all"}
+                    onClick={() => {
+                        setMode("all");
+                        setFeedback(null);
+                    }}
+                    disabled={saving}
+                >
+                    <span className="public-profile-mode-icon">
+                        <Globe2 size={20} aria-hidden="true" />
+                    </span>
                     <span className="public-profile-mode-copy">
                         <strong>Mostrar todos</strong>
                         <span>Exibe todos os seus serviços publicados no perfil público.</span>
                     </span>
-                    <span className="public-profile-mode-check" aria-hidden="true">{mode === "all" ? <Check size={16} /> : null}</span>
+                    <span className="public-profile-mode-check" aria-hidden="true">
+                        {mode === "all" ? <Check size={16} /> : null}
+                    </span>
                 </button>
-                <button type="button" className={"public-profile-mode-option" + (mode === "featured" ? " is-selected" : "")}
-                    aria-pressed={mode === "featured"} onClick={() => { setMode("featured"); setFeedback(null); }} disabled={saving}>
-                    <span className="public-profile-mode-icon"><Star size={20} aria-hidden="true" /></span>
+                <button
+                    type="button"
+                    className={"public-profile-mode-option" + (mode === "featured" ? " is-selected" : "")}
+                    aria-pressed={mode === "featured"}
+                    onClick={() => {
+                        setMode("featured");
+                        setFeedback(null);
+                    }}
+                    disabled={saving}
+                >
+                    <span className="public-profile-mode-icon">
+                        <Star size={20} aria-hidden="true" />
+                    </span>
                     <span className="public-profile-mode-copy">
                         <strong>Mostrar somente os destaques</strong>
                         <span>Você escolhe até três serviços e define a ordem em que aparecem.</span>
                     </span>
-                    <span className="public-profile-mode-check" aria-hidden="true">{mode === "featured" ? <Check size={16} /> : null}</span>
+                    <span className="public-profile-mode-check" aria-hidden="true">
+                        {mode === "featured" ? <Check size={16} /> : null}
+                    </span>
                 </button>
             </div>
 
@@ -171,7 +201,9 @@ export default function PublicProfileSettings({ currentUser, csrfToken, services
                             <h3>Escolha seus serviços em destaque</h3>
                             <p>Marque até três serviços publicados. A ordem abaixo será usada no seu perfil.</p>
                         </div>
-                        <strong>{featuredServiceIds.length}/{MAX_FEATURED_SERVICES}</strong>
+                        <strong>
+                            {featuredServiceIds.length}/{MAX_FEATURED_SERVICES}
+                        </strong>
                     </div>
 
                     {publishedServices.length ? (
@@ -181,8 +213,7 @@ export default function PublicProfileSettings({ currentUser, csrfToken, services
                                 const disabled = saving || (!checked && featuredServiceIds.length >= MAX_FEATURED_SERVICES);
                                 return (
                                     <label className={"public-profile-service-choice" + (checked ? " is-selected" : "")} key={service.id}>
-                                        <input type="checkbox" checked={checked} disabled={disabled}
-                                            onChange={(event) => toggleFeaturedService(String(service.id), event.target.checked)} />
+                                        <input type="checkbox" checked={checked} disabled={disabled} onChange={(event) => toggleFeaturedService(String(service.id), event.target.checked)} />
                                         <span className="public-profile-service-choice-copy">
                                             <strong>{service.title}</strong>
                                             <span>{service.category || "Serviço"} · Publicado</span>
@@ -201,30 +232,34 @@ export default function PublicProfileSettings({ currentUser, csrfToken, services
 
                     <div className="public-profile-selected-list">
                         <div className="public-profile-selected-heading">Ordem de exibição</div>
-                        {selectedServices.length ? selectedServices.map(({ id, service }, index) => {
-                            const isPublished = service?.status === "published";
-                            const serviceName = service?.title || "serviço";
-                            return (
-                                <div className="public-profile-selected-item" key={id}>
-                                    <span className="public-profile-selected-position">{index + 1}</span>
-                                    <span className="public-profile-selected-copy">
-                                        <strong>{service?.title || "Serviço não encontrado"}</strong>
-                                        <span>{service ? (isPublished ? "Publicado" : serviceStatusLabel(service.status) + " — oculto até ser publicado") : "Este serviço não está mais disponível na sua lista"}</span>
-                                    </span>
-                                    <div className="public-profile-selected-actions">
-                                        <button type="button" aria-label={"Mover " + serviceName + " para cima"} onClick={() => moveFeaturedService(id, -1)} disabled={saving || index === 0}>
-                                            <ArrowUp size={16} aria-hidden="true" />
-                                        </button>
-                                        <button type="button" aria-label={"Mover " + serviceName + " para baixo"} onClick={() => moveFeaturedService(id, 1)} disabled={saving || index === selectedServices.length - 1}>
-                                            <ArrowDown size={16} aria-hidden="true" />
-                                        </button>
-                                        <button type="button" aria-label={"Remover " + serviceName + " dos destaques"} onClick={() => removeFeaturedService(id)} disabled={saving}>
-                                            <X size={16} aria-hidden="true" />
-                                        </button>
+                        {selectedServices.length ? (
+                            selectedServices.map(({ id, service }, index) => {
+                                const isPublished = service?.status === "published";
+                                const serviceName = service?.title || "serviço";
+                                return (
+                                    <div className="public-profile-selected-item" key={id}>
+                                        <span className="public-profile-selected-position">{index + 1}</span>
+                                        <span className="public-profile-selected-copy">
+                                            <strong>{service?.title || "Serviço não encontrado"}</strong>
+                                            <span>{service ? (isPublished ? "Publicado" : serviceStatusLabel(service.status) + " — oculto até ser publicado") : "Este serviço não está mais disponível na sua lista"}</span>
+                                        </span>
+                                        <div className="public-profile-selected-actions">
+                                            <button type="button" aria-label={"Mover " + serviceName + " para cima"} onClick={() => moveFeaturedService(id, -1)} disabled={saving || index === 0}>
+                                                <ArrowUp size={16} aria-hidden="true" />
+                                            </button>
+                                            <button type="button" aria-label={"Mover " + serviceName + " para baixo"} onClick={() => moveFeaturedService(id, 1)} disabled={saving || index === selectedServices.length - 1}>
+                                                <ArrowDown size={16} aria-hidden="true" />
+                                            </button>
+                                            <button type="button" aria-label={"Remover " + serviceName + " dos destaques"} onClick={() => removeFeaturedService(id)} disabled={saving}>
+                                                <X size={16} aria-hidden="true" />
+                                            </button>
+                                        </div>
                                     </div>
-                                </div>
-                            );
-                        }) : <p className="public-profile-selected-empty">Nenhum serviço selecionado.</p>}
+                                );
+                            })
+                        ) : (
+                            <p className="public-profile-selected-empty">Nenhum serviço selecionado.</p>
+                        )}
                     </div>
 
                     {featuredServiceIds.length > 0 && publishedSelectedCount === 0 && (

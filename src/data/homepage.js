@@ -53,27 +53,27 @@ export const popularServices = [
 
 export const frequentlyAskedQuestions = [
     {
-        question: "O que é o Conecta Local?",
-        answer: "É um projeto acadêmico em versão demonstrativa que organiza a apresentação de serviços por categoria e região, aproximando pessoas que procuram um serviço de profissionais que o oferecem."
+        question: "O que é o AgilPerto?",
+        answer: "É um projeto acadêmico em versão demonstrativa que organiza a apresentação de serviços por categoria e região, aproximando pessoas que procuram um serviço de profissionais que o oferecem.",
     },
     {
         question: "Preciso criar uma conta para pesquisar serviços?",
-        answer: "Não. A consulta ao catálogo público, às categorias e aos detalhes dos serviços publicados pode ser feita sem criar uma conta."
+        answer: "Não. A consulta ao catálogo público, às categorias e aos detalhes dos serviços publicados pode ser feita sem criar uma conta.",
     },
     {
         question: "Como entro em contato com um profissional?",
-        answer: "Abra os detalhes de um serviço publicado. Quando o profissional disponibilizar um WhatsApp público, a página apresenta a opção de contato direto. Os cartões fictícios não possuem contato real."
+        answer: "Abra os detalhes de um serviço publicado. Quando o profissional disponibilizar um WhatsApp público, a página apresenta a opção de contato direto. Os cartões fictícios não possuem contato real.",
     },
     {
         question: "Os serviços de exemplo são profissionais reais?",
-        answer: "Não. Os cartões identificados como exemplos ilustrativos são fictícios e usam imagens de referência para demonstrar a interface. Eles não representam cadastros, disponibilidade, preços ou recomendações."
+        answer: "Não. Os cartões identificados como exemplos ilustrativos são fictícios e usam imagens de referência para demonstrar a interface. Eles não representam cadastros, disponibilidade, preços ou recomendações.",
     },
     {
         question: "Como um profissional pode cadastrar e administrar serviços?",
-        answer: "O projeto possui uma área demonstrativa para cadastro e gerenciamento de serviços. Os fluxos ainda fazem parte da validação acadêmica e não devem ser considerados uma plataforma comercial aberta ao público."
+        answer: "O projeto possui uma área demonstrativa para cadastro e gerenciamento de serviços. Os fluxos ainda fazem parte da validação acadêmica e não devem ser considerados uma plataforma comercial aberta ao público.",
     },
     {
-        question: "O Conecta Local realiza pagamentos ou agendamentos?",
-        answer: "Não. O escopo atual é apresentar serviços e permitir contato direto pelo canal público informado pelo profissional. Pagamentos e agendamentos dentro da plataforma não estão implementados."
+        question: "O AgilPerto realiza pagamentos ou agendamentos?",
+        answer: "Não. O escopo atual é apresentar serviços e permitir contato direto pelo canal público informado pelo profissional. Pagamentos e agendamentos dentro da plataforma não estão implementados.",
     },
 ];

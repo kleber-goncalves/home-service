@@ -136,52 +136,30 @@ export default function LocalServiceOverview({
     return (
         <section className="home-local-overview" aria-labelledby="home-local-overview-title">
             <div className="w-full px-4 sm:px-6 lg:px-29">
-                <div
-                    ref={introTrackRef}
-                    className={`home-local-overview-intro-track${prefersReducedMotion ? " is-static" : ""}`}
-                >
+                <div ref={introTrackRef} className={`home-local-overview-intro-track${prefersReducedMotion ? " is-static" : ""}`}>
                     <div className="home-local-overview-intro">
                         <div className="home-local-overview-copy">
                             <h2 id="home-local-overview-title">
-                                <TextRevealByWord
-                                    progress={scrollYProgress}
-                                    reducedMotion={prefersReducedMotion}
-                                    lines={[
-                                        "Encontre serviços para cuidar da casa e da rotina",
-                                        "sem complicar o caminho.",
-                                        "Explore categorias, conheça exemplos de demonstração e consulte os serviços publicados no Conecta Local.",
-                                    ]}
-                                    lineClassName="home-local-overview-line"
-                                />
+                                <TextRevealByWord progress={scrollYProgress} reducedMotion={prefersReducedMotion} lines={["Encontre serviços para cuidar da casa e da rotina", "sem complicar o caminho.", "Explore categorias, conheça exemplos de demonstração e consulte os serviços publicados no AgilPerto."]} lineClassName="home-local-overview-line" />
                             </h2>
                         </div>
 
-                        <div
-                            ref={galleryRef}
-                            className="home-local-overview-gallery"
-                            role="group"
-                            aria-label="Imagens de serviços e exemplos do catálogo" aria-busy={loading}
-                        >
+                        <div ref={galleryRef} className="home-local-overview-gallery" role="group" aria-label="Imagens de serviços e exemplos do catálogo" aria-busy={loading}>
                             {loading
                                 ? Array.from({ length: 3 }, (_, index) => (
-                                    <figure className="home-local-overview-photo" aria-hidden="true" key={`gallery-skeleton-${index}`}>
-                                        <Skeleton className="home-local-overview-photo-skeleton" />
-                                    </figure>
-                                ))
+                                      <figure className="home-local-overview-photo" aria-hidden="true" key={`gallery-skeleton-${index}`}>
+                                          <Skeleton className="home-local-overview-photo-skeleton" />
+                                      </figure>
+                                  ))
                                 : photoServices.map((service, index) => {
-                                    const image = service.images.find((item) => item?.url);
+                                      const image = service.images.find((item) => item?.url);
 
-                                    return (
-                                        <figure
-                                            className="home-local-overview-photo"
-                                            data-gallery-item
-                                            data-gallery-role={index === galleryCenterIndex ? "center" : "side"}
-                                            key={service.id}
-                                        >
-                                            <ServiceImage image={image} alt={image.alt || `Imagem do serviço: ${service.title}`} loading="lazy" />
-                                        </figure>
-                                    );
-                                })}
+                                      return (
+                                          <figure className="home-local-overview-photo" data-gallery-item data-gallery-role={index === galleryCenterIndex ? "center" : "side"} key={service.id}>
+                                              <ServiceImage image={image} alt={image.alt || `Imagem do serviço: ${service.title}`} loading="lazy" />
+                                          </figure>
+                                      );
+                                  })}
                         </div>
                     </div>
                 </div>
@@ -189,17 +167,15 @@ export default function LocalServiceOverview({
                 <ScrollReveal as="ul" className="home-local-overview-metrics" aria-label="Indicadores do catálogo público" aria-busy={loading} staggerChildren stagger={0.07}>
                     {metrics.map((metric) => (
                         <li className="home-local-overview-metric" key={metric.label}>
-                            <strong>
-                                {loading ? <Skeleton className="home-local-overview-metric-value-skeleton" /> : metric.value}
-                            </strong>
-                            <span>
-                                {loading ? <Skeleton className="home-local-overview-metric-label-skeleton" /> : metric.label}
-                            </span>
+                            <strong>{loading ? <Skeleton className="home-local-overview-metric-value-skeleton" /> : metric.value}</strong>
+                            <span>{loading ? <Skeleton className="home-local-overview-metric-label-skeleton" /> : metric.label}</span>
                         </li>
                     ))}
                 </ScrollReveal>
 
-                <ScrollReveal as="p" className="home-local-overview-note">{error ? "Os exemplos continuam disponíveis; não foi possível atualizar todos os indicadores do catálogo." : "Indicadores calculados com os dados retornados pelo catálogo público. A lista de serviços considera até os 100 registros publicados mais recentes."}</ScrollReveal>
+                <ScrollReveal as="p" className="home-local-overview-note">
+                    {error ? "Os exemplos continuam disponíveis; não foi possível atualizar todos os indicadores do catálogo." : "Indicadores calculados com os dados retornados pelo catálogo público. A lista de serviços considera até os 100 registros publicados mais recentes."}
+                </ScrollReveal>
             </div>
         </section>
     );
