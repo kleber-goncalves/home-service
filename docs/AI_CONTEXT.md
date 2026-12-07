@@ -581,13 +581,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 99d6d6d56ba79845ffcbb19430258ac80feb108e
-- **Data do commit:** 2026-12-05T17:12:12-03:00
-- **Mensagem do commit:** fix(ui): corrigir estrutura JSX dos cards de serviço
+- **Commit de referência:** a71045fbc22f56182679b37e98ecea8cd36c8745
+- **Data do commit:** 2026-12-05T19:56:23-03:00
+- **Mensagem do commit:** feat(ui): padronizar selects com Radix e estilo shadcn
 - **Branch desta execução:** dev
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 17
-- **Dependências de runtime:** 8
+- **Dependências de runtime:** 9
 - **Dependências de desenvolvimento:** 11
 - **Workflows:** 2
 - **Scripts de automação:** 3
@@ -629,6 +629,7 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Pacote | Versão declarada |
 |---|---|
+| @radix-ui/react-select | ^2.4.1 |
 | framer-motion | ^14.14.0 |
 | gsap | ^3.15.1 |
 | hash-wasm | 4.13.0 |
@@ -709,6 +710,7 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 - src/components/ui/input.jsx
 - src/components/ui/interactive-fill-link.jsx
 - src/components/ui/scroll-reveal.jsx
+- src/components/ui/select.jsx
 - src/components/ui/skeleton.jsx
 - src/components/ui/slider.jsx
 - src/components/ui/text-reveal.jsx
@@ -755,13 +757,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| a71045f | 2026-12-05 | feat(ui): padronizar selects com Radix e estilo shadcn |
+| cf3fe5d | 2026-12-05 | docs(ai-context): atualizar snapshot automaticamente |
 | 99d6d6d | 2026-12-05 | fix(ui): corrigir estrutura JSX dos cards de serviço |
 | 9aef324 | 2026-12-05 | docs(ai-context): atualizar snapshot automaticamente |
 | 913158d | 2026-12-05 | fix(ui): equilibrar conteúdo e rodapé dos cards de serviço |
 | 5680490 | 2026-12-05 | docs(ai-context): atualizar snapshot automaticamente |
 | 3241656 | 2026-12-05 | Merge branch 'dev' of https://github.com/kleber-goncalves/home-service into dev |
 | e9d3870 | 2026-12-05 | style: adicionar variante 'ghost' ao botão de logout e ajustar estilos de alinhamento |
-| d1995b3 | 2026-12-05 | docs(ai-context): atualizar snapshot automaticamente |
-| 929efae | 2026-12-05 | Merge branch 'dev' of https://github.com/kleber-goncalves/home-service into dev |
 
 <!-- END AUTO-GENERATED SECTION -->

@@ -6,6 +6,13 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { DonutChart, HorizontalBarChart } from "@/components/ui/chart";
 import { Input } from "@/components/ui/input";
+import {
+    Select,
+    SelectContent,
+    SelectItem,
+    SelectTrigger,
+    SelectValue,
+} from "@/components/ui/select";
 import ProfessionalServiceList from "@/components/professional/services/professional-service-list";
 import ProfessionalServiceFormDialog from "@/components/professional/services/professional-service-form-dialog";
 import ProfilePhotoManager from "@/components/professional/profile-photo-manager";
@@ -477,13 +484,12 @@ export default function ProfessionalDashboardPage({ currentUser, csrfToken, serv
                                             </label>
                                             <label htmlFor="profile-city">
                                                 Cidade principal
-                                                <select id="profile-city" name="cityId" value={profileForm.cityId} onChange={updateProfileField} required>
-                                                    {catalog.cities.map((city) => (
-                                                        <option key={city.id} value={city.id}>
-                                                            {city.name} - {city.state}
-                                                        </option>
-                                                    ))}
-                                                </select>
+                                                <Select name="cityId" value={profileForm.cityId} onValueChange={(value) => updateProfileField({ name: "cityId", value })} required>
+                                                    <SelectTrigger id="profile-city"><SelectValue placeholder="Selecione sua cidade" /></SelectTrigger>
+                                                    <SelectContent>
+                                                        {catalog.cities.map((city) => <SelectItem key={city.id} value={city.id}>{city.name} - {city.state}</SelectItem>)}
+                                                    </SelectContent>
+                                                </Select>
                                             </label>
                                         </div>
                                         <label htmlFor="profile-presentation">

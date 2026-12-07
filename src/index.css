@@ -2939,7 +2939,7 @@ summary:focus-visible {
     font-size: 0.68rem;
     line-height: 1.6;
 }
-.demo-profile-form select {
+.demo-profile-form .ui-select-trigger {
     width: 100%;
     min-width: 0;
     min-height: 42px;
@@ -3008,7 +3008,7 @@ summary:focus-visible {
     font-weight: 800;
 }
 .demo-new-service-form .ui-input,
-.demo-new-service-form select,
+.demo-new-service-form .ui-select-trigger,
 .demo-new-service-form textarea {
     width: 100%;
     min-width: 0;
@@ -3516,7 +3516,7 @@ summary:focus-visible {
 }
 
 /* Campos adicionais do cadastro conectado ao Apps Script */
-.auth-demo-card select,
+.auth-demo-card .ui-select-trigger,
 .demo-auth-textarea {
     width: 100%;
     min-width: 0;
@@ -3533,7 +3533,7 @@ summary:focus-visible {
     resize: vertical;
     line-height: 1.6;
 }
-.auth-demo-card select:focus,
+.auth-demo-card .ui-select-trigger:focus,
 .demo-auth-textarea:focus {
     outline: none;
     border-color: #8db2ec;
@@ -3878,7 +3878,7 @@ summary:focus-visible {
     font-weight: 800;
 }
 .catalog-filter-field input,
-.catalog-filter-field select {
+.catalog-filter-field .ui-select-trigger {
     width: 100%;
     min-width: 0;
     min-height: 43px;
@@ -3891,7 +3891,7 @@ summary:focus-visible {
     font-size: 0.73rem;
 }
 .catalog-filter-field input:focus,
-.catalog-filter-field select:focus {
+.catalog-filter-field .ui-select-trigger:focus {
     outline: 3px solid rgba(37, 99, 235, 0.13);
     border-color: #8db2ec;
 }
@@ -6444,7 +6444,7 @@ summary:focus-visible {
 }
 
 .services-page-filter-field input,
-.services-page-filter-field select,
+.services-page-filter-field .ui-select-trigger,
 .services-page-filter-input-wrap {
     width: 100%;
     min-width: 0;
@@ -6464,7 +6464,7 @@ summary:focus-visible {
 }
 
 .services-page-filter-field input,
-.services-page-filter-field select {
+.services-page-filter-field .ui-select-trigger {
     padding: 0 14px;
 }
 
@@ -6474,7 +6474,7 @@ summary:focus-visible {
     opacity: 1;
 }
 
-.services-page-filter-field select {
+.services-page-filter-field .ui-select-trigger {
     cursor: pointer;
 }
 
@@ -6496,7 +6496,7 @@ summary:focus-visible {
 }
 
 .services-page-filter-field input:focus,
-.services-page-filter-field select:focus,
+.services-page-filter-field .ui-select-trigger:focus,
 .services-page-filter-input-wrap:focus-within {
     outline: 0;
     background: #fff;
@@ -6715,7 +6715,7 @@ summary:focus-visible {
 
 @media (prefers-reduced-motion: reduce) {
     .services-page .services-page-filter-field input,
-    .services-page .services-page-filter-field select,
+    .services-page .services-page-filter-field .ui-select-trigger,
     .services-page .services-page-filter-input-wrap {
         transition: none;
     }
@@ -9419,7 +9419,7 @@ summary:focus-visible {
 }
 
 /* Keep keyboard focus visible on native controls with page-specific focus resets. */
-.auth-demo-card select:focus-visible,
+.auth-demo-card .ui-select-trigger:focus-visible,
 .demo-auth-textarea:focus-visible {
     outline: 3px solid var(--color-focus);
     outline-offset: 3px;
@@ -10206,7 +10206,7 @@ button.ui-button.ui-button--primary.ui-button--default.sair_minha_conta {
     font-size: 0.78rem;
     font-weight: 700;
 }
-.service-form-dialog__price-fields select {
+.service-form-dialog__price-fields .ui-select-trigger {
     width: 100%;
     min-height: 44px;
     border: 1px solid var(--border, #d9e1eb);
@@ -10852,3 +10852,32 @@ button.ui-button.ui-button--primary.ui-button--default.sair_minha_conta {
         flex-direction: column;
     }
 }
+
+
+/* Reusable Radix Select — shadcn-style primitive */
+.ui-select-trigger {
+    display: inline-flex; width: 100%; min-width: 0; min-height: 44px; align-items: center; justify-content: space-between; gap: 9px;
+    padding: 10px 12px; color: var(--navy); background: #fff; border: 1px solid #dce5f0; border-radius: 10px;
+    font: inherit; font-size: 0.76rem; line-height: 1.4; text-align: left; cursor: pointer;
+    transition: border-color 160ms ease, box-shadow 160ms ease, background 160ms ease;
+}
+.ui-select-trigger[data-placeholder] .ui-select-value { color: #8795a9; font-weight: 500; }
+.ui-select-trigger:focus-visible, .ui-select-trigger[aria-expanded="true"] { outline: none; border-color: #8db2ec; box-shadow: 0 0 0 3px rgb(37 99 235 / 12%); }
+.ui-select-trigger[aria-invalid="true"] { border-color: #dc2626; box-shadow: 0 0 0 3px rgb(220 38 38 / 10%); }
+.ui-select-trigger:disabled, .ui-select-trigger[data-disabled] { color: #8290a2; background: #f6f8fb; cursor: not-allowed; opacity: 0.65; }
+.ui-select-value { display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ui-select-icon { display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center; color: #718096; }
+.ui-select-content { position: relative; z-index: 10000; min-width: var(--radix-select-trigger-width); max-height: var(--radix-select-content-available-height); overflow: hidden; color: #172b49; background: #fff; border: 1px solid #dce5f0; border-radius: 12px; box-shadow: 0 16px 42px rgb(16 40 73 / 18%); transform-origin: var(--radix-select-content-transform-origin); }
+.ui-select-content[data-state="open"] { animation: ui-select-content-in 120ms ease-out; }
+@keyframes ui-select-content-in { from { opacity: 0; transform: scale(0.97); } to { opacity: 1; transform: scale(1); } }
+.ui-select-viewport { max-height: inherit; padding: 5px; }
+.ui-select-item { position: relative; display: flex; width: 100%; min-width: 0; min-height: 36px; align-items: center; padding: 8px 34px 8px 10px; color: #253b54; border-radius: 8px; font-size: 0.76rem; font-weight: 600; line-height: 1.4; cursor: pointer; outline: none; user-select: none; }
+.ui-select-item[data-highlighted] { color: #102849; background: #eff6ff; }
+.ui-select-item[data-disabled] { pointer-events: none; opacity: 0.4; }
+.ui-select-item-indicator { position: absolute; right: 10px; display: inline-flex; align-items: center; justify-content: center; color: #1558d6; }
+.ui-select-label { padding: 7px 10px 5px; color: #718096; font-size: 0.66rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; }
+.ui-select-separator { height: 1px; margin: 5px -5px; background: #e8edf4; }
+.ui-select-scroll-button { display: flex; height: 24px; align-items: center; justify-content: center; color: #718096; cursor: default; }
+.ui-select-scroll-button[data-disabled] { opacity: 0.35; }
+@media (max-width: 640px) { .ui-select-content { max-width: calc(100vw - 24px); } }
+@media (prefers-reduced-motion: reduce) { .ui-select-trigger, .ui-select-content { transition: none; animation: none; } }
