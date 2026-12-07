@@ -581,9 +581,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** a59a1cc207e211ccefb1bf9e124499960e5ee57a
-- **Data do commit:** 2026-12-07T16:37:14-03:00
-- **Mensagem do commit:** feat(header): organizar navegação mobile
+- **Commit de referência:** fce948414068a9ff0facb127a5a413228be9b995
+- **Data do commit:** 2026-12-07T16:37:17-03:00
+- **Mensagem do commit:** style(header): refinar menu responsivo mobile
 - **Branch desta execução:** feat/escala-tipografica-responsiva
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 17
@@ -757,6 +757,7 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| fce9484 | 2026-12-07 | style(header): refinar menu responsivo mobile |
 | a59a1cc | 2026-12-07 | feat(header): organizar navegação mobile |
 | 7d28381 | 2026-12-07 | style(home): reorganizar busca no mobile |
 | a922a2b | 2026-12-07 | style(home): adaptar escala tipografica responsiva |
@@ -764,6 +765,5 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 | 4659a71 | 2026-12-07 | atualização no nome de AgilPerto para AgiPerto, e add favicon |
 | 48c90b4 | 2026-12-07 | docs(ai-context): atualizar snapshot automaticamente |
 | efc0826 | 2026-12-07 | feat: integrate Radix UI Select component across various forms |
-| 85a2271 | 2026-12-07 | Add logo image for AgiPerto with location icon |
 
 <!-- END AUTO-GENERATED SECTION -->
