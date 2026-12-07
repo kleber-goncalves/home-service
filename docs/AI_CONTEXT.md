@@ -581,9 +581,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** fce948414068a9ff0facb127a5a413228be9b995
-- **Data do commit:** 2026-12-07T16:37:17-03:00
-- **Mensagem do commit:** style(header): refinar menu responsivo mobile
+- **Commit de referência:** ba803fe3cdf5e3b0a578025b02881ca1e991fb1b
+- **Data do commit:** 2026-12-07T16:38:34-03:00
+- **Mensagem do commit:** fix(header): manter nome acessível no botão da conta
 - **Branch desta execução:** feat/escala-tipografica-responsiva
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 17
@@ -757,6 +757,7 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| ba803fe | 2026-12-07 | fix(header): manter nome acessível no botão da conta |
 | fce9484 | 2026-12-07 | style(header): refinar menu responsivo mobile |
 | a59a1cc | 2026-12-07 | feat(header): organizar navegação mobile |
 | 7d28381 | 2026-12-07 | style(home): reorganizar busca no mobile |
@@ -764,6 +765,5 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 | d8bc5f4 | 2026-12-07 | docs(ai-context): atualizar snapshot automaticamente |
 | 4659a71 | 2026-12-07 | atualização no nome de AgilPerto para AgiPerto, e add favicon |
 | 48c90b4 | 2026-12-07 | docs(ai-context): atualizar snapshot automaticamente |
-| efc0826 | 2026-12-07 | feat: integrate Radix UI Select component across various forms |
 
 <!-- END AUTO-GENERATED SECTION -->
