@@ -581,9 +581,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 6e5177902843fb179ce432c54b1920e5634a73bd
-- **Data do commit:** 2026-12-08T13:38:37-03:00
-- **Mensagem do commit:** Merge branch 'dev' of https://github.com/kleber-goncalves/home-service into dev
+- **Commit de referência:** 2f2f393638f5a43b5121b69738f1293e22cf5b9e
+- **Data do commit:** 2026-12-08T13:56:17-03:00
+- **Mensagem do commit:** style(mobile): permitir quebra das categorias da homepage
 - **Branch desta execução:** dev
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 17
@@ -757,13 +757,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| 2f2f393 | 2026-12-08 | style(mobile): permitir quebra das categorias da homepage |
+| 3243337 | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
 | 6e51779 | 2026-12-08 | Merge branch 'dev' of https://github.com/kleber-goncalves/home-service into dev |
 | c5fad3c | 2026-12-08 | style(dashboard): ajustar layout e remover elementos desnecessários no painel profissional |
 | ea0123b | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
 | 479eda3 | 2026-12-08 | test(ui): validar grade responsiva dos filtros de serviços |
 | 6d38717 | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
 | b1e6d74 | 2026-12-08 | style(mobile): exibir filtros de serviços em grade |
-| cd7b5de | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
-| e89bdc2 | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
