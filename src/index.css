@@ -7174,8 +7174,10 @@ summary:focus-visible {
 }
 .professional-dashboard-nav-item {
     display: flex;
+    width: 100%;
     min-height: 45px;
     align-items: center;
+    justify-content: flex-start;
     gap: 12px;
     padding: 0 11px;
     color: #5c6c7e;
@@ -7190,12 +7192,24 @@ summary:focus-visible {
         color 160ms ease,
         background 160ms ease;
 }
-.professional-dashboard-nav-item > span {
+.professional-dashboard-nav-item > .ui-button-content {
     flex: 1;
+    min-width: 0;
+    justify-content: flex-start;
 }
-.professional-dashboard-nav-item:hover {
+.professional-dashboard-nav-item .ui-button-content > span {
+    flex: 1;
+    min-width: 0;
+    text-align: left;
+}
+.professional-dashboard-nav-item.ui-button--primary {
+    --ui-fill-background: #0e3474;
+    --ui-fill-foreground: #ffffff;
+}
+.professional-dashboard-nav-item:hover:not(:disabled) {
     color: var(--navy);
     background: #f6f8fa;
+    transform: none;
 }
 .professional-dashboard-nav-item.is-active {
     color: #1558d6;
