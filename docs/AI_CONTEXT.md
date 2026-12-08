@@ -581,9 +581,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 71f05278d007246fb033a91c5ce9318f0d4ef755
-- **Data do commit:** 2026-12-08T15:01:14-03:00
-- **Mensagem do commit:** fix(ui): ajustar estilos e classes na navegação móvel
+- **Commit de referência:** 63b5c0d1c353cb23ef74432af0b4f550709ea46a
+- **Data do commit:** 2026-12-08T15:08:42-03:00
+- **Mensagem do commit:** fix(mobile): aplicar preenchimento azul aos links do submenu
 - **Branch desta execução:** dev
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 17
@@ -757,13 +757,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| 63b5c0d | 2026-12-08 | fix(mobile): aplicar preenchimento azul aos links do submenu |
+| 67c06b6 | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
 | 71f0527 | 2026-12-08 | fix(ui): ajustar estilos e classes na navegação móvel |
 | e527ad5 | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
 | e9b3b2e | 2026-12-08 | test(ui): validar categorias flexíveis na homepage mobile |
 | d27710c | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
 | 2f2f393 | 2026-12-08 | style(mobile): permitir quebra das categorias da homepage |
 | 3243337 | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
-| 6e51779 | 2026-12-08 | Merge branch 'dev' of https://github.com/kleber-goncalves/home-service into dev |
-| c5fad3c | 2026-12-08 | style(dashboard): ajustar layout e remover elementos desnecessários no painel profissional |
 
 <!-- END AUTO-GENERATED SECTION -->
