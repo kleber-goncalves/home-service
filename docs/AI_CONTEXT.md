@@ -581,9 +581,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 9ae11fd57cedd643dfe63938f3c48ee920ac9010
-- **Data do commit:** 2026-12-08T17:24:54-03:00
-- **Mensagem do commit:** style(footer): add compact mobile disclosure layout
+- **Commit de referência:** 7fa3077a0b19466238e65b1051d81dba2a86d149
+- **Data do commit:** 2026-12-08T17:25:08-03:00
+- **Mensagem do commit:** test(footer): cover mobile disclosure accessibility and layout
 - **Branch desta execução:** dev
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 17
@@ -758,13 +758,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| 7fa3077 | 2026-12-08 | test(footer): cover mobile disclosure accessibility and layout |
+| 01008b6 | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
 | 9ae11fd | 2026-12-08 | style(footer): add compact mobile disclosure layout |
 | 5b834ca | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
 | 4969ceb | 2026-12-08 | feat(footer): add accessible mobile details disclosure |
 | 9240e86 | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
 | f051cc9 | 2026-12-08 | Merge branch 'dev' of https://github.com/kleber-goncalves/home-service into dev |
 | 263373e | 2026-12-08 | style(service-quote-dialog): alterar variante do botão "Cancelar" para ghost |
-| ad709d1 | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
-| 29968c8 | 2026-12-08 | chore(auth): remover código de cadastro não utilizado |
 
 <!-- END AUTO-GENERATED SECTION -->
