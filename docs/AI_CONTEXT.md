@@ -581,9 +581,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 3ce7be5710bbb4f8dcdf48cccedd1ce633e47307
-- **Data do commit:** 2026-12-08T10:36:59-03:00
-- **Mensagem do commit:** test(ui): cobrir navegação mobile do painel
+- **Commit de referência:** b0f811925516ac3f780f0a8efcd0d5a9df6af32d
+- **Data do commit:** 2026-12-08T10:37:35-03:00
+- **Mensagem do commit:** test(ui): ajustar verificação do gatilho do menu mobile
 - **Branch desta execução:** feat/mobile-dashboard-navigation
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 17
@@ -757,13 +757,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| b0f8119 | 2026-12-08 | test(ui): ajustar verificação do gatilho do menu mobile |
+| 0c67466 | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
+| abe51db | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
 | 3ce7be5 | 2026-12-08 | test(ui): cobrir navegação mobile do painel |
 | 7dc578a | 2026-12-08 | style(mobile): exibir menu responsivo do painel |
 | f4f8f68 | 2026-12-08 | feat(mobile): adicionar navegação ao painel profissional |
 | 449fb1d | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
 | 32dcc87 | 2026-12-08 | Merge pull request #79 from kleber-goncalves/feat/escala-tipografica-responsiva |
-| cfa1976 | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
-| 4b3aba6 | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
-| ca20a32 | 2026-12-08 | test(touch): validar feedback e alvos mobile |
 
 <!-- END AUTO-GENERATED SECTION -->
