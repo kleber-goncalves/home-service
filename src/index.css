@@ -4701,6 +4701,7 @@ summary:focus-visible {
     }
 
     .category-featured-heading {
+          max-width: 100%;
         margin-bottom: 22px;
     }
 
@@ -5049,6 +5050,8 @@ summary:focus-visible {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 30px 18px;
         margin-top: 48px;
+            place-items: start;
+
     }
 
     .home-local-overview-metric {
@@ -5550,6 +5553,10 @@ summary:focus-visible {
         padding: 0 21px 22px;
         font-size: 0.81rem;
     }
+
+    .home-featured-services-all .category-featured-contact {
+    width: 100%;
+}
 }
 
 @media (max-width: 380px) {
