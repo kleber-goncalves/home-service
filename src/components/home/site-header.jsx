@@ -29,6 +29,67 @@ export default function SiteHeader({ active = "" }) {
     const accountTriggerRef = useRef(null);
     const headerRef = useRef(null);
     const mobileMenuTriggerRef = useRef(null);
+    const [isOverFooter, setIsOverFooter] = useState(false);
+
+    useEffect(() => {
+        const header = headerRef.current;
+        const footer = document.querySelector(".site-footer");
+
+        if (!header || !footer || typeof IntersectionObserver === "undefined") {
+            return undefined;
+        }
+
+        let footerObserver;
+        let resizeObserver;
+        let syncFrame = 0;
+
+        function syncFooterObserver() {
+            window.cancelAnimationFrame(syncFrame);
+            syncFrame = window.requestAnimationFrame(() => {
+                const viewportHeight = Math.max(
+                    1,
+                    document.documentElement.clientHeight || window.innerHeight,
+                );
+                const headerHeight = Math.min(
+                    header.getBoundingClientRect().height,
+                    viewportHeight,
+                );
+                const bottomMargin = Math.max(0, viewportHeight - headerHeight);
+
+                footerObserver?.disconnect();
+                footerObserver = new IntersectionObserver(([entry]) => {
+                    const next = Boolean(
+                        entry?.isIntersecting && entry.intersectionRect.height > 0,
+                    );
+                    setIsOverFooter((current) => (current === next ? current : next));
+                }, {
+                    root: null,
+                    rootMargin: `0px 0px -${bottomMargin}px 0px`,
+                    threshold: 0,
+                });
+
+                footerObserver.observe(footer);
+            });
+        }
+
+        syncFooterObserver();
+
+        if (typeof ResizeObserver !== "undefined") {
+            resizeObserver = new ResizeObserver(syncFooterObserver);
+            resizeObserver.observe(header);
+        }
+
+        window.addEventListener("resize", syncFooterObserver, { passive: true });
+        window.visualViewport?.addEventListener("resize", syncFooterObserver);
+
+        return () => {
+            window.cancelAnimationFrame(syncFrame);
+            footerObserver?.disconnect();
+            resizeObserver?.disconnect();
+            window.removeEventListener("resize", syncFooterObserver);
+            window.visualViewport?.removeEventListener("resize", syncFooterObserver);
+        };
+    }, []);
 
     useEffect(() => {
         if (!accountMenuOpen) return undefined;
@@ -155,7 +216,7 @@ export default function SiteHeader({ active = "" }) {
             <a className="skip-link" href="#conteudo">
                 Pular para o conteúdo
             </a>
-            <header className="site-header" ref={headerRef}>
+            <header className="site-header" ref={headerRef} data-over-footer={isOverFooter ? "true" : undefined}>
                 <div className="nav-shell flex w-full items-center px-4 sm:px-6 lg:px-8">
                     <AppLink to="/" className="brand" aria-label="AgiPerto — início" onClick={closeMobileMenu}>
                         <img className="brand-mark" src="/Logo AgiPerto com Ícone de Localização-sm-fund-soz.png" alt="" srcset="" />
