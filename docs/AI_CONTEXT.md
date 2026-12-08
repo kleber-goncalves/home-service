@@ -581,10 +581,10 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** b0f811925516ac3f780f0a8efcd0d5a9df6af32d
-- **Data do commit:** 2026-12-08T10:37:35-03:00
-- **Mensagem do commit:** test(ui): ajustar verificação do gatilho do menu mobile
-- **Branch desta execução:** feat/mobile-dashboard-navigation
+- **Commit de referência:** 60a62a467b92092bc070f0ca0d09d06289133c3d
+- **Data do commit:** 2026-12-08T10:40:50-03:00
+- **Mensagem do commit:** Merge pull request #80 from kleber-goncalves/feat/mobile-dashboard-navigation
+- **Branch desta execução:** dev
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 17
 - **Dependências de runtime:** 9
@@ -757,13 +757,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| 60a62a4 | 2026-12-08 | Merge pull request #80 from kleber-goncalves/feat/mobile-dashboard-navigation |
+| 636b05f | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
 | b0f8119 | 2026-12-08 | test(ui): ajustar verificação do gatilho do menu mobile |
 | 0c67466 | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
 | abe51db | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
 | 3ce7be5 | 2026-12-08 | test(ui): cobrir navegação mobile do painel |
 | 7dc578a | 2026-12-08 | style(mobile): exibir menu responsivo do painel |
 | f4f8f68 | 2026-12-08 | feat(mobile): adicionar navegação ao painel profissional |
-| 449fb1d | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
-| 32dcc87 | 2026-12-08 | Merge pull request #79 from kleber-goncalves/feat/escala-tipografica-responsiva |
 
 <!-- END AUTO-GENERATED SECTION -->
