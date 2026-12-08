@@ -581,9 +581,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 879f4eee8671bdfc816a48a489b8b7c1184caafe
-- **Data do commit:** 2026-12-08T15:35:44-03:00
-- **Mensagem do commit:** feat(header): detectar sobreposição do footer
+- **Commit de referência:** 6a11bafaa99e147e3324f7b1f8239cdbb8367d04
+- **Data do commit:** 2026-12-08T15:36:25-03:00
+- **Mensagem do commit:** style(header): inverter contraste sobre o footer
 - **Branch desta execução:** dev
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 17
@@ -757,13 +757,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| 6a11baf | 2026-12-08 | style(header): inverter contraste sobre o footer |
+| 186c4fb | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
 | 879f4ee | 2026-12-08 | feat(header): detectar sobreposição do footer |
 | 20bc1cf | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
 | 309f465 | 2026-12-08 | style(css): ajustar posicionamento das decorações hero para telas menores |
 | d0f747f | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
 | 1644b2c | 2026-12-08 | test(ui): aceitar transição CSS multilinha do menu |
 | f1c7612 | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
-| cc90095 | 2026-12-08 | test(ui): simplificar regressão do submenu mobile |
-| 7f43338 | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
