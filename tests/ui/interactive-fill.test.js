@@ -232,11 +232,47 @@ test("header adapta contraste quando o footer cruza a área da navegação", asy
 
     assert.ok(css.includes("--site-footer-background: #0d2342;"));
     assert.match(css, /\.site-footer\s*\{[\s\S]*?background: var\(--site-footer-background\);/);
-    assert.match(css, /\.site-header\[data-over-footer="true"\]\s*\{\s*background-color: var\(--site-footer-background\);/);
+    assert.match(css, /\.site-header\[data-over-footer="true"\]\s*\{\s*background:\s*linear-gradient\(rgba\(151, 220, 255, 0\.784\) 0%, rgb\(250, 253, 234\) 100%\);/);
     assert.match(css, /\.site-header\[data-over-footer="true"\] \.brande-contect-txt/);
     assert.match(css, /\.site-header\[data-over-footer="true"\] \.desktop-nav > a/);
     assert.match(css, /\.site-header\[data-over-footer="true"\] \.mobile-menu-toggle/);
     assert.match(css, /\.site-header\[data-over-footer="true"\] \.mobile-nav a:not\(\.service-mobile\)/);
     assert.match(css, /@media \(prefers-reduced-motion: reduce\)[\s\S]*?\.site-header \.mobile-nav\s*\{\s*transition: none;/);
+});
+
+test("formulário de serviço apresenta grupos claros e mantém os controles essenciais", async () => {
+    const dialog = await readFile(new URL("../../src/components/professional/services/professional-service-form-dialog.jsx", import.meta.url), "utf8");
+    const css = await readFile(new URL("../../src/index.css", import.meta.url), "utf8");
+
+    for (const section of ["Dados do serviço", "Preço", "Área de atendimento"]) {
+        assert.ok(dialog.includes(section), `A seção "${section}" deve estar visível.`);
+    }
+
+    for (const control of [
+        'id="service-form-title"',
+        'id="service-form-category"',
+        'id="service-form-description"',
+        'id="service-form-price-mode"',
+        'id="service-form-price-value"',
+        "service-form-dialog__city-options",
+        "serviceFormError.message",
+        "showDiscardConfirmation",
+        "Cadastrar serviço",
+        "Salvar alterações",
+    ]) {
+        assert.ok(dialog.includes(control), `O formulário deve preservar: ${control}`);
+    }
+
+    assert.ok(dialog.includes('aria-live="polite"'));
+    assert.ok(dialog.includes("getSelectedCitiesLabel(selectedCityCount)"));
+    assert.ok(dialog.includes("service-form-dialog__city-status"));
+    assert.ok(dialog.includes("variant=\"outline\" onClick={requestClose}"));
+    assert.match(css, /\.service-form-dialog__footer \.ui-button--outline\s*\{[\s\S]*?background: #fff;[\s\S]*?border-color: #d8e2ee;/);
+
+    assert.match(css, /\.service-form-dialog__section\s*\{[\s\S]*?border-bottom: 1px solid #edf1f6;/);
+    assert.match(css, /\.service-form-dialog__selection-count\s*\{/);
+    assert.match(css, /\.service-form-dialog__city-options\s*\{[\s\S]*?overflow-y: auto;/);
+    assert.match(css, /@media \(max-width: 700px\)[\s\S]*?\.service-form-dialog__body \.demo-new-service-fields,[\s\S]*?grid-template-columns: minmax\(0, 1fr\);/);
+    assert.match(css, /@media \(max-width: 380px\)[\s\S]*?\.service-form-dialog__footer\s*\{[\s\S]*?flex-direction: column-reverse;/);
 });
 

@@ -581,9 +581,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** e0127e3b88d3149e0495d82a6675f6350f07e3cb
-- **Data do commit:** 2026-12-08T15:37:06-03:00
-- **Mensagem do commit:** test(ui): cobrir tema contextual do header sobre footer
+- **Commit de referência:** 5909083a1702a710d36dea70d4349b0b341170bc
+- **Data do commit:** 2026-12-08T15:59:58-03:00
+- **Mensagem do commit:** test(ui): validar botão secundário do formulário
 - **Branch desta execução:** dev
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 17
@@ -757,13 +757,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
-| e0127e3 | 2026-12-08 | test(ui): cobrir tema contextual do header sobre footer |
-| 53892bf | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
-| bb9668c | 2026-12-08 | fix(header): respeitar movimento reduzido no tema contextual |
-| 6b81d84 | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
-| 6a11baf | 2026-12-08 | style(header): inverter contraste sobre o footer |
-| 186c4fb | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
-| 879f4ee | 2026-12-08 | feat(header): detectar sobreposição do footer |
-| 20bc1cf | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
+| 5909083 | 2026-12-08 | test(ui): validar botão secundário do formulário |
+| cf2ecbf | 2026-12-08 | style(dialog): suavizar ação secundária do formulário |
+| 9003ec1 | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
+| 83eee5c | 2026-12-08 | test(ui): alinhar teste ao tema atualizado do header |
+| 372f341 | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
+| bdcbfbf | 2026-12-08 | test(ui): cobrir reorganização do formulário de serviços |
+| 63bb166 | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
+| cf28751 | 2026-12-08 | style(dialog): reorganizar formulário de serviços |
 
 <!-- END AUTO-GENERATED SECTION -->

@@ -12041,3 +12041,496 @@ button.ui-button.ui-button--primary.ui-button--default.sair_minha_conta {
         transition: none;
     }
 }
+
+/* Service form dialog — hierarchy simplificada e controles consistentes com o painel. */
+.service-form-dialog {
+    width: min(780px, calc(100vw - 32px));
+    max-width: calc(100vw - 32px);
+    max-height: min(90dvh, 820px);
+    border-color: #dfe7f1;
+    border-radius: 18px;
+}
+
+.service-form-dialog .service-form-dialog__content {
+    grid-template-rows: auto minmax(0, 1fr);
+    min-height: 0;
+    padding: 0;
+}
+
+.service-form-dialog__header {
+    align-items: flex-start;
+    gap: 18px;
+    padding: 22px 28px 20px;
+    background: #fff;
+    border-bottom: 1px solid #e8edf4;
+}
+
+.service-form-dialog__heading-copy {
+    display: grid;
+    min-width: 0;
+    gap: 5px;
+}
+
+.service-form-dialog__eyebrow {
+    color: #1558d6;
+    font-size: 0.64rem;
+    font-weight: 800;
+    letter-spacing: 0.09em;
+}
+
+.service-form-dialog__header .ui-dialog__title {
+    color: #102849;
+    font-size: 1.35rem;
+    font-weight: 850;
+    letter-spacing: -0.045em;
+    line-height: 1.2;
+}
+
+.service-form-dialog__header .ui-dialog__description {
+    max-width: 480px;
+    margin: 0;
+    color: #64748b;
+    font-size: 0.8rem;
+    line-height: 1.5;
+}
+
+.service-form-dialog__close.ui-button {
+    width: 40px;
+    min-width: 40px;
+    height: 40px;
+    min-height: 40px;
+    padding: 0;
+    color: #64748b;
+    background: #f6f8fb;
+    border: 1px solid #e4eaf1;
+    border-radius: 10px;
+}
+
+.service-form-dialog__close.ui-button:hover:not(:disabled) {
+    color: #102849;
+    background: #edf3fa;
+    border-color: #cbd8e7;
+    transform: none;
+}
+
+.service-form-dialog__form {
+    min-height: 0;
+    background: #fff;
+}
+
+.service-form-dialog__body {
+    display: grid;
+    align-content: start;
+    gap: 22px;
+    min-height: 0;
+    padding: 22px 28px 24px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: #fff;
+}
+
+.service-form-dialog__section {
+    display: grid;
+    min-width: 0;
+    gap: 14px;
+    padding-bottom: 21px;
+    border-bottom: 1px solid #edf1f6;
+}
+
+.service-form-dialog__section:last-of-type {
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+
+.service-form-dialog__section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin: 0;
+}
+
+.service-form-dialog__section-heading > div {
+    display: grid;
+    min-width: 0;
+    gap: 3px;
+}
+
+.service-form-dialog__section-heading h3 {
+    margin: 0;
+    color: #172b45;
+    font-size: 0.98rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.3;
+}
+
+.service-form-dialog__section-heading p {
+    margin: 0;
+    color: #718198;
+    font-size: 0.76rem;
+    font-weight: 500;
+    line-height: 1.45;
+}
+
+.service-form-dialog__body .demo-new-service-fields {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(190px, 0.8fr);
+    gap: 15px;
+}
+
+.service-form-dialog__field,
+.service-form-dialog__body .demo-new-service-fields > label {
+    display: grid;
+    min-width: 0;
+    gap: 7px;
+    color: #334b68;
+    font-size: 0.8rem;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.service-form-dialog__field .ui-input,
+.service-form-dialog__field .ui-select-trigger,
+.service-form-dialog__field textarea {
+    width: 100%;
+    min-width: 0;
+    min-height: 46px;
+    padding: 11px 13px;
+    color: #172b45;
+    background: #fff;
+    border: 1px solid #d8e2ee;
+    border-radius: 10px;
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.45;
+    transition:
+        border-color 150ms ease,
+        box-shadow 150ms ease,
+        background-color 150ms ease;
+}
+
+.service-form-dialog__field .ui-select-trigger {
+    justify-content: space-between;
+}
+
+.service-form-dialog__field textarea {
+    min-height: 112px;
+    resize: vertical;
+}
+
+.service-form-dialog__field .ui-input::placeholder,
+.service-form-dialog__field textarea::placeholder {
+    color: #9aa8b8;
+    font-weight: 450;
+}
+
+.service-form-dialog__field .ui-input:focus-visible,
+.service-form-dialog__field .ui-select-trigger:focus-visible,
+.service-form-dialog__field textarea:focus-visible {
+    outline: 3px solid rgb(21 88 214 / 16%);
+    outline-offset: 1px;
+    border-color: #6b9ce8;
+    box-shadow: 0 0 0 1px rgb(21 88 214 / 8%);
+}
+
+.service-form-dialog__field .ui-input:disabled,
+.service-form-dialog__field .ui-select-trigger:disabled,
+.service-form-dialog__field textarea:disabled {
+    cursor: not-allowed;
+    background: #f6f8fb;
+    opacity: 0.7;
+}
+
+.service-form-dialog__category-empty {
+    color: #8a5a19;
+    font-size: 0.72rem;
+    font-weight: 600;
+    line-height: 1.45;
+}
+
+.service-form-dialog__price-fields {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 15px;
+}
+
+.service-form-dialog__price-fields .service-form-dialog__price-hint {
+    grid-column: 1 / -1;
+    margin: 0;
+    padding: 10px 12px;
+    color: #49627f;
+    background: #f4f8fe;
+    border: 1px solid #e3edf9;
+    border-radius: 9px;
+    font-size: 0.76rem;
+    line-height: 1.5;
+}
+
+.service-form-dialog__price-fields small {
+    color: #718198;
+    font-size: 0.72rem;
+    line-height: 1.45;
+}
+
+.service-form-dialog__selection-count {
+    display: inline-flex;
+    min-height: 30px;
+    flex: 0 0 auto;
+    align-items: center;
+    padding: 0 10px;
+    color: #25558f;
+    background: #eff6ff;
+    border: 1px solid #d8e8fb;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 750;
+    white-space: nowrap;
+}
+
+.service-form-dialog__cities {
+    display: grid;
+    min-width: 0;
+    gap: 9px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.service-form-dialog__city-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    max-height: 220px;
+    padding: 1px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.service-form-dialog__body .demo-service-city-option {
+    display: flex;
+    min-width: 0;
+    min-height: 46px;
+    align-items: center;
+    gap: 9px;
+    padding: 9px 11px;
+    color: #405671;
+    background: #fff;
+    border: 1px solid #e1e8f0;
+    border-radius: 10px;
+    font-size: 0.78rem;
+    font-weight: 650;
+    line-height: 1.35;
+    cursor: pointer;
+    transition:
+        border-color 150ms ease,
+        background-color 150ms ease,
+        box-shadow 150ms ease;
+}
+
+.service-form-dialog__body .demo-service-city-option:hover {
+    background: #f8fbff;
+    border-color: #b9cce5;
+}
+
+.service-form-dialog__body .demo-service-city-option:has(input:checked) {
+    color: #1d4f91;
+    background: #f0f6ff;
+    border-color: #9bbce8;
+    box-shadow: inset 0 0 0 1px rgb(21 88 214 / 5%);
+}
+
+.service-form-dialog__body .demo-service-city-option:focus-within {
+    outline: 3px solid rgb(21 88 214 / 16%);
+    outline-offset: 2px;
+}
+
+.service-form-dialog__body .demo-service-city-option input {
+    width: 17px;
+    height: 17px;
+    flex: 0 0 auto;
+    margin: 0;
+    accent-color: #1558d6;
+}
+
+.service-form-dialog__city-name {
+    min-width: 0;
+    flex: 1 1 auto;
+    overflow-wrap: anywhere;
+}
+
+.service-form-dialog__city-status {
+    flex: 0 0 auto;
+    padding: 3px 6px;
+    color: #7a5a20;
+    background: #fff7e8;
+    border: 1px solid #f2e2bc;
+    border-radius: 999px;
+    font-size: 0.6rem;
+    font-weight: 750;
+}
+
+.service-form-dialog__city-help,
+.service-form-dialog__city-empty {
+    margin: 0;
+    color: #8a5a19;
+    font-size: 0.74rem;
+    line-height: 1.45;
+}
+
+.service-form-dialog__city-empty {
+    color: #718198;
+}
+
+.service-form-dialog__error {
+    display: grid;
+    gap: 4px;
+    padding: 12px 14px;
+    color: #922f2f;
+    background: #fff4f3;
+    border: 1px solid #f0d0ce;
+    border-radius: 10px;
+}
+
+.service-form-dialog__error strong {
+    font-size: 0.78rem;
+    font-weight: 800;
+}
+
+.service-form-dialog__error p {
+    margin: 0;
+    font-size: 0.75rem;
+    line-height: 1.5;
+}
+
+.service-form-dialog__footer {
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 14px 28px 19px;
+    background: #fff;
+    border-top: 1px solid #e8edf4;
+}
+
+.service-form-dialog__footer .ui-button {
+    min-height: 44px;
+    padding-right: 17px;
+    padding-left: 17px;
+    font-size: 0.82rem;
+}
+
+.service-form-dialog__discard {
+    min-height: 270px;
+    gap: 13px;
+    padding: 30px;
+}
+
+.service-form-dialog__footer .ui-button--outline {
+    color: #405873;
+    background: #fff;
+    border-color: #d8e2ee;
+}
+
+.service-form-dialog__footer .ui-button--outline:hover:not(:disabled) {
+    color: #102849;
+    background: #f6f9fd;
+    border-color: #b9cce2;
+    transform: none;
+}
+
+@media (max-width: 700px) {
+    .service-form-dialog {
+        width: calc(100vw - 16px);
+        max-width: calc(100vw - 16px);
+        max-height: calc(100dvh - 16px);
+        border-radius: 16px;
+    }
+
+    .service-form-dialog__header {
+        padding: 17px 18px 16px;
+    }
+
+    .service-form-dialog__header .ui-dialog__title {
+        font-size: 1.12rem;
+    }
+
+    .service-form-dialog__header .ui-dialog__description {
+        font-size: 0.76rem;
+    }
+
+    .service-form-dialog__close.ui-button {
+        width: 38px;
+        min-width: 38px;
+        height: 38px;
+        min-height: 38px;
+    }
+
+    .service-form-dialog__body {
+        gap: 18px;
+        padding: 18px;
+    }
+
+    .service-form-dialog__section {
+        gap: 12px;
+        padding-bottom: 18px;
+    }
+
+    .service-form-dialog__body .demo-new-service-fields,
+    .service-form-dialog__price-fields,
+    .service-form-dialog__city-options {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .service-form-dialog__city-options {
+        max-height: 190px;
+    }
+
+    .service-form-dialog__selection-count {
+        align-self: flex-start;
+    }
+
+    .service-form-dialog__footer {
+        gap: 8px;
+        padding: 12px 18px 15px;
+    }
+
+    .service-form-dialog__footer .ui-button {
+        flex: 1 1 130px;
+        min-height: 44px;
+    }
+
+    .service-form-dialog__discard {
+        min-height: 230px;
+        padding: 22px 18px;
+    }
+}
+
+@media (max-width: 380px) {
+    .service-form-dialog__section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .service-form-dialog__footer {
+        align-items: stretch;
+        flex-direction: column-reverse;
+    }
+
+    .service-form-dialog__footer .ui-button {
+        width: 100%;
+        flex: 0 0 auto;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .service-form-dialog__close.ui-button,
+    .service-form-dialog__field .ui-input,
+    .service-form-dialog__field .ui-select-trigger,
+    .service-form-dialog__field textarea,
+    .service-form-dialog__body .demo-service-city-option {
+        transition: none;
+    }
+}
+
