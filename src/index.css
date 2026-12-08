@@ -11469,3 +11469,413 @@ button.ui-button.ui-button--primary.ui-button--default.sair_minha_conta {
         height: 44px;
     }
 }
+
+/* Tipografia responsiva do painel profissional — revisão desktop e mobile. */
+.professional-dashboard .brand-name {
+    font-size: 1.05rem;
+    font-weight: 850;
+}
+.professional-dashboard .brand-txt {
+    font-size: 0.6875rem;
+    line-height: 1.35;
+    letter-spacing: 0;
+}
+.professional-dashboard-nav-heading,
+.professional-dashboard-page-heading .section-eyebrow,
+.professional-dashboard-card-eyebrow,
+.professional-dashboard-topbar-label {
+    font-size: 0.6875rem;
+}
+.professional-dashboard-nav-item {
+    font-size: 0.875rem;
+}
+.professional-dashboard-user-copy strong {
+    font-size: 0.8125rem;
+}
+.professional-dashboard-user-copy span {
+    font-size: 0.75rem;
+}
+.professional-dashboard-sidebar-foot {
+    font-size: 0.6875rem;
+}
+.professional-dashboard-logout {
+    font-size: 0.8125rem;
+}
+.professional-dashboard-topbar-title {
+    font-size: 0.875rem;
+}
+.professional-dashboard-connected {
+    font-size: 0.75rem;
+}
+.professional-dashboard-page-heading h1 {
+    font-size: clamp(1.75rem, 2.7vw, 2.25rem);
+    overflow-wrap: anywhere;
+}
+.professional-dashboard-page-heading p {
+    font-size: 0.9375rem;
+}
+.professional-dashboard-heading-actions .ui-button,
+.professional-dashboard .ui-button {
+    font-size: 0.8125rem;
+}
+.professional-dashboard-kpi-label {
+    font-size: 0.875rem;
+    line-height: 1.35;
+}
+.professional-dashboard-kpi strong {
+    font-size: clamp(1.9rem, 2.6vw, 2.45rem);
+}
+.professional-dashboard-kpi small {
+    font-size: 0.75rem;
+    line-height: 1.5;
+}
+.professional-dashboard-data-source,
+.professional-dashboard-demo-tag {
+    font-size: 0.6875rem;
+}
+.professional-dashboard-card-heading h2 {
+    font-size: 1.0625rem;
+}
+.professional-dashboard-card-heading p {
+    font-size: 0.8125rem;
+}
+.pro-dashboard-status-label,
+.pro-dashboard-status-label strong {
+    font-size: 0.75rem;
+}
+.pro-dashboard-chart-empty strong {
+    font-size: 0.8125rem;
+}
+.pro-dashboard-chart-empty span,
+.pro-dashboard-chart-days,
+.pro-dashboard-card-foot,
+.pro-dashboard-demo-chart-total > div span,
+.pro-dashboard-demo-contact,
+.pro-dashboard-demo-disclaimer {
+    font-size: 0.6875rem;
+}
+.professional-dashboard-card-foot strong,
+.pro-dashboard-demo-contact strong {
+    font-size: 0.8125rem;
+}
+.pro-dashboard-demo-chart-total > div strong {
+    font-size: 1.4rem;
+}
+.professional-dashboard-text-link {
+    font-size: 0.8125rem;
+}
+.professional-dashboard-service-preview-item strong {
+    font-size: 0.8125rem;
+}
+.professional-dashboard-service-preview-item small,
+.professional-dashboard-empty-services p {
+    font-size: 0.75rem;
+}
+.professional-dashboard-empty-services .ui-button {
+    font-size: 0.8125rem;
+}
+.professional-dashboard .demo-dashboard-notice p {
+    font-size: 0.8125rem;
+}
+.professional-dashboard .demo-panel-heading .section-eyebrow,
+.professional-dashboard .demo-shortcuts-panel > .section-eyebrow {
+    font-size: 0.6875rem;
+}
+.professional-dashboard .demo-panel-heading h2,
+.professional-dashboard .demo-shortcuts-panel h2 {
+    font-size: 1.125rem;
+}
+.professional-dashboard .demo-status-label {
+    font-size: 0.6875rem;
+}
+.professional-dashboard .demo-profile-details span {
+    font-size: 0.75rem;
+}
+.professional-dashboard .demo-profile-details strong,
+.professional-dashboard .demo-email-change-copy strong {
+    font-size: 0.875rem;
+}
+.professional-dashboard .demo-profile-description,
+.professional-dashboard .demo-email-change-explainer,
+.professional-dashboard .demo-shortcuts-panel p {
+    font-size: 0.8125rem;
+}
+.professional-dashboard .demo-profile-form-note,
+.professional-dashboard .demo-email-change-copy p,
+.professional-dashboard .demo-profile-photo-content p,
+.professional-dashboard .demo-profile-photo-file,
+.professional-dashboard .demo-service-cities > p,
+.professional-dashboard .demo-service-cities > small,
+.professional-dashboard .demo-service-city-summary,
+.professional-dashboard .demo-service-images > summary small,
+.professional-dashboard .demo-service-images-empty,
+.professional-dashboard .demo-service-image-meta small,
+.professional-dashboard .demo-service-image-picker small,
+.professional-dashboard .demo-service-image-pending-item span,
+.professional-dashboard .demo-service-image-pending-item small,
+.professional-dashboard .demo-service-images-message {
+    font-size: 0.75rem;
+    line-height: 1.5;
+}
+.professional-dashboard .demo-email-change-form-heading h3 {
+    font-size: 0.9375rem;
+}
+.professional-dashboard .demo-profile-form .ui-select-trigger {
+    font-size: 0.875rem;
+}
+.professional-dashboard .demo-new-service-form label,
+.professional-dashboard .demo-service-cities legend,
+.professional-dashboard .demo-service-city-option,
+.professional-dashboard .demo-service-images > summary {
+    font-size: 0.8125rem;
+}
+.professional-dashboard .demo-new-service-form h3 {
+    font-size: 0.9375rem;
+}
+.professional-dashboard .demo-service-title-row h3 {
+    font-size: 0.875rem;
+}
+.professional-dashboard .demo-service-status,
+.professional-dashboard .demo-service-category {
+    font-size: 0.6875rem;
+}
+.professional-dashboard .demo-service-copy p {
+    font-size: 0.8125rem;
+    line-height: 1.55;
+}
+.professional-dashboard .demo-new-service-form .ui-input,
+.professional-dashboard .demo-new-service-form .ui-select-trigger,
+.professional-dashboard .demo-new-service-form textarea,
+.professional-dashboard .demo-profile-form .ui-input,
+.professional-dashboard .demo-profile-form textarea,
+.professional-dashboard .demo-email-change-form .ui-input,
+.professional-dashboard .demo-email-change-form .ui-select-trigger {
+    font-size: 0.875rem;
+}
+.professional-dashboard .pro-dashboard-chart-title {
+    font-size: clamp(1.35rem, 2vw, 1.65rem);
+    line-height: 1.2;
+}
+.professional-dashboard .pro-dashboard-chart-description {
+    font-size: 0.875rem;
+    line-height: 1.55;
+}
+.professional-dashboard .pro-dashboard-chart-footer {
+    font-size: 0.75rem;
+}
+.professional-dashboard .pro-dashboard-chart-footer strong {
+    font-size: 0.8125rem;
+}
+.professional-dashboard .pro-dashboard-analytics-note strong {
+    font-size: 0.875rem;
+}
+.professional-dashboard .pro-dashboard-analytics-note p {
+    font-size: 0.8125rem;
+}
+.professional-dashboard .ui-donut-chart-center span,
+.professional-dashboard .ui-donut-chart-legend button,
+.professional-dashboard .ui-donut-chart-legend button strong,
+.professional-dashboard .ui-chart-tooltip-heading,
+.professional-dashboard .ui-chart-tooltip-row {
+    font-size: 0.8125rem;
+}
+.professional-dashboard .ui-donut-chart-legend button small,
+.professional-dashboard .ui-chart-tooltip-row span {
+    font-size: 0.75rem;
+}
+.professional-dashboard .ui-chart-empty {
+    font-size: 0.875rem;
+}
+.professional-dashboard .professional-service-list-heading strong {
+    font-size: 0.9375rem;
+}
+.professional-dashboard .professional-service-list-heading span,
+.professional-dashboard .professional-service-search-hint {
+    font-size: 0.75rem;
+}
+.professional-dashboard .professional-service-search > label,
+.professional-dashboard .professional-service-filter {
+    font-size: 0.8125rem;
+}
+.professional-dashboard .professional-service-search-control .ui-input {
+    font-size: 0.875rem;
+}
+.professional-dashboard .professional-service-card-photo-count,
+.professional-dashboard .professional-service-photo-count {
+    font-size: 0.6875rem;
+}
+.professional-dashboard .professional-service-category {
+    font-size: 0.6875rem;
+}
+.professional-dashboard .professional-service-card-heading h3 {
+    font-size: clamp(1rem, 1.1vw, 1.1rem);
+}
+.professional-dashboard .professional-service-description {
+    font-size: 0.8125rem;
+    line-height: 1.55;
+}
+.professional-dashboard .professional-service-card-location {
+    font-size: 0.75rem;
+}
+.professional-dashboard .professional-service-card-actions .ui-button {
+    font-size: 0.75rem;
+}
+.professional-dashboard .professional-service-empty h3 {
+    font-size: 0.9375rem;
+}
+.professional-dashboard .professional-service-empty p {
+    font-size: 0.8125rem;
+}
+.professional-dashboard .public-profile-settings-preview,
+.professional-dashboard .public-profile-mode-copy strong,
+.professional-dashboard .public-profile-featured-heading h3,
+.professional-dashboard .public-profile-settings-empty h3 {
+    font-size: 0.875rem;
+}
+.professional-dashboard .public-profile-mode-copy > span,
+.professional-dashboard .public-profile-settings-explanation p,
+.professional-dashboard .public-profile-featured-heading p,
+.professional-dashboard .public-profile-settings-empty p,
+.professional-dashboard .public-profile-settings-feedback,
+.professional-dashboard .public-profile-settings-footer p,
+.professional-dashboard .public-profile-selected-empty {
+    font-size: 0.8125rem;
+}
+.professional-dashboard .public-profile-service-choice-copy strong,
+.professional-dashboard .public-profile-selected-copy strong {
+    font-size: 0.8125rem;
+}
+.professional-dashboard .public-profile-service-choice-copy span,
+.professional-dashboard .public-profile-selected-copy span {
+    font-size: 0.75rem;
+}
+.professional-dashboard .public-profile-selected-heading {
+    font-size: 0.8125rem;
+}
+.professional-dashboard .public-profile-selected-position {
+    font-size: 0.75rem;
+}
+.professional-dashboard .ui-input,
+.professional-dashboard .ui-select-trigger,
+.professional-dashboard textarea {
+    font-size: 0.875rem;
+}
+.service-form-dialog__eyebrow {
+    font-size: 0.6875rem;
+}
+.service-form-dialog__header .ui-dialog__description {
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+.service-form-dialog__section-heading h3 {
+    font-size: 0.9375rem;
+}
+.service-form-dialog__section-heading p,
+.service-form-dialog__category-empty,
+.service-form-dialog__error p {
+    font-size: 0.75rem;
+    line-height: 1.5;
+}
+.service-form-dialog__section-heading > span {
+    font-size: 0.6875rem;
+}
+.service-form-dialog__error strong {
+    font-size: 0.8125rem;
+}
+.service-form-dialog__discard p {
+    font-size: 0.8125rem;
+}
+.service-form-dialog .ui-input,
+.service-form-dialog .ui-select-trigger,
+.service-form-dialog textarea {
+    font-size: 0.875rem;
+}
+
+@media (max-width: 780px) {
+    .professional-dashboard-page-heading {
+        padding: 23px 21px 19px;
+    }
+    .professional-dashboard-page-heading p {
+        font-size: 0.875rem;
+    }
+    .professional-dashboard .ui-input,
+    .professional-dashboard .ui-select-trigger,
+    .professional-dashboard textarea,
+    .service-form-dialog .ui-input,
+    .service-form-dialog .ui-select-trigger,
+    .service-form-dialog textarea {
+        font-size: 1rem;
+    }
+}
+@media (max-width: 560px) {
+    .professional-dashboard-topbar-label {
+        font-size: 0.625rem;
+    }
+    .professional-dashboard-connected {
+        font-size: 0.6875rem;
+    }
+    .professional-dashboard-page-heading {
+        padding: 20px 17px 17px;
+    }
+    .professional-dashboard-page-heading h1 {
+        font-size: clamp(1.625rem, 7vw, 1.875rem);
+    }
+    .professional-dashboard-page-heading p {
+        font-size: 0.875rem;
+    }
+    .professional-dashboard-kpi-conteudo {
+        padding-right: 12px;
+        padding-left: 12px;
+    }
+    .professional-dashboard-kpi-label {
+        font-size: 0.75rem;
+    }
+    .professional-dashboard-kpi strong {
+        font-size: 1.75rem;
+    }
+    .professional-dashboard-kpi small {
+        font-size: 0.75rem;
+    }
+    .professional-dashboard-card-heading h2 {
+        font-size: 1rem;
+    }
+    .professional-dashboard-card-heading p {
+        font-size: 0.8125rem;
+    }
+    .professional-dashboard .pro-dashboard-chart-title {
+        font-size: clamp(1.25rem, 5vw, 1.5rem);
+    }
+    .professional-dashboard .pro-dashboard-chart-description {
+        font-size: 0.8125rem;
+    }
+    .professional-dashboard .ui-donut-chart-legend button {
+        font-size: 0.75rem;
+    }
+    .professional-dashboard .professional-service-card-actions .ui-button {
+        font-size: 0.75rem;
+    }
+    .professional-dashboard .demo-panel-heading h2,
+    .professional-dashboard .demo-shortcuts-panel h2 {
+        font-size: 1.0625rem;
+    }
+    .service-form-dialog__header .ui-dialog__title {
+        font-size: 1.125rem;
+    }
+    .service-form-dialog__header .ui-dialog__description {
+        font-size: 0.8125rem;
+    }
+    .service-form-dialog__body .demo-new-service-form label {
+        font-size: 0.8125rem;
+    }
+}
+@media (max-width: 380px) {
+    .professional-dashboard-page-heading h1 {
+        font-size: 1.625rem;
+    }
+    .professional-dashboard-page-heading p {
+        font-size: 0.8125rem;
+    }
+    .professional-dashboard-kpi-label {
+        font-size: 0.75rem;
+    }
+}
