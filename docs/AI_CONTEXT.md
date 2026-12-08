@@ -581,9 +581,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** bdcbfbf7dc9f5529b9677d3d78f99037fe944863
-- **Data do commit:** 2026-12-08T15:57:44-03:00
-- **Mensagem do commit:** test(ui): cobrir reorganização do formulário de serviços
+- **Commit de referência:** 83eee5ce19c4a471d511d30ab33857f7e5672f2a
+- **Data do commit:** 2026-12-08T15:58:56-03:00
+- **Mensagem do commit:** test(ui): alinhar teste ao tema atualizado do header
 - **Branch desta execução:** dev
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 17
@@ -757,13 +757,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| 83eee5c | 2026-12-08 | test(ui): alinhar teste ao tema atualizado do header |
+| 372f341 | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
 | bdcbfbf | 2026-12-08 | test(ui): cobrir reorganização do formulário de serviços |
 | 63bb166 | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
 | cf28751 | 2026-12-08 | style(dialog): reorganizar formulário de serviços |
 | 7b50c2e | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
 | c271106 | 2026-12-08 | refactor(dialog): simplificar estrutura do formulário de serviços |
 | 74e2bbb | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
-| 8357fbb | 2026-12-08 | style(header): ajustar cores e gradientes para melhor contraste sobre o footer |
-| 2634abb | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
