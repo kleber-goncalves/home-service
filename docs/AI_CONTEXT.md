@@ -581,9 +581,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 98dbf17be1e29c5340b5f5909a5c5f17207f9d8b
-- **Data do commit:** 2026-12-08T17:11:05-03:00
-- **Mensagem do commit:** test(ui): alinhar regressão à variante atual do menu
+- **Commit de referência:** 29968c8ba6c54cc3b3c667d520c32c4496938b37
+- **Data do commit:** 2026-12-08T17:12:11-03:00
+- **Mensagem do commit:** chore(auth): remover código de cadastro não utilizado
 - **Branch desta execução:** dev
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 17
@@ -758,13 +758,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| 29968c8 | 2026-12-08 | chore(auth): remover código de cadastro não utilizado |
+| 8625724 | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
 | 98dbf17 | 2026-12-08 | test(ui): alinhar regressão à variante atual do menu |
 | 160db4f | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
 | 3ff11af | 2026-12-08 | fix(auth): agendar transição final do carregamento |
 | 03d0599 | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
 | 259ddb4 | 2026-12-08 | test(auth): cobrir carregamento morph e progresso |
 | 4b8c6e9 | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
-| 27d9079 | 2026-12-08 | style(auth): criar identidade animada para tela de carregamento |
-| 1db3587 | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
