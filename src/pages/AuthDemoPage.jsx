@@ -155,11 +155,16 @@ export default function AuthDemoPage({ initialMode = "login" }) {
     useEffect(() => {
         if (pageLoading || authLoading) return undefined;
 
-        setShowReadyTransition(true);
-        const timeoutId = window.setTimeout(() => setShowReadyTransition(false), 560);
-
+        const timeoutId = window.setTimeout(() => setShowReadyTransition(true), 0);
         return () => window.clearTimeout(timeoutId);
     }, [pageLoading, authLoading]);
+
+    useEffect(() => {
+        if (!showReadyTransition) return undefined;
+
+        const timeoutId = window.setTimeout(() => setShowReadyTransition(false), 560);
+        return () => window.clearTimeout(timeoutId);
+    }, [showReadyTransition]);
 
     function updateRegisterField(event) {
         const { name, value } = event.target;
