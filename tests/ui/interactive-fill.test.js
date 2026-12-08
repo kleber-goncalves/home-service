@@ -192,21 +192,28 @@ test("categorias da homepage quebram em novas linhas no mobile sem rolagem horiz
 test("links do menu mobile de serviços usam a configuração azul do preenchimento radial", async () => {
     const header = await readFile(new URL("../../src/components/home/site-header.jsx", import.meta.url), "utf8");
     const css = await readFile(new URL("../../src/index.css", import.meta.url), "utf8");
-    const mobileServices = header.match(/<div className="mobile-services-dropdown">([\\s\\S]*?)<\\/div>/)?.[1];
+    const dropdownStart = header.indexOf('<div className="mobile-services-dropdown">');
 
-    assert.ok(mobileServices, "O submenu mobile de serviços deve existir.");
+    assert.notEqual(dropdownStart, -1, "O submenu mobile de serviços deve existir.");
 
-    const links = [...mobileServices.matchAll(/<AppLink\\b([\\s\\S]*?)>/g)].map(([, props]) => props);
+    const dropdownEnd = header.indexOf("</div>", dropdownStart);
+    assert.ok(dropdownEnd > dropdownStart, "O submenu mobile deve estar corretamente fechado.");
+
+    const dropdownMarkup = header.slice(dropdownStart, dropdownEnd);
+    const links = dropdownMarkup.split("<AppLink ").slice(1).map((markup) => markup.split(">")[0]);
     assert.equal(links.length, 2, "O submenu deve oferecer os dois links esperados.");
 
     for (const props of links) {
-        assert.match(props, /className="service-mobile"/);
-        assert.doesNotMatch(props, /className="[^"]*"\\s+className=/);
+        assert.ok(props.includes('className="service-mobile"'));
+        assert.equal(props.split("className=").length - 1, 1, "Cada link deve ter apenas um className.");
     }
 
-    assert.match(
-        css,
-        /\\.ui-interactive-fill-link\\.service-mobile\\s*\\{\\s*--ui-fill-background:\\s*#1558d6;\\s*--ui-fill-foreground:\\s*#fff;/i,
-    );
-});
+    const fillRuleStart = css.indexOf(".ui-interactive-fill-link.service-mobile");
+    assert.notEqual(fillRuleStart, -1, "A classe mobile deve ter uma regra própria para o efeito radial.");
 
+    const fillRuleEnd = css.indexOf("}", fillRuleStart);
+    const fillRule = css.slice(fillRuleStart, fillRuleEnd);
+
+    assert.ok(fillRule.includes("--ui-fill-background: #1558d6;"));
+    assert.ok(fillRule.includes("--ui-fill-foreground: #fff;"));
+});
