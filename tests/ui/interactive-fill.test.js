@@ -119,19 +119,19 @@ test("painel profissional disponibiliza um botão mobile conectado à navegaçã
     assert.match(css, /\.professional-dashboard-menu-toggle\s*\{[\s\S]*?width: 44px;[\s\S]*?height: 44px;/);
 });
 
-test("navegação lateral profissional usa Button primary e preserva alinhamento e estados", async () => {
+test("navegação lateral profissional usa Button secondary e preserva alinhamento e estados", async () => {
     const page = await readFile(new URL("../../src/pages/ProfessionalDashboardPage.jsx", import.meta.url), "utf8");
     const button = await readFile(new URL("../../src/components/ui/button.jsx", import.meta.url), "utf8");
     const css = await readFile(new URL("../../src/index.css", import.meta.url), "utf8");
 
-    assert.match(page, /<Button[\s\S]*?variant="primary"[\s\S]*?className=\{["']professional-dashboard-nav-item/);
+    assert.match(page, /<Button[\s\S]*?variant="secondary"[\s\S]*?className=\{["']professional-dashboard-nav-item/);
     assert.match(page, /aria-current=\{activeSection === item\.id \? "page" : undefined\}/);
     assert.match(page, /onClick=\{\(\) => navigateTo\(item\.id\)\}/);
-    assert.match(button, /primary: "ui-button--primary"/);
+    assert.match(button, /secondary: "ui-button--secondary"/);
     assert.match(css, /\.professional-dashboard-nav-item\s*\{[\s\S]*?width: 100%;[\s\S]*?justify-content: flex-start;/);
     assert.match(css, /\.professional-dashboard-nav-item > \.ui-button-content\s*\{[\s\S]*?flex: 1;[\s\S]*?justify-content: flex-start;/);
-    assert.match(css, /\.professional-dashboard-nav-item\.ui-button--primary\s*\{[\s\S]*?--ui-fill-background: #0e3474;[\s\S]*?--ui-fill-foreground: #ffffff;/);
-    assert.match(css, /\.professional-dashboard-nav-item\.is-active\s*\{[\s\S]*?background: #eff6ff;[\s\S]*?font-weight: 800;/);
+    assert.match(css, /\.ui-button--secondary,\s*\.ui-button--outline\s*\{[\s\S]*?--ui-fill-background: #1558d6;[\s\S]*?--ui-fill-foreground: #ffffff;/);
+    assert.match(css, /\.professional-dashboard-nav-item\.is-active\s*\{[\s\S]*?color: #fff;[\s\S]*?background: #1558d6;[\s\S]*?font-weight: 800;/);
 });
 
 test("tela de carregamento usa morph AgiPerto e mensagens acompanham as etapas reais", async () => {
