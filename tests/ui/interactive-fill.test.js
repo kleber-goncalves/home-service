@@ -127,7 +127,7 @@ test("menu mobile controla Escape, ciclo de foco e ocultação quando fechado", 
     assert.match(page, /event\.key !== "Tab"/);
     assert.match(page, /document\.body\.style\.overflow = "hidden"/);
     assert.match(page, /mobileMenuToggleRef\.current\?\.focus\(\)/);
-    assert.match(css, /\.professional-dashboard-sidebar\s*\{[\s\S]*?visibility: hidden;[\s\S]*?transition: transform 190ms ease, visibility 0s linear 190ms;/);
+    assert.match(css, /\.professional-dashboard-sidebar\s*\{[\s\S]*?visibility: hidden;[\s\S]*?transition:\s*transform 190ms ease,\s*visibility 0s linear 190ms;/);
     assert.match(css, /\.professional-dashboard-sidebar\.is-open\s*\{[\s\S]*?visibility: visible;/);
 });
 
