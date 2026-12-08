@@ -581,9 +581,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** b1e6d747e0748665bb1c43ec577baf190d44b6d5
-- **Data do commit:** 2026-12-08T13:36:05-03:00
-- **Mensagem do commit:** style(mobile): exibir filtros de serviços em grade
+- **Commit de referência:** 479eda362046334439dfd7d21692e728e9a45bdf
+- **Data do commit:** 2026-12-08T13:36:39-03:00
+- **Mensagem do commit:** test(ui): validar grade responsiva dos filtros de serviços
 - **Branch desta execução:** dev
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 17
@@ -757,13 +757,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| 479eda3 | 2026-12-08 | test(ui): validar grade responsiva dos filtros de serviços |
+| 6d38717 | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
 | b1e6d74 | 2026-12-08 | style(mobile): exibir filtros de serviços em grade |
 | cd7b5de | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
 | e89bdc2 | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
 | e60c926 | 2026-12-08 | test(ui): preservar estrutura desktop do cabeçalho |
 | 0207067 | 2026-12-08 | style(dashboard): manter cabeçalho desktop inalterado |
 | fae388f | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
-| cc8f48c | 2026-12-08 | test(ui): validar menu integrado ao cabeçalho mobile |
-| 8fe4f0a | 2026-12-08 | style(mobile): integrar menu ao cabeçalho do painel |
 
 <!-- END AUTO-GENERATED SECTION -->
