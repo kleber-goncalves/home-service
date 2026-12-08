@@ -1,7 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
-import { ArrowUpRight, BriefcaseBusiness, Check, ChevronRight, Globe2, Info, LayoutDashboard, LogOut, Mail, MapPin, Menu, Pencil, Plus, RefreshCw, ShieldCheck, UserRound, Wrench, X } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
+import { ArrowUpRight, BriefcaseBusiness, Check, ChevronRight, Globe2, Info, LayoutDashboard, LogOut, Mail, Menu, Pencil, Plus, RefreshCw, ShieldCheck, UserRound, Wrench, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { DonutChart, HorizontalBarChart } from "@/components/ui/chart";
@@ -451,16 +450,7 @@ export default function ProfessionalDashboardPage({ currentUser, csrfToken, serv
                                     </CardFooter>
                                 </Card>
 
-                                <Card className="pro-dashboard-analytics-note">
-                                    <div className="pro-dashboard-analytics-note-icon">
-                                        <MapPin size={18} aria-hidden="true" />
-                                    </div>
-                                    <div>
-                                        <strong>Próxima etapa: audiência do perfil</strong>
-                                        <p>Visualizações, interesse nos serviços e cliques em contato só serão exibidos quando a plataforma registrar eventos reais. Nenhum número demonstrativo é apresentado como resultado da sua conta.</p>
-                                    </div>
-                                    <Badge variant="default">Coleta futura</Badge>
-                                </Card>
+                                
                             </div>
 
                             <section className="professional-dashboard-card professional-dashboard-services-summary" aria-labelledby="overview-services-heading">
@@ -519,7 +509,6 @@ export default function ProfessionalDashboardPage({ currentUser, csrfToken, serv
                                         <h2>Informações profissionais</h2>
                                     </div>
                                     <div className="demo-profile-heading-actions">
-                                        <span className="demo-status-label">Conta ativa</span>
                                         {isEditingProfile ? (
                                             <Button type="button" variant="ghost" size="sm" onClick={cancelProfileEditing} disabled={busy}>
                                                 <X size={14} aria-hidden="true" /> Cancelar
@@ -619,7 +608,6 @@ export default function ProfessionalDashboardPage({ currentUser, csrfToken, serv
                                         <span className="section-eyebrow">ACESSO À CONTA</span>
                                         <h2>E-mail e segurança</h2>
                                     </div>
-                                    <span className="demo-status-label">Conta ativa</span>
                                 </div>
                                 <div className="demo-email-change-panel">
                                     <div className="demo-email-change-copy">

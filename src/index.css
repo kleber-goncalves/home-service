@@ -3445,7 +3445,7 @@ summary:focus-visible {
         border-radius: 14px;
     }
     .demo-profile-photo {
-        grid-template-columns: 60px minmax(0, 1fr);
+        grid-template-columns: minmax(0, 1fr);
         gap: 11px;
         padding: 12px;
     }
@@ -3474,9 +3474,7 @@ summary:focus-visible {
     .demo-panel {
         padding: 17px 14px;
     }
-    .demo-panel-heading {
-        align-items: flex-start;
-    }
+
     .demo-panel-heading h2,
     .demo-shortcuts-panel h2 {
         font-size: 1rem;
@@ -7821,7 +7819,7 @@ summary:focus-visible {
         min-width: 0;
         flex: 1;
         align-items: flex-start;
-        gap: 12px;
+        gap: 22px;
     }
     .professional-dashboard-page-heading-copy {
         min-width: 0;
@@ -11365,7 +11363,6 @@ button.ui-button.ui-button--primary.ui-button--default.sair_minha_conta {
 
     .professional-dashboard-text-link {
         min-height: 44px;
-        padding: 8px 4px;
     }
 
     .professional-dashboard-logout {
