@@ -11353,3 +11353,93 @@ button.ui-button.ui-button--primary.ui-button--default.sair_minha_conta {
         height: 40px;
     }
 }
+
+
+/* Feedback de pressionamento e áreas de toque — mobile e dispositivos touch. */
+@media (hover: none), (pointer: coarse), (max-width: 760px) {
+    :where(
+        button:not(:disabled),
+        a[href]:not([aria-disabled="true"]),
+        summary,
+        [role="button"]:not([aria-disabled="true"])
+    ) {
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    :where(
+        button:not(:disabled),
+        a[href]:not([aria-disabled="true"]),
+        summary,
+        [role="button"]:not([aria-disabled="true"])
+    ):active {
+        filter: brightness(0.94);
+    }
+
+    .ui-button:active:not(:disabled),
+    .ui-interactive-fill-link:active:not([aria-disabled="true"]) {
+        filter: brightness(0.96);
+    }
+
+    .auth-demo-password-toggle {
+        width: 44px;
+        height: 44px;
+    }
+
+    .auth-demo-text-button {
+        display: inline-flex;
+        min-height: 40px;
+        align-items: center;
+        justify-content: center;
+        padding: 4px 6px;
+        margin: -4px -6px;
+    }
+
+    .professional-dashboard-text-link {
+        min-height: 44px;
+        padding: 8px 4px;
+    }
+
+    .professional-dashboard-logout {
+        min-height: 44px;
+    }
+
+    .professional-service-search-control .ui-input {
+        padding-right: 52px;
+    }
+
+    .professional-service-search-clear {
+        right: 0;
+        width: 44px;
+        height: 44px;
+    }
+
+    .professional-service-filter {
+        min-height: 44px;
+        padding-right: 12px;
+        padding-left: 12px;
+    }
+
+    .public-profile-settings-preview {
+        min-height: 44px;
+    }
+
+    .public-profile-selected-actions {
+        gap: 6px;
+    }
+
+    .public-profile-selected-actions button {
+        width: 44px;
+        height: 44px;
+    }
+
+    .image-editor-aspect-button {
+        min-height: 44px;
+        padding-right: 12px;
+        padding-left: 12px;
+    }
+
+    .service-gallery-arrow {
+        width: 44px;
+        height: 44px;
+    }
+}
