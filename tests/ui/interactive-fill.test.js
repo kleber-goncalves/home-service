@@ -110,7 +110,11 @@ test("painel profissional disponibiliza um botão mobile conectado à navegaçã
     assert.ok(page.includes("onClick={() => setMobileMenuOpen((open) => !open)}"));
     assert.match(page, /role={mobileMenuOpen \? "dialog" : undefined}/);
     assert.match(page, /aria-modal={mobileMenuOpen \? "true" : undefined}/);
-    assert.match(css, /@media \(max-width: 780px\)[\s\S]*?\.professional-dashboard-topbar\s*\{[\s\S]*?display: flex/);
+    assert.match(page, /className="professional-dashboard-page-heading-top"[\s\S]*?className="professional-dashboard-menu-toggle"[\s\S]*?className="professional-dashboard-page-heading-copy"/);
+    assert.equal(page.includes("professional-dashboard-topbar"), false);
+    assert.match(css, /\.professional-dashboard-menu-toggle\s*\{\s*display: none;/);
+    assert.match(css, /@media \(max-width: 780px\)[\s\S]*?\.professional-dashboard-menu-toggle\s*\{[\s\S]*?display: grid/);
+    assert.match(css, /@media \(max-width: 780px\)[\s\S]*?\.professional-dashboard-page-heading-top\s*\{[\s\S]*?width: 100%/);
     assert.match(css, /\.professional-dashboard-menu-toggle\s*\{[\s\S]*?width: 44px;[\s\S]*?height: 44px;/);
 });
 
