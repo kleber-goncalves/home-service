@@ -581,9 +581,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** f051cc91cd0f31cee6b339f8d35345c29b69c6e4
-- **Data do commit:** 2026-12-08T17:14:37-03:00
-- **Mensagem do commit:** Merge branch 'dev' of https://github.com/kleber-goncalves/home-service into dev
+- **Commit de referência:** 4969cebb66e1ce844c4acf0371f764e12e26fffd
+- **Data do commit:** 2026-12-08T17:24:37-03:00
+- **Mensagem do commit:** feat(footer): add accessible mobile details disclosure
 - **Branch desta execução:** dev
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 17
@@ -758,13 +758,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| 4969ceb | 2026-12-08 | feat(footer): add accessible mobile details disclosure |
+| 9240e86 | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
 | f051cc9 | 2026-12-08 | Merge branch 'dev' of https://github.com/kleber-goncalves/home-service into dev |
 | 263373e | 2026-12-08 | style(service-quote-dialog): alterar variante do botão "Cancelar" para ghost |
 | ad709d1 | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
 | 29968c8 | 2026-12-08 | chore(auth): remover código de cadastro não utilizado |
 | 8625724 | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
 | 98dbf17 | 2026-12-08 | test(ui): alinhar regressão à variante atual do menu |
-| 160db4f | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
-| 3ff11af | 2026-12-08 | fix(auth): agendar transição final do carregamento |
 
 <!-- END AUTO-GENERATED SECTION -->
