@@ -156,3 +156,35 @@ test("filtros de serviços aparecem em duas colunas no mobile sem rolagem horizo
     assert.ok(mobileButton.includes("min-height: 44px;"));
     assert.ok(mobileButton.includes("justify-content: space-between;"));
 });
+
+test("categorias da homepage quebram em novas linhas no mobile sem rolagem horizontal", async () => {
+    const css = await readFile(new URL("../../src/index.css", import.meta.url), "utf8");
+    const component = await readFile(new URL("../../src/components/home/category-featured-services.jsx", import.meta.url), "utf8");
+    const desktopStart = css.indexOf(".category-featured-tabs {");
+    const mobileStart = css.indexOf("@media (max-width: 640px) {", desktopStart);
+    const mobileEnd = css.indexOf(".category-featured-grid {", mobileStart);
+    const desktopTabs = css.slice(desktopStart, css.indexOf(".category-featured-tab {", desktopStart));
+    const mobileTabs = css.slice(mobileStart, mobileEnd);
+    const mobileGroupStart = mobileTabs.indexOf(".category-featured-tabs {");
+    const mobileButtonStart = mobileTabs.indexOf(".category-featured-tab {", mobileGroupStart);
+    const mobileIconStart = mobileTabs.indexOf(".category-featured-tab > svg", mobileButtonStart);
+    const mobileLabelStart = mobileTabs.indexOf(".category-featured-tab > span", mobileIconStart);
+    const mobileGroup = mobileTabs.slice(mobileGroupStart, mobileButtonStart);
+    const mobileButton = mobileTabs.slice(mobileButtonStart, mobileIconStart);
+    const mobileIcon = mobileTabs.slice(mobileIconStart, mobileLabelStart);
+
+    assert.ok(desktopTabs.includes("display: flex;"));
+    assert.ok(mobileGroup.includes("display: flex;"));
+    assert.ok(mobileGroup.includes("flex-wrap: wrap;"));
+    assert.ok(mobileGroup.includes("overflow: visible;"));
+    assert.ok(mobileGroup.includes("margin-right: 0;"));
+    assert.equal(mobileGroup.includes("overflow-x: auto;"), false);
+    assert.ok(mobileButton.includes("flex: 0 1 auto;"));
+    assert.ok(mobileButton.includes("min-height: 44px;"));
+    assert.ok(mobileButton.includes("white-space: normal;"));
+    assert.ok(mobileIcon.includes("width: 19px;"));
+    assert.ok(mobileIcon.includes("height: 19px;"));
+    assert.match(component, /role="tablist"/);
+    assert.match(component, /role="tab"/);
+    assert.match(component, /aria-selected={isSelected}/);
+});
