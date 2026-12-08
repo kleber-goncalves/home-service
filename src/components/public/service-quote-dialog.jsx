@@ -238,7 +238,7 @@ export default function ServiceQuoteDialog({ service, priceLabel = "" }) {
                             </div>
 
                             <DialogFooter className="service-quote-dialog__footer">
-                                <Button type="button" variant="outline" onClick={closeDialog}>Cancelar</Button>
+                                <Button type="button" variant="ghost" onClick={closeDialog}>Cancelar</Button>
                                 <Button type="submit">Revisar mensagem</Button>
                             </DialogFooter>
                         </form>
