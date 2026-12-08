@@ -581,9 +581,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 63b5c0d1c353cb23ef74432af0b4f550709ea46a
-- **Data do commit:** 2026-12-08T15:08:42-03:00
-- **Mensagem do commit:** fix(mobile): aplicar preenchimento azul aos links do submenu
+- **Commit de referência:** efc1a666bec9d72bbdb24ea58b7310f2ea0b4e0f
+- **Data do commit:** 2026-12-08T15:08:45-03:00
+- **Mensagem do commit:** test(ui): cobrir cores do submenu mobile de serviços
 - **Branch desta execução:** dev
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 17
@@ -757,6 +757,7 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| efc1a66 | 2026-12-08 | test(ui): cobrir cores do submenu mobile de serviços |
 | 63b5c0d | 2026-12-08 | fix(mobile): aplicar preenchimento azul aos links do submenu |
 | 67c06b6 | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
 | 71f0527 | 2026-12-08 | fix(ui): ajustar estilos e classes na navegação móvel |
@@ -764,6 +765,5 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 | e9b3b2e | 2026-12-08 | test(ui): validar categorias flexíveis na homepage mobile |
 | d27710c | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
 | 2f2f393 | 2026-12-08 | style(mobile): permitir quebra das categorias da homepage |
-| 3243337 | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
