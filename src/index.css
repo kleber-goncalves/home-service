@@ -7180,7 +7180,6 @@ summary:focus-visible {
     justify-content: flex-start;
     gap: 12px;
     padding: 0 11px;
-    color: #5c6c7e;
     background: transparent;
     border: 0;
     border-radius: 10px;
@@ -7203,7 +7202,7 @@ summary:focus-visible {
     text-align: left;
 }
 .professional-dashboard-nav-item.ui-button--primary {
-    --ui-fill-background: #0e3474;
+    --ui-fill-background: #1558d6;
     --ui-fill-foreground: #ffffff;
 }
 .professional-dashboard-nav-item:hover:not(:disabled) {
@@ -7213,7 +7212,7 @@ summary:focus-visible {
 }
 .professional-dashboard-nav-item.is-active {
     color: #1558d6;
-    background: #eff6ff;
+    background: #ffffff;
     font-weight: 800;
 }
 .professional-dashboard-nav-item:focus-visible,
