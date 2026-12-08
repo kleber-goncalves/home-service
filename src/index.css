@@ -29,6 +29,7 @@
     --color-text-muted: #64748b;
     --color-surface: #ffffff;
     --color-surface-muted: #f6f7f7;
+    --site-footer-background: #0d2342;
     --color-border: #e1e9f3;
     --color-focus: #74a9ff;
     --radius-card: 17px;
@@ -306,8 +307,9 @@ summary:focus-visible {
     z-index: 50;
     top: 0;
     width: 100%;
-    background: rgba(255, 255, 255, 0.96);
+    background-color: rgba(255, 255, 255, 0.96);
     backdrop-filter: blur(14px);
+    transition: background-color 180ms ease;
 }
 .nav-shell {
     min-height: 78px;
@@ -1433,7 +1435,7 @@ summary:focus-visible {
 /* Footer */
 .site-footer {
     color: #fff;
-    background: #0d2342;
+    background: var(--site-footer-background);
 }
 .footer-main {
     display: grid;
@@ -1554,7 +1556,9 @@ summary:focus-visible {
         transition:
             max-height 220ms ease,
             opacity 180ms ease,
-            padding 220ms ease;
+            padding 220ms ease,
+            background-color 180ms ease,
+            border-color 180ms ease;
     }
     .mobile-nav.is-open {
         max-height: 380px;
@@ -6998,7 +7002,9 @@ summary:focus-visible {
         transition:
             max-height 220ms ease,
             opacity 180ms ease,
-            padding 220ms ease;
+            padding 220ms ease,
+            background-color 180ms ease,
+            border-color 180ms ease;
     }
 
     .site-header .mobile-nav.is-open {
@@ -11956,5 +11962,94 @@ button.ui-button.ui-button--primary.ui-button--default.sair_minha_conta {
     }
     .professional-dashboard-kpi-label {
         font-size: 0.75rem;
+    }
+}
+
+
+/* Header contextual — adapta o contraste quando o footer passa por baixo da navegação. */
+.site-header[data-over-footer="true"] {
+    background-color: var(--site-footer-background);
+}
+
+.site-header .brande-contect-txt,
+.site-header .desktop-nav > a,
+.site-header .desktop-services-menu > summary,
+.site-header .mobile-menu-toggle {
+    transition:
+        color 180ms ease,
+        background-color 180ms ease,
+        border-color 180ms ease;
+}
+
+.site-header[data-over-footer="true"] .brande-contect-txt,
+.site-header[data-over-footer="true"] .desktop-nav > a,
+.site-header[data-over-footer="true"] .desktop-services-menu > summary {
+    color: #fff;
+}
+
+.site-header[data-over-footer="true"] .desktop-nav > a:hover,
+.site-header[data-over-footer="true"] .desktop-services-menu > summary:hover,
+.site-header[data-over-footer="true"] .desktop-services-menu[open] > summary {
+    color: #c7dcff;
+}
+
+.site-header[data-over-footer="true"] .desktop-nav > a[aria-current="page"],
+.site-header[data-over-footer="true"] .desktop-services-menu > summary[aria-current="page"] {
+    color: #fff;
+}
+
+.site-header[data-over-footer="true"] .desktop-nav > a:focus-visible,
+.site-header[data-over-footer="true"] .desktop-services-menu > summary:focus-visible {
+    outline: 2px solid #c7dcff;
+    outline-offset: 4px;
+    border-radius: 4px;
+}
+
+.site-header[data-over-footer="true"] .mobile-menu-toggle {
+    color: #fff;
+    background-color: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+.site-header[data-over-footer="true"] .mobile-nav {
+    color: #fff;
+    background-color: var(--site-footer-background);
+    border-top-color: rgba(255, 255, 255, 0.16);
+}
+
+.site-header[data-over-footer="true"] .mobile-nav-group-label {
+    color: #b8c8dd;
+}
+
+.site-header[data-over-footer="true"] .mobile-nav-group--account {
+    border-top-color: rgba(255, 255, 255, 0.18);
+}
+
+/* Superfícies claras internas continuam com seus próprios textos escuros para preservar contraste. */
+.site-header[data-over-footer="true"] .mobile-nav a:not(.service-mobile):not(.mobile-nav-auth-link):not(.mobile-nav-link--professional) {
+    color: #fff;
+}
+
+.site-header[data-over-footer="true"] .mobile-menu-toggle:focus-visible,
+.site-header[data-over-footer="true"] .mobile-nav a:focus-visible,
+.site-header[data-over-footer="true"] .mobile-nav summary:focus-visible,
+.site-header[data-over-footer="true"] .account-menu-trigger:focus-visible {
+    outline-color: #c7dcff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .site-header,
+    .site-header .brande-contect-txt,
+    .site-header .desktop-nav > a,
+    .site-header .desktop-services-menu > summary,
+    .site-header .mobile-menu-toggle {
+        transition: none;
+    }
+
+    .site-header .mobile-nav {
+        transition:
+            max-height 220ms ease,
+            opacity 180ms ease,
+            padding 220ms ease;
     }
 }
