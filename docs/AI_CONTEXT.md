@@ -581,9 +581,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** bb9668cea00a181558af5bdb7193cd54ffcf6f2e
-- **Data do commit:** 2026-12-08T15:36:50-03:00
-- **Mensagem do commit:** fix(header): respeitar movimento reduzido no tema contextual
+- **Commit de referência:** e0127e3b88d3149e0495d82a6675f6350f07e3cb
+- **Data do commit:** 2026-12-08T15:37:06-03:00
+- **Mensagem do commit:** test(ui): cobrir tema contextual do header sobre footer
 - **Branch desta execução:** dev
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 17
@@ -757,13 +757,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| e0127e3 | 2026-12-08 | test(ui): cobrir tema contextual do header sobre footer |
+| 53892bf | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
 | bb9668c | 2026-12-08 | fix(header): respeitar movimento reduzido no tema contextual |
 | 6b81d84 | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
 | 6a11baf | 2026-12-08 | style(header): inverter contraste sobre o footer |
 | 186c4fb | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
 | 879f4ee | 2026-12-08 | feat(header): detectar sobreposição do footer |
 | 20bc1cf | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
-| 309f465 | 2026-12-08 | style(css): ajustar posicionamento das decorações hero para telas menores |
-| d0f747f | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
