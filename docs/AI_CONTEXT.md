@@ -581,9 +581,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** aa9765174a6f10200454817d2156259e62c6c48f
-- **Data do commit:** 2026-12-08T09:37:17-03:00
-- **Mensagem do commit:** chore: update dependencies and enhance CSS styles
+- **Commit de referência:** e71127c169714f74077073326daf0cbba7dab4e3
+- **Data do commit:** 2026-12-08T09:44:18-03:00
+- **Mensagem do commit:** feat(touch): acelerar feedback radial em toques
 - **Branch desta execução:** feat/escala-tipografica-responsiva
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 17
@@ -757,13 +757,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| e71127c | 2026-12-08 | feat(touch): acelerar feedback radial em toques |
+| 6e38742 | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
 | aa97651 | 2026-12-08 | chore: update dependencies and enhance CSS styles |
 | 9052074 | 2026-12-07 | docs(ai-context): atualizar snapshot automaticamente |
 | 34fbe07 | 2026-12-07 | docs(ai-context): atualizar snapshot automaticamente |
 | 07bc893 | 2026-12-07 | docs(ai-context): atualizar snapshot automaticamente |
 | 30987e2 | 2026-12-07 | docs(ai-context): atualizar snapshot automaticamente |
 | 7c1266f | 2026-12-07 | fix(header): permitir rolagem no menu em telas baixas |
-| ba803fe | 2026-12-07 | fix(header): manter nome acessível no botão da conta |
-| fce9484 | 2026-12-07 | style(header): refinar menu responsivo mobile |
 
 <!-- END AUTO-GENERATED SECTION -->
