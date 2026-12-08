@@ -581,9 +581,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 8357fbbc2994a01ed27cd586b4c638d2be16f4e3
-- **Data do commit:** 2026-12-08T15:49:39-03:00
-- **Mensagem do commit:** style(header): ajustar cores e gradientes para melhor contraste sobre o footer
+- **Commit de referência:** c27110624d15e5edecbcc391611dfab4bc3deb12
+- **Data do commit:** 2026-12-08T15:56:45-03:00
+- **Mensagem do commit:** refactor(dialog): simplificar estrutura do formulário de serviços
 - **Branch desta execução:** dev
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 17
@@ -757,13 +757,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| c271106 | 2026-12-08 | refactor(dialog): simplificar estrutura do formulário de serviços |
+| 74e2bbb | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
 | 8357fbb | 2026-12-08 | style(header): ajustar cores e gradientes para melhor contraste sobre o footer |
 | 2634abb | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
 | e0127e3 | 2026-12-08 | test(ui): cobrir tema contextual do header sobre footer |
 | 53892bf | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
 | bb9668c | 2026-12-08 | fix(header): respeitar movimento reduzido no tema contextual |
 | 6b81d84 | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
-| 6a11baf | 2026-12-08 | style(header): inverter contraste sobre o footer |
-| 186c4fb | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
