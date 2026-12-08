@@ -280,17 +280,9 @@ test("menus Select do modal de serviço não são recortados pelo contêiner do 
     const select = await readFile(new URL("../../src/components/ui/select.jsx", import.meta.url), "utf8");
     const css = await readFile(new URL("../../src/index.css", import.meta.url), "utf8");
 
-    const modalRuleStart = css.lastIndexOf(".service-form-dialog {");
-    const modalRuleEnd = css.indexOf("}", modalRuleStart);
-    const modalRule = css.slice(modalRuleStart, modalRuleEnd);
-    const bodyRuleStart = css.lastIndexOf(".service-form-dialog__body {");
-    const bodyRuleEnd = css.indexOf("}", bodyRuleStart);
-    const bodyRule = css.slice(bodyRuleStart, bodyRuleEnd);
-
-    assert.ok(modalRuleStart >= 0, "A regra final do modal deve existir.");
-    assert.match(modalRule, /overflow:\s*visible;/);
-    assert.match(bodyRule, /overflow-y:\s*auto;/);
+    assert.match(css, /\.service-form-dialog\s*\{[^}]*max-height:\s*min\(90dvh,\s*820px\);[^}]*overflow:\s*visible;/);
+    assert.match(css, /\.service-form-dialog__body\s*\{[^}]*overflow-y:\s*auto;/);
     assert.match(css, /\.ui-select-content\s*\{[\s\S]*?z-index:\s*10000;/);
-    assert.match(select, /document\.querySelector\("dialog\\[open\\]"\)/);
+    assert.match(select, /document\.querySelector\("dialog\[open\]"\)/);
     assert.match(select, /SelectPrimitive\.Portal\(container=\{portalContainer\}\)/);
 });
