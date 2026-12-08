@@ -114,7 +114,8 @@ test("painel profissional disponibiliza um botão mobile conectado à navegaçã
     assert.equal(page.includes("professional-dashboard-topbar"), false);
     assert.match(css, /\.professional-dashboard-menu-toggle\s*\{\s*display: none;/);
     assert.match(css, /@media \(max-width: 780px\)[\s\S]*?\.professional-dashboard-menu-toggle\s*\{[\s\S]*?display: grid/);
-    assert.match(css, /\.professional-dashboard-page-heading-top\s*\{\s*min-width: 0;/);\n    assert.match(css, /@media \(max-width: 780px\)[\s\S]*?\.professional-dashboard-page-heading-top\s*\{[\s\S]*?display: flex;[\s\S]*?width: 100%/);
+    assert.match(css, /\.professional-dashboard-page-heading-top\s*\{\s*min-width: 0;/);
+    assert.match(css, /@media \(max-width: 780px\)[\s\S]*?\.professional-dashboard-page-heading-top\s*\{[\s\S]*?display: flex;[\s\S]*?width: 100%/);
     assert.match(css, /\.professional-dashboard-menu-toggle\s*\{[\s\S]*?width: 44px;[\s\S]*?height: 44px;/);
 });
 
@@ -128,4 +129,30 @@ test("menu mobile controla Escape, ciclo de foco e ocultação quando fechado", 
     assert.match(page, /mobileMenuToggleRef\.current\?\.focus\(\)/);
     assert.match(css, /\.professional-dashboard-sidebar\s*\{[\s\S]*?visibility: hidden;[\s\S]*?transition: transform 190ms ease, visibility 0s linear 190ms;/);
     assert.match(css, /\.professional-dashboard-sidebar\.is-open\s*\{[\s\S]*?visibility: visible;/);
+});
+
+test("filtros de serviços aparecem em duas colunas no mobile sem rolagem horizontal", async () => {
+    const css = await readFile(new URL("../../src/index.css", import.meta.url), "utf8");
+    const desktopStart = css.indexOf(".professional-service-filters {");
+    const desktopEnd = css.indexOf(".professional-service-filter {", desktopStart);
+    const mobileStart = css.indexOf("@media (max-width: 620px) {", desktopStart);
+    const mobileEnd = css.indexOf(".professional-service-list-heading {", mobileStart);
+    const desktopFilters = css.slice(desktopStart, desktopEnd);
+    const mobileFilters = css.slice(
+        mobileStart + "@media (max-width: 620px) {".length,
+        mobileEnd,
+    );
+    const mobileGroupStart = mobileFilters.indexOf(".professional-service-filters {");
+    const mobileButtonStart = mobileFilters.indexOf(".professional-service-filter {");
+    const mobileGroup = mobileFilters.slice(mobileGroupStart, mobileButtonStart);
+    const mobileButton = mobileFilters.slice(mobileButtonStart);
+
+    assert.ok(desktopFilters.includes("display: flex;"));
+    assert.ok(mobileGroup.includes("display: grid;"));
+    assert.ok(mobileGroup.includes("grid-template-columns: repeat(2, minmax(0, 1fr));"));
+    assert.ok(mobileGroup.includes("overflow: visible;"));
+    assert.equal(mobileGroup.includes("overflow-x: auto;"), false);
+    assert.ok(mobileButton.includes("width: 100%;"));
+    assert.ok(mobileButton.includes("min-height: 44px;"));
+    assert.ok(mobileButton.includes("justify-content: space-between;"));
 });
