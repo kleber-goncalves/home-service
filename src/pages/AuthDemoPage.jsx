@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import ProfessionalDashboardSkeleton from "@/components/professional/professional-dashboard-skeleton";
+import MorphLoading from "@/components/ui/morph-loading";
 import { appRequest } from "@/services/app-api";
 import { useAuth } from "@/hooks/use-auth";
 import { formatServicePriceInput, isServicePriceModeWithValue, parseServicePriceInput } from "@/lib/service-pricing";
@@ -65,6 +66,7 @@ export default function AuthDemoPage({ initialMode = "login" }) {
     const [serviceFormError, setServiceFormError] = useState(null);
     const [notice, setNotice] = useState(null);
     const [pageLoading, setPageLoading] = useState(true);
+    const [showReadyTransition, setShowReadyTransition] = useState(false);
     const [busy, setBusy] = useState(false);
     const [catalogReady, setCatalogReady] = useState(false);
     const [isEditingProfile, setIsEditingProfile] = useState(false);
@@ -84,6 +86,30 @@ export default function AuthDemoPage({ initialMode = "login" }) {
     const pausedServices = useMemo(() => services.filter((service) => service.status === "paused").length, [services]);
     const removedServices = useMemo(() => services.filter((service) => service.status === "removed").length, [services]);
     const editingService = services.find((service) => service.id === editingServiceId) || null;
+    const loadingPhase = showReadyTransition
+        ? "ready"
+        : pageLoading !== authLoading
+            ? "almost"
+            : "loading";
+    const loadingCopy = loadingPhase === "ready"
+        ? {
+            title: "Pronto!",
+            description: "Finalizamos as verificações. Vamos abrir o AgiPerto.",
+        }
+        : loadingPhase === "almost"
+            ? authLoading
+                ? {
+                    title: "Quase lá...",
+                    description: "A consulta do catálogo terminou. Estamos conferindo sua sessão.",
+                }
+                : {
+                    title: "Quase lá...",
+                    description: "Sua sessão já foi verificada. Estamos finalizando a consulta do catálogo.",
+                }
+            : {
+                title: "Carregando...",
+                description: "Estamos preparando os serviços e conferindo seu acesso.",
+            };
 
     useEffect(() => {
         let active = true;
@@ -125,6 +151,15 @@ export default function AuthDemoPage({ initialMode = "login" }) {
             active = false;
         };
     }, []);
+
+    useEffect(() => {
+        if (pageLoading || authLoading) return undefined;
+
+        setShowReadyTransition(true);
+        const timeoutId = window.setTimeout(() => setShowReadyTransition(false), 560);
+
+        return () => window.clearTimeout(timeoutId);
+    }, [pageLoading, authLoading]);
 
     function updateRegisterField(event) {
         const { name, value } = event.target;
@@ -675,16 +710,46 @@ export default function AuthDemoPage({ initialMode = "login" }) {
         }
     }
 
-    if (pageLoading || authLoading) {
+    if (pageLoading || authLoading || showReadyTransition) {
         return (
-            <main className="auth-demo-page">
-                <div className="auth-demo-shell">
-                    <div className="auth-demo-card">
-                        <span className="section-eyebrow">AgiPerto</span>
-                        <h2>Conectando ao cadastro...</h2>
-                        <p>Carregando a planilha e verificando sua sessão.</p>
+            <main className="auth-demo-page auth-loading-page" aria-busy={pageLoading || authLoading}>
+                <section className="auth-loading-card" role="status" aria-live="polite" aria-atomic="true">
+                    <div className="auth-loading-brand">
+                        <img
+                            className="auth-loading-brand-mark"
+                            src="/Logo AgiPerto com Ícone de Localização-sm-fund-soz.png"
+                            alt=""
+                            width="48"
+                            height="48"
+                        />
+                        <div className="auth-loading-brand-copy">
+                            <span className="auth-loading-brand-name">AgiPerto</span>
+                            <span className="auth-loading-brand-tagline">Agilidade que aproxima.</span>
+                        </div>
                     </div>
-                </div>
+
+                    <MorphLoading size="lg" className="auth-loading-morph" />
+
+                    <div className="auth-loading-copy" key={loadingPhase}>
+                        <h1>{loadingCopy.title}</h1>
+                        <p>{loadingCopy.description}</p>
+                    </div>
+
+                    <div className="auth-loading-steps" aria-hidden="true">
+                        <span className={`auth-loading-step ${authLoading ? "is-pending" : "is-complete"}`}>
+                            {authLoading
+                                ? <span className="auth-loading-step-pulse" />
+                                : <Check size={13} aria-hidden="true" />}
+                            Sessão
+                        </span>
+                        <span className={`auth-loading-step ${pageLoading ? "is-pending" : "is-complete"}`}>
+                            {pageLoading
+                                ? <span className="auth-loading-step-pulse" />
+                                : <Check size={13} aria-hidden="true" />}
+                            Catálogo
+                        </span>
+                    </div>
+                </section>
             </main>
         );
     }
