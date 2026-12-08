@@ -581,9 +581,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** f638008034f53cbd3a29c9b07a15786ab61aa7a7
-- **Data do commit:** 2026-12-08T16:53:24-03:00
-- **Mensagem do commit:** Merge branch 'dev' of https://github.com/kleber-goncalves/home-service into dev
+- **Commit de referência:** 29968c8ba6c54cc3b3c667d520c32c4496938b37
+- **Data do commit:** 2026-12-08T17:12:11-03:00
+- **Mensagem do commit:** chore(auth): remover código de cadastro não utilizado
 - **Branch desta execução:** dev
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 17
@@ -709,6 +709,7 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 - src/components/ui/dialog.jsx
 - src/components/ui/input.jsx
 - src/components/ui/interactive-fill-link.jsx
+- src/components/ui/morph-loading.jsx
 - src/components/ui/scroll-reveal.jsx
 - src/components/ui/select.jsx
 - src/components/ui/skeleton.jsx
@@ -757,13 +758,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
-| f638008 | 2026-12-08 | Merge branch 'dev' of https://github.com/kleber-goncalves/home-service into dev |
-| 466bd26 | 2026-12-08 | style(nav): alterar variante do botão de navegação para secundária |
-| 41c3bc7 | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
-| 2dda6d7 | 2026-12-08 | Merge branch 'dev' of https://github.com/kleber-goncalves/home-service into dev |
-| 1aadf83 | 2026-12-08 | style(nav): atualizar estilos dos itens do painel profissional |
-| bd1e765 | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
-| b4942db | 2026-12-08 | style(nav): atualizar cores de fundo e texto dos botões do painel profissional |
-| 411a1d2 | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
+| 29968c8 | 2026-12-08 | chore(auth): remover código de cadastro não utilizado |
+| 8625724 | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
+| 98dbf17 | 2026-12-08 | test(ui): alinhar regressão à variante atual do menu |
+| 160db4f | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
+| 3ff11af | 2026-12-08 | fix(auth): agendar transição final do carregamento |
+| 03d0599 | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
+| 259ddb4 | 2026-12-08 | test(auth): cobrir carregamento morph e progresso |
+| 4b8c6e9 | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->

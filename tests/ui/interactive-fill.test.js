@@ -119,19 +119,47 @@ test("painel profissional disponibiliza um botão mobile conectado à navegaçã
     assert.match(css, /\.professional-dashboard-menu-toggle\s*\{[\s\S]*?width: 44px;[\s\S]*?height: 44px;/);
 });
 
-test("navegação lateral profissional usa Button primary e preserva alinhamento e estados", async () => {
+test("navegação lateral profissional usa Button secondary e preserva alinhamento e estados", async () => {
     const page = await readFile(new URL("../../src/pages/ProfessionalDashboardPage.jsx", import.meta.url), "utf8");
     const button = await readFile(new URL("../../src/components/ui/button.jsx", import.meta.url), "utf8");
     const css = await readFile(new URL("../../src/index.css", import.meta.url), "utf8");
 
-    assert.match(page, /<Button[\s\S]*?variant="primary"[\s\S]*?className=\{["']professional-dashboard-nav-item/);
+    assert.match(page, /<Button[\s\S]*?variant="secondary"[\s\S]*?className=\{["']professional-dashboard-nav-item/);
     assert.match(page, /aria-current=\{activeSection === item\.id \? "page" : undefined\}/);
     assert.match(page, /onClick=\{\(\) => navigateTo\(item\.id\)\}/);
-    assert.match(button, /primary: "ui-button--primary"/);
+    assert.match(button, /secondary: "ui-button--secondary"/);
     assert.match(css, /\.professional-dashboard-nav-item\s*\{[\s\S]*?width: 100%;[\s\S]*?justify-content: flex-start;/);
     assert.match(css, /\.professional-dashboard-nav-item > \.ui-button-content\s*\{[\s\S]*?flex: 1;[\s\S]*?justify-content: flex-start;/);
-    assert.match(css, /\.professional-dashboard-nav-item\.ui-button--primary\s*\{[\s\S]*?--ui-fill-background: #0e3474;[\s\S]*?--ui-fill-foreground: #ffffff;/);
-    assert.match(css, /\.professional-dashboard-nav-item\.is-active\s*\{[\s\S]*?background: #eff6ff;[\s\S]*?font-weight: 800;/);
+    assert.match(css, /\.ui-button--secondary,\s*\.ui-button--outline\s*\{[\s\S]*?--ui-fill-background: #1558d6;[\s\S]*?--ui-fill-foreground: #ffffff;/);
+    assert.match(css, /\.professional-dashboard-nav-item\.is-active\s*\{[\s\S]*?color: #fff;[\s\S]*?background: #1558d6;[\s\S]*?font-weight: 800;/);
+});
+
+test("tela de carregamento usa morph AgiPerto e mensagens acompanham as etapas reais", async () => {
+    const page = await readFile(new URL("../../src/pages/AuthDemoPage.jsx", import.meta.url), "utf8");
+    const morph = await readFile(new URL("../../src/components/ui/morph-loading.jsx", import.meta.url), "utf8");
+    const css = await readFile(new URL("../../src/index.css", import.meta.url), "utf8");
+
+    assert.match(page, /import MorphLoading from "@\/components\/ui\/morph-loading"/);
+    assert.match(page, /src="\/Logo AgiPerto com Ícone de Localização-sm-fund-soz\.png"/);
+    assert.match(page, /<MorphLoading size="lg" className="auth-loading-morph" \/>/);
+    assert.match(page, /pageLoading !== authLoading/);
+    assert.match(page, /title: "Carregando\.\.\."/);
+    assert.match(page, /title: "Quase lá\.\.\."/);
+    assert.match(page, /title: "Pronto!"/);
+    assert.match(page, /setTimeout\(\(\) => setShowReadyTransition\(false\), 560\)/);
+    assert.match(page, /role="status" aria-live="polite" aria-atomic="true"/);
+    assert.match(page, /authLoading \? "is-pending" : "is-complete"/);
+    assert.match(page, /pageLoading \? "is-pending" : "is-complete"/);
+
+    assert.match(morph, /const SHAPES = \[0, 1, 2, 3\]/);
+    assert.match(morph, /animationDelay: `\$\{shape \* 0\.18\}s`/);
+    assert.match(morph, /aria-hidden="true"/);
+    for (const index of [0, 1, 2, 3]) {
+        assert.match(css, new RegExp(`@keyframes morph-${index}\\s*\\{`));
+    }
+    assert.match(css, /\.auth-loading-page\s*\{[\s\S]*?min-height: 100svh;/);
+    assert.match(css, /\.auth-loading-brand-mark\s*\{[\s\S]*?object-fit: contain;/);
+    assert.match(css, /@media \(prefers-reduced-motion: reduce\)[\s\S]*?\.morph-loading__shape/);
 });
 
 test("menu mobile controla Escape, ciclo de foco e ocultação quando fechado", async () => {
