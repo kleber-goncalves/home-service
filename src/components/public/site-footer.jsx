@@ -1,8 +1,8 @@
-import { useLayoutEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useReducedMotion, useScroll } from "framer-motion";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowUpRight, BriefcaseBusiness, Compass, Layers3 } from "lucide-react";
+import { ArrowUpRight, BriefcaseBusiness, ChevronDown, Compass, Layers3 } from "lucide-react";
 import AppLink from "@/components/public/app-link";
 import InteractiveFillLink from "@/components/ui/interactive-fill-link";
 import TextRevealByWord from "@/components/ui/text-reveal";
@@ -14,6 +14,7 @@ const FOOTER_ITEM_REVEAL_START = "top 67%";
 // O diretório aguarda mais tempo do que os outros itens do rodapé antes de ser exibido..
 const FOOTER_DIRECTORY_REVEAL_START = "top 96%";
 const FOOTER_ITEM_REVEAL_DURATION = 0.65;
+const FOOTER_MOBILE_QUERY = "(max-width: 760px)";
 
 const footerGroups = [
     {
@@ -58,10 +59,43 @@ export default function SiteFooter() {
     const headlineRef = useRef(null);
     const directoryRef = useRef(null);
     const prefersReducedMotion = useReducedMotion();
+    const [isMobileViewport, setIsMobileViewport] = useState(() =>
+        typeof window !== "undefined" &&
+        typeof window.matchMedia === "function" &&
+        window.matchMedia(FOOTER_MOBILE_QUERY).matches
+    );
+    const [mobileDetailsExpanded, setMobileDetailsExpanded] = useState(false);
+    const isDirectoryExpanded = !isMobileViewport || mobileDetailsExpanded;
+    const isMobileCollapsed = isMobileViewport && !mobileDetailsExpanded;
     const { scrollYProgress } = useScroll({
         target: headlineRef,
         offset: ["start 80%", "end 55%"],
     });
+
+    useEffect(() => {
+        if (typeof window === "undefined" || typeof window.matchMedia !== "function") return undefined;
+
+        const mediaQuery = window.matchMedia(FOOTER_MOBILE_QUERY);
+        const syncViewport = ({ matches }) => {
+            setIsMobileViewport(matches);
+            setMobileDetailsExpanded(!matches);
+        };
+
+        syncViewport(mediaQuery);
+        if (typeof mediaQuery.addEventListener === "function") {
+            mediaQuery.addEventListener("change", syncViewport);
+        } else {
+            mediaQuery.addListener(syncViewport);
+        }
+
+        return () => {
+            if (typeof mediaQuery.removeEventListener === "function") {
+                mediaQuery.removeEventListener("change", syncViewport);
+            } else {
+                mediaQuery.removeListener(syncViewport);
+            }
+        };
+    }, []);
 
     useLayoutEffect(() => {
         const footer = footerRef.current;
@@ -127,9 +161,14 @@ export default function SiteFooter() {
         return () => context.revert();
     }, [prefersReducedMotion]);
 
+    // The directory changes the document height; refresh ScrollTrigger after each state change.
+    useLayoutEffect(() => {
+        ScrollTrigger.refresh();
+    }, [isDirectoryExpanded]);
+
     return (
         <footer ref={footerRef} className="site-footer">
-            <div className="site-footer-panel w-full">
+            <div className={"site-footer-panel w-full" + (isMobileCollapsed ? " is-mobile-collapsed" : "")}>
                 <div className="footer-top">
                     <div className="footer-intro">
                         <div className="footer-brand-reveal" data-footer-reveal>
@@ -178,7 +217,37 @@ export default function SiteFooter() {
                     </div>
                 </div>
 
-                <nav ref={directoryRef} className="footer-directory" aria-label="Links do rodapé">
+                <button
+                    className="footer-mobile-toggle"
+                    type="button"
+                    aria-controls="site-footer-details"
+                    aria-expanded={isDirectoryExpanded}
+                    onClick={() => setMobileDetailsExpanded((expanded) => !expanded)}
+                >
+                    <span className="footer-mobile-toggle-copy">
+                        <span className="footer-mobile-toggle-label">
+                            {isDirectoryExpanded ? "Ocultar informações" : "Mais informações"}
+                        </span>
+                        <span className="footer-mobile-toggle-hint">
+                            Navegação, projeto e links úteis
+                        </span>
+                    </span>
+                    <ChevronDown className="footer-mobile-toggle-icon" size={19} aria-hidden="true" />
+                </button>
+
+                <div
+                    id="site-footer-details"
+                    className={"footer-mobile-details" + (isDirectoryExpanded ? " is-expanded" : "")}
+                    aria-hidden={!isDirectoryExpanded}
+                    inert={!isDirectoryExpanded}
+                    onTransitionEnd={(event) => {
+                        if (event.target === event.currentTarget && event.propertyName === "grid-template-rows") {
+                            ScrollTrigger.refresh();
+                        }
+                    }}
+                >
+                    <div className="footer-mobile-details-inner">
+                        <nav ref={directoryRef} className="footer-directory" aria-label="Links do rodapé">
                     {footerGroups.map((group) => (
                         <div className="footer-nav-column" key={group.title}>
                             <h3 data-footer-reveal>{group.title}</h3>
@@ -216,9 +285,11 @@ export default function SiteFooter() {
                     </div>
                 </nav>
 
-                <div className="footer-legal">
-                    <span data-footer-reveal>© {new Date().getFullYear()} AgiPerto.</span>
-                    <span data-footer-reveal>Feito para aproximar pessoas e serviços da região.</span>
+                        <div className="footer-legal">
+                            <span data-footer-reveal>© {new Date().getFullYear()} AgiPerto.</span>
+                            <span data-footer-reveal>Feito para aproximar pessoas e serviços da região.</span>
+                        </div>
+                    </div>
                 </div>
             </div>
         </footer>
