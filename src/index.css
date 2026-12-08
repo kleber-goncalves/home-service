@@ -12047,6 +12047,7 @@ button.ui-button.ui-button--primary.ui-button--default.sair_minha_conta {
     width: min(780px, calc(100vw - 32px));
     max-width: calc(100vw - 32px);
     max-height: min(90dvh, 820px);
+    overflow: visible;
     border-color: #dfe7f1;
     border-radius: 18px;
 }
