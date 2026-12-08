@@ -581,9 +581,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 085f33258bf8f75eb49ad98be0bc18255bf674db
-- **Data do commit:** 2026-12-08T16:11:27-03:00
-- **Mensagem do commit:** test(ui): corrigir seletor de portal JSX no teste
+- **Commit de referência:** 6e784bb3c95240e832a81c11df357bd4582bd6e7
+- **Data do commit:** 2026-12-08T16:21:00-03:00
+- **Mensagem do commit:** test(ui): corrigir padrões regex do teste de portal
 - **Branch desta execução:** dev
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 17
@@ -757,13 +757,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| 6e784bb | 2026-12-08 | test(ui): corrigir padrões regex do teste de portal |
+| 4c0d1b3 | 2026-12-08 | test(ui): cobrir portal do select em diálogo nativo |
+| da54b8c | 2026-12-08 | fix(select): montar portal dentro do diálogo após render |
+| 5da4633 | 2026-12-08 | fix(select): compartilhar referência do diálogo com menus |
+| c29f1fe | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
 | 085f332 | 2026-12-08 | test(ui): corrigir seletor de portal JSX no teste |
 | 12171a7 | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
 | e717750 | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
-| f8df772 | 2026-12-08 | test(ui): ajustar verificação do portal do select |
-| ae0bf23 | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
-| 02d31d1 | 2026-12-08 | test(ui): cobrir visibilidade dos menus select no modal |
-| 931e6b1 | 2026-12-08 | fix(dialog): permitir menus select fora dos limites do modal |
-| 32197a9 | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
