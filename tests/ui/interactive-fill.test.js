@@ -232,7 +232,7 @@ test("header adapta contraste quando o footer cruza a área da navegação", asy
 
     assert.ok(css.includes("--site-footer-background: #0d2342;"));
     assert.match(css, /\.site-footer\s*\{[\s\S]*?background: var\(--site-footer-background\);/);
-    assert.match(css, /\.site-header\[data-over-footer="true"\]\s*\{\s*background-color: var\(--site-footer-background\);/);
+    assert.match(css, /\.site-header\[data-over-footer="true"\]\s*\{\s*background:\s*linear-gradient\(rgba\(151, 220, 255, 0\.784\) 0%, rgb\(250, 253, 234\) 100%\);/);
     assert.match(css, /\.site-header\[data-over-footer="true"\] \.brande-contect-txt/);
     assert.match(css, /\.site-header\[data-over-footer="true"\] \.desktop-nav > a/);
     assert.match(css, /\.site-header\[data-over-footer="true"\] \.mobile-menu-toggle/);
