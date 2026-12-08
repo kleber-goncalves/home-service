@@ -581,10 +581,10 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 32dcc87e8998ab3cc84a6e99065c613331b07ebe
-- **Data do commit:** 2026-12-08T10:30:12-03:00
-- **Mensagem do commit:** Merge pull request #79 from kleber-goncalves/feat/escala-tipografica-responsiva
-- **Branch desta execução:** dev
+- **Commit de referência:** f4f8f68c370f8cc51482d8deaaa86143cfbd19ea
+- **Data do commit:** 2026-12-08T10:36:53-03:00
+- **Mensagem do commit:** feat(mobile): adicionar navegação ao painel profissional
+- **Branch desta execução:** feat/mobile-dashboard-navigation
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 17
 - **Dependências de runtime:** 9
@@ -757,13 +757,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| f4f8f68 | 2026-12-08 | feat(mobile): adicionar navegação ao painel profissional |
+| 449fb1d | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
 | 32dcc87 | 2026-12-08 | Merge pull request #79 from kleber-goncalves/feat/escala-tipografica-responsiva |
 | cfa1976 | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
 | 4b3aba6 | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
 | ca20a32 | 2026-12-08 | test(touch): validar feedback e alvos mobile |
 | a78f469 | 2026-12-08 | style(touch): adicionar feedback de pressionamento mobile |
 | e71127c | 2026-12-08 | feat(touch): acelerar feedback radial em toques |
-| 6e38742 | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
-| aa97651 | 2026-12-08 | chore: update dependencies and enhance CSS styles |
 
 <!-- END AUTO-GENERATED SECTION -->
