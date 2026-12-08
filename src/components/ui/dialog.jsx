@@ -1,5 +1,7 @@
-import { useEffect, useRef } from "react";
+import { createContext, useEffect, useRef } from "react";
 import { cn } from "@/lib/utils";
+
+export const DialogPortalContext = createContext(null);
 
 export function Dialog({ open, onOpenChange, ariaLabelledBy, children, className }) {
     const dialogRef = useRef(null);
@@ -17,6 +19,7 @@ export function Dialog({ open, onOpenChange, ariaLabelledBy, children, className
     }
 
     return (
+        <DialogPortalContext.Provider value={dialogRef}>
         <dialog
             data-lenis-prevent
             ref={dialogRef}
@@ -33,6 +36,7 @@ export function Dialog({ open, onOpenChange, ariaLabelledBy, children, className
         >
             {children}
         </dialog>
+        </DialogPortalContext.Provider>
     );
 }
 
