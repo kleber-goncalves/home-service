@@ -7201,10 +7201,7 @@ summary:focus-visible {
     min-width: 0;
     text-align: left;
 }
-.professional-dashboard-nav-item.ui-button--secondary {
-    --ui-fill-background: #fff;
-    --ui-fill-foreground: #000;
-}
+
 .professional-dashboard-nav-item:hover:not(:disabled) {
     color: #fff;
     background: #1558d6;
