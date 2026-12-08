@@ -335,3 +335,31 @@ test("menus Select usam o portal do diálogo e preservam o seletor público de c
     assert.match(servicesPage, /<SelectTrigger id="services-category">/);
     assert.match(servicesPage, /@\/components\/ui\/select/);
 });
+
+
+test("footer mobile recolhe o diretório com um controle acessível e preserva o desktop aberto", async () => {
+    const footer = await readFile(new URL("../../src/components/public/site-footer.jsx", import.meta.url), "utf8");
+    const css = await readFile(new URL("../../src/index.css", import.meta.url), "utf8");
+
+    assert.match(footer, /useEffect, useLayoutEffect, useRef, useState/);
+    assert.match(footer, /const FOOTER_MOBILE_QUERY = "\(max-width: 760px\)"/);
+    assert.match(footer, /window\.matchMedia\(FOOTER_MOBILE_QUERY\)/);
+    assert.match(footer, /setMobileDetailsExpanded\(!matches\)/);
+    assert.match(footer, /aria-controls="site-footer-details"/);
+    assert.match(footer, /aria-expanded=\{isDirectoryExpanded\}/);
+    assert.match(footer, /aria-hidden=\{!isDirectoryExpanded\}/);
+    assert.match(footer, /inert=\{!isDirectoryExpanded\}/);
+    assert.match(footer, /id="site-footer-details"/);
+    assert.match(footer, /"Mais informações"/);
+    assert.match(footer, /"Ocultar informações"/);
+    assert.match(footer, /ScrollTrigger\.refresh\(\)/);
+    assert.match(footer, /isMobileCollapsed \? " is-mobile-collapsed" : ""/);
+
+    assert.match(css, /\.footer-mobile-toggle\s*\{\s*display: none;/);
+    assert.match(css, /\.footer-mobile-details\s*\{\s*display: block;/);
+    assert.match(css, /@media \(max-width: 760px\)[\s\S]*?\.footer-mobile-toggle\s*\{[\s\S]*?display: flex;/);
+    assert.match(css, /\.footer-mobile-details\s*\{[\s\S]*?grid-template-rows: 0fr;[\s\S]*?opacity: 0;/);
+    assert.match(css, /\.footer-mobile-details\.is-expanded\s*\{[\s\S]*?grid-template-rows: 1fr;[\s\S]*?opacity: 1;/);
+    assert.match(css, /\.footer-mobile-details-inner\s*\{[\s\S]*?overflow: hidden;/);
+    assert.match(css, /@media \(prefers-reduced-motion: reduce\)[\s\S]*?\.footer-mobile-details,[\s\S]*?transition: none;/);
+});
