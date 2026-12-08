@@ -581,8 +581,8 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** f638008034f53cbd3a29c9b07a15786ab61aa7a7
-- **Data do commit:** 2026-12-08T16:53:24-03:00
+- **Commit de referência:** ce3042d20aa55fd204c77521249f4102c2d1bb74
+- **Data do commit:** 2026-12-08T16:55:03-03:00
 - **Mensagem do commit:** Merge branch 'dev' of https://github.com/kleber-goncalves/home-service into dev
 - **Branch desta execução:** dev
 - **Projeto declarado:** home-service@0.0.0
@@ -757,13 +757,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| ce3042d | 2026-12-08 | Merge branch 'dev' of https://github.com/kleber-goncalves/home-service into dev |
+| f32bc84 | 2026-12-08 | style(nav): remover estilos da classe ui-button--secondary e adicionar hover para itens do painel profissional |
+| d374dff | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
 | f638008 | 2026-12-08 | Merge branch 'dev' of https://github.com/kleber-goncalves/home-service into dev |
 | 466bd26 | 2026-12-08 | style(nav): alterar variante do botão de navegação para secundária |
 | 41c3bc7 | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
 | 2dda6d7 | 2026-12-08 | Merge branch 'dev' of https://github.com/kleber-goncalves/home-service into dev |
 | 1aadf83 | 2026-12-08 | style(nav): atualizar estilos dos itens do painel profissional |
-| bd1e765 | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
-| b4942db | 2026-12-08 | style(nav): atualizar cores de fundo e texto dos botões do painel profissional |
-| 411a1d2 | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
