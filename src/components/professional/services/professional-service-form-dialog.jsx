@@ -85,9 +85,7 @@ export default function ProfessionalServiceFormDialog({
             <DialogContent className="service-form-dialog__content">
                 <DialogHeader className="service-form-dialog__header">
                     <div>
-                        <span className="service-form-dialog__eyebrow">
-                            {isEditing ? "ATUALIZAÇÃO DO ANÚNCIO" : "NOVO ANÚNCIO"}
-                        </span>
+
                         <DialogTitle id={titleId}>
                             {isEditing ? "Editar serviço" : "Criar novo serviço"}
                         </DialogTitle>

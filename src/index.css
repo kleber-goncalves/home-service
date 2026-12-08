@@ -12006,7 +12006,6 @@ button.ui-button.ui-button--primary.ui-button--default.sair_minha_conta {
 .site-header[data-over-footer="true"] .mobile-nav {
     color: #fff;
     background: linear-gradient(rgba(151, 220, 255, 0.784) 0%, rgb(250, 253, 234) 100%);
-    border-top-color: rgba(255, 255, 255, 0.16);
 }
 
 .site-header[data-over-footer="true"] .mobile-nav-group-label {
