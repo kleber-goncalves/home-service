@@ -293,36 +293,26 @@ export default function ProfessionalDashboardPage({ currentUser, csrfToken, serv
             </aside>
 
             <div className="professional-dashboard-main">
-                <header className="professional-dashboard-topbar">
-                    <div className="professional-dashboard-topbar-left">
-                        <button
-                            ref={mobileMenuToggleRef}
-                            className="professional-dashboard-menu-toggle"
-                            type="button"
-                            aria-label={mobileMenuOpen ? "Fechar menu de navegação" : "Abrir menu de navegação"}
-                            aria-controls="professional-dashboard-navigation"
-                            aria-expanded={mobileMenuOpen}
-                            onClick={() => setMobileMenuOpen((open) => !open)}
-                        >
-                            {mobileMenuOpen ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
-                        </button>
-                        <div className="professional-dashboard-topbar-copy">
-                            <span className="professional-dashboard-topbar-label">ÁREA PROFISSIONAL</span>
-                            <strong className="professional-dashboard-topbar-title">{pageHeading.title}</strong>
-                        </div>
-                    </div>
-                    <div className="professional-dashboard-connected" aria-label="Conta ativa">
-                        <i aria-hidden="true" />
-                        <span>Conta ativa</span>
-                    </div>
-                </header>
 
                 <div ref={dashboardContentRef} className="professional-dashboard-content" id="professional-dashboard-content" tabIndex="-1">
                     <div className="professional-dashboard-page-heading">
-                        <div>
-                            <span className="section-eyebrow">{pageHeading.eyebrow}</span>
-                            <h1>{pageHeading.title}</h1>
-                            <p>{pageHeading.description}</p>
+                        <div className="professional-dashboard-page-heading-top">
+                            <button
+                                ref={mobileMenuToggleRef}
+                                className="professional-dashboard-menu-toggle"
+                                type="button"
+                                aria-label={mobileMenuOpen ? "Fechar menu de navegação" : "Abrir menu de navegação"}
+                                aria-controls="professional-dashboard-navigation"
+                                aria-expanded={mobileMenuOpen}
+                                onClick={() => setMobileMenuOpen((open) => !open)}
+                            >
+                                {mobileMenuOpen ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
+                            </button>
+                            <div className="professional-dashboard-page-heading-copy">
+                                <span className="section-eyebrow">{pageHeading.eyebrow}</span>
+                                <h1>{pageHeading.title}</h1>
+                                <p>{pageHeading.description}</p>
+                            </div>
                         </div>
                         {activeSection === "overview" && (
                             <div className="professional-dashboard-heading-actions">
