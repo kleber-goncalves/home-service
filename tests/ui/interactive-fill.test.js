@@ -107,7 +107,7 @@ test("painel profissional disponibiliza um botão mobile conectado à navegaçã
     assert.match(page, /professional-dashboard-menu-toggle/);
     assert.match(page, /aria-controls="professional-dashboard-navigation"/);
     assert.match(page, /aria-expanded={mobileMenuOpen}/);
-    assert.match(page, /onClick={() => setMobileMenuOpen\(\(open\) => !open\)}/);
+    assert.ok(page.includes("onClick={() => setMobileMenuOpen((open) => !open)}"));
     assert.match(page, /role={mobileMenuOpen \? "dialog" : undefined}/);
     assert.match(page, /aria-modal={mobileMenuOpen \? "true" : undefined}/);
     assert.match(css, /@media \(max-width: 780px\)[\s\S]*?\.professional-dashboard-topbar\s*\{[\s\S]*?display: flex/);
