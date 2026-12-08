@@ -278,7 +278,7 @@ test("formulário de serviço apresenta grupos claros e mantém os controles ess
         assert.ok(dialog.includes(control), `O formulário deve preservar: ${control}`);
     }
 
-    assert.ok(dialog.includes('aria-live="polite"'));
+    assert.ok(dialog.includes('role="alert"'));
     assert.ok(dialog.includes("getSelectedCitiesLabel(selectedCityCount)"));
     assert.ok(dialog.includes("service-form-dialog__city-status"));
     assert.ok(dialog.includes("variant=\"outline\" onClick={requestClose}"));
