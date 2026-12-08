@@ -12047,9 +12047,6 @@ button.ui-button.ui-button--primary.ui-button--default.sair_minha_conta {
     }
 
     .site-header .mobile-nav {
-        transition:
-            max-height 220ms ease,
-            opacity 180ms ease,
-            padding 220ms ease;
+        transition: none;
     }
 }
