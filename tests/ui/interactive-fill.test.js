@@ -217,3 +217,26 @@ test("links do menu mobile de serviços usam a configuração azul do preenchime
     assert.ok(fillRule.includes("--ui-fill-background: #1558d6;"));
     assert.ok(fillRule.includes("--ui-fill-foreground: #fff;"));
 });
+
+test("header adapta contraste quando o footer cruza a área da navegação", async () => {
+    const header = await readFile(new URL("../../src/components/home/site-header.jsx", import.meta.url), "utf8");
+    const footer = await readFile(new URL("../../src/components/public/site-footer.jsx", import.meta.url), "utf8");
+    const css = await readFile(new URL("../../src/index.css", import.meta.url), "utf8");
+
+    assert.ok(header.includes('document.querySelector(".site-footer")'));
+    assert.ok(header.includes("new IntersectionObserver(([entry]) =>"));
+    assert.ok(header.includes("new ResizeObserver(syncFooterObserver)"));
+    assert.ok(header.includes("rootMargin: `0px 0px -${bottomMargin}px 0px`"));
+    assert.ok(header.includes('data-over-footer={isOverFooter ? "true" : undefined}'));
+    assert.ok(footer.includes('className="site-footer"'));
+
+    assert.ok(css.includes("--site-footer-background: #0d2342;"));
+    assert.match(css, /\.site-footer\s*\{[\s\S]*?background: var\(--site-footer-background\);/);
+    assert.match(css, /\.site-header\[data-over-footer="true"\]\s*\{\s*background-color: var\(--site-footer-background\);/);
+    assert.match(css, /\.site-header\[data-over-footer="true"\] \.brande-contect-txt/);
+    assert.match(css, /\.site-header\[data-over-footer="true"\] \.desktop-nav > a/);
+    assert.match(css, /\.site-header\[data-over-footer="true"\] \.mobile-menu-toggle/);
+    assert.match(css, /\.site-header\[data-over-footer="true"\] \.mobile-nav a:not\(\.service-mobile\)/);
+    assert.match(css, /@media \(prefers-reduced-motion: reduce\)[\s\S]*?\.site-header \.mobile-nav\s*\{\s*transition: none;/);
+});
+
