@@ -7201,18 +7201,18 @@ summary:focus-visible {
     min-width: 0;
     text-align: left;
 }
-.professional-dashboard-nav-item.ui-button--primary {
-    --ui-fill-background: #1558d6;
-    --ui-fill-foreground: #ffffff;
+.professional-dashboard-nav-item.ui-button--secondary {
+    --ui-fill-background: #fff;
+    --ui-fill-foreground: #000;
 }
 .professional-dashboard-nav-item:hover:not(:disabled) {
-    color: var(--navy);
-    background: #f6f8fa;
+    color: #fff;
+    background: #1558d6;
     transform: none;
 }
 .professional-dashboard-nav-item.is-active {
-    color: #1558d6;
-    background: #ffffff;
+    color: #fff;
+    background: #1558d6;
     font-weight: 800;
 }
 .professional-dashboard-nav-item:focus-visible,
