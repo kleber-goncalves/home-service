@@ -114,7 +114,7 @@ test("painel profissional disponibiliza um botão mobile conectado à navegaçã
     assert.equal(page.includes("professional-dashboard-topbar"), false);
     assert.match(css, /\.professional-dashboard-menu-toggle\s*\{\s*display: none;/);
     assert.match(css, /@media \(max-width: 780px\)[\s\S]*?\.professional-dashboard-menu-toggle\s*\{[\s\S]*?display: grid/);
-    assert.match(css, /@media \(max-width: 780px\)[\s\S]*?\.professional-dashboard-page-heading-top\s*\{[\s\S]*?width: 100%/);
+    assert.match(css, /\.professional-dashboard-page-heading-top\s*\{\s*min-width: 0;/);\n    assert.match(css, /@media \(max-width: 780px\)[\s\S]*?\.professional-dashboard-page-heading-top\s*\{[\s\S]*?display: flex;[\s\S]*?width: 100%/);
     assert.match(css, /\.professional-dashboard-menu-toggle\s*\{[\s\S]*?width: 44px;[\s\S]*?height: 44px;/);
 });
 
