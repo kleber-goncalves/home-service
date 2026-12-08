@@ -267,11 +267,18 @@ export default function ProfessionalDashboardPage({ currentUser, csrfToken, serv
                     {NAV_ITEMS.map((item) => {
                         const Icon = item.icon;
                         return (
-                            <button className={"professional-dashboard-nav-item" + (activeSection === item.id ? " is-active" : "")} key={item.id} type="button" aria-current={activeSection === item.id ? "page" : undefined} onClick={() => navigateTo(item.id)}>
+                            <Button
+                                variant="primary"
+                                className={"professional-dashboard-nav-item" + (activeSection === item.id ? " is-active" : "")}
+                                key={item.id}
+                                type="button"
+                                aria-current={activeSection === item.id ? "page" : undefined}
+                                onClick={() => navigateTo(item.id)}
+                            >
                                 <Icon size={18} aria-hidden="true" />
                                 <span>{item.label}</span>
                                 {activeSection === item.id && <ChevronRight size={15} aria-hidden="true" />}
-                            </button>
+                            </Button>
                         );
                     })}
                 </nav>
