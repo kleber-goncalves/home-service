@@ -581,9 +581,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 02d31d1004f7782a7a595edd26d378b1690e2a53
-- **Data do commit:** 2026-12-08T16:09:56-03:00
-- **Mensagem do commit:** test(ui): cobrir visibilidade dos menus select no modal
+- **Commit de referência:** f8df772833e5ab4aaf16e695e6eb5f0f2dc88bda
+- **Data do commit:** 2026-12-08T16:10:19-03:00
+- **Mensagem do commit:** test(ui): ajustar verificação do portal do select
 - **Branch desta execução:** dev
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 17
@@ -757,13 +757,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| f8df772 | 2026-12-08 | test(ui): ajustar verificação do portal do select |
+| ae0bf23 | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
 | 02d31d1 | 2026-12-08 | test(ui): cobrir visibilidade dos menus select no modal |
 | 931e6b1 | 2026-12-08 | fix(dialog): permitir menus select fora dos limites do modal |
 | 32197a9 | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
 | d2b6070 | 2026-12-08 | Merge branch 'dev' of https://github.com/kleber-goncalves/home-service into dev |
 | 8eb4a1a | 2026-12-08 | style(dialog): atualizar título do diálogo de serviço para melhor clareza |
 | 315055c | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
-| 5909083 | 2026-12-08 | test(ui): validar botão secundário do formulário |
-| cf2ecbf | 2026-12-08 | style(dialog): suavizar ação secundária do formulário |
 
 <!-- END AUTO-GENERATED SECTION -->
