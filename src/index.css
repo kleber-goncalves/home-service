@@ -12427,6 +12427,19 @@ button.ui-button.ui-button--primary.ui-button--default.sair_minha_conta {
     padding: 30px;
 }
 
+.service-form-dialog__footer .ui-button--outline {
+    color: #405873;
+    background: #fff;
+    border-color: #d8e2ee;
+}
+
+.service-form-dialog__footer .ui-button--outline:hover:not(:disabled) {
+    color: #102849;
+    background: #f6f9fd;
+    border-color: #b9cce2;
+    transform: none;
+}
+
 @media (max-width: 700px) {
     .service-form-dialog {
         width: calc(100vw - 16px);
