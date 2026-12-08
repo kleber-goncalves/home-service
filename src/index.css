@@ -7284,15 +7284,10 @@ summary:focus-visible {
     border-radius: 10px;
 }
 .professional-dashboard-page-heading-top {
-    display: flex;
     min-width: 0;
-    flex: 1;
-    align-items: flex-start;
-    gap: 12px;
 }
 .professional-dashboard-page-heading-copy {
     min-width: 0;
-    flex: 1;
 }
 .professional-dashboard-overlay {
     display: none;
@@ -7821,7 +7816,16 @@ summary:focus-visible {
         margin-left: 0;
     }
     .professional-dashboard-page-heading-top {
+        display: flex;
         width: 100%;
+        min-width: 0;
+        flex: 1;
+        align-items: flex-start;
+        gap: 12px;
+    }
+    .professional-dashboard-page-heading-copy {
+        min-width: 0;
+        flex: 1;
     }
     .professional-dashboard-menu-toggle {
         display: grid;
