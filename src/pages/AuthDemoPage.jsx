@@ -3,7 +3,6 @@ import ScrollReveal from "@/components/ui/scroll-reveal";
 import { ArrowLeft, ArrowRight, Check, Info, LockKeyhole, Mail, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import ProfessionalDashboardSkeleton from "@/components/professional/professional-dashboard-skeleton";
 import MorphLoading from "@/components/ui/morph-loading";
 import { appRequest } from "@/services/app-api";
@@ -168,11 +167,6 @@ export default function AuthDemoPage({ initialMode = "login" }) {
 
     function updateRegisterField(event) {
         const { name, value } = event.target;
-        setRegisterForm((current) => ({ ...current, [name]: value }));
-        setNotice(null);
-    }
-
-    function updateRegisterFieldValue(name, value) {
         setRegisterForm((current) => ({ ...current, [name]: value }));
         setNotice(null);
     }
