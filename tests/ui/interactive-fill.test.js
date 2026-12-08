@@ -276,13 +276,19 @@ test("formulário de serviço apresenta grupos claros e mantém os controles ess
     assert.match(css, /@media \(max-width: 380px\)[\s\S]*?\.service-form-dialog__footer\s*\{[\s\S]*?flex-direction: column-reverse;/);
 });
 
-test("menus Select do modal de serviço não são recortados pelo contêiner do diálogo", async () => {
+test("menus Select usam o portal do diálogo e preservam o seletor público de categorias", async () => {
     const select = await readFile(new URL("../../src/components/ui/select.jsx", import.meta.url), "utf8");
+    const dialog = await readFile(new URL("../../src/components/ui/dialog.jsx", import.meta.url), "utf8");
+    const servicesPage = await readFile(new URL("../../src/pages/ServicesPage.jsx", import.meta.url), "utf8");
     const css = await readFile(new URL("../../src/index.css", import.meta.url), "utf8");
 
-    assert.match(css, /\.service-form-dialog\s*\{[^}]*max-height:\s*min\(90dvh,\s*820px\);[^}]*overflow:\s*visible;/);
-    assert.match(css, /\.service-form-dialog__body\s*\{[^}]*overflow-y:\s*auto;/);
-    assert.match(css, /\.ui-select-content\s*\{[\s\S]*?z-index:\s*10000;/);
-    assert.match(select, /document\.querySelector\("dialog\[open\]"\)/);
-    assert.match(select, /<SelectPrimitive\.Portal\s+container=\{portalContainer\}>/);
+    assert.match(css, /\\.service-form-dialog\\s*\\{[^}]*max-height:\\s*min\\(90dvh,\\s*820px\\);[^}]*overflow:\\s*visible;/);
+    assert.match(css, /\\.service-form-dialog__body\\s*\\{[^}]*overflow-y:\\s*auto;/);
+    assert.match(css, /\\.ui-select-content\\s*\\{[\\s\\S]*?z-index:\\s*10000;/);
+    assert.match(dialog, /DialogPortalContext\\.Provider value=\\{dialogRef\\}/);
+    assert.match(select, /useContext, useEffect, useState/);
+    assert.match(select, /const portalContainer = container \\?\\? \\(dialogRef \\? dialogContainer : undefined\\)/);
+    assert.match(select, /<SelectPrimitive\\.Portal container=\\{portalContainer\\}>/);
+    assert.match(servicesPage, /<SelectTrigger id="services-category">/);
+    assert.match(servicesPage, /@\\/components\\/ui\\/select/);
 });
