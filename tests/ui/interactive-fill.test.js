@@ -267,6 +267,7 @@ test("formulário de serviço apresenta grupos claros e mantém os controles ess
     assert.ok(dialog.includes("getSelectedCitiesLabel(selectedCityCount)"));
     assert.ok(dialog.includes("service-form-dialog__city-status"));
     assert.ok(dialog.includes("variant=\"outline\" onClick={requestClose}"));
+    assert.match(css, /\.service-form-dialog__footer \.ui-button--outline\s*\{[\s\S]*?background: #fff;[\s\S]*?border-color: #d8e2ee;/);
 
     assert.match(css, /\.service-form-dialog__section\s*\{[\s\S]*?border-bottom: 1px solid #edf1f6;/);
     assert.match(css, /\.service-form-dialog__selection-count\s*\{/);
