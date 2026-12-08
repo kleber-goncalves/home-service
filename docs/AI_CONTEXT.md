@@ -581,9 +581,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** b4942db55c17efa14ead37ce1a0ccd7bed97f609
-- **Data do commit:** 2026-12-08T16:46:48-03:00
-- **Mensagem do commit:** style(nav): atualizar cores de fundo e texto dos botões do painel profissional
+- **Commit de referência:** 2dda6d78c25da255b22c354560f888193eec36ec
+- **Data do commit:** 2026-12-08T16:49:59-03:00
+- **Mensagem do commit:** Merge branch 'dev' of https://github.com/kleber-goncalves/home-service into dev
 - **Branch desta execução:** dev
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 17
@@ -757,13 +757,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| 2dda6d7 | 2026-12-08 | Merge branch 'dev' of https://github.com/kleber-goncalves/home-service into dev |
+| 1aadf83 | 2026-12-08 | style(nav): atualizar estilos dos itens do painel profissional |
+| bd1e765 | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
 | b4942db | 2026-12-08 | style(nav): atualizar cores de fundo e texto dos botões do painel profissional |
 | 411a1d2 | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
 | 0e5ee3b | 2026-12-08 | test(professional-services): atualizar expectativas do formulário |
 | f9bc8c4 | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
 | aaee1ff | 2026-12-08 | test(professional-services): alinhar expectativa ao role alert |
-| dbb810b | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
-| c73b3fd | 2026-12-08 | test(professional-dashboard): cobrir Button primary na navegação |
-| 76ee46b | 2026-12-08 | style(professional-dashboard): adaptar estilos ao Button reutilizável |
 
 <!-- END AUTO-GENERATED SECTION -->
