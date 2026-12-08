@@ -284,5 +284,5 @@ test("menus Select do modal de serviço não são recortados pelo contêiner do 
     assert.match(css, /\.service-form-dialog__body\s*\{[^}]*overflow-y:\s*auto;/);
     assert.match(css, /\.ui-select-content\s*\{[\s\S]*?z-index:\s*10000;/);
     assert.match(select, /document\.querySelector\("dialog\[open\]"\)/);
-    assert.match(select, /SelectPrimitive\.Portal\(container=\{portalContainer\}\)/);
+    assert.match(select, /<SelectPrimitive\.Portal\s+container=\{portalContainer\}>/);
 });
