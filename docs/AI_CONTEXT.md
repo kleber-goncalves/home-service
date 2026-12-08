@@ -581,9 +581,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 7c1266f22276651ce824f4ee59bc8b492bda6707
-- **Data do commit:** 2026-12-07T16:39:31-03:00
-- **Mensagem do commit:** fix(header): permitir rolagem no menu em telas baixas
+- **Commit de referência:** aa9765174a6f10200454817d2156259e62c6c48f
+- **Data do commit:** 2026-12-08T09:37:17-03:00
+- **Mensagem do commit:** chore: update dependencies and enhance CSS styles
 - **Branch desta execução:** feat/escala-tipografica-responsiva
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 17
@@ -629,7 +629,7 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Pacote | Versão declarada |
 |---|---|
-| @radix-ui/react-select | ^2.4.1 |
+| @radix-ui/react-select | ^2.4.4 |
 | framer-motion | ^14.14.0 |
 | gsap | ^3.15.1 |
 | hash-wasm | 4.13.0 |
@@ -757,13 +757,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| aa97651 | 2026-12-08 | chore: update dependencies and enhance CSS styles |
+| 9052074 | 2026-12-07 | docs(ai-context): atualizar snapshot automaticamente |
+| 34fbe07 | 2026-12-07 | docs(ai-context): atualizar snapshot automaticamente |
+| 07bc893 | 2026-12-07 | docs(ai-context): atualizar snapshot automaticamente |
+| 30987e2 | 2026-12-07 | docs(ai-context): atualizar snapshot automaticamente |
 | 7c1266f | 2026-12-07 | fix(header): permitir rolagem no menu em telas baixas |
 | ba803fe | 2026-12-07 | fix(header): manter nome acessível no botão da conta |
 | fce9484 | 2026-12-07 | style(header): refinar menu responsivo mobile |
-| a59a1cc | 2026-12-07 | feat(header): organizar navegação mobile |
-| 7d28381 | 2026-12-07 | style(home): reorganizar busca no mobile |
-| a922a2b | 2026-12-07 | style(home): adaptar escala tipografica responsiva |
-| d8bc5f4 | 2026-12-07 | docs(ai-context): atualizar snapshot automaticamente |
-| 4659a71 | 2026-12-07 | atualização no nome de AgilPerto para AgiPerto, e add favicon |
 
 <!-- END AUTO-GENERATED SECTION -->
