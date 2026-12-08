@@ -581,9 +581,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** cc9009551bc3bfcba42bc4115355840971563c01
-- **Data do commit:** 2026-12-08T15:09:14-03:00
-- **Mensagem do commit:** test(ui): simplificar regressão do submenu mobile
+- **Commit de referência:** 1644b2c93b6cc1371e7b81e04220b0eb24df9345
+- **Data do commit:** 2026-12-08T15:10:28-03:00
+- **Mensagem do commit:** test(ui): aceitar transição CSS multilinha do menu
 - **Branch desta execução:** dev
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 17
@@ -757,13 +757,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| 1644b2c | 2026-12-08 | test(ui): aceitar transição CSS multilinha do menu |
+| f1c7612 | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
 | cc90095 | 2026-12-08 | test(ui): simplificar regressão do submenu mobile |
 | 7f43338 | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
 | 814459c | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
 | efc1a66 | 2026-12-08 | test(ui): cobrir cores do submenu mobile de serviços |
 | 63b5c0d | 2026-12-08 | fix(mobile): aplicar preenchimento azul aos links do submenu |
 | 67c06b6 | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
-| 71f0527 | 2026-12-08 | fix(ui): ajustar estilos e classes na navegação móvel |
-| e527ad5 | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
