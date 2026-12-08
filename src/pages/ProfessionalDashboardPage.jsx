@@ -268,7 +268,7 @@ export default function ProfessionalDashboardPage({ currentUser, csrfToken, serv
                         const Icon = item.icon;
                         return (
                             <Button
-                                variant="primary"
+                                variant="secondary"
                                 className={"professional-dashboard-nav-item" + (activeSection === item.id ? " is-active" : "")}
                                 key={item.id}
                                 type="button"
