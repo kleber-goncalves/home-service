@@ -282,13 +282,13 @@ test("menus Select usam o portal do diálogo e preservam o seletor público de c
     const servicesPage = await readFile(new URL("../../src/pages/ServicesPage.jsx", import.meta.url), "utf8");
     const css = await readFile(new URL("../../src/index.css", import.meta.url), "utf8");
 
-    assert.match(css, /\\.service-form-dialog\\s*\\{[^}]*max-height:\\s*min\\(90dvh,\\s*820px\\);[^}]*overflow:\\s*visible;/);
-    assert.match(css, /\\.service-form-dialog__body\\s*\\{[^}]*overflow-y:\\s*auto;/);
-    assert.match(css, /\\.ui-select-content\\s*\\{[\\s\\S]*?z-index:\\s*10000;/);
-    assert.match(dialog, /DialogPortalContext\\.Provider value=\\{dialogRef\\}/);
+    assert.match(css, /\.service-form-dialog\s*\{[^}]*max-height:\s*min\(90dvh,\s*820px\);[^}]*overflow:\s*visible;/);
+    assert.match(css, /\.service-form-dialog__body\s*\{[^}]*overflow-y:\s*auto;/);
+    assert.match(css, /\.ui-select-content\s*\{[\s\S]*?z-index:\s*10000;/);
+    assert.match(dialog, /DialogPortalContext\.Provider value=\{dialogRef\}/);
     assert.match(select, /useContext, useEffect, useState/);
-    assert.match(select, /const portalContainer = container \\?\\? \\(dialogRef \\? dialogContainer : undefined\\)/);
-    assert.match(select, /<SelectPrimitive\\.Portal container=\\{portalContainer\\}>/);
+    assert.match(select, /const portalContainer = container \?\? \(dialogRef \? dialogContainer : undefined\)/);
+    assert.match(select, /<SelectPrimitive\.Portal container=\{portalContainer\}>/);
     assert.match(servicesPage, /<SelectTrigger id="services-category">/);
-    assert.match(servicesPage, /@\\/components\\/ui\\/select/);
+    assert.match(servicesPage, /@\/components\/ui\/select/);
 });
