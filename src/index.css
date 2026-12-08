@@ -4372,8 +4372,8 @@ summary:focus-visible {
 
 @media (max-width: 640px) {
     .hero-decoration--vacuum {
-       bottom: 0;
-    left: 0;
+        bottom: 0;
+        left: 0;
         width: clamp(88px, 24vw, 120px);
     }
 
@@ -10120,7 +10120,6 @@ summary:focus-visible {
     --ui-fill-foreground: #fff;
 }
 
-
 button.ui-button.ui-button--primary.ui-button--default.sair_minha_conta {
     text-align: start;
     display: flex;
@@ -11354,14 +11353,10 @@ button.ui-button.ui-button--primary.ui-button--default.sair_minha_conta {
         font-size: 0.84rem;
     }
 
-
-
     .site-header .mobile-services-dropdown a[aria-current="page"] {
         color: #fff;
         background: var(--brand);
     }
-
-    
 
     .site-header .mobile-nav-link {
         display: flex;
@@ -11375,8 +11370,6 @@ button.ui-button.ui-button--primary.ui-button--default.sair_minha_conta {
         font-size: 0.9rem;
         font-weight: 750;
     }
-
-
 
     .site-header .mobile-nav-link--professional {
         background: #f1f6ff;
@@ -11965,10 +11958,9 @@ button.ui-button.ui-button--primary.ui-button--default.sair_minha_conta {
     }
 }
 
-
 /* Header contextual — adapta o contraste quando o footer passa por baixo da navegação. */
 .site-header[data-over-footer="true"] {
-    background-color: var(--site-footer-background);
+    background: linear-gradient(rgba(151, 220, 255, 0.784) 0%, rgb(250, 253, 234) 100%);
 }
 
 .site-header .brande-contect-txt,
@@ -11984,18 +11976,18 @@ button.ui-button.ui-button--primary.ui-button--default.sair_minha_conta {
 .site-header[data-over-footer="true"] .brande-contect-txt,
 .site-header[data-over-footer="true"] .desktop-nav > a,
 .site-header[data-over-footer="true"] .desktop-services-menu > summary {
-    color: #fff;
+    color: #000;
 }
 
 .site-header[data-over-footer="true"] .desktop-nav > a:hover,
 .site-header[data-over-footer="true"] .desktop-services-menu > summary:hover,
 .site-header[data-over-footer="true"] .desktop-services-menu[open] > summary {
-    color: #c7dcff;
+    color: #000;
 }
 
 .site-header[data-over-footer="true"] .desktop-nav > a[aria-current="page"],
 .site-header[data-over-footer="true"] .desktop-services-menu > summary[aria-current="page"] {
-    color: #fff;
+    color: #000;
 }
 
 .site-header[data-over-footer="true"] .desktop-nav > a:focus-visible,
@@ -12006,19 +11998,19 @@ button.ui-button.ui-button--primary.ui-button--default.sair_minha_conta {
 }
 
 .site-header[data-over-footer="true"] .mobile-menu-toggle {
-    color: #fff;
+    color: #000;
     background-color: rgba(255, 255, 255, 0.12);
     border-color: rgba(255, 255, 255, 0.3);
 }
 
 .site-header[data-over-footer="true"] .mobile-nav {
     color: #fff;
-    background-color: var(--site-footer-background);
+    background: linear-gradient(rgba(151, 220, 255, 0.784) 0%, rgb(250, 253, 234) 100%);
     border-top-color: rgba(255, 255, 255, 0.16);
 }
 
 .site-header[data-over-footer="true"] .mobile-nav-group-label {
-    color: #b8c8dd;
+    color: #000;
 }
 
 .site-header[data-over-footer="true"] .mobile-nav-group--account {
@@ -12027,14 +12019,14 @@ button.ui-button.ui-button--primary.ui-button--default.sair_minha_conta {
 
 /* Superfícies claras internas continuam com seus próprios textos escuros para preservar contraste. */
 .site-header[data-over-footer="true"] .mobile-nav a:not(.service-mobile):not(.mobile-nav-auth-link):not(.mobile-nav-link--professional) {
-    color: #fff;
+    color: #000;
 }
 
 .site-header[data-over-footer="true"] .mobile-menu-toggle:focus-visible,
 .site-header[data-over-footer="true"] .mobile-nav a:focus-visible,
 .site-header[data-over-footer="true"] .mobile-nav summary:focus-visible,
 .site-header[data-over-footer="true"] .account-menu-trigger:focus-visible {
-    outline-color: #c7dcff;
+    color: #000;
 }
 
 @media (prefers-reduced-motion: reduce) {
