@@ -240,3 +240,38 @@ test("header adapta contraste quando o footer cruza a área da navegação", asy
     assert.match(css, /@media \(prefers-reduced-motion: reduce\)[\s\S]*?\.site-header \.mobile-nav\s*\{\s*transition: none;/);
 });
 
+test("formulário de serviço apresenta grupos claros e mantém os controles essenciais", async () => {
+    const dialog = await readFile(new URL("../../src/components/professional/services/professional-service-form-dialog.jsx", import.meta.url), "utf8");
+    const css = await readFile(new URL("../../src/index.css", import.meta.url), "utf8");
+
+    for (const section of ["Dados do serviço", "Preço", "Área de atendimento"]) {
+        assert.ok(dialog.includes(section), `A seção "${section}" deve estar visível.`);
+    }
+
+    for (const control of [
+        'id="service-form-title"',
+        'id="service-form-category"',
+        'id="service-form-description"',
+        'id="service-form-price-mode"',
+        'id="service-form-price-value"',
+        "service-form-dialog__city-options",
+        "serviceFormError.message",
+        "showDiscardConfirmation",
+        "Cadastrar serviço",
+        "Salvar alterações",
+    ]) {
+        assert.ok(dialog.includes(control), `O formulário deve preservar: ${control}`);
+    }
+
+    assert.ok(dialog.includes('aria-live="polite"'));
+    assert.ok(dialog.includes("getSelectedCitiesLabel(selectedCityCount)"));
+    assert.ok(dialog.includes("service-form-dialog__city-status"));
+    assert.ok(dialog.includes("variant=\"outline\" onClick={requestClose}"));
+
+    assert.match(css, /\.service-form-dialog__section\s*\{[\s\S]*?border-bottom: 1px solid #edf1f6;/);
+    assert.match(css, /\.service-form-dialog__selection-count\s*\{/);
+    assert.match(css, /\.service-form-dialog__city-options\s*\{[\s\S]*?overflow-y: auto;/);
+    assert.match(css, /@media \(max-width: 700px\)[\s\S]*?\.service-form-dialog__body \.demo-new-service-fields,[\s\S]*?grid-template-columns: minmax\(0, 1fr\);/);
+    assert.match(css, /@media \(max-width: 380px\)[\s\S]*?\.service-form-dialog__footer\s*\{[\s\S]*?flex-direction: column-reverse;/);
+});
+
