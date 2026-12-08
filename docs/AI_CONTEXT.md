@@ -581,9 +581,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 259ddb40457ea7862fa8b263075bfb7e30e95ccf
-- **Data do commit:** 2026-12-08T17:09:27-03:00
-- **Mensagem do commit:** test(auth): cobrir carregamento morph e progresso
+- **Commit de referência:** 3ff11af583c8cf335dcab89a320bf25be0d3d535
+- **Data do commit:** 2026-12-08T17:09:52-03:00
+- **Mensagem do commit:** fix(auth): agendar transição final do carregamento
 - **Branch desta execução:** dev
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 17
@@ -758,13 +758,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| 3ff11af | 2026-12-08 | fix(auth): agendar transição final do carregamento |
+| 03d0599 | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
 | 259ddb4 | 2026-12-08 | test(auth): cobrir carregamento morph e progresso |
 | 4b8c6e9 | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
 | 27d9079 | 2026-12-08 | style(auth): criar identidade animada para tela de carregamento |
 | 1db3587 | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
 | bd03c3b | 2026-12-08 | feat(auth): renovar tela de carregamento do AgiPerto |
 | 08c3a24 | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
-| 15f0654 | 2026-12-08 | feat(ui): adicionar animação morph de carregamento |
-| 70c3187 | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
