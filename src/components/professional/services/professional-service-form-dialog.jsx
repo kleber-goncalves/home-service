@@ -30,10 +30,7 @@ function serializeServiceForm(form) {
     });
 }
 
-function getSelectedCitiesLabel(count) {
-    if (count === 0) return "Nenhum selecionado";
-    return count === 1 ? "1 município selecionado" : `${count} municípios selecionados`;
-}
+
 
 export default function ProfessionalServiceFormDialog({
     open,
@@ -95,9 +92,6 @@ export default function ProfessionalServiceFormDialog({
             <DialogContent className="service-form-dialog__content">
                 <DialogHeader className="service-form-dialog__header">
                     <div>
-                        <span className="service-form-dialog__eyebrow">
-                            {isEditing ? "ATUALIZAÇÃO DO ANÚNCIO" : "NOVO ANÚNCIO"}
-                        </span>
                         <DialogTitle id={titleId}>
                             {isEditing ? "Editar serviço" : "Novo serviço"}
                         </DialogTitle>
@@ -128,7 +122,7 @@ export default function ProfessionalServiceFormDialog({
                         <h3>Descartar alterações?</h3>
                         <p>As informações que você preencheu ainda não foram salvas e serão perdidas.</p>
                         <div className="service-form-dialog__discard-actions">
-                            <Button type="button" variant="outline" onClick={() => setShowDiscardConfirmation(false)}>
+                            <Button type="button" variant="secondary" onClick={() => setShowDiscardConfirmation(false)}>
                                 Continuar editando
                             </Button>
                             <Button type="button" onClick={discardChanges}>
@@ -263,9 +257,7 @@ export default function ProfessionalServiceFormDialog({
                                         <h3 id={coverageId}>Área de atendimento</h3>
                                         <p>Marque os municípios onde você oferece este serviço.</p>
                                     </div>
-                                    <span className="service-form-dialog__selection-count" aria-live="polite">
-                                        {getSelectedCitiesLabel(selectedCityCount)}
-                                    </span>
+
                                 </div>
 
                                 <fieldset className="demo-service-cities service-form-dialog__cities">
@@ -311,7 +303,7 @@ export default function ProfessionalServiceFormDialog({
                         </div>
 
                         <DialogFooter className="service-form-dialog__footer">
-                            <Button type="button" variant="outline" onClick={requestClose} disabled={busy}>
+                            <Button type="button" variant="ghost" onClick={requestClose} disabled={busy}>
                                 Cancelar
                             </Button>
                             <Button type="submit" disabled={busy}>

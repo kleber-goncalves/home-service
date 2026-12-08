@@ -12101,15 +12101,11 @@ button.ui-button.ui-button--primary.ui-button--default.sair_minha_conta {
     height: 40px;
     min-height: 40px;
     padding: 0;
-    color: #64748b;
-    background: #f6f8fb;
     border: 1px solid #e4eaf1;
     border-radius: 10px;
 }
 
 .service-form-dialog__close.ui-button:hover:not(:disabled) {
-    color: #102849;
-    background: #edf3fa;
     border-color: #cbd8e7;
     transform: none;
 }
