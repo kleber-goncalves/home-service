@@ -581,9 +581,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 02070673516a8b2bfada45da28f64c786e483487
-- **Data do commit:** 2026-12-08T12:46:56-03:00
-- **Mensagem do commit:** style(dashboard): manter cabeçalho desktop inalterado
+- **Commit de referência:** e60c926ea5be086d6881e0f5d168a72a226f111e
+- **Data do commit:** 2026-12-08T12:46:59-03:00
+- **Mensagem do commit:** test(ui): preservar estrutura desktop do cabeçalho
 - **Branch desta execução:** dev
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 17
@@ -757,6 +757,7 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| e60c926 | 2026-12-08 | test(ui): preservar estrutura desktop do cabeçalho |
 | 0207067 | 2026-12-08 | style(dashboard): manter cabeçalho desktop inalterado |
 | fae388f | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
 | cc8f48c | 2026-12-08 | test(ui): validar menu integrado ao cabeçalho mobile |
@@ -764,6 +765,5 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 | cb4c56c | 2026-12-08 | fix(mobile): mover menu para o cabeçalho do painel |
 | 6dbc6b2 | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
 | 90fa5b7 | 2026-12-08 | style(dashboard): uniformizar tipografia dos campos mobile |
-| 57b584b | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
