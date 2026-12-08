@@ -11700,7 +11700,6 @@ button.ui-button.ui-button--primary.ui-button--default.sair_minha_conta {
 .professional-dashboard .professional-service-search-control .ui-input {
     font-size: 0.875rem;
 }
-.professional-dashboard .professional-service-card-photo-count,
 .professional-dashboard .professional-service-photo-count {
     font-size: 0.6875rem;
 }
@@ -11801,6 +11800,15 @@ button.ui-button.ui-button--primary.ui-button--default.sair_minha_conta {
     .professional-dashboard .ui-input,
     .professional-dashboard .ui-select-trigger,
     .professional-dashboard textarea,
+    .professional-dashboard .professional-service-search-control .ui-input,
+    .professional-dashboard .demo-new-service-form .ui-input,
+    .professional-dashboard .demo-new-service-form .ui-select-trigger,
+    .professional-dashboard .demo-new-service-form textarea,
+    .professional-dashboard .demo-profile-form .ui-input,
+    .professional-dashboard .demo-profile-form .ui-select-trigger,
+    .professional-dashboard .demo-profile-form textarea,
+    .professional-dashboard .demo-email-change-form .ui-input,
+    .professional-dashboard .demo-email-change-form .ui-select-trigger,
     .service-form-dialog .ui-input,
     .service-form-dialog .ui-select-trigger,
     .service-form-dialog textarea {
