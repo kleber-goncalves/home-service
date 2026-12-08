@@ -581,9 +581,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** c73b3fd0a15838939da6079e4aac79b16d444465
-- **Data do commit:** 2026-12-08T16:40:18-03:00
-- **Mensagem do commit:** test(professional-dashboard): cobrir Button primary na navegação
+- **Commit de referência:** aaee1ffbf50feac80feb888699c52cfd24dab4ec
+- **Data do commit:** 2026-12-08T16:41:22-03:00
+- **Mensagem do commit:** test(professional-services): alinhar expectativa ao role alert
 - **Branch desta execução:** dev
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 17
@@ -757,13 +757,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| aaee1ff | 2026-12-08 | test(professional-services): alinhar expectativa ao role alert |
+| dbb810b | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
 | c73b3fd | 2026-12-08 | test(professional-dashboard): cobrir Button primary na navegação |
 | 76ee46b | 2026-12-08 | style(professional-dashboard): adaptar estilos ao Button reutilizável |
 | aaf985b | 2026-12-08 | refactor(professional-dashboard): usar Button primary na navegação lateral |
 | 43101ac | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
 | cfc881c | 2026-12-08 | refactor(dialog): remover rótulos e ajustar estilos de botão no formulário de serviço |
 | 7a7063d | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
-| 6e784bb | 2026-12-08 | test(ui): corrigir padrões regex do teste de portal |
-| 4c0d1b3 | 2026-12-08 | test(ui): cobrir portal do select em diálogo nativo |
 
 <!-- END AUTO-GENERATED SECTION -->
