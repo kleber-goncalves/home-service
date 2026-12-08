@@ -1,7 +1,8 @@
-import { forwardRef } from "react";
+import { forwardRef, useContext, useEffect, useState } from "react";
 import * as SelectPrimitive from "@radix-ui/react-select";
 import { Check, ChevronDown, ChevronUp } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { DialogPortalContext } from "@/components/ui/dialog";
 
 export const Select = SelectPrimitive.Root;
 export const SelectGroup = SelectPrimitive.Group;
@@ -17,8 +18,17 @@ export const SelectTrigger = forwardRef(function SelectTrigger({ className, chil
 });
 
 export const SelectContent = forwardRef(function SelectContent({ className, children, container, position = "popper", sideOffset = 4, ...props }, ref) {
-    // Keep the portal inside native dialogs to respect the browser top layer.
-    const portalContainer = container ?? (typeof document !== "undefined" ? document.querySelector("dialog[open]") || undefined : undefined);
+    const dialogRef = useContext(DialogPortalContext);
+    const [dialogContainer, setDialogContainer] = useState(null);
+
+    useEffect(() => {
+        if (!container && dialogRef?.current) setDialogContainer(dialogRef.current);
+    }, [container, dialogRef]);
+
+    // Resolve the dialog node after mount; on the first render it is not yet open.
+    const portalContainer = container ?? (dialogRef ? dialogContainer : undefined);
+    if (dialogRef && !portalContainer) return null;
+
     return (
         <SelectPrimitive.Portal container={portalContainer}>
             <SelectPrimitive.Content ref={ref} position={position} sideOffset={sideOffset} className={cn("ui-select-content", className)} {...props}>
