@@ -581,9 +581,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 90fa5b7596495c82f6388a1c5694bd73085c1afb
-- **Data do commit:** 2026-12-08T10:49:03-03:00
-- **Mensagem do commit:** style(dashboard): uniformizar tipografia dos campos mobile
+- **Commit de referência:** cc8f48c9f8a1af9a7a05e703b89937066e39aa2f
+- **Data do commit:** 2026-12-08T12:45:56-03:00
+- **Mensagem do commit:** test(ui): validar menu integrado ao cabeçalho mobile
 - **Branch desta execução:** dev
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 17
@@ -757,13 +757,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| cc8f48c | 2026-12-08 | test(ui): validar menu integrado ao cabeçalho mobile |
+| 8fe4f0a | 2026-12-08 | style(mobile): integrar menu ao cabeçalho do painel |
+| cb4c56c | 2026-12-08 | fix(mobile): mover menu para o cabeçalho do painel |
+| 6dbc6b2 | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
 | 90fa5b7 | 2026-12-08 | style(dashboard): uniformizar tipografia dos campos mobile |
 | 57b584b | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
 | 3eb969d | 2026-12-08 | style(dashboard): melhorar legibilidade tipográfica no mobile e desktop |
 | 4fbfaa5 | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
-| 60a62a4 | 2026-12-08 | Merge pull request #80 from kleber-goncalves/feat/mobile-dashboard-navigation |
-| 636b05f | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
-| b0f8119 | 2026-12-08 | test(ui): ajustar verificação do gatilho do menu mobile |
-| 0c67466 | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
