@@ -581,9 +581,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** ce3042d20aa55fd204c77521249f4102c2d1bb74
-- **Data do commit:** 2026-12-08T16:55:03-03:00
-- **Mensagem do commit:** Merge branch 'dev' of https://github.com/kleber-goncalves/home-service into dev
+- **Commit de referência:** 15f0654e87111c925473c2f7b69bcfc2b8e73fb7
+- **Data do commit:** 2026-12-08T17:08:23-03:00
+- **Mensagem do commit:** feat(ui): adicionar animação morph de carregamento
 - **Branch desta execução:** dev
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 17
@@ -709,6 +709,7 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 - src/components/ui/dialog.jsx
 - src/components/ui/input.jsx
 - src/components/ui/interactive-fill-link.jsx
+- src/components/ui/morph-loading.jsx
 - src/components/ui/scroll-reveal.jsx
 - src/components/ui/select.jsx
 - src/components/ui/skeleton.jsx
@@ -757,13 +758,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| 15f0654 | 2026-12-08 | feat(ui): adicionar animação morph de carregamento |
+| 70c3187 | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
 | ce3042d | 2026-12-08 | Merge branch 'dev' of https://github.com/kleber-goncalves/home-service into dev |
 | f32bc84 | 2026-12-08 | style(nav): remover estilos da classe ui-button--secondary e adicionar hover para itens do painel profissional |
 | d374dff | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
 | f638008 | 2026-12-08 | Merge branch 'dev' of https://github.com/kleber-goncalves/home-service into dev |
 | 466bd26 | 2026-12-08 | style(nav): alterar variante do botão de navegação para secundária |
 | 41c3bc7 | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
-| 2dda6d7 | 2026-12-08 | Merge branch 'dev' of https://github.com/kleber-goncalves/home-service into dev |
-| 1aadf83 | 2026-12-08 | style(nav): atualizar estilos dos itens do painel profissional |
 
 <!-- END AUTO-GENERATED SECTION -->
