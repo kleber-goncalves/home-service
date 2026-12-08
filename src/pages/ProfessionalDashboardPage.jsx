@@ -1,6 +1,6 @@
-import { useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
-import { ArrowUpRight, BriefcaseBusiness, Check, ChevronRight, Globe2, Info, LayoutDashboard, LogOut, Mail, MapPin, Pencil, Plus, RefreshCw, ShieldCheck, UserRound, Wrench, X } from "lucide-react";
+import { ArrowUpRight, BriefcaseBusiness, Check, ChevronRight, Globe2, Info, LayoutDashboard, LogOut, Mail, MapPin, Menu, Pencil, Plus, RefreshCw, ShieldCheck, UserRound, Wrench, X } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
@@ -95,6 +95,8 @@ function buildProfessionalAnalytics(serviceList, statusItems) {
 export default function ProfessionalDashboardPage({ currentUser, csrfToken, services, setServices, activeServices, pausedServices, removedServices, notice, busy, isEditingProfile, cancelProfileEditing, startEditingProfile, updateProfilePhoto, saveProfile, profileForm, updateProfileField, catalog, isEmailChangeOpen, openEmailChange, closeEmailChange, requestEmailChange, pendingEmailChange, emailChangeForm, updateEmailChangeField, confirmEmailChange, emailChangeCodeInput, setEmailChangeCodeInput, requestAnotherEmailCode, toggleServiceForm, showServiceForm, cancelServiceForm, saveService, serviceFormError, initialServiceForm, editingServiceId, newService, editingService, updateServiceFormField, toggleServiceCity, startEditingService, toggleService, removeService, refreshServices, logout }) {
     const [activeSection, setActiveSection] = useState("overview");
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+    const mobileMenuToggleRef = useRef(null);
+    const mobileMenuRef = useRef(null);
     const dashboardContentRef = useRef(null);
 
     useLayoutEffect(() => {
@@ -132,6 +134,56 @@ export default function ProfessionalDashboardPage({ currentUser, csrfToken, serv
 
         return () => animationContext.revert();
     }, [activeSection]);
+
+    useEffect(() => {
+        if (!mobileMenuOpen) return undefined;
+
+        const sidebar = mobileMenuRef.current;
+        const previousBodyOverflow = document.body.style.overflow;
+
+        document.body.style.overflow = "hidden";
+
+        function getFocusableElements() {
+            return Array.from(sidebar?.querySelectorAll('a[href], button:not(:disabled), [tabindex]:not([tabindex="-1"])') || []);
+        }
+
+        getFocusableElements()[0]?.focus();
+
+        function handleMenuKeyDown(event) {
+            if (event.key === "Escape") {
+                event.preventDefault();
+                setMobileMenuOpen(false);
+                mobileMenuToggleRef.current?.focus();
+                return;
+            }
+
+            if (event.key !== "Tab") return;
+
+            const focusableElements = getFocusableElements();
+            if (!focusableElements.length) {
+                event.preventDefault();
+                return;
+            }
+
+            const firstElement = focusableElements[0];
+            const lastElement = focusableElements[focusableElements.length - 1];
+
+            if (event.shiftKey && document.activeElement === firstElement) {
+                event.preventDefault();
+                lastElement.focus();
+            } else if (!event.shiftKey && document.activeElement === lastElement) {
+                event.preventDefault();
+                firstElement.focus();
+            }
+        }
+
+        document.addEventListener("keydown", handleMenuKeyDown);
+
+        return () => {
+            document.removeEventListener("keydown", handleMenuKeyDown);
+            document.body.style.overflow = previousBodyOverflow;
+        };
+    }, [mobileMenuOpen]);
 
     const serviceList = Array.isArray(services) ? services : [];
     const draftServices = serviceList.filter((service) => service.status === "draft").length;
@@ -175,6 +227,7 @@ export default function ProfessionalDashboardPage({ currentUser, csrfToken, serv
     function navigateTo(section) {
         setActiveSection(section);
         setMobileMenuOpen(false);
+        if (mobileMenuOpen) dashboardContentRef.current?.focus();
     }
 
     function openNewService() {
@@ -193,9 +246,15 @@ export default function ProfessionalDashboardPage({ currentUser, csrfToken, serv
                 Pular para o conteúdo
             </a>
 
-            {mobileMenuOpen && <button className="professional-dashboard-overlay" type="button" aria-label="Fechar menu de navegação" onClick={() => setMobileMenuOpen(false)} />}
+            {mobileMenuOpen && <button className="professional-dashboard-overlay" type="button" aria-label="Fechar menu de navegação" onClick={() => { setMobileMenuOpen(false); mobileMenuToggleRef.current?.focus(); }} />}
 
-            <aside className={"professional-dashboard-sidebar" + (mobileMenuOpen ? " is-open" : "")} aria-label="Navegação da área profissional">
+            <aside
+                ref={mobileMenuRef}
+                className={"professional-dashboard-sidebar" + (mobileMenuOpen ? " is-open" : "")}
+                role={mobileMenuOpen ? "dialog" : undefined}
+                aria-modal={mobileMenuOpen ? "true" : undefined}
+                aria-label="Navegação da área profissional"
+            >
                 <a className="professional-dashboard-brand" href="/" aria-label="AgiPerto — início">
                     <img className="professional-dashboard-brand-mark" src="/Logo AgiPerto com Ícone de Localização-sm-fund-soz.png" alt="" srcset="" />
                     <div className="brande-contect-txt">
@@ -234,6 +293,30 @@ export default function ProfessionalDashboardPage({ currentUser, csrfToken, serv
             </aside>
 
             <div className="professional-dashboard-main">
+                <header className="professional-dashboard-topbar">
+                    <div className="professional-dashboard-topbar-left">
+                        <button
+                            ref={mobileMenuToggleRef}
+                            className="professional-dashboard-menu-toggle"
+                            type="button"
+                            aria-label={mobileMenuOpen ? "Fechar menu de navegação" : "Abrir menu de navegação"}
+                            aria-controls="professional-dashboard-navigation"
+                            aria-expanded={mobileMenuOpen}
+                            onClick={() => setMobileMenuOpen((open) => !open)}
+                        >
+                            {mobileMenuOpen ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
+                        </button>
+                        <div className="professional-dashboard-topbar-copy">
+                            <span className="professional-dashboard-topbar-label">ÁREA PROFISSIONAL</span>
+                            <strong className="professional-dashboard-topbar-title">{pageHeading.title}</strong>
+                        </div>
+                    </div>
+                    <div className="professional-dashboard-connected" aria-label="Conta ativa">
+                        <i aria-hidden="true" />
+                        <span>Conta ativa</span>
+                    </div>
+                </header>
+
                 <div ref={dashboardContentRef} className="professional-dashboard-content" id="professional-dashboard-content" tabIndex="-1">
                     <div className="professional-dashboard-page-heading">
                         <div>

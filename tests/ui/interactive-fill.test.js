@@ -98,3 +98,30 @@ test("AppLink usa a mesma camada radial do Button e mantém o wrapper de conteú
     assert.match(compatibilityLink, /export default AppLink/);
     assert.match(compatibilityLink, /export default AppLink/);
 });
+
+
+test("painel profissional disponibiliza um botão mobile conectado à navegação lateral", async () => {
+    const page = await readFile(new URL("../../src/pages/ProfessionalDashboardPage.jsx", import.meta.url), "utf8");
+    const css = await readFile(new URL("../../src/index.css", import.meta.url), "utf8");
+
+    assert.match(page, /professional-dashboard-menu-toggle/);
+    assert.match(page, /aria-controls="professional-dashboard-navigation"/);
+    assert.match(page, /aria-expanded={mobileMenuOpen}/);
+    assert.ok(page.includes("onClick={() => setMobileMenuOpen((open) => !open)}"));
+    assert.match(page, /role={mobileMenuOpen \? "dialog" : undefined}/);
+    assert.match(page, /aria-modal={mobileMenuOpen \? "true" : undefined}/);
+    assert.match(css, /@media \(max-width: 780px\)[\s\S]*?\.professional-dashboard-topbar\s*\{[\s\S]*?display: flex/);
+    assert.match(css, /\.professional-dashboard-menu-toggle\s*\{[\s\S]*?width: 44px;[\s\S]*?height: 44px;/);
+});
+
+test("menu mobile controla Escape, ciclo de foco e ocultação quando fechado", async () => {
+    const page = await readFile(new URL("../../src/pages/ProfessionalDashboardPage.jsx", import.meta.url), "utf8");
+    const css = await readFile(new URL("../../src/index.css", import.meta.url), "utf8");
+
+    assert.match(page, /event\.key === "Escape"/);
+    assert.match(page, /event\.key !== "Tab"/);
+    assert.match(page, /document\.body\.style\.overflow = "hidden"/);
+    assert.match(page, /mobileMenuToggleRef\.current\?\.focus\(\)/);
+    assert.match(css, /\.professional-dashboard-sidebar\s*\{[\s\S]*?visibility: hidden;[\s\S]*?transition: transform 190ms ease, visibility 0s linear 190ms;/);
+    assert.match(css, /\.professional-dashboard-sidebar\.is-open\s*\{[\s\S]*?visibility: visible;/);
+});
