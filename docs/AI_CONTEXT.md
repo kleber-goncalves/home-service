@@ -581,9 +581,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 27d9079e01065bf7483ecaf48b52af6dd35daee7
-- **Data do commit:** 2026-12-08T17:09:14-03:00
-- **Mensagem do commit:** style(auth): criar identidade animada para tela de carregamento
+- **Commit de referência:** 259ddb40457ea7862fa8b263075bfb7e30e95ccf
+- **Data do commit:** 2026-12-08T17:09:27-03:00
+- **Mensagem do commit:** test(auth): cobrir carregamento morph e progresso
 - **Branch desta execução:** dev
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 17
@@ -758,13 +758,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| 259ddb4 | 2026-12-08 | test(auth): cobrir carregamento morph e progresso |
+| 4b8c6e9 | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
 | 27d9079 | 2026-12-08 | style(auth): criar identidade animada para tela de carregamento |
 | 1db3587 | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
 | bd03c3b | 2026-12-08 | feat(auth): renovar tela de carregamento do AgiPerto |
 | 08c3a24 | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
 | 15f0654 | 2026-12-08 | feat(ui): adicionar animação morph de carregamento |
 | 70c3187 | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
-| ce3042d | 2026-12-08 | Merge branch 'dev' of https://github.com/kleber-goncalves/home-service into dev |
-| f32bc84 | 2026-12-08 | style(nav): remover estilos da classe ui-button--secondary e adicionar hover para itens do painel profissional |
 
 <!-- END AUTO-GENERATED SECTION -->
