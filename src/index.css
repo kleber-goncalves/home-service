@@ -1592,8 +1592,8 @@ summary:focus-visible {
         align-items: center;
         justify-content: center;
         padding: 0 12px;
-        color: #fff;
-        background: var(--brand);
+        color: #000000;
+        background: #edf4ff;
         border: 1px solid var(--brand);
         border-radius: 9px;
         font-size: 0.85rem;
@@ -1601,17 +1601,16 @@ summary:focus-visible {
     }
     .mobile-nav-auth-link:hover {
         color: #fff;
-        background: var(--navy);
+        background: #1558d6;
         border-color: var(--navy);
     }
     .mobile-nav-auth-link--secondary {
-        color: var(--brand);
-        background: #e9f1ff;
+        background: #000000;
         border-color: #cbdcf5;
     }
     .mobile-nav-auth-link--secondary:hover {
         color: var(--navy);
-        background: #dceaff;
+        --ui-fill-background: #1558d6;
         border-color: #b8cce8;
     }
     .hero-inner {
@@ -4699,7 +4698,7 @@ summary:focus-visible {
     }
 
     .category-featured-heading {
-          max-width: 100%;
+        max-width: 100%;
         margin-bottom: 22px;
     }
 
@@ -4711,6 +4710,7 @@ summary:focus-visible {
         overflow: visible;
         margin-right: 0;
         margin-bottom: 22px;
+        justify-content: center;
     }
 
     .category-featured-tab {
@@ -5067,8 +5067,7 @@ summary:focus-visible {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 30px 18px;
         margin-top: 48px;
-            place-items: start;
-
+        place-items: start;
     }
 
     .home-local-overview-metric {
@@ -5572,8 +5571,8 @@ summary:focus-visible {
     }
 
     .home-featured-services-all .category-featured-contact {
-    width: 100%;
-}
+        width: 100%;
+    }
 }
 
 @media (max-width: 380px) {
@@ -7044,15 +7043,9 @@ summary:focus-visible {
         min-height: 38px;
         align-items: center;
         padding: 0 10px;
-        color: #627187;
         border-radius: 8px;
         font-size: 0.8rem;
         font-weight: 650;
-    }
-
-    .site-header .mobile-services-dropdown a:hover {
-        color: var(--brand);
-        background: #f1f6ff;
     }
 
     .site-header .mobile-header-search {
@@ -7084,8 +7077,8 @@ summary:focus-visible {
         align-items: center;
         justify-content: center;
         padding: 0 12px;
-        color: #fff;
-        background: var(--brand);
+        color: #000;
+        background: #edf4ff;
         border: 1px solid var(--brand);
         border-radius: 9px;
         font-size: 0.85rem;
@@ -7093,8 +7086,8 @@ summary:focus-visible {
     }
 
     .site-header .mobile-nav-auth-link--secondary {
-        color: var(--brand);
-        background: #e9f1ff;
+        color: #fff;
+        background: #000;
         border-color: #cbdcf5;
     }
 }
@@ -7160,7 +7153,6 @@ summary:focus-visible {
     height: 36px;
     place-items: center;
     color: #fff;
-    background: var(--brand);
     border-radius: 11px;
 }
 .professional-dashboard-nav-heading {
@@ -7812,7 +7804,9 @@ summary:focus-visible {
         width: min(300px, calc(100vw - 52px));
         visibility: hidden;
         transform: translateX(-105%);
-        transition: transform 190ms ease, visibility 0s linear 190ms;
+        transition:
+            transform 190ms ease,
+            visibility 0s linear 190ms;
     }
     .professional-dashboard-sidebar.is-open {
         visibility: visible;
@@ -10098,16 +10092,6 @@ summary:focus-visible {
     --ui-fill-foreground: #ffffff;
 }
 
-.ui-interactive-fill-link.mobile-nav-auth-link {
-    --ui-fill-background: #0e3474;
-    --ui-fill-foreground: #ffffff;
-}
-
-.ui-interactive-fill-link.footer-action--primary {
-    --ui-fill-background: #1558d6;
-    --ui-fill-foreground: #ffffff;
-}
-
 .ui-interactive-fill-link.footer-action--secondary {
     --ui-fill-background: #ffffff;
     --ui-fill-foreground: #102849;
@@ -10121,6 +10105,15 @@ summary:focus-visible {
     --ui-fill-background: #1558d6;
     --ui-fill-foreground: #fff;
 }
+.ui-interactive-fill-link.mobile-nav-link--professional {
+    --ui-fill-background: #1558d6;
+    --ui-fill-foreground: #fff;
+}
+.ui-interactive-fill-link.service-mobile {
+    --ui-fill-background: #1558d6;
+    --ui-fill-foreground: #fff;
+}
+
 
 button.ui-button.ui-button--primary.ui-button--default.sair_minha_conta {
     text-align: start;
@@ -11026,84 +11019,212 @@ button.ui-button.ui-button--primary.ui-button--default.sair_minha_conta {
 }
 
 @media (max-width: 960px) {
-    .hero-content h1 { font-size: clamp(2.35rem, 5.2vw, 3.25rem); }
-    .hero-description { font-size: 0.98rem; line-height: 1.65; }
-    .category-featured-heading h2 { font-size: clamp(1.85rem, 4.4vw, 2.65rem); }
-    .category-featured-tab { font-size: 0.92rem; }
-    .category-featured-facts h3 { font-size: 1.45rem; }
-    .category-featured-tag { font-size: 0.94rem; }
-    .category-featured-summary h3 { font-size: clamp(1.2rem, 2.4vw, 1.5rem); }
-    .category-featured-description { font-size: 0.98rem; }
-    .category-featured-contact { font-size: 0.95rem; }
-    .home-local-overview-copy h2 { font-size: clamp(2rem, 4.6vw, 2.8rem); }
-    .home-local-overview-metric span { font-size: 0.9rem; }
-    .home-featured-services-heading h2 { font-size: clamp(1.9rem, 4.5vw, 3.1rem); }
-    .home-featured-services-heading p { font-size: 0.98rem; }
-    .home-featured-service-description { font-size: 0.84rem; }
+    .hero-content h1 {
+        font-size: clamp(2.35rem, 5.2vw, 3.25rem);
+    }
+    .hero-description {
+        font-size: 0.98rem;
+        line-height: 1.65;
+    }
+    .category-featured-heading h2 {
+        font-size: clamp(1.85rem, 4.4vw, 2.65rem);
+    }
+    .category-featured-tab {
+        font-size: 0.92rem;
+    }
+    .category-featured-facts h3 {
+        font-size: 1.45rem;
+    }
+    .category-featured-tag {
+        font-size: 0.94rem;
+    }
+    .category-featured-summary h3 {
+        font-size: clamp(1.2rem, 2.4vw, 1.5rem);
+    }
+    .category-featured-description {
+        font-size: 0.98rem;
+    }
+    .category-featured-contact {
+        font-size: 0.95rem;
+    }
+    .home-local-overview-copy h2 {
+        font-size: clamp(2rem, 4.6vw, 2.8rem);
+    }
+    .home-local-overview-metric span {
+        font-size: 0.9rem;
+    }
+    .home-featured-services-heading h2 {
+        font-size: clamp(1.9rem, 4.5vw, 3.1rem);
+    }
+    .home-featured-services-heading p {
+        font-size: 0.98rem;
+    }
+    .home-featured-service-description {
+        font-size: 0.84rem;
+    }
     .home-featured-service-meta-item > span,
     .home-featured-service-meta-item .atend,
-    .home-featured-service-meta-item .prof { font-size: 0.75rem; }
-    .home-featured-service-action { font-size: 0.8rem; }
-    .faq-title { font-size: clamp(2.55rem, 5vw, 3.15rem); }
-    .faq-description { font-size: 0.9rem; }
-    .faq-item summary { font-size: 0.9rem; }
-    .faq-answer { font-size: 0.85rem; }
-    .footer-description { font-size: 0.9rem; }
-    .footer-nav-column li > span { font-size: 0.84rem; }
+    .home-featured-service-meta-item .prof {
+        font-size: 0.75rem;
+    }
+    .home-featured-service-action {
+        font-size: 0.8rem;
+    }
+    .faq-title {
+        font-size: clamp(2.55rem, 5vw, 3.15rem);
+    }
+    .faq-description {
+        font-size: 0.9rem;
+    }
+    .faq-item summary {
+        font-size: 0.9rem;
+    }
+    .faq-answer {
+        font-size: 0.85rem;
+    }
+    .footer-description {
+        font-size: 0.9rem;
+    }
+    .footer-nav-column li > span {
+        font-size: 0.84rem;
+    }
 }
 
 @media (max-width: 640px) {
-    .brand-txt { font-size: 0.68rem; }
+    .brand-txt {
+        font-size: 0.68rem;
+    }
     .hero-content h1 {
         font-size: clamp(2rem, 8vw, 2.6rem);
         letter-spacing: -0.055em;
         line-height: 1.08;
     }
-    .hero-description { font-size: 0.9375rem; line-height: 1.6; }
-    .eyebrow-pill { font-size: 0.72rem; }
-    .search-field-copy > span { font-size: 0.75rem; }
-    .search-field .ui-input { font-size: 0.9rem; }
-    .search-hint { font-size: 0.75rem; }
-    .category-featured-heading h2 { font-size: clamp(1.75rem, 7.2vw, 2.35rem); }
-    .category-featured-tab { font-size: 0.8125rem; }
-    .category-featured-facts h3 { font-size: 1.3rem; }
-    .category-featured-tag { font-size: 0.9rem; }
-    .category-featured-summary h3 { font-size: 1.25rem; }
-    .category-featured-description { font-size: 0.94rem; }
-    .category-featured-owner-line { font-size: 0.82rem; }
-    .category-featured-contact { font-size: 0.94rem; }
-    .home-local-overview-copy h2 { font-size: clamp(1.9rem, 7.4vw, 2.4rem); }
-    .home-local-overview-metric strong { font-size: clamp(2rem, 8.8vw, 2.6rem); }
-    .home-local-overview-metric span { font-size: 0.875rem; line-height: 1.4; }
-    .home-local-overview-note { font-size: 0.75rem; }
-    .home-featured-services-heading h2 { font-size: clamp(1.8rem, 7vw, 2.3rem); }
-    .home-featured-services-heading p { font-size: 0.9375rem; }
-    .home-featured-service-title-row h3 { font-size: 1.05rem; }
-    .home-featured-service-description { font-size: 0.875rem; line-height: 1.55; }
-    .home-featured-service-meta-item > span { font-size: 0.75rem; }
+    .hero-description {
+        font-size: 0.9375rem;
+        line-height: 1.6;
+    }
+    .eyebrow-pill {
+        font-size: 0.72rem;
+    }
+    .search-field-copy > span {
+        font-size: 0.75rem;
+    }
+    .search-field .ui-input {
+        font-size: 0.9rem;
+    }
+    .search-hint {
+        font-size: 0.75rem;
+    }
+    .category-featured-heading h2 {
+        font-size: clamp(1.75rem, 7.2vw, 2.35rem);
+    }
+    .category-featured-tab {
+        font-size: 0.8125rem;
+    }
+    .category-featured-facts h3 {
+        font-size: 1.3rem;
+    }
+    .category-featured-tag {
+        font-size: 0.9rem;
+    }
+    .category-featured-summary h3 {
+        font-size: 1.25rem;
+    }
+    .category-featured-description {
+        font-size: 0.94rem;
+    }
+    .category-featured-owner-line {
+        font-size: 0.82rem;
+    }
+    .category-featured-contact {
+        font-size: 0.94rem;
+    }
+    .home-local-overview-copy h2 {
+        font-size: clamp(1.9rem, 7.4vw, 2.4rem);
+    }
+    .home-local-overview-metric strong {
+        font-size: clamp(2rem, 8.8vw, 2.6rem);
+    }
+    .home-local-overview-metric span {
+        font-size: 0.875rem;
+        line-height: 1.4;
+    }
+    .home-local-overview-note {
+        font-size: 0.75rem;
+    }
+    .home-featured-services-heading h2 {
+        font-size: clamp(1.8rem, 7vw, 2.3rem);
+    }
+    .home-featured-services-heading p {
+        font-size: 0.9375rem;
+    }
+    .home-featured-service-title-row h3 {
+        font-size: 1.05rem;
+    }
+    .home-featured-service-description {
+        font-size: 0.875rem;
+        line-height: 1.55;
+    }
+    .home-featured-service-meta-item > span {
+        font-size: 0.75rem;
+    }
     .home-featured-service-meta-item .atend,
-    .home-featured-service-meta-item .prof { font-size: 0.8rem; line-height: 1.45; }
-    .home-featured-service-action { font-size: 0.8125rem; }
+    .home-featured-service-meta-item .prof {
+        font-size: 0.8rem;
+        line-height: 1.45;
+    }
+    .home-featured-service-action {
+        font-size: 0.8125rem;
+    }
     .faq-title {
         font-size: clamp(2.3rem, 9vw, 2.85rem);
         line-height: 1.08;
     }
-    .faq-description { font-size: 0.9rem; }
-    .faq-support { font-size: 0.8rem; }
-    .faq-item summary { font-size: 0.94rem; line-height: 1.4; }
-    .faq-answer { font-size: 0.875rem; line-height: 1.6; }
-    .footer-description { font-size: 0.9rem; }
-    .footer-project-note { font-size: 0.78rem; }
-    .footer-cta-eyebrow { font-size: 0.8rem; }
-    .footer-cta h3 { font-size: clamp(1.3rem, 5vw, 1.65rem); }
-    .footer-cta p { font-size: 0.875rem; }
-    .footer-action { font-size: 0.8125rem; }
-    .footer-nav-column h3 { font-size: 0.78rem; }
-    .footer-nav-column li > span { font-size: 0.8rem; line-height: 1.5; }
+    .faq-description {
+        font-size: 0.9rem;
+    }
+    .faq-support {
+        font-size: 0.8rem;
+    }
+    .faq-item summary {
+        font-size: 0.94rem;
+        line-height: 1.4;
+    }
+    .faq-answer {
+        font-size: 0.875rem;
+        line-height: 1.6;
+    }
+    .footer-description {
+        font-size: 0.9rem;
+    }
+    .footer-project-note {
+        font-size: 0.78rem;
+    }
+    .footer-cta-eyebrow {
+        font-size: 0.8rem;
+    }
+    .footer-cta h3 {
+        font-size: clamp(1.3rem, 5vw, 1.65rem);
+    }
+    .footer-cta p {
+        font-size: 0.875rem;
+    }
+    .footer-action {
+        font-size: 0.8125rem;
+    }
+    .footer-nav-column h3 {
+        font-size: 0.78rem;
+    }
+    .footer-nav-column li > span {
+        font-size: 0.8rem;
+        line-height: 1.5;
+    }
     .footer-information li > span,
-    .footer-legal { font-size: 0.75rem; line-height: 1.5; }
+    .footer-legal {
+        font-size: 0.75rem;
+        line-height: 1.5;
+    }
 }
-
 
 /* Hero search — mobile: serviço em destaque, localização e ação na segunda linha. */
 @media (max-width: 620px) {
@@ -11161,7 +11282,6 @@ button.ui-button.ui-button--primary.ui-button--default.sair_minha_conta {
         padding: 0 10px;
     }
 }
-
 
 /* Navegação mobile — agrupamento visual, largura compacta e foco acessível. */
 @media (max-width: 960px) {
@@ -11228,10 +11348,14 @@ button.ui-button.ui-button--primary.ui-button--default.sair_minha_conta {
         font-size: 0.84rem;
     }
 
+
+
     .site-header .mobile-services-dropdown a[aria-current="page"] {
-        color: var(--brand);
-        background: #f1f6ff;
+        color: #fff;
+        background: var(--brand);
     }
+
+    
 
     .site-header .mobile-nav-link {
         display: flex;
@@ -11240,15 +11364,15 @@ button.ui-button.ui-button--primary.ui-button--default.sair_minha_conta {
         justify-content: space-between;
         gap: 12px;
         padding: 0 14px;
-        color: #263d5b;
         border: 1px solid #e2e9f2;
         border-radius: 12px;
         font-size: 0.9rem;
         font-weight: 750;
     }
 
+
+
     .site-header .mobile-nav-link--professional {
-        color: var(--brand);
         background: #f1f6ff;
         border-color: #d9e6f7;
     }
@@ -11349,24 +11473,13 @@ button.ui-button.ui-button--primary.ui-button--default.sair_minha_conta {
     }
 }
 
-
 /* Feedback de pressionamento e áreas de toque — mobile e dispositivos touch. */
 @media (hover: none), (pointer: coarse), (max-width: 760px) {
-    :where(
-        button:not(:disabled),
-        a[href]:not([aria-disabled="true"]),
-        summary,
-        [role="button"]:not([aria-disabled="true"])
-    ) {
+    :where(button:not(:disabled), a[href]:not([aria-disabled="true"]), summary, [role="button"]:not([aria-disabled="true"])) {
         -webkit-tap-highlight-color: transparent;
     }
 
-    :where(
-        button:not(:disabled),
-        a[href]:not([aria-disabled="true"]),
-        summary,
-        [role="button"]:not([aria-disabled="true"])
-    ):active {
+    :where(button:not(:disabled), a[href]:not([aria-disabled="true"]), summary, [role="button"]:not([aria-disabled="true"])):active {
         filter: brightness(0.94);
     }
 

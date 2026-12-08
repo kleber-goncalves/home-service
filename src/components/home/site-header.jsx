@@ -278,12 +278,7 @@ export default function SiteHeader({ active = "" }) {
                     </button>
                 </div>
 
-                <nav
-                    id="mobile-navigation"
-                    className={"mobile-nav" + (menuOpen ? " is-open" : "")}
-                    aria-label="Navegação móvel"
-                    aria-hidden={!menuOpen}
-                >
+                <nav id="mobile-navigation" className={"mobile-nav" + (menuOpen ? " is-open" : "")} aria-label="Navegação móvel" aria-hidden={!menuOpen}>
                     <section className="mobile-nav-group mobile-nav-group--navigation" aria-label="Explorar">
                         <span className="mobile-nav-group-label">Explorar</span>
                         <div className="mobile-nav-links">
@@ -293,7 +288,7 @@ export default function SiteHeader({ active = "" }) {
                                     <ChevronDown size={15} aria-hidden="true" />
                                 </summary>
                                 <div className="mobile-services-dropdown">
-                                    <AppLink to="/servicos" aria-current={active === "servicos" ? "page" : undefined} onClick={closeServicesDropdown}>
+                                    <AppLink to="/servicos" className="service-mobile" className="" aria-current={active === "servicos" ? "page" : undefined} onClick={closeServicesDropdown}>
                                         Todos os serviços
                                     </AppLink>
                                     <AppLink to="/categorias" aria-current={active === "categorias" ? "page" : undefined} onClick={closeServicesDropdown}>
