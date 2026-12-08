@@ -288,10 +288,10 @@ export default function SiteHeader({ active = "" }) {
                                     <ChevronDown size={15} aria-hidden="true" />
                                 </summary>
                                 <div className="mobile-services-dropdown">
-                                    <AppLink to="/servicos" className="service-mobile" className="" aria-current={active === "servicos" ? "page" : undefined} onClick={closeServicesDropdown}>
+                                    <AppLink to="/servicos" className="service-mobile" aria-current={active === "servicos" ? "page" : undefined} onClick={closeServicesDropdown}>
                                         Todos os serviços
                                     </AppLink>
-                                    <AppLink to="/categorias" aria-current={active === "categorias" ? "page" : undefined} onClick={closeServicesDropdown}>
+                                    <AppLink to="/categorias" className="service-mobile" aria-current={active === "categorias" ? "page" : undefined} onClick={closeServicesDropdown}>
                                         Categorias
                                     </AppLink>
                                 </div>
