@@ -27,6 +27,8 @@ export default function SiteHeader({ active = "" }) {
     const [logoutError, setLogoutError] = useState("");
     const accountMenuRef = useRef(null);
     const accountTriggerRef = useRef(null);
+    const headerRef = useRef(null);
+    const mobileMenuTriggerRef = useRef(null);
 
     useEffect(() => {
         if (!accountMenuOpen) return undefined;
@@ -80,6 +82,29 @@ export default function SiteHeader({ active = "" }) {
         };
     }, [accountMenuOpen]);
 
+    useEffect(() => {
+        if (!menuOpen) return undefined;
+
+        function closeOnOutsidePointer(event) {
+            if (!headerRef.current?.contains(event.target)) {
+                setMenuOpen(false);
+            }
+        }
+
+        function closeOnEscape(event) {
+            if (event.key !== "Escape") return;
+            setMenuOpen(false);
+            mobileMenuTriggerRef.current?.focus();
+        }
+
+        document.addEventListener("pointerdown", closeOnOutsidePointer);
+        document.addEventListener("keydown", closeOnEscape);
+        return () => {
+            document.removeEventListener("pointerdown", closeOnOutsidePointer);
+            document.removeEventListener("keydown", closeOnEscape);
+        };
+    }, [menuOpen]);
+
     function submitHeaderSearch(event) {
         event.preventDefault();
 
@@ -130,9 +155,9 @@ export default function SiteHeader({ active = "" }) {
             <a className="skip-link" href="#conteudo">
                 Pular para o conteúdo
             </a>
-            <header className="site-header">
+            <header className="site-header" ref={headerRef}>
                 <div className="nav-shell flex w-full items-center px-4 sm:px-6 lg:px-8">
-                    <AppLink to="/"  className="brand" aria-label="AgiPerto — início">
+                    <AppLink to="/" className="brand" aria-label="AgiPerto — início" onClick={closeMobileMenu}>
                         <img className="brand-mark" src="/Logo AgiPerto com Ícone de Localização-sm-fund-soz.png" alt="" srcset="" />
                         <div className="brande-contect-txt">
                             <span className="brand-name">AgiPerto</span>
@@ -179,11 +204,13 @@ export default function SiteHeader({ active = "" }) {
                                     ref={accountTriggerRef}
                                     type="button"
                                     className="account-menu-trigger"
+                                    aria-label="Abrir menu da conta"
                                     aria-haspopup="menu"
                                     aria-expanded={accountMenuOpen}
                                     aria-controls="account-menu-dropdown"
                                     onClick={() => {
                                         setLogoutError("");
+                                        setMenuOpen(false);
                                         setAccountMenuOpen((current) => !current);
                                     }}
                                 >
@@ -235,43 +262,71 @@ export default function SiteHeader({ active = "" }) {
                         )}
                     </div>
 
-                    <button type="button" className="mobile-menu-toggle" aria-label={menuOpen ? "Fechar menu" : "Abrir menu"} aria-expanded={menuOpen} aria-controls="mobile-navigation" onClick={() => setMenuOpen((current) => !current)}>
+                    <button
+                        ref={mobileMenuTriggerRef}
+                        type="button"
+                        className="mobile-menu-toggle"
+                        aria-label={menuOpen ? "Fechar menu" : "Abrir menu"}
+                        aria-expanded={menuOpen}
+                        aria-controls="mobile-navigation"
+                        onClick={() => {
+                            setAccountMenuOpen(false);
+                            setMenuOpen((current) => !current);
+                        }}
+                    >
                         {menuOpen ? <X size={23} aria-hidden="true" /> : <Menu size={23} aria-hidden="true" />}
                     </button>
                 </div>
 
-                <nav id="mobile-navigation" className={"mobile-nav" + (menuOpen ? " is-open" : "")} aria-label="Navegação móvel" aria-hidden={!menuOpen}>
-                    <details className="mobile-services-menu">
-                        <summary>
-                            Serviços
-                            <ChevronDown size={15} aria-hidden="true" />
-                        </summary>
-                        <div className="mobile-services-dropdown">
-                            <AppLink to="/servicos" onClick={closeServicesDropdown}>
-                                Todos os serviços
-                            </AppLink>
-                            <AppLink to="/categorias" onClick={closeServicesDropdown}>
-                                Categorias
+                <nav
+                    id="mobile-navigation"
+                    className={"mobile-nav" + (menuOpen ? " is-open" : "")}
+                    aria-label="Navegação móvel"
+                    aria-hidden={!menuOpen}
+                >
+                    <section className="mobile-nav-group mobile-nav-group--navigation" aria-label="Explorar">
+                        <span className="mobile-nav-group-label">Explorar</span>
+                        <div className="mobile-nav-links">
+                            <details className="mobile-services-menu">
+                                <summary>
+                                    Serviços
+                                    <ChevronDown size={15} aria-hidden="true" />
+                                </summary>
+                                <div className="mobile-services-dropdown">
+                                    <AppLink to="/servicos" aria-current={active === "servicos" ? "page" : undefined} onClick={closeServicesDropdown}>
+                                        Todos os serviços
+                                    </AppLink>
+                                    <AppLink to="/categorias" aria-current={active === "categorias" ? "page" : undefined} onClick={closeServicesDropdown}>
+                                        Categorias
+                                    </AppLink>
+                                </div>
+                            </details>
+
+                            <AppLink className="mobile-nav-link mobile-nav-link--professional" to="/?auth=demo&mode=register" onClick={closeMobileMenu}>
+                                Seja um profissional <ArrowRight size={16} aria-hidden="true" />
                             </AppLink>
                         </div>
-                    </details>
+                    </section>
 
-                    <AppLink to="/?auth=demo&mode=register" onClick={closeMobileMenu}>
-                        Seja um profissional <ArrowRight size={15} aria-hidden="true" />
-                    </AppLink>
-
-                    <HeaderSearch id="mobile-header-search" className="header-search mobile-header-search" query={headerQuery} onQueryChange={setHeaderQuery} onSubmit={submitHeaderSearch} />
+                    <section className="mobile-nav-group mobile-nav-group--search" aria-label="Pesquisar">
+                        <span className="mobile-nav-group-label">Pesquisar</span>
+                        <HeaderSearch id="mobile-header-search" className="header-search mobile-header-search" query={headerQuery} onQueryChange={setHeaderQuery} onSubmit={submitHeaderSearch} />
+                    </section>
 
                     {!isLoading && !user && (
-                        <div className="mobile-nav-auth-actions" aria-label="Acesso à conta">
-                            <InteractiveFillLink className="mobile-nav-auth-link mobile-nav-auth-link--secondary" to="/?auth=demo&mode=login" onClick={closeMobileMenu}>
-                                Entrar
-                            </InteractiveFillLink>
-                            <InteractiveFillLink className="mobile-nav-auth-link" to="/?auth=demo&mode=register" onClick={closeMobileMenu}>
-                                Criar conta
-                            </InteractiveFillLink>
-                        </div>
+                        <section className="mobile-nav-group mobile-nav-group--account" aria-label="Acesso à conta">
+                            <span className="mobile-nav-group-label">Sua conta</span>
+                            <div className="mobile-nav-auth-actions">
+                                <InteractiveFillLink className="mobile-nav-auth-link mobile-nav-auth-link--secondary" to="/?auth=demo&mode=login" onClick={closeMobileMenu}>
+                                    Entrar
+                                </InteractiveFillLink>
+                                <InteractiveFillLink className="mobile-nav-auth-link" to="/?auth=demo&mode=register" onClick={closeMobileMenu}>
+                                    Criar conta
+                                </InteractiveFillLink>
+                            </div>
+                        </section>
                     )}
+
                     {logoutError && (
                         <p className="account-menu-error" role="status">
                             {logoutError}

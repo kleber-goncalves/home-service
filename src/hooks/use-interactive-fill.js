@@ -15,7 +15,7 @@ export default function useInteractiveFill({
     const pointerActiveRef = useRef(false);
     const focusActiveRef = useRef(false);
 
-    const setActive = useCallback((active) => {
+    const setActive = useCallback((active, durationOverride) => {
         const node = nodeRef.current;
         if (!node) return;
 
@@ -28,7 +28,8 @@ export default function useInteractiveFill({
         const { x, y, size } = geometryRef.current;
         const radius = active ? size / 2 : 0;
         const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-        const safeDuration = reducedMotion ? 0 : Math.max(0, Number(duration) || 0);
+        const selectedDuration = durationOverride ?? duration;
+        const safeDuration = reducedMotion ? 0 : Math.max(0, Number(selectedDuration) || 0);
 
         animationRef.current = animate(
             fill,
@@ -79,9 +80,10 @@ export default function useInteractiveFill({
         setActive(true);
     }, [disabled, setActive, updateFromPointer]);
 
-    const onPointerLeave = useCallback(() => {
+    const onPointerLeave = useCallback((event) => {
         pointerActiveRef.current = false;
-        setActive(focusActiveRef.current);
+        const releaseDuration = event.pointerType === "touch" ? 0.12 : undefined;
+        setActive(focusActiveRef.current, releaseDuration);
     }, [setActive]);
 
     const onPointerDown = useCallback((event) => {
@@ -89,19 +91,21 @@ export default function useInteractiveFill({
 
         pointerActiveRef.current = true;
         updateFromPointer(event);
-        setActive(true);
+        const pressDuration = event.pointerType === "touch" ? 0.14 : undefined;
+        setActive(true, pressDuration);
     }, [disabled, setActive, updateFromPointer]);
 
     const onPointerUp = useCallback((event) => {
         if (event.pointerType !== "touch") return;
 
         pointerActiveRef.current = false;
-        setActive(focusActiveRef.current);
+        setActive(focusActiveRef.current, 0.12);
     }, [setActive]);
 
-    const onPointerCancel = useCallback(() => {
+    const onPointerCancel = useCallback((event) => {
         pointerActiveRef.current = false;
-        setActive(focusActiveRef.current);
+        const releaseDuration = event.pointerType === "touch" ? 0.12 : undefined;
+        setActive(focusActiveRef.current, releaseDuration);
     }, [setActive]);
 
     const onFocus = useCallback((event) => {

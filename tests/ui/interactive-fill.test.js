@@ -54,6 +54,25 @@ test("Motion controla a expansão e a retração radial sem fallback de hover", 
     assert.doesNotMatch(css, /transition:\s*clip-path/);
 });
 
+test("o preenchimento radial usa transições curtas em interações touch", async () => {
+    const hook = await readFile(new URL("../../src/hooks/use-interactive-fill.js", import.meta.url), "utf8");
+
+    assert.match(hook, /event\.pointerType === "touch" \? 0\.14 : undefined/);
+    assert.match(hook, /setActive\(focusActiveRef\.current, 0\.12\)/);
+    assert.match(hook, /durationOverride \?\? duration/);
+});
+
+test("controles mobile recebem feedback de pressionamento e áreas de toque ampliadas", async () => {
+    const css = await readFile(new URL("../../src/index.css", import.meta.url), "utf8");
+
+    assert.match(css, /@media \(hover: none\), \(pointer: coarse\), \(max-width: 760px\)/);
+    assert.match(css, /\):active\s*\{\s*filter: brightness\(0\.94\)/);
+    assert.match(css, /\.professional-service-filter\s*\{\s*min-height: 44px/);
+    assert.match(css, /\.professional-service-search-clear\s*\{\s*right: 0;\s*width: 44px;\s*height: 44px/);
+    assert.match(css, /\.public-profile-selected-actions button\s*\{\s*width: 44px;\s*height: 44px/);
+    assert.match(css, /\.image-editor-aspect-button\s*\{\s*min-height: 44px/);
+});
+
 test("Button e AppLink expõem opções de cor e duração por instância", async () => {
     const button = await readFile(new URL("../../src/components/ui/button.jsx", import.meta.url), "utf8");
     const link = await readFile(new URL("../../src/components/public/app-link.jsx", import.meta.url), "utf8");

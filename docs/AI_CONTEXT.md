@@ -581,10 +581,10 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 4659a71f7cd39e43329f0c5f025146a0804e13f6
-- **Data do commit:** 2026-12-07T16:00:10-03:00
-- **Mensagem do commit:** atualização no nome de AgilPerto para AgiPerto, e add favicon
-- **Branch desta execução:** dev
+- **Commit de referência:** ca20a3267b5230a33132aef36e2110879eeb603d
+- **Data do commit:** 2026-12-08T09:44:24-03:00
+- **Mensagem do commit:** test(touch): validar feedback e alvos mobile
+- **Branch desta execução:** feat/escala-tipografica-responsiva
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 17
 - **Dependências de runtime:** 9
@@ -629,7 +629,7 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Pacote | Versão declarada |
 |---|---|
-| @radix-ui/react-select | ^2.4.1 |
+| @radix-ui/react-select | ^2.4.4 |
 | framer-motion | ^14.14.0 |
 | gsap | ^3.15.1 |
 | hash-wasm | 4.13.0 |
@@ -757,13 +757,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
-| 4659a71 | 2026-12-07 | atualização no nome de AgilPerto para AgiPerto, e add favicon |
-| 48c90b4 | 2026-12-07 | docs(ai-context): atualizar snapshot automaticamente |
-| efc0826 | 2026-12-07 | feat: integrate Radix UI Select component across various forms |
-| 85a2271 | 2026-12-07 | Add logo image for AgiPerto with location icon |
-| 9019f6f | 2026-12-05 | docs(ai-context): atualizar snapshot automaticamente |
-| a71045f | 2026-12-05 | feat(ui): padronizar selects com Radix e estilo shadcn |
-| cf3fe5d | 2026-12-05 | docs(ai-context): atualizar snapshot automaticamente |
-| 99d6d6d | 2026-12-05 | fix(ui): corrigir estrutura JSX dos cards de serviço |
+| ca20a32 | 2026-12-08 | test(touch): validar feedback e alvos mobile |
+| a78f469 | 2026-12-08 | style(touch): adicionar feedback de pressionamento mobile |
+| e71127c | 2026-12-08 | feat(touch): acelerar feedback radial em toques |
+| 6e38742 | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
+| aa97651 | 2026-12-08 | chore: update dependencies and enhance CSS styles |
+| 9052074 | 2026-12-07 | docs(ai-context): atualizar snapshot automaticamente |
+| 34fbe07 | 2026-12-07 | docs(ai-context): atualizar snapshot automaticamente |
+| 07bc893 | 2026-12-07 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
