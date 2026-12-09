@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createDemoCategories, createDemoServices, filterPublicServices, mapPublicProfessional, mapPublicProfessionalServices, mapPublicService } from "../../src/lib/public-catalog.js";
+import { selectHomeFeaturedServices } from "../../src/lib/home-featured-services.js";
 
 const imageIds = {
     first: "00000000-0000-4000-8000-000000000001",
@@ -499,4 +500,78 @@ test("mapPublicProfessional reconhece o modo featured e mantém all como padrão
 test("mapPublicProfessional retorna null para dados ou UUID inválidos", () => {
     assert.equal(mapPublicProfessional(null), null);
     assert.equal(mapPublicProfessional({ id: "not-a-uuid", name: "Perfil inválido" }), null);
+});
+
+
+test("a Home seleciona no máximo três serviços reais quando a planilha está acessível", () => {
+    const realServices = [
+        { id: "real-1", isDemo: false },
+        { id: "real-2", isDemo: false },
+        { id: "real-3", isDemo: false },
+        { id: "real-4", isDemo: false },
+    ];
+    const demoServices = [
+        { id: "demo-1", isDemo: true },
+        { id: "demo-2", isDemo: true },
+        { id: "demo-3", isDemo: true },
+    ];
+
+    const selected = selectHomeFeaturedServices({
+        hasSpreadsheetAccess: true,
+        realServices,
+        demoServices,
+    });
+
+    assert.deepEqual(selected.map((service) => service.id), ["real-1", "real-2", "real-3"]);
+    assert.ok(selected.every((service) => service.isDemo === false));
+});
+
+test("a Home usa somente três exemplos fictícios quando a planilha não está acessível", () => {
+    const realServices = [
+        { id: "real-1", isDemo: false },
+        { id: "real-2", isDemo: false },
+    ];
+    const demoServices = [
+        { id: "demo-1", isDemo: true },
+        { id: "demo-2", isDemo: true },
+        { id: "demo-3", isDemo: true },
+        { id: "demo-4", isDemo: true },
+    ];
+
+    const selected = selectHomeFeaturedServices({
+        hasSpreadsheetAccess: false,
+        realServices,
+        demoServices,
+    });
+
+    assert.deepEqual(selected.map((service) => service.id), ["demo-1", "demo-2", "demo-3"]);
+    assert.ok(selected.every((service) => service.isDemo === true));
+});
+
+test("a Home não completa com exemplos quando a planilha retorna menos de três serviços", () => {
+    const selected = selectHomeFeaturedServices({
+        hasSpreadsheetAccess: true,
+        realServices: [{ id: "real-1", isDemo: false }],
+        demoServices: [
+            { id: "demo-1", isDemo: true },
+            { id: "demo-2", isDemo: true },
+            { id: "demo-3", isDemo: true },
+        ],
+    });
+
+    assert.deepEqual(selected.map((service) => service.id), ["real-1"]);
+});
+
+test("a Home mantém a grade vazia quando a origem escolhida não tem serviços", () => {
+    assert.deepEqual(selectHomeFeaturedServices({
+        hasSpreadsheetAccess: true,
+        realServices: [],
+        demoServices: [{ id: "demo-1", isDemo: true }],
+    }), []);
+
+    assert.deepEqual(selectHomeFeaturedServices({
+        hasSpreadsheetAccess: false,
+        realServices: [{ id: "real-1", isDemo: false }],
+        demoServices: [],
+    }), []);
 });
