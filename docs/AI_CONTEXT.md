@@ -590,9 +590,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** ad305448c9f44a6408207452e9c99405d6ac934a
-- **Data do commit:** 2026-12-09T17:35:26-03:00
-- **Mensagem do commit:** test(home): cover featured service source selection
+- **Commit de referência:** 16369ccc546307b1ec8c0c02a27f77f60c1fda5f
+- **Data do commit:** 2026-12-09T17:35:51-03:00
+- **Mensagem do commit:** docs(home): explain featured services by environment
 - **Branch desta execução:** dev
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 17
@@ -768,13 +768,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| 16369cc | 2026-12-09 | docs(home): explain featured services by environment |
+| fd59b3b | 2026-12-09 | docs(home): document featured service source rules |
+| bb88077 | 2026-12-09 | docs(ai-context): atualizar snapshot automaticamente |
+| 16ff709 | 2026-12-09 | test(catalog): assert spreadsheet connection availability |
 | ad30544 | 2026-12-09 | test(home): cover featured service source selection |
 | 3a15dad | 2026-12-09 | docs(ai-context): atualizar snapshot automaticamente |
 | 4abf4bc | 2026-12-09 | feat(catalog): expose spreadsheet availability to public pages |
 | 33fdc03 | 2026-12-09 | docs(ai-context): atualizar snapshot automaticamente |
-| 1263c25 | 2026-12-09 | fix(home): limit featured services to three source-specific cards |
-| 6c38f92 | 2026-12-09 | feat(home): select three featured services by catalog source |
-| 5a7e710 | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
-| 7fa3077 | 2026-12-08 | test(footer): cover mobile disclosure accessibility and layout |
 
 <!-- END AUTO-GENERATED SECTION -->
