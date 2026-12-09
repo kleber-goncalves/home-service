@@ -13,12 +13,17 @@ import { navigateTo } from "@/lib/navigation";
 import ScrollReveal from "@/components/ui/scroll-reveal";
 import { CatalogInlineState } from "@/components/public/catalog-state";
 import { ServiceCardGridSkeleton } from "@/components/public/catalog-skeletons";
+import { selectHomeFeaturedServices } from "@/lib/home-featured-services";
 
 export default function HomePage() {
     const catalog = usePublicCatalog();
     const [query, setQuery] = useState("");
     const [city, setCity] = useState("");
-    const featuredServices = [...catalog.realServices.slice(0, 3), ...catalog.demoServices.slice(0, 3)];
+    const featuredServices = selectHomeFeaturedServices({
+        hasSpreadsheetAccess: catalog.spreadsheetAvailable,
+        realServices: catalog.realServices,
+        demoServices: catalog.demoServices,
+    });
 
     function submitSearch(event) {
         event.preventDefault();
@@ -48,7 +53,7 @@ export default function HomePage() {
                         {!catalog.loading && catalog.error && <CatalogInlineState className="catalog-inline-state--error">Não foi possível atualizar os cadastros reais agora; os exemplos fictícios continuam disponíveis.</CatalogInlineState>}
 
                         {catalog.loading ? (
-                            <ServiceCardGridSkeleton count={6} />
+                            <ServiceCardGridSkeleton count={3} />
                         ) : featuredServices.length ? (
                             <div className="home-featured-service-grid">
                                 {featuredServices.map((service) => (
