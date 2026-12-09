@@ -1,5 +1,14 @@
 # Conecta Local — Contexto técnico para IAs
 
+## Atualização — vitrine da Home limitada pela disponibilidade da planilha (2026-12-09)
+
+- A grade `.home-featured-service-grid` da Home exibe no máximo três cartões.
+- A origem dos cartões é determinada pelo estado real do catálogo, não por comparação literal do nome da branch ou hostname. `spreadsheetAvailable` só é verdadeiro quando as consultas públicas `public.services` e `public.catalog` concluem com sucesso pelo gateway.
+- Quando a integração com a planilha está disponível (por exemplo, na `dev` ou em outra branch Preview que tenha as variáveis e a implantação Apps Script necessárias), a Home seleciona exclusivamente os três primeiros serviços reais retornados. Não completa uma lista real curta com exemplos fictícios.
+- Quando a planilha não está acessível, a Home seleciona exclusivamente os três primeiros exemplos locais fictícios. Os dados reais que possam existir em cache não são misturados nessa grade.
+- O estado de conexão é exposto por `src/services/public-catalog-store.js`; a regra de seleção está isolada em `src/lib/home-featured-services.js` e coberta em `tests/public-catalog/public-catalog.test.js`. O skeleton de carregamento também foi reduzido para três cartões.
+- Não houve mudança de contrato HTTP, planilha, Apps Script, schema ou permissões. A disponibilidade depende das configurações próprias de cada ambiente Preview da Vercel e do acesso ao Web App Apps Script.
+
 
 ## Atualização — avatar público do profissional nos cards (branch feat/avatar-publico-profissional, 2026-12-04)
 
