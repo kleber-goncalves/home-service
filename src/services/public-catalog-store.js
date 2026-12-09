@@ -17,6 +17,7 @@ function createInitialCatalog() {
         cities: [],
         loading: true,
         error: false,
+        spreadsheetAvailable: false,
     };
 }
 
@@ -96,6 +97,7 @@ export function createPublicCatalogStore(
                     ...previousSnapshot,
                     loading: false,
                     error: true,
+                    spreadsheetAvailable: false,
                 };
                 notify();
                 return snapshot;
@@ -151,6 +153,7 @@ async function loadPublicCatalog(previousSnapshot, hasPreviousSnapshot) {
         cities,
         loading: false,
         error: !servicesOk || !catalogOk,
+        spreadsheetAvailable: servicesOk && catalogOk,
     };
 }
 
