@@ -6,6 +6,16 @@ O projeto tem finalidade acadêmica e busca demonstrar investigação de problem
 
 **Contexto acadêmico:** o Conecta Local está sendo desenvolvido no âmbito de um curso Técnico em Informática. Ele não é o Projeto Integrador do curso de Análise e Desenvolvimento de Sistemas da Uniube.
 
+## Vitrine de serviços em destaque
+
+A seção de serviços da Home exibe no máximo três cartões e escolhe uma única origem por ambiente:
+
+- **Planilha acessível:** exibe até três serviços reais retornados pelo catálogo público.
+- **Planilha indisponível:** exibe até três serviços fictícios locais de demonstração.
+
+A decisão usa o sucesso das consultas públicas ao catálogo pelo gateway, não o nome da branch. Portanto, a `dev` e qualquer outra branch Preview com as configurações de integração necessárias usam dados reais; branches sem acesso ao Apps Script/planilha permanecem com os exemplos fictícios. A grade não mistura serviços reais e fictícios para completar três posições.
+
+
 ## Estado atual — 03/12/2026
 
 A branch `dev` contém a demonstração acadêmica funcional do Conecta Local. As principais entregas integradas incluem:
