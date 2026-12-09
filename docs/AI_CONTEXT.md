@@ -581,9 +581,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 7fa3077a0b19466238e65b1051d81dba2a86d149
-- **Data do commit:** 2026-12-08T17:25:08-03:00
-- **Mensagem do commit:** test(footer): cover mobile disclosure accessibility and layout
+- **Commit de referência:** 6c38f92e9276b64eeb430676b52ca09ede2a15ea
+- **Data do commit:** 2026-12-09T17:35:05-03:00
+- **Mensagem do commit:** feat(home): select three featured services by catalog source
 - **Branch desta execução:** dev
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 17
@@ -723,6 +723,7 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 - src/hooks/use-interactive-fill.js
 - src/hooks/use-public-catalog.js
 - src/hooks/use-scroll-reveal.js
+- src/lib/home-featured-services.js
 - src/lib/interactive-fill.js
 - src/lib/navigation.js
 - src/lib/public-catalog.js
@@ -758,13 +759,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| 6c38f92 | 2026-12-09 | feat(home): select three featured services by catalog source |
+| 5a7e710 | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
 | 7fa3077 | 2026-12-08 | test(footer): cover mobile disclosure accessibility and layout |
 | 01008b6 | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
 | 9ae11fd | 2026-12-08 | style(footer): add compact mobile disclosure layout |
 | 5b834ca | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
 | 4969ceb | 2026-12-08 | feat(footer): add accessible mobile details disclosure |
 | 9240e86 | 2026-12-08 | docs(ai-context): atualizar snapshot automaticamente |
-| f051cc9 | 2026-12-08 | Merge branch 'dev' of https://github.com/kleber-goncalves/home-service into dev |
-| 263373e | 2026-12-08 | style(service-quote-dialog): alterar variante do botão "Cancelar" para ghost |
 
 <!-- END AUTO-GENERATED SECTION -->
