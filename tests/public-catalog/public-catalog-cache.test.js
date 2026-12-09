@@ -11,6 +11,7 @@ function catalogSnapshot(services, error = false) {
         cities: [],
         loading: false,
         error,
+        spreadsheetAvailable: !error,
     };
 }
 
@@ -37,6 +38,7 @@ test("carrega o catálogo uma vez e reutiliza o mesmo snapshot durante o TTL", a
     const loaded = await firstRequest;
     assert.equal(calls, 1);
     assert.equal(loaded.loading, false);
+    assert.equal(loaded.spreadsheetAvailable, true);
     assert.deepEqual(loaded.services, ["serviço inicial"]);
 
     currentTime += 60_000;
@@ -108,6 +110,7 @@ test("preserva os últimos dados quando a revalidação falha e tenta novamente 
     assert.equal(calls, 2);
     assert.equal(failedRefresh.loading, false);
     assert.equal(failedRefresh.error, true);
+    assert.equal(failedRefresh.spreadsheetAvailable, false);
     assert.deepEqual(failedRefresh.services, ["dados válidos"]);
 
     currentTime += 29;
