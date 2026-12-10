@@ -1,7 +1,7 @@
-import { createContext, useEffect, useRef } from "react";
+import { useEffect, useRef } from "react";
+import { DialogPortalContext } from "@/contexts/dialog-portal-context";
 import { cn } from "@/lib/utils";
 
-export const DialogPortalContext = createContext(null);
 
 export function Dialog({ open, onOpenChange, ariaLabelledBy, children, className }) {
     const dialogRef = useRef(null);
