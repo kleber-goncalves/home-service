@@ -35,7 +35,6 @@ export default function CityPicker({
     const listId = baseId + "-results";
     const cepId = baseId + "-cep";
     const searchSequence = useRef(0);
-    const previousInitialQuery = useRef(initialQuery || "");
     const [query, setQuery] = useState(initialQuery);
     const [results, setResults] = useState([]);
     const [activeIndex, setActiveIndex] = useState(-1);
@@ -47,34 +46,12 @@ export default function CityPicker({
     const [selectedCities, setSelectedCities] = useState(
         Array.isArray(initialSelectedCities) ? initialSelectedCities : [],
     );
-    const selectionKey = citySelectionKey(initialSelectedCities);
-
-    useEffect(() => {
-        setSelectedCity(initialSelectedCity || null);
-    }, [
-        initialSelectedCity?.id,
-        initialSelectedCity?.name,
-        initialSelectedCity?.state,
-        initialSelectedCity?.status,
-    ]);
-
-    useEffect(() => {
-        setSelectedCities(Array.isArray(initialSelectedCities) ? initialSelectedCities : []);
-    }, [selectionKey]);
-
-    useEffect(() => {
-        const previousQuery = previousInitialQuery.current;
-        setQuery(initialQuery || "");
-        if (previousQuery && !initialQuery) setSelectedCity(null);
-        previousInitialQuery.current = initialQuery || "";
-    }, [initialQuery]);
+    const canSearch = !disabled && query.trim().length >= 2 && !(selectedCity && mode === "single");
+    const visibleResults = canSearch ? results : [];
 
     useEffect(() => {
         const normalizedQuery = query.trim();
         if (disabled || normalizedQuery.length < 2 || selectedCity && mode === "single") {
-            setResults([]);
-            setLoading(false);
-            setActiveIndex(-1);
             return undefined;
         }
 
@@ -158,15 +135,15 @@ export default function CityPicker({
     }
 
     function handleQueryKeyDown(event) {
-        if (event.key === "ArrowDown" && results.length) {
+        if (event.key === "ArrowDown" && visibleResults.length) {
             event.preventDefault();
-            setActiveIndex((current) => Math.min(current + 1, results.length - 1));
-        } else if (event.key === "ArrowUp" && results.length) {
+            setActiveIndex((current) => Math.min(current + 1, visibleResults.length - 1));
+        } else if (event.key === "ArrowUp" && visibleResults.length) {
             event.preventDefault();
             setActiveIndex((current) => Math.max(current - 1, 0));
-        } else if (event.key === "Enter" && activeIndex >= 0 && results[activeIndex]) {
+        } else if (event.key === "Enter" && activeIndex >= 0 && visibleResults[activeIndex]) {
             event.preventDefault();
-            chooseCity(results[activeIndex]);
+            chooseCity(visibleResults[activeIndex]);
         } else if (event.key === "Escape") {
             setResults([]);
             setActiveIndex(-1);
@@ -228,17 +205,17 @@ export default function CityPicker({
                         role="combobox"
                         aria-label={ariaLabel}
                         aria-autocomplete="list"
-                        aria-expanded={results.length > 0}
+                        aria-expanded={visibleResults.length > 0}
                         aria-controls={listId}
                         aria-activedescendant={activeIndex >= 0 ? baseId + "-option-" + activeIndex : undefined}
                     />
-                    {loading && <span className="city-picker__loading" aria-hidden="true" />}
+                    {loading && canSearch && <span className="city-picker__loading" aria-hidden="true" />}
                 </div>
             )}
 
-            {results.length > 0 && (
+            {visibleResults.length > 0 && (
                 <div className="city-picker__results" id={listId} role="listbox" aria-label="Resultados de municípios">
-                    {results.map((city, index) => (
+                    {visibleResults.map((city, index) => (
                         <button
                             type="button"
                             id={baseId + "-option-" + index}
