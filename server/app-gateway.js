@@ -313,8 +313,11 @@ export function createAppHandler({
     randomIntImpl = (min, max) => randomInt(min, max),
     derivePasswordHashImpl = derivePasswordHash,
     timeoutMs = REQUEST_TIMEOUT_MS,
+    logger = null,
+    monotonicNow = () => Date.now(),
 } = {}) {
     return async function appHandler(request) {
+        const metricsStartedAt = monotonicNow();
         if (request.method !== "POST") {
             return fail(null, "METHOD_NOT_ALLOWED", "Esta rota aceita somente POST.", 405);
         }
@@ -405,19 +408,57 @@ export function createAppHandler({
             }
         }
 
+        const requestMetrics = {
+            upstreamCalls: 0,
+            upstreamDurationMs: 0,
+        };
+
+        function recordRequestMetrics(response, errorCode = null) {
+            if (typeof logger?.info === "function") {
+                const durationMs = Math.max(0, Math.round(monotonicNow() - metricsStartedAt));
+                try {
+                    logger.info(JSON.stringify({
+                        event: "conecta_request_metrics",
+                        layer: "vercel_gateway",
+                        requestId,
+                        action,
+                        outcome: response.status >= 400 ? "error" : "success",
+                        statusCode: response.status,
+                        errorCode,
+                        gatewayDurationMs: durationMs,
+                        upstreamCalls: requestMetrics.upstreamCalls,
+                        upstreamDurationMs: Math.max(0, Math.round(requestMetrics.upstreamDurationMs)),
+                    }));
+                } catch {
+                    // Telemetry must never change the result of a business operation.
+                }
+            }
+            return response;
+        }
+
+        async function callAppsScriptWithMetrics(options) {
+            const startedAt = monotonicNow();
+            requestMetrics.upstreamCalls += 1;
+            try {
+                return await callAppsScript(options);
+            } finally {
+                requestMetrics.upstreamDurationMs += Math.max(0, monotonicNow() - startedAt);
+            }
+        }
+
         const appsScriptUrl = getAppsScriptUrl(env.CONECTA_LOCAL_APPS_SCRIPT_URL);
         const secret = env.CONECTA_LOCAL_HMAC_SECRET;
         if (!appsScriptUrl || typeof secret !== "string" || !HEX_64_PATTERN.test(secret)) {
-            return fail(requestId, "APP_INTEGRATION_NOT_CONFIGURED", "A integração com a planilha ainda não foi configurada.", 503);
+            return recordRequestMetrics(fail(requestId, "APP_INTEGRATION_NOT_CONFIGURED", "A integração com a planilha ainda não foi configurada.", 503), "APP_INTEGRATION_NOT_CONFIGURED");
         }
 
         const sessionToken = parseSessionCookie(request.headers.get("cookie"));
         const protectedActions = new Set(["auth.me", "auth.logout", "auth.email.change.start", "auth.email.change.confirm", "profile.update", "profile.publicSettings.get", "profile.publicSettings.update", "service.listMine", "service.create", "service.update", "service.remove", "service.setStatus", "image.upload.start", "image.upload.status", "image.upload.cancel", "image.remove", "profile.photo.upload.start", "profile.photo.upload.status", "profile.photo.upload.cancel", "profile.photo.remove"]);
         if (protectedActions.has(action) && !sessionToken) {
-            return fail(requestId, "SESSION_INVALID", "Entre novamente para continuar.", 401, clearSessionCookie());
+            return recordRequestMetrics(fail(requestId, "SESSION_INVALID", "Entre novamente para continuar.", 401, clearSessionCookie()), "SESSION_INVALID");
         }
         if (protectedActions.has(action) && action !== "auth.me" && !csrfMatches(request, sessionToken, secret)) {
-            return fail(requestId, "CSRF_REJECTED", "A validação da requisição falhou.", 403);
+            return recordRequestMetrics(fail(requestId, "CSRF_REJECTED", "A validação da requisição falhou.", 403), "CSRF_REJECTED");
         }
 
         let output;
@@ -432,7 +473,7 @@ export function createAppHandler({
                 const hash = await derivePasswordHash(normalizedPassword, saltHex);
                 const verificationCode = String(randomIntImpl(100000, 1000000));
                 const profissional = new Profissional(payload);
-                output = await callAppsScript({
+                output = await callAppsScriptWithMetrics({
                     action,
                     requestId,
                     payload: profissional.toRegistrationPayload({
@@ -450,7 +491,7 @@ export function createAppHandler({
                 });
                 if (output.ok) output.data = { ...output.data, verificationCode };
             } else if (action === "auth.login") {
-                const lookup = await callAppsScript({
+                const lookup = await callAppsScriptWithMetrics({
                     action: "auth.lookup",
                     requestId,
                     payload: { email: payload.email },
@@ -485,7 +526,7 @@ export function createAppHandler({
                             if (!Buffer.isBuffer(tokenBytes) || tokenBytes.length !== 32) throw new Error("Não foi possível iniciar a sessão.");
                             const token = tokenBytes.toString("base64url");
                             const tokenHash = createHash("sha256").update(token, "utf8").digest("hex");
-                            output = await callAppsScript({
+                            output = await callAppsScriptWithMetrics({
                                 action: "session.create",
                                 requestId,
                                 payload: { idUsuario: credentials.idUsuario, tokenHash },
@@ -508,7 +549,7 @@ export function createAppHandler({
                 }
             } else if (action === "auth.email.change.start") {
                 const tokenHash = createHash("sha256").update(sessionToken, "utf8").digest("hex");
-                const lookup = await callAppsScript({
+                const lookup = await callAppsScriptWithMetrics({
                     action: "auth.reauth.lookup",
                     requestId,
                     payload: { tokenHash },
@@ -543,7 +584,7 @@ export function createAppHandler({
                         if (!passwordsMatch(candidate, credentials.hash)) {
                             output = { ok: false, error: { code: "INVALID_CURRENT_PASSWORD" } };
                         } else {
-                            const reauthenticated = await callAppsScript({
+                            const reauthenticated = await callAppsScriptWithMetrics({
                                 action: "auth.reauth.success",
                                 requestId,
                                 payload: { tokenHash },
@@ -562,7 +603,7 @@ export function createAppHandler({
                                 if (!/^\d{6}$/.test(verificationCode)) {
                                     throw new Error("Não foi possível gerar o código de confirmação.");
                                 }
-                                output = await callAppsScript({
+                                output = await callAppsScriptWithMetrics({
                                     action: "email.change.start",
                                     requestId,
                                     payload: {
@@ -703,7 +744,7 @@ export function createAppHandler({
                         : action === "auth.email.change.confirm" ? "email.change.confirm"
                             : action;
 
-                output = await callAppsScript({
+                output = await callAppsScriptWithMetrics({
                     action: appsAction,
                     requestId,
                     payload: forwardedPayload,
@@ -730,7 +771,10 @@ export function createAppHandler({
             const message = code === "PASSWORD_POLICY_REJECTED" || code === "PASSWORD_INVALID"
                 ? error.message
                 : "Não foi possível concluir a operação.";
-            return fail(requestId, code, message, code.startsWith("PASSWORD_") ? 400 : 502);
+            return recordRequestMetrics(
+                fail(requestId, code, message, code.startsWith("PASSWORD_") ? 400 : 502),
+                code,
+            );
         }
 
         if (action === "auth.email.change.start" && output?.ok) {
@@ -740,15 +784,18 @@ export function createAppHandler({
         if (!output?.ok) {
             const mapped = mapAppsScriptError(output);
             const clear = ["SESSION_INVALID", "SESSION_EXPIRED"].includes(mapped.code) ? clearSessionCookie() : null;
-            return fail(requestId, mapped.code, mapped.message, mapped.status, clear);
+            return recordRequestMetrics(
+                fail(requestId, mapped.code, mapped.message, mapped.status, clear),
+                mapped.code,
+            );
         }
 
-        return jsonResponse({
+        return recordRequestMetrics(jsonResponse({
             ok: true,
             requestId,
             data: output.data ?? null,
             error: null,
-        }, 200, cookieToSet);
+        }, 200, cookieToSet));
     };
 }
 

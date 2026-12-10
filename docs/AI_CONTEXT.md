@@ -1,5 +1,18 @@
 # Conecta Local — Contexto técnico para IAs
 
+## Frente proposta — desempenho, cache, concorrência e sincronização (2026-12-10)
+
+**Status: Etapa 0 parcialmente implementada na branch `feat/observabilidade-operacional`; ainda não integrada à `dev`.** A investigação do fluxo `service.setStatus` encontrou chamadas redundantes no frontend, bloqueios globais, atualizações de atividade da sessão em Sheets, leituras completas de abas e sincronização de permissões no Drive durante a região crítica. Esses pontos são candidatos a gargalos, mas não há evidência suficiente para atribuir um 502 específico a uma causa única.
+
+- O plano detalhado está em [PLANO_DESEMPENHO_CACHE_E_SINCRONIZACAO.md](./PLANO_DESEMPENHO_CACHE_E_SINCRONIZACAO.md).
+- A instrumentação da Vercel registra duração total, duração das chamadas Apps Script, ação, requestId, resultado e código HTTP/lógico. O Apps Script registra tempos dos locks de nonce/negócio, leituras/gravações e chamadas de permissão no Drive.
+- Os eventos são JSON e correlacionados pelo `requestId`. Não registram payload, cookie, token, hash de token, CSRF, nonce, assinatura HMAC, senha, e-mail, nome ou ID de serviço.
+- Testes de gateway e Apps Script cobrem métricas e sanitização. GitHub Actions **Validate Home Service #1698** e **AI Context — Synchronize #1085** concluíram SUCCESS, incluindo autorização, testes das métricas, ESLint e build. O check automático Vercel do Preview da branch sinalizou `build-rate-limit`; ainda não há deployment Preview confirmado desta revisão. O Apps Script precisa ser sincronizado/publicado e os cenários reais precisam ser executados antes de considerar a linha de base coletada.
+- Não criar uma aba `CACHE` para imitar Redis. Avaliar `CacheService` apenas para dados de leitura reconstruíveis, com TTL e invalidação; cache miss/eviction deve recorrer à fonte oficial.
+- `SERVICOS`, `SESSOES` e a proteção anti-replay HMAC continuam exigindo validação e persistência confiáveis. Não adiar a persistência do status, sessão ou revogação e não substituir nonce por cache volátil.
+- A resposta de `service.setStatus` já devolve o serviço atualizado; o frontend deve usá-la e evitar uma segunda `service.listMine` redundante. Em timeout/502, reconciliar o estado real uma única vez, sem repetir automaticamente a mutação.
+- Polling global a cada segundo não foi aprovado. Medir a linha de base e avaliar atualização por resposta, foco/visibilidade e polling adaptativo somente se houver necessidade.
+
 ## Frente concluída — catálogo nacional de municípios e consulta por CEP (2026-12-10)
 
 **Status: concluído e homologado na branch `dev`.** O código, a implantação Web App do Apps Script, a sincronização nacional da planilha, a busca remota, a consulta por CEP e os fluxos de interface foram validados no Preview. A especificação e o registro operacional detalhado estão em [PLANO_CIDADES_E_CONSULTA_CEP.md](./PLANO_CIDADES_E_CONSULTA_CEP.md).
@@ -672,10 +685,10 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** f03c5b577e7297720715e0807f586bdca6900d06
-- **Data do commit:** 2026-12-10T14:10:25-03:00
-- **Mensagem do commit:** refactor(city-picker): simplificar a renderização de botões e melhorar a legibilidade do código
-- **Branch desta execução:** dev
+- **Commit de referência:** cc0c23bc6fd65a599bc76cb2d0fe296b8b9e06b4
+- **Data do commit:** 2026-12-10T14:29:33-03:00
+- **Mensagem do commit:** docs: atualizar resultado da validacao de observabilidade
+- **Branch desta execução:** feat/observabilidade-operacional
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 18
 - **Dependências de runtime:** 9
@@ -855,13 +868,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
-| f03c5b5 | 2026-12-10 | refactor(city-picker): simplificar a renderização de botões e melhorar a legibilidade do código |
-| e956eff | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
-| ba8166e | 2026-12-10 | chore(.gitignore): adicionar .vercel e .env* à lista de arquivos ignorados |
-| a3aaae4 | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
-| 0208bee | 2026-12-10 | Merge pull request #82 from fix/city-picker-dropdown-overlay |
-| ae4994c | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
-| 12db6d7 | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
-| c400b80 | 2026-12-10 | style(home): overlay city picker suggestions above hero form |
+| cc0c23b | 2026-12-10 | docs: atualizar resultado da validacao de observabilidade |
+| eaa7933 | 2026-12-10 | docs: registrar CI concluida da etapa de observabilidade |
+| 88c350b | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
+| b67b946 | 2026-12-10 | fix(observability): medir chamadas Sheets que falham |
+| 69ddbb1 | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
+| 61b4eb9 | 2026-12-10 | test(observability): validar medicao das permissoes no Drive |
+| 6c60a5b | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
+| ddc796c | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->

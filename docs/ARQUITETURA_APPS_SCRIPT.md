@@ -518,7 +518,10 @@ O gateway encaminha somente ações explicitamente permitidas. Não criar métod
 ## 12. Erros, observabilidade e proteção de informações
 
 - Cada requisição terá requestId não secreto para correlação entre React, Vercel Function e Apps Script.
-- O log registra operação, resultado, duração e identificador de correlação, com dados minimizados.
+- A instrumentação inicial em `feat/observabilidade-operacional` emite eventos JSON `conecta_request_metrics` nas camadas Vercel e Apps Script, com ação, requestId, resultado, código de erro e durações.
+- A Vercel mede duração da operação e tempo total gasto nas chamadas Apps Script. O Apps Script mede duração de execução/dispatch, espera e retenção dos locks, quantidade/duração de leituras e gravações no Sheets e chamadas/duração das mudanças de permissão no Drive.
+- GitHub Actions Validate Home Service #1698 e AI Context — Synchronize #1085 concluíram SUCCESS. O check de Preview da Vercel desta branch sinalizou `build-rate-limit`; nenhum Preview desta revisão foi confirmado. A sincronização/publicação do Apps Script e o ensaio integrado no Preview ainda são necessários para gerar uma linha de base real. Ver `docs/PLANO_DESEMPENHO_CACHE_E_SINCRONIZACAO.md`.
+- Os logs são minimizados e não incluem payload, cookie, token/hash de token, CSRF, nonce, assinatura HMAC, senha, código, conteúdo de upload, e-mail ou IDs privados de registros.
 - Não registrar senha, hash/salt de senha, código, token, hash de token, segredo HMAC, conteúdo integral de upload ou dados pessoais desnecessários.
 - Erros internos serão registrados de forma sanitizada; o cliente recebe mensagem genérica e código lógico estável.
 - Limites de entrada, tamanho de texto, quantidade de itens e tamanho de upload devem ser verificados no backend.
@@ -539,6 +542,12 @@ Diretrizes:
 - tratar limites e exceções de quota;
 - usar cache somente para dados públicos não sensíveis e nunca como fonte de verdade de autorização ou sessão;
 - reavaliar o desenho se volume de requisições ou registros ultrapassar a finalidade acadêmica.
+
+### Plano complementar — desempenho, cache, concorrência e sincronização
+
+O plano específico de 10/12/2026 está em [PLANO_DESEMPENHO_CACHE_E_SINCRONIZACAO.md](./PLANO_DESEMPENHO_CACHE_E_SINCRONIZACAO.md). Ele detalha a linha de base e a investigação da POC-09, inclusive o uso de `CacheService`, leituras redundantes, bloqueios globais, persistência de sessão, mutações de serviço e atualização da interface.
+
+A proposta não substitui esta arquitetura nem altera as decisões vigentes: Google Sheets continua sendo a fonte oficial; cache é temporário e reconstruível; sessão, autorização, status e proteção anti-replay não dependem de cache volátil. A proposta rejeita uma aba `CACHE` como imitação de Redis e polling de um segundo como padrão antes de medir a carga.
 
 ## 14. Provas de conceito obrigatórias e critérios de aceite
 
