@@ -644,9 +644,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** b50bbbb81ec924513c89fd91ae42913021a69910
-- **Data do commit:** 2026-12-10T10:09:16-03:00
-- **Mensagem do commit:** style(cities): add responsive municipality picker styles
+- **Commit de referência:** c090ce1a16f1163c085ce671db4eec52802ecadd
+- **Data do commit:** 2026-12-10T10:10:01-03:00
+- **Mensagem do commit:** feat(cities): support controlled search text in city picker
 - **Branch desta execução:** dev
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 18
@@ -826,13 +826,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| c090ce1 | 2026-12-10 | feat(cities): support controlled search text in city picker |
+| fc5ed2e | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
+| 124cefe | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
 | b50bbbb | 2026-12-10 | style(cities): add responsive municipality picker styles |
 | 4a35fa6 | 2026-12-10 | fix(cities): align autocomplete options and remove unused icon |
 | 17645e6 | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
 | 1d1de39 | 2026-12-10 | feat(cities): add accessible reusable municipality picker |
 | a6e7eaf | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
-| fc5ce3f | 2026-12-10 | feat(cities): include primary city metadata in authenticated profile |
-| 5a77e48 | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
-| dc5273f | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
