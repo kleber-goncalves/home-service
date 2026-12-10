@@ -44,6 +44,7 @@ function buildServicesHref({ query = "", categoryId = "", city = "" }) {
 export default function ServicesPage() {
     const catalog = usePublicCatalog();
     const [filters, setFilters] = useState(readInitialFilters);
+    const [cityPickerResetKey, setCityPickerResetKey] = useState(0);
     const filteredServices = useMemo(
         () => filterPublicServices(catalog.services, filters),
         [catalog.services, filters],
@@ -59,6 +60,7 @@ export default function ServicesPage() {
 
     function clearFilters() {
         setFilters({ query: "", categoryId: "", city: "" });
+        setCityPickerResetKey((current) => current + 1);
     }
 
     const hasFilters = Boolean(filters.query.trim() || filters.categoryId || filters.city.trim());
@@ -139,6 +141,7 @@ export default function ServicesPage() {
                                 <div className="services-page-filter-field">
                                     <span>Cidade ou região</span>
                                     <CityPicker
+                                        key={cityPickerResetKey}
                                         initialQuery={filters.city}
                                         onQueryChange={(value) => updateFilter("city", value)}
                                         placeholder="Pesquise por município ou UF"
