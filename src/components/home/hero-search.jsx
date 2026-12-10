@@ -2,8 +2,9 @@ import { MapPin, Search } from "lucide-react";
 import ScrollReveal from "@/components/ui/scroll-reveal";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import CityPicker from "@/components/public/city-picker";
 
-export default function HeroSearch({ query, city, onQueryChange, onCityChange, onSubmit, availableCities = [] }) {
+export default function HeroSearch({ query, city, onQueryChange, onCityChange, onSubmit }) {
     return (
         <section className="hero-section " id="inicio" aria-labelledby="hero-title">
             <img className="hero-decoration hero-decoration--vacuum" src="/M%C3%A3os%20Limpando%20Prato%20com%20Esponja%20Verde.png" alt="" aria-hidden="true" width={1359} height={1158} loading="eager" decoding="async" draggable={false} />
@@ -22,18 +23,21 @@ export default function HeroSearch({ query, city, onQueryChange, onCityChange, o
                             </span>
                         </label>
                         <span className="search-divider" aria-hidden="true" />
-                        <label className="search-field search-field--location">
+                        <div className="search-field search-field--location">
                             <MapPin size={19} aria-hidden="true" />
                             <span className="search-field-copy">
                                 <span>Onde você precisa?</span>
-                                <Input type="text" name="location" list="service-city-options" placeholder="Sua cidade ou região" value={city} onChange={(event) => onCityChange(event.target.value)} aria-label="Cidade ou região" />
-                                <datalist id="service-city-options">
-                                    {availableCities.map((item) => (
-                                        <option key={item.id} value={item.name + " - " + item.state} />
-                                    ))}
-                                </datalist>
+                                <CityPicker
+                                    initialQuery={city}
+                                    onQueryChange={onCityChange}
+                                    onSelect={(selectedCity) => onCityChange(
+                                        selectedCity ? selectedCity.name + " - " + selectedCity.state : "",
+                                    )}
+                                    placeholder="Sua cidade ou região"
+                                    ariaLabel="Pesquisar cidade ou região"
+                                />
                             </span>
-                        </label>
+                        </div>
                         <Button type="submit" size="lg" className="search-submit">
                             Buscar
                         </Button>
