@@ -26,6 +26,7 @@ const PASSWORD_ALGORITHM = "argon2id$v=19$m=19456,t=2,p=1";
 
 const BROWSER_ACTIONS = new Set([
     "public.catalog",
+    "public.cities.search",
     "public.services",
     "public.professional",
     "auth.register",
@@ -368,6 +369,42 @@ export function createAppHandler({
             return fail(requestId, "INVALID_PAYLOAD", "Os dados enviados são inválidos ou excedem o limite.", 400);
         }
 
+        if (action === "public.cities.search") {
+            const keysAllowed = new Set(["query", "ibgeCode", "limit"]);
+            if (Object.keys(payload).some((key) => !keysAllowed.has(key))) {
+                return fail(requestId, "INVALID_INPUT", "A pesquisa contém campos não permitidos.", 400);
+            }
+
+            const hasQuery = Object.hasOwn(payload, "query");
+            const hasIbgeCode = Object.hasOwn(payload, "ibgeCode");
+            if (hasQuery === hasIbgeCode) {
+                return fail(requestId, "INVALID_INPUT", "Informe somente o nome do município ou seu código IBGE.", 400);
+            }
+
+            if (hasQuery && (
+                typeof payload.query !== "string"
+                || payload.query.trim().length < 2
+                || payload.query.trim().length > 80
+            )) {
+                return fail(requestId, "INVALID_INPUT", "Informe entre dois e 80 caracteres para pesquisar.", 400);
+            }
+
+            if (hasIbgeCode && (
+                typeof payload.ibgeCode !== "string"
+                || !/^\d{7}$/.test(payload.ibgeCode.trim())
+            )) {
+                return fail(requestId, "INVALID_INPUT", "O código IBGE deve conter sete dígitos.", 400);
+            }
+
+            if (typeof payload.limit !== "undefined" && (
+                !Number.isInteger(payload.limit)
+                || payload.limit < 1
+                || payload.limit > 20
+            )) {
+                return fail(requestId, "INVALID_INPUT", "O limite da pesquisa deve ser um número entre 1 e 20.", 400);
+            }
+        }
+
         const appsScriptUrl = getAppsScriptUrl(env.CONECTA_LOCAL_APPS_SCRIPT_URL);
         const secret = env.CONECTA_LOCAL_HMAC_SECRET;
         if (!appsScriptUrl || typeof secret !== "string" || !HEX_64_PATTERN.test(secret)) {
@@ -549,7 +586,13 @@ export function createAppHandler({
                 }
             } else {
                 let forwardedPayload = { ...payload };
-                if (action === "public.professional") {
+                if (action === "public.cities.search") {
+                    forwardedPayload = {
+                        ...(typeof payload.query === "string" ? { query: payload.query.trim() } : {}),
+                        ...(typeof payload.ibgeCode === "string" ? { ibgeCode: payload.ibgeCode.trim() } : {}),
+                        ...(typeof payload.limit !== "undefined" ? { limit: payload.limit } : {}),
+                    };
+                } else if (action === "public.professional") {
                     forwardedPayload = {
                         professionalId: payload.professionalId,
                         ...(payload.offset !== undefined ? { offset: payload.offset } : {}),
