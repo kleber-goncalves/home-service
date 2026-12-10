@@ -644,9 +644,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 807a62f820ae422fb2d1940e2be11fa82517033e
-- **Data do commit:** 2026-12-10T10:14:05-03:00
-- **Mensagem do commit:** fix(cities): preserve initial profile city when picker mounts
+- **Commit de referência:** 30bb335611fdd3bf7eaf0d4bfcebbde446728744
+- **Data do commit:** 2026-12-10T10:15:51-03:00
+- **Mensagem do commit:** test(ui): assert remote multi-city picker instead of static list
 - **Branch desta execução:** dev
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 18
@@ -826,13 +826,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| 30bb335 | 2026-12-10 | test(ui): assert remote multi-city picker instead of static list |
+| 6180c04 | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
+| be0c7a9 | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
 | 807a62f | 2026-12-10 | fix(cities): preserve initial profile city when picker mounts |
 | 019db33 | 2026-12-10 | refactor(cities): remove full-city catalog state from registration page |
 | 227271b | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
 | d1004eb | 2026-12-10 | test(cities): remove unexpected token from public city query test |
 | ea7bb47 | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
-| 44e4747 | 2026-12-10 | fix(cities): keep picker inside a valid block-level search wrapper |
-| fcfe9be | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
-| 4fc3e4c | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
