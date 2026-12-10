@@ -17,3 +17,7 @@ const LOGIN_PROGRESS_LABELS = Object.freeze({
 export function getLoginSubmitLabel(progress) {
     return LOGIN_PROGRESS_LABELS[progress] || LOGIN_PROGRESS_LABELS[LOGIN_PROGRESS.IDLE];
 }
+
+export function shouldShowLoginSubmitArrow(progress) {
+    return progress === LOGIN_PROGRESS.IDLE;
+}
