@@ -37,11 +37,11 @@ export default function HomePage() {
         <>
             <SiteHeader active="inicio" />
             <main id="conteudo" tabIndex="-1">
-                <HeroSearch query={query} city={city} onQueryChange={setQuery} onCityChange={setCity} onSubmit={submitSearch} availableCities={catalog.cities} />
+                <HeroSearch query={query} city={city} onQueryChange={setQuery} onCityChange={setCity} onSubmit={submitSearch} />
 
                 <CategoryFeaturedServices categories={catalog.categories} services={catalog.services} loading={catalog.loading} error={catalog.error} />
 
-                <LocalServiceOverview realServices={catalog.realServices} demoServices={catalog.demoServices} categories={catalog.categories} cities={catalog.cities} loading={catalog.loading} error={catalog.error} />
+                <LocalServiceOverview realServices={catalog.realServices} demoServices={catalog.demoServices} categories={catalog.categories} loading={catalog.loading} error={catalog.error} />
 
                 <section className="public-home-section public-home-services" id="servicos" aria-labelledby="home-services-title">
                     <div className=" w-full px-4 sm:px-6 lg:px-29">
