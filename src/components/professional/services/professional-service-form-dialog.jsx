@@ -3,6 +3,7 @@ import { Check, X } from "lucide-react";
 import { isServicePriceModeWithValue, SERVICE_PRICE_MODE_OPTIONS } from "@/lib/service-pricing";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import CityPicker from "@/components/public/city-picker";
 import {
     Select,
     SelectContent,
@@ -36,6 +37,7 @@ export default function ProfessionalServiceFormDialog({
     open,
     catalog,
     editingService,
+    defaultCity = null,
     editingServiceId,
     serviceForm,
     initialServiceForm,
@@ -54,14 +56,24 @@ export default function ProfessionalServiceFormDialog({
     const [showDiscardConfirmation, setShowDiscardConfirmation] = useState(false);
     const isEditing = Boolean(editingServiceId);
     const categories = Array.isArray(catalog?.categories) ? catalog.categories : [];
-    const catalogCities = Array.isArray(catalog?.cities) ? catalog.cities : [];
-    const cities = [
-        ...catalogCities,
-        ...(editingService?.cities || []).filter(
-            (city) => !catalogCities.some((item) => item.id === city.id),
-        ),
-    ];
-    const selectedCityCount = Array.isArray(serviceForm?.cityIds) ? serviceForm.cityIds.length : 0;
+    const selectedCityIds = new Set(Array.isArray(serviceForm?.cityIds) ? serviceForm.cityIds : []);
+    const initialSelectedCities = [
+        ...(Array.isArray(editingService?.cities) ? editingService.cities : []),
+        ...(defaultCity?.id && defaultCity.status === "active" ? [defaultCity] : []),
+    ].filter((city, index, cities) =>
+        city?.id
+        && selectedCityIds.has(city.id)
+        && cities.findIndex((item) => item?.id === city.id) === index,
+    );
+    const selectedCityCount = selectedCityIds.size;
+
+    function handleCityChange(nextCities) {
+        const nextIds = new Set(nextCities.map((city) => city.id));
+        const changedIds = new Set([...selectedCityIds, ...nextIds]);
+        changedIds.forEach((cityId) => {
+            if (selectedCityIds.has(cityId) !== nextIds.has(cityId)) onToggleCity(cityId);
+        });
+    }
     const isDirty = initialServiceForm !== null
         && initialServiceForm !== undefined
         && serializeServiceForm(initialServiceForm) !== serializeServiceForm(serviceForm);
@@ -262,31 +274,16 @@ export default function ProfessionalServiceFormDialog({
 
                                 <fieldset className="demo-service-cities service-form-dialog__cities">
                                     <legend className="sr-only">Municípios atendidos</legend>
-                                    {cities.length > 0 ? (
-                                        <div className="service-form-dialog__city-options">
-                                            {cities.map((city) => (
-                                                <label className="demo-service-city-option" key={city.id}>
-                                                    <input
-                                                        type="checkbox"
-                                                        checked={serviceForm.cityIds.includes(city.id)}
-                                                        onChange={() => onToggleCity(city.id)}
-                                                        disabled={busy}
-                                                    />
-                                                    <span className="service-form-dialog__city-name">
-                                                        {city.name} - {city.state}
-                                                    </span>
-                                                    {city.status === "inactive" && (
-                                                        <small className="service-form-dialog__city-status">Inativa</small>
-                                                    )}
-                                                </label>
-                                            ))}
-                                        </div>
-                                    ) : (
-                                        <p className="service-form-dialog__city-empty" role="status">
-                                            Não há municípios disponíveis no catálogo.
-                                        </p>
-                                    )}
-                                    {cities.length > 0 && selectedCityCount === 0 && (
+                                    <CityPicker
+                                        mode="multiple"
+                                        initialSelectedCities={initialSelectedCities}
+                                        onChange={handleCityChange}
+                                        allowCep
+                                        disabled={busy}
+                                        ariaLabel="Pesquisar municípios atendidos"
+                                        placeholder="Pesquise por município ou UF"
+                                    />
+                                    {selectedCityCount === 0 && (
                                         <p className="service-form-dialog__city-help" role="status">
                                             Selecione pelo menos um município para continuar.
                                         </p>
