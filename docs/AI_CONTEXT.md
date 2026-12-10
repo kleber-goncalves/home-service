@@ -683,9 +683,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 73cdfb66d735b92e53174db7749d5212b6febe97
-- **Data do commit:** 2026-12-10T14:21:55-03:00
-- **Mensagem do commit:** feat(observability): medir latencia do gateway
+- **Commit de referência:** a5725e3bf6b59cbf4bffe7c99cf0c062d4dbfbae
+- **Data do commit:** 2026-12-10T14:21:59-03:00
+- **Mensagem do commit:** feat(observability): medir operacoes do Apps Script
 - **Branch desta execução:** feat/observabilidade-operacional
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 18
@@ -866,6 +866,7 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| a5725e3 | 2026-12-10 | feat(observability): medir operacoes do Apps Script |
 | 73cdfb6 | 2026-12-10 | feat(observability): medir latencia do gateway |
 | 0d46224 | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
 | a9250f1 | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
@@ -873,6 +874,5 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 | acc7dc4 | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
 | 7eabc6b | 2026-12-10 | docs: registrar frente proposta de desempenho e cache |
 | cd4702b | 2026-12-10 | docs: listar plano de desempenho e sincronizacao |
-| d173b29 | 2026-12-10 | docs: adicionar plano de desempenho, cache e sincronizacao |
 
 <!-- END AUTO-GENERATED SECTION -->
