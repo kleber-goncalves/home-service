@@ -599,9 +599,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 65f25f498d7ae6e8b7579c19cff8bf9d1c358ae1
-- **Data do commit:** 2026-12-10T09:22:25-03:00
-- **Mensagem do commit:** feat(auth): show staged feedback while entering professional area
+- **Commit de referência:** 877393792329320f23e5ac006549e06ee544e2ad
+- **Data do commit:** 2026-12-10T09:27:53-03:00
+- **Mensagem do commit:** fix(auth): hide arrow while login feedback is active
 - **Branch desta execução:** dev
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 17
@@ -778,13 +778,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| 8773937 | 2026-12-10 | fix(auth): hide arrow while login feedback is active |
+| 3e3a6a2 | 2026-12-10 | test(auth): verify arrow visibility during login progress |
+| 23a9d66 | 2026-12-10 | feat(auth): hide submit arrow during login feedback |
+| 0f52ac1 | 2026-12-10 | docs(auth): record staged login feedback |
+| 9fd2dc8 | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
+| 146daae | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
 | 65f25f4 | 2026-12-10 | feat(auth): show staged feedback while entering professional area |
 | 0be92f3 | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
-| e4d9eb0 | 2026-12-10 | test(auth): include login progress tests in ui suite |
-| 15b148a | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
-| 71631fb | 2026-12-10 | test(auth): cover staged login progress labels |
-| f088c00 | 2026-12-10 | feat(auth): add staged login progress labels |
-| 0aa2828 | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
-| e40fbe9 | 2026-12-10 | style(index.css): alterar a cor de fundo do avatar da conta |
 
 <!-- END AUTO-GENERATED SECTION -->
