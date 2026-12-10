@@ -645,9 +645,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 9c4ccf4c92b2b4523ab2aa473e1e15426f45561d
-- **Data do commit:** 2026-12-10T10:26:36-03:00
-- **Mensagem do commit:** docs(cities): correct diagnostics and document preview deployment blocker
+- **Commit de referência:** fa5bc98ab71da5e1694bc42c427adb9754ba40bd
+- **Data do commit:** 2026-12-10T10:28:25-03:00
+- **Mensagem do commit:** docs(readme): normalize markdown and document preview deployment limit
 - **Branch desta execução:** dev
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 18
@@ -828,13 +828,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| fa5bc98 | 2026-12-10 | docs(readme): normalize markdown and document preview deployment limit |
+| 83a6a18 | 2026-12-10 | docs(ai-context): normalize markdown and consolidate deployment blocker |
+| 01e4446 | 2026-12-10 | docs(cities): record green CI and current Vercel deployment limit |
+| 4ea67a0 | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
 | 9c4ccf4 | 2026-12-10 | docs(cities): correct diagnostics and document preview deployment blocker |
 | 561a497 | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
 | 4d88712 | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
 | c463099 | 2026-12-10 | test(cities): cover city label search with state separator |
-| 9d9a526 | 2026-12-10 | fix(cities): correct whitespace normalization patterns |
-| 9d461af | 2026-12-10 | fix(cities): normalize punctuation in municipality search |
-| 2b269a8 | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
-| 83b6236 | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
