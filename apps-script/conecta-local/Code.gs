@@ -36,6 +36,13 @@ var APP_REAUTH_RATE_PREFIX = "CONECTA_LOCAL_REAUTH_RATE_V1_";
 var APP_REAUTH_RATE_WINDOW_MS = 15 * 60 * 1000;
 var APP_REAUTH_MAX_ATTEMPTS = 5;
 var APP_PASSWORD_ALGORITHM = "argon2id$v=19$m=19456,t=2,p=1";
+var APP_IBGE_MUNICIPALITIES_URL = "https://servicodados.ibge.gov.br/api/v1/localidades/municipios";
+var APP_IBGE_MIN_MUNICIPALITIES = 5000;
+var APP_IBGE_VALID_UFS = [
+    "AC", "AL", "AP", "AM", "BA", "CE", "DF", "ES", "GO",
+    "MA", "MT", "MS", "MG", "PA", "PB", "PR", "PE", "PI",
+    "RJ", "RN", "RS", "RO", "RR", "SC", "SP", "SE", "TO"
+];
 
 var APP_ALLOWED_ACTIONS = [
     "public.catalog",
@@ -467,6 +474,302 @@ function appReplaceServiceCities_(serviceId, cityIds, fallbackCityId, nowMs) {
     return normalizedIds;
 }
 
+
+/**
+ * Executar manualmente pelo editor do Apps Script, com acesso restrito ao responsável.
+ * Esta função NÃO é chamada por doGet/doPost e não integra APP_ALLOWED_ACTIONS.
+ */
+function adminSyncCitiesFromIbge() {
+    var result = appSyncCitiesFromIbge_();
+    Logger.log(JSON.stringify(result));
+    return result;
+}
+
+function appSyncCitiesFromIbge_() {
+    var response;
+    try {
+        response = UrlFetchApp.fetch(APP_IBGE_MUNICIPALITIES_URL, {
+            method: "get",
+            headers: { Accept: "application/json" },
+            followRedirects: true,
+            muteHttpExceptions: true
+        });
+    } catch (error) {
+        throw appFault_("CITY_SYNC_SOURCE_UNAVAILABLE", "Não foi possível consultar a fonte oficial de municípios do IBGE.");
+    }
+
+    if (!response || response.getResponseCode() !== 200) {
+        throw appFault_("CITY_SYNC_SOURCE_UNAVAILABLE", "A fonte oficial de municípios do IBGE não respondeu com sucesso.");
+    }
+
+    var officialPayload;
+    try {
+        officialPayload = JSON.parse(response.getContentText());
+    } catch (error) {
+        throw appFault_("CITY_SYNC_SOURCE_INVALID", "A resposta recebida do IBGE não contém JSON válido.");
+    }
+
+    var officialCities = appParseIbgeMunicipalities_(officialPayload);
+    var nowIso = new Date().toISOString();
+
+    // A chamada HTTP termina antes do lock; o lock protege apenas a reconciliação e a gravação.
+    return appWithLock_(function () {
+        var sheet = appSheet_("CIDADES");
+        var headers = appHeaders_(sheet);
+        var requiredHeaders = [
+            "id_cidade", "nome", "uf", "codigo_ibge", "status", "criado_em", "atualizado_em"
+        ];
+        if (!requiredHeaders.every(function (header) { return headers.indexOf(header) !== -1; })) {
+            throw appFault_("CITY_SYNC_SCHEMA_INVALID", "A aba CIDADES não possui todas as colunas esperadas.");
+        }
+
+        var existingCities = appRecords_("CIDADES");
+        var plan = appPrepareCitySync_(existingCities, officialCities, nowIso);
+        var rows = plan.records.map(function (record) {
+            return headers.map(function (header) {
+                return typeof record[header] === "undefined" ? "" : record[header];
+            });
+        });
+
+        if (rows.length > 0) {
+            sheet.getRange(2, 1, rows.length, headers.length).setValues(rows);
+        }
+
+        return {
+            source: "IBGE",
+            sourceCount: officialCities.length,
+            totalRows: plan.records.length,
+            inserted: plan.inserted,
+            updated: plan.updated,
+            unchanged: plan.unchanged,
+            preserved: plan.preserved
+        };
+    });
+}
+
+function appParseIbgeMunicipalities_(payload) {
+    if (!Array.isArray(payload) || payload.length < APP_IBGE_MIN_MUNICIPALITIES) {
+        throw appFault_("CITY_SYNC_SOURCE_INVALID", "A resposta do IBGE está incompleta ou não contém a lista nacional de municípios.");
+    }
+
+    var normalized = [];
+    var ids = Object.create(null);
+    var names = Object.create(null);
+
+    payload.forEach(function (item) {
+        var city = appNormalizeIbgeMunicipality_(item);
+        var nameKey = appNormalizeCityNameForSync_(city.name) + "|" + city.state;
+
+        if (ids[city.ibgeCode]) {
+            throw appFault_("CITY_SYNC_SOURCE_INVALID", "O IBGE retornou códigos municipais duplicados.");
+        }
+        if (names[nameKey]) {
+            throw appFault_("CITY_SYNC_SOURCE_INVALID", "O IBGE retornou municípios duplicados por nome e UF.");
+        }
+
+        ids[city.ibgeCode] = true;
+        names[nameKey] = true;
+        normalized.push(city);
+    });
+
+    return normalized;
+}
+
+function appNormalizeIbgeMunicipality_(item) {
+    if (!item || typeof item !== "object" || Array.isArray(item)) {
+        throw appFault_("CITY_SYNC_SOURCE_INVALID", "O IBGE retornou um município em formato inválido.");
+    }
+
+    var ibgeCode = String(item.id === null || typeof item.id === "undefined" ? "" : item.id).trim();
+    var name = typeof item.nome === "string" ? item.nome.trim() : "";
+    var state = "";
+
+    if (item.microrregiao && item.microrregiao.mesorregiao && item.microrregiao.mesorregiao.UF) {
+        state = String(item.microrregiao.mesorregiao.UF.sigla || "");
+    }
+    if (!state && item["regiao-imediata"] && item["regiao-imediata"]["regiao-intermediaria"]) {
+        var intermediateRegion = item["regiao-imediata"]["regiao-intermediaria"];
+        if (intermediateRegion.UF) state = String(intermediateRegion.UF.sigla || "");
+    }
+    if (!state && item.regiaoImediata && item.regiaoImediata.regiaoIntermediaria) {
+        var camelIntermediateRegion = item.regiaoImediata.regiaoIntermediaria;
+        if (camelIntermediateRegion.UF) state = String(camelIntermediateRegion.UF.sigla || "");
+    }
+    if (!state && item.UF) state = String(item.UF.sigla || "");
+    state = state.trim().toUpperCase();
+
+    if (!/^\d{7}$/.test(ibgeCode)) {
+        throw appFault_("CITY_SYNC_SOURCE_INVALID", "O IBGE retornou um código municipal inválido.");
+    }
+    if (name.length < 2 || name.length > 60) {
+        throw appFault_("CITY_SYNC_SOURCE_INVALID", "O IBGE retornou um nome de município inválido.");
+    }
+    if (APP_IBGE_VALID_UFS.indexOf(state) === -1) {
+        throw appFault_("CITY_SYNC_SOURCE_INVALID", "O IBGE retornou uma sigla de UF inválida.");
+    }
+
+    return {
+        ibgeCode: ibgeCode,
+        name: name,
+        state: state
+    };
+}
+
+function appNormalizeCityNameForSync_(value) {
+    return String(value || "")
+        .trim()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .replace(/\s+/g, " ");
+}
+
+/**
+ * Prepara toda a reconciliação em memória. Nenhuma escrita ocorre até o plano completo
+ * passar pelas verificações de duplicidade e de conflito entre código IBGE e nome/UF.
+ */
+function appPrepareCitySync_(existingCities, officialCities, nowIso) {
+    if (!Array.isArray(existingCities) || !Array.isArray(officialCities)) {
+        throw appFault_("CITY_SYNC_DATA_CONFLICT", "Não foi possível preparar os dados de municípios.");
+    }
+
+    var byIbgeCode = Object.create(null);
+    var byNameAndState = Object.create(null);
+    var seenIds = Object.create(null);
+
+    existingCities.forEach(function (existing) {
+        var id = String(existing.id_cidade || "").trim();
+        var name = String(existing.nome || "").trim();
+        var state = String(existing.uf || "").trim().toUpperCase();
+        var code = String(existing.codigo_ibge || "").trim();
+        var nameKey = appNormalizeCityNameForSync_(name) + "|" + state;
+
+        if (!id || name.length < 2 || name.length > 60 || APP_IBGE_VALID_UFS.indexOf(state) === -1) {
+            throw appFault_("CITY_SYNC_DATA_CONFLICT", "A aba CIDADES contém um registro incompleto; a sincronização foi cancelada sem gravar alterações.");
+        }
+        if (seenIds[id]) {
+            throw appFault_("CITY_SYNC_DATA_CONFLICT", "A aba CIDADES contém UUIDs duplicados; a sincronização foi cancelada.");
+        }
+        if (code && !/^\d{7}$/.test(code)) {
+            throw appFault_("CITY_SYNC_DATA_CONFLICT", "A aba CIDADES contém um código IBGE inválido; a sincronização foi cancelada.");
+        }
+        if (code && byIbgeCode[code]) {
+            throw appFault_("CITY_SYNC_DATA_CONFLICT", "A aba CIDADES contém códigos IBGE duplicados; a sincronização foi cancelada.");
+        }
+        if (byNameAndState[nameKey]) {
+            throw appFault_("CITY_SYNC_DATA_CONFLICT", "A aba CIDADES contém municípios duplicados por nome e UF; a sincronização foi cancelada.");
+        }
+
+        seenIds[id] = true;
+        byNameAndState[nameKey] = existing;
+        if (code) byIbgeCode[code] = existing;
+    });
+
+    var matchedIds = Object.create(null);
+    var nextById = Object.create(null);
+    var inserted = 0;
+    var updated = 0;
+    var unchanged = 0;
+
+    existingCities.forEach(function (existing) {
+        nextById[String(existing.id_cidade)] = existing;
+    });
+
+    officialCities.forEach(function (official) {
+        var code = String(official.ibgeCode || "");
+        var name = String(official.name || "").trim();
+        var state = String(official.state || "").trim().toUpperCase();
+        var nameKey = appNormalizeCityNameForSync_(name) + "|" + state;
+        if (!/^\d{7}$/.test(code) || name.length < 2 || name.length > 60 || APP_IBGE_VALID_UFS.indexOf(state) === -1) {
+            throw appFault_("CITY_SYNC_SOURCE_INVALID", "Um município normalizado do IBGE contém dados inválidos.");
+        }
+
+        var codeMatch = byIbgeCode[code] || null;
+        var nameMatch = byNameAndState[nameKey] || null;
+        if (codeMatch && nameMatch && String(codeMatch.id_cidade) !== String(nameMatch.id_cidade)) {
+            throw appFault_("CITY_SYNC_DATA_CONFLICT", "O código IBGE e o nome/UF apontam para registros diferentes em CIDADES; a sincronização foi cancelada.");
+        }
+
+        var existing = codeMatch || nameMatch;
+        if (!existing) {
+            var newCity = {
+                id_cidade: Utilities.getUuid(),
+                nome: name,
+                uf: state,
+                codigo_ibge: code,
+                status: "active",
+                criado_em: nowIso,
+                atualizado_em: nowIso
+            };
+            if (seenIds[String(newCity.id_cidade)]) {
+                throw appFault_("CITY_SYNC_DATA_CONFLICT", "O gerador retornou um UUID de cidade duplicado.");
+            }
+            seenIds[String(newCity.id_cidade)] = true;
+            nextById[String(newCity.id_cidade)] = newCity;
+            inserted += 1;
+            return;
+        }
+
+        var existingId = String(existing.id_cidade);
+        var existingCode = String(existing.codigo_ibge || "").trim();
+        if (existingCode && existingCode !== code) {
+            throw appFault_("CITY_SYNC_DATA_CONFLICT", "Um município existente possui código IBGE incompatível com a fonte oficial; a sincronização foi cancelada.");
+        }
+        if (matchedIds[existingId]) {
+            throw appFault_("CITY_SYNC_DATA_CONFLICT", "Mais de um município do IBGE corresponde ao mesmo registro interno; a sincronização foi cancelada.");
+        }
+        matchedIds[existingId] = true;
+
+        var next = {};
+        Object.keys(existing).forEach(function (key) { next[key] = existing[key]; });
+        var changed = String(existing.nome) !== name
+            || String(existing.uf).toUpperCase() !== state
+            || existingCode !== code;
+
+        next.nome = name;
+        next.uf = state;
+        next.codigo_ibge = code;
+        if (changed) {
+            next.atualizado_em = nowIso;
+            updated += 1;
+        } else {
+            unchanged += 1;
+        }
+        nextById[existingId] = next;
+    });
+
+    var nextRecords = [];
+    existingCities.forEach(function (existing) {
+        nextRecords.push(nextById[String(existing.id_cidade)]);
+    });
+
+    var existingCount = existingCities.length;
+    var insertedRecords = Object.keys(nextById)
+        .filter(function (id) { return !seenExistingCityId_(existingCities, id); })
+        .map(function (id) { return nextById[id]; });
+
+    insertedRecords.forEach(function (record) { nextRecords.push(record); });
+
+    return {
+        records: nextRecords,
+        inserted: inserted,
+        updated: updated,
+        unchanged: unchanged,
+        preserved: existingCount - matchedIdsCount_(matchedIds)
+    };
+}
+
+function seenExistingCityId_(existingCities, id) {
+    for (var i = 0; i < existingCities.length; i += 1) {
+        if (String(existingCities[i].id_cidade) === String(id)) return true;
+    }
+    return false;
+}
+
+function matchedIdsCount_(matchedIds) {
+    return Object.keys(matchedIds).length;
+}
+
 function appEnsureSeedData_() {
     var categories = appRecords_("CATEGORIAS");
     if (categories.length === 0) {
@@ -496,7 +799,7 @@ function appEnsureSeedData_() {
                 id_cidade: Utilities.getUuid(),
                 nome: "Capelinha",
                 uf: "MG",
-                codigo_ibge: "",
+                codigo_ibge: "3112307",
                 status: "active",
                 criado_em: nowIso,
                 atualizado_em: nowIso
