@@ -21,6 +21,7 @@ export default function CityPicker({
     initialSelectedCity = null,
     initialSelectedCities = [],
     initialQuery = "",
+    onQueryChange,
     onSelect,
     onChange,
     allowCep = false,
@@ -130,6 +131,8 @@ export default function CityPicker({
         }
 
         setSelectedCity(null);
+        setQuery("");
+        onQueryChange?.("");
         onSelect?.(null);
     }
 
@@ -209,7 +212,10 @@ export default function CityPicker({
                         id={inputId}
                         type="search"
                         value={query}
-                        onChange={(event) => setQuery(event.target.value)}
+                        onChange={(event) => {
+                            setQuery(event.target.value);
+                            onQueryChange?.(event.target.value);
+                        }}
                         onKeyDown={handleQueryKeyDown}
                         placeholder={placeholder}
                         autoComplete="off"
