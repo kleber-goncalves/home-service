@@ -13027,3 +13027,191 @@ button.ui-button.ui-button--primary.ui-button--default.sair_minha_conta {
         transition: none;
     }
 }
+
+
+/* City picker — pesquisa remota de municípios e resolução por CEP */
+.city-picker {
+    display: grid;
+    min-width: 0;
+    gap: 9px;
+}
+.city-picker__search {
+    display: flex;
+    min-width: 0;
+    min-height: 44px;
+    align-items: center;
+    gap: 9px;
+    padding: 0 12px;
+    border: 1px solid #d6e0eb;
+    border-radius: 11px;
+    background: #fff;
+    color: #6d8097;
+}
+.city-picker__search:focus-within {
+    border-color: #3979c9;
+    box-shadow: 0 0 0 3px rgb(57 121 201 / 12%);
+}
+.city-picker__search input {
+    min-width: 0;
+    min-height: 42px;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    box-shadow: none;
+    background: transparent;
+    color: #20364f;
+}
+.city-picker__search input:focus {
+    outline: 0;
+    box-shadow: none;
+}
+.city-picker__loading {
+    width: 15px;
+    height: 15px;
+    flex: 0 0 15px;
+    border: 2px solid #dce5ef;
+    border-top-color: #3979c9;
+    border-radius: 50%;
+    animation: city-picker-spin 0.72s linear infinite;
+}
+@keyframes city-picker-spin {
+    to { transform: rotate(360deg); }
+}
+.city-picker__results {
+    display: grid;
+    max-height: 230px;
+    overflow: auto;
+    border: 1px solid #dce5ef;
+    border-radius: 11px;
+    background: #fff;
+    box-shadow: 0 12px 30px rgb(23 47 76 / 10%);
+}
+.city-picker__results button {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 12px;
+    border: 0;
+    border-bottom: 1px solid #edf1f6;
+    background: transparent;
+    color: #273d57;
+    text-align: left;
+    cursor: pointer;
+}
+.city-picker__results button:last-child {
+    border-bottom: 0;
+}
+.city-picker__results button:hover,
+.city-picker__results button.is-active {
+    background: #f0f6fd;
+}
+.city-picker__results button span {
+    min-width: 0;
+    font-size: 0.86rem;
+    font-weight: 650;
+}
+.city-picker__results button small {
+    flex: 0 0 auto;
+    color: #70839a;
+    font-size: 0.72rem;
+}
+.city-picker__selected {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.city-picker__chip {
+    display: inline-flex;
+    max-width: 100%;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 8px 5px 10px;
+    border: 1px solid #d7e3f0;
+    border-radius: 999px;
+    background: #f3f7fc;
+    color: #294463;
+    font-size: 0.78rem;
+    font-weight: 650;
+}
+.city-picker__chip span {
+    overflow-wrap: anywhere;
+}
+.city-picker__chip button,
+.city-picker__single-selection button {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 3px;
+    border: 0;
+    background: transparent;
+    color: #536b84;
+    cursor: pointer;
+}
+.city-picker__single-selection {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 11px;
+    border: 1px solid #d7e3f0;
+    border-radius: 10px;
+    background: #f3f7fc;
+    color: #294463;
+    font-size: 0.86rem;
+    font-weight: 650;
+}
+.city-picker__single-selection > span {
+    display: inline-flex;
+    min-width: 0;
+    align-items: center;
+    gap: 7px;
+}
+.city-picker__single-selection button {
+    color: #426d9c;
+    font-size: 0.75rem;
+}
+.city-picker__cep {
+    display: grid;
+    gap: 6px;
+    padding-top: 3px;
+}
+.city-picker__cep > label {
+    color: #718198;
+    font-size: 0.75rem;
+    font-weight: 650;
+}
+.city-picker__cep-controls {
+    display: flex;
+    min-width: 0;
+    gap: 8px;
+}
+.city-picker__cep-controls input {
+    min-width: 0;
+}
+.city-picker__message,
+.city-picker__hint {
+    margin: 0;
+    color: #718198;
+    font-size: 0.74rem;
+    line-height: 1.45;
+}
+.city-picker__message {
+    color: #41698e;
+}
+@media (max-width: 480px) {
+    .city-picker__cep-controls {
+        align-items: stretch;
+        flex-direction: column;
+    }
+    .city-picker__cep-controls button {
+        width: 100%;
+    }
+}
