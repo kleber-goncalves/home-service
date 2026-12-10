@@ -1,6 +1,6 @@
 # Plano técnico — Catálogo de municípios e consulta por CEP
 
-**Status:** código da funcionalidade implementado em `dev`; pendem sincronização/publicação do Apps Script real, carga nacional do IBGE na planilha de teste e homologação integrada. Nenhuma carga foi executada na planilha.  
+**Status:** concluído em `dev` em 10/12/2026 — Apps Script atualizado, catálogo IBGE sincronizado com 5.571 municípios, idempotência confirmada e fluxos de busca/CEP/perfil/serviços homologados no Preview. `main`/Production permanece fora do escopo.  
 **Data da análise:** 10/12/2026.  
 **Branch de referência:** `dev`.  
 **Escopo:** demonstração acadêmica do AgiPerto / Conecta Local.  
@@ -22,19 +22,41 @@
 - **Telas migradas:** cadastro profissional, edição do perfil, cobertura de serviços, busca da homepage e filtro do catálogo `/servicos` já usam pesquisa remota. Perfis e relacionamentos continuam persistindo os UUIDs de `CIDADES`, não códigos IBGE.
 - **Testes:** há cobertura sintética da sincronização IBGE, da busca no Apps Script/gateway e do cliente ViaCEP em `tests/cities/city-api.test.js`; `npm run test:cities` foi incluído no workflow de validação. Os testes de integração também confirmam que o navegador não pode acionar `cities.sync`.
 
-### O que ainda depende de operação externa
+### Sincronização e homologação operacional — concluídas em 10/12/2026
 
-1. Sincronizar `apps-script/conecta-local/Code.gs` no projeto Apps Script conectado à planilha.
-2. Publicar uma nova versão da implantação Web App usada pelo Preview `dev`.
-3. Validar a busca `public.cities.search` no Preview com o Apps Script atualizado.
-4. Fazer backup da aba `CIDADES` ou usar uma cópia de teste da planilha.
-5. Executar manualmente `adminSyncCitiesFromIbge()` no editor Apps Script.
-6. Conferir quantidade de municípios, códigos IBGE únicos, UUIDs, status e integridade dos vínculos em `PROFISSIONAIS` e `SERVICO_CIDADES`.
-7. Repetir a sincronização para confirmar idempotência e executar os cenários de cadastro, perfil, cobertura e busca pública.
+O responsável confirmou que o Apps Script Web App foi atualizado/publicado e que a busca remota funcionou no Preview.
 
-**Bloqueio de Preview identificado em 10/12/2026:** a criação do deploy pela API da Vercel retornou HTTP 402 (\`api-deployments-free-per-day\`, limite diário atingido, com indicação de nova tentativa após 24 horas). O Preview atualmente READY aponta para commit anterior e não contém esta implementação completa. Depois da liberação da cota, criar um novo Preview a partir da ponta de \`dev\` e somente então executar a homologação visual.
+**Primeira execução de `adminSyncCitiesFromIbge()`:**
 
-**A carga nacional ainda não foi executada.** O código do GitHub não atualiza automaticamente o projeto Apps Script conectado, e nenhuma linha da planilha real foi alterada nesta etapa. Não afirmar que a cobertura nacional já está ativa até concluir a sincronização e a homologação acima.
+| Campo | Resultado |
+|---|---:|
+| `sourceCount` | 5.571 |
+| `totalRows` | 5.571 |
+| `inserted` | 5.570 |
+| `updated` | 1 |
+| `unchanged` | 0 |
+| `preserved` | 0 |
+
+**Segunda execução — idempotência:**
+
+| Campo | Resultado |
+|---|---:|
+| `sourceCount` | 5.571 |
+| `totalRows` | 5.571 |
+| `inserted` | 0 |
+| `updated` | 0 |
+| `unchanged` | 5.571 |
+| `preserved` | 0 |
+
+O total de 5.571 permaneceu estável. Na segunda execução, todos os registros foram reconhecidos sem nova inserção ou atualização.
+
+**Homologação manual no Preview:** o responsável confirmou aprovação da busca por municípios, seleção no cadastro profissional, edição do perfil, inclusão/remoção da cobertura de serviços, filtro público por cidade e consulta de CEP. A pesquisa remota por Capelinha/MG também foi confirmada após a publicação do Web App atualizado.
+
+**Preview validado:** deployment `dpl_z25r1DAyaDQs1wAMuy2TiWDrK5Eo`, estado `READY`, commit de código `4333b5eeeae2d02e93de84a4349f037e0314e388`; [abrir Preview da branch dev](https://home-service-git-dev-kleber-goncalves-s-projects.vercel.app/).
+
+**Validação automatizada:** o workflow GitHub Actions `Validate Home Service #1661` passou no commit `d8342042356e03f808865dddb354fb4b2aa100a1`, incluindo 10 testes de cidades/CEP, demais suítes, ESLint e build Vite. Esse registro deve ser interpretado como execução no commit indicado, não como uma nova execução no commit documental posterior.
+
+A etapa prevista neste plano está concluída para a demonstração acadêmica no ambiente Preview de `dev`. Não foi solicitado nem realizado merge para `main`.
 
 ## 1. Objetivo
 
@@ -246,28 +268,30 @@ Os arquivos podem ser ajustados após a leitura integral dos componentes e dos r
 
 ## 6. Ordem de implementação
 
-1. **Concluído no código:** rotina manual de sincronização IBGE e testes sintéticos.
-2. **Concluído no código:** ação `public.cities.search` no Apps Script e no gateway, com validação estrita e limite de 20 resultados.
-3. **Concluído no código:** cliente ViaCEP, resolução por IBGE e componente reutilizável de seleção.
-4. **Concluído no código:** migração de cadastro, perfil, serviços, homepage e filtro público; `public.catalog` não carrega a lista integral de municípios.
-5. **Em validação automatizada:** suíte completa, lint e build. Corrigir falhas de código antes da homologação.
-6. Sincronizar/publicar a versão atual do Apps Script no projeto conectado ao Preview `dev`.
-7. Validar a busca remota e o fluxo CEP no Preview.
-8. Fazer backup/cópia de teste e executar manualmente `adminSyncCitiesFromIbge()`; revisar contagem, códigos, UUIDs, status e relacionamentos.
-9. Repetir a sincronização para confirmar idempotência e concluir homologação funcional.
+1. **Concluído:** rotina manual de sincronização IBGE e testes sintéticos.
+2. **Concluído:** ação `public.cities.search` no Apps Script e no gateway, com validação estrita e limite de 20 resultados.
+3. **Concluído:** cliente ViaCEP, resolução por IBGE e componente reutilizável de seleção.
+4. **Concluído:** migração de cadastro, perfil, serviços, homepage e filtro público; `public.catalog` não carrega a lista integral de municípios.
+5. **Concluído:** testes automatizados, ESLint e build Vite no workflow `Validate Home Service #1661`.
+6. **Concluído:** sincronização/publicação do Apps Script na implantação Web App conectada ao Preview `dev`.
+7. **Concluído:** busca remota e consulta por CEP validadas no Preview.
+8. **Concluído:** carga manual IBGE executada; 5.571 registros no total.
+9. **Concluído:** segunda execução idempotente e homologação dos fluxos de cadastro, perfil, cobertura de serviços e busca pública.
 
 ## 7. Dependências operacionais e limites
 
-- O código de `apps-script/conecta-local/Code.gs` no GitHub não atualiza automaticamente o projeto Apps Script já implantado. A sincronização e a nova implantação Web App precisam ser realizadas pelo responsável.
-- A carga IBGE deve ser executada manualmente pelo responsável no editor Apps Script, usando uma planilha de teste/Preview.
-- A consulta do ViaCEP será pontual, iniciada pelo usuário; não usar para importação em massa.
+- O código de `apps-script/conecta-local/Code.gs` no GitHub não atualiza automaticamente o projeto Apps Script já implantado. Alterações futuras que afetem o backend exigem sincronização e publicação pelo responsável.
+- A carga inicial do IBGE foi executada manualmente. Atualizações futuras do catálogo continuam sendo operação administrativa pelo editor Apps Script; não expor a função como ação pública do navegador.
+- A consulta do ViaCEP deve ser pontual e iniciada pelo usuário; não usar para importação em massa.
 - O endpoint IBGE é a fonte oficial de identidade dos municípios; o ViaCEP é somente um facilitador de localização por CEP.
 - A demonstração continua usando dados fictícios. Não introduzir endereço residencial, coordenadas ou dados pessoais adicionais.
 - Não configurar backend em Production, não modificar `main` e não ampliar o escopo dos segredos Vercel.
 
 ## 8. Critério de conclusão
 
-A etapa será considerada concluída quando o catálogo oficial estiver sincronizado sem duplicidades, a busca por nome/UF e a consulta por CEP selecionarem o mesmo UUID interno, os fluxos existentes de perfil e serviços continuarem íntegros e todos os testes automatizados e ensaios manuais previstos no Preview forem registrados.
+**Critério atendido em 10/12/2026 no Preview de `dev`.** A carga oficial foi sincronizada com 5.571 municípios; a segunda execução não inseriu nem atualizou registros; a busca remota, a consulta por CEP e os fluxos de cadastro, perfil, cobertura e pesquisa pública foram confirmados pelo responsável. Os testes automatizados, ESLint e build também possuem execução aprovada registrada no workflow indicado acima.
+
+A conclusão vale para a demonstração acadêmica no Preview. Não representa auditoria independente, certificação de segurança ou autorização para habilitar backend em Production.
 
 ## Referências oficiais
 
