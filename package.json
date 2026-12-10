@@ -20,7 +20,8 @@
     "test:public-catalog": "node --test tests/public-catalog/public-catalog.test.js tests/public-catalog/public-catalog-cache.test.js",
     "test:professional-services": "node --test tests/professional-services/professional-service-utils.test.js tests/professional-services/service-pricing.test.js",
     "test:ui-effects": "node --test tests/ui/interactive-fill.test.js tests/ui/navigation-scroll.test.js tests/ui/auth-login-progress.test.js",
-    "test:service-quote": "node --test tests/service-quote/service-quote.test.js"
+    "test:service-quote": "node --test tests/service-quote/service-quote.test.js",
+    "test:cities": "node --test tests/cities/city-api.test.js tests/authorization/apps-script.test.js tests/authorization/gateway.test.js"
   },
   "dependencies": {
     "@radix-ui/react-select": "^2.4.4",
