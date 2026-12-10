@@ -25,7 +25,7 @@ export default function HeroSearch({ query, city, onQueryChange, onCityChange, o
                         <span className="search-divider" aria-hidden="true" />
                         <div className="search-field search-field--location">
                             <MapPin size={19} aria-hidden="true" />
-                            <span className="search-field-copy">
+                            <div className="search-field-copy">
                                 <span>Onde você precisa?</span>
                                 <CityPicker
                                     initialQuery={city}
@@ -36,7 +36,7 @@ export default function HeroSearch({ query, city, onQueryChange, onCityChange, o
                                     placeholder="Sua cidade ou região"
                                     ariaLabel="Pesquisar cidade ou região"
                                 />
-                            </span>
+                            </div>
                         </div>
                         <Button type="submit" size="lg" className="search-submit">
                             Buscar
