@@ -8,29 +8,31 @@
 
 ## Registro de execução — 10/12/2026
 
-### Código implementado na branch \`dev\`
+### Código implementado na branch `dev`
 
 **Status: implementação de código concluída; integração operacional ainda pendente.**
 
-- **Sincronização oficial:** \`adminSyncCitiesFromIbge()\` consulta a API de Localidades do IBGE manualmente pelo editor Apps Script. Não pertence à \`APP_ALLOWED_ACTIONS\`, não é encaminhada por \`doPost\` e não está acessível pelo navegador. A rotina valida a resposta, normaliza códigos de sete dígitos, nomes e UFs, prepara a reconciliação completa e grava em lote sob \`LockService\`.
-- **Integridade:** os municípios existentes são associados primeiro por código IBGE; registros legados sem código podem ser reconhecidos por nome normalizado + UF. A função preserva UUIDs, \`status\`, \`criado_em\` e vínculos; atualiza os metadados oficiais quando necessário; cria novos municípios com UUID e status \`active\`; não apaga registros locais ausentes na fonte. Conflitos, ambiguidades e duplicidades interrompem a execução antes de gravar.
-- **Capelinha:** o seed de uma planilha vazia agora informa \`codigo_ibge = 3112307\`. Na planilha que já possui Capelinha, a rotina de reconciliação preencherá o código sem substituir o UUID existente.
-- **Busca remota:** \`public.cities.search\` foi adicionada ao Apps Script e ao gateway Vercel. Aceita nome/UF ou código IBGE exato; retorna somente municípios ativos e limita a resposta a 20 registros. O gateway valida os campos permitidos antes de encaminhar a consulta.
-- **Catálogo geral:** \`public.catalog\` mantém as categorias, mas devolve \`cities: []\`. A aplicação não deve carregar o catálogo nacional em toda inicialização; municípios são pesquisados sob demanda, evitando o limite de 32 KiB do gateway.
-- **Consulta por CEP:** \`src/services/city-api.js\` usa ViaCEP após o usuário informar oito dígitos. A resposta é resolvida no catálogo interno por código IBGE; há fallback restrito a uma correspondência exata de nome + UF quando não há código utilizável. O resultado devolve o UUID interno. CEP, logradouro e bairro não são persistidos.
-- **Seletor reutilizável:** \`src/components/public/city-picker.jsx\` oferece seleção única ou múltipla, sugestões remotas com debounce de 300 ms, cache curto, navegação por teclado, estados de carregamento/erro/vazio e consulta por CEP.
-- **Telas migradas:** cadastro profissional, edição do perfil, cobertura de serviços, busca da homepage e filtro do catálogo \`/servicos\` já usam pesquisa remota. Perfis e relacionamentos continuam persistindo os UUIDs de \`CIDADES\`, não códigos IBGE.
-- **Testes:** há cobertura sintética da sincronização IBGE, da busca no Apps Script/gateway e do cliente ViaCEP em \`tests/cities/city-api.test.js\`; \`npm run test:cities\` foi incluído no workflow de validação. Os testes de integração também confirmam que o navegador não pode acionar \`cities.sync\`.
+- **Sincronização oficial:** `adminSyncCitiesFromIbge()` consulta a API de Localidades do IBGE manualmente pelo editor Apps Script. Não pertence à `APP_ALLOWED_ACTIONS`, não é encaminhada por `doPost` e não está acessível pelo navegador. A rotina valida a resposta, normaliza códigos de sete dígitos, nomes e UFs, prepara a reconciliação completa e grava em lote sob `LockService`.
+- **Integridade:** os municípios existentes são associados primeiro por código IBGE; registros legados sem código podem ser reconhecidos por nome normalizado + UF. A função preserva UUIDs, `status`, `criado_em` e vínculos; atualiza os metadados oficiais quando necessário; cria novos municípios com UUID e status `active`; não apaga registros locais ausentes na fonte. Conflitos, ambiguidades e duplicidades interrompem a execução antes de gravar.
+- **Capelinha:** o seed de uma planilha vazia agora informa `codigo_ibge = 3112307`. Na planilha que já possui Capelinha, a rotina de reconciliação preencherá o código sem substituir o UUID existente.
+- **Busca remota:** `public.cities.search` foi adicionada ao Apps Script e ao gateway Vercel. Aceita nome/UF ou código IBGE exato; retorna somente municípios ativos e limita a resposta a 20 registros. O gateway valida os campos permitidos antes de encaminhar a consulta. A busca normaliza acentos, pontuação e rótulos como `Capelinha - MG`.
+- **Catálogo geral:** `public.catalog` mantém as categorias, mas devolve `cities: []`. A aplicação não deve carregar o catálogo nacional em toda inicialização; municípios são pesquisados sob demanda, evitando o limite de 32 KiB do gateway.
+- **Consulta por CEP:** `src/services/city-api.js` usa ViaCEP após o usuário informar oito dígitos. A resposta é resolvida no catálogo interno por código IBGE; há fallback restrito a uma correspondência exata de nome + UF quando não há código utilizável. O resultado devolve o UUID interno. CEP, logradouro e bairro não são persistidos.
+- **Seletor reutilizável:** `src/components/public/city-picker.jsx` oferece seleção única ou múltipla, sugestões remotas com debounce de 300 ms, cache curto, navegação por teclado, estados de carregamento/erro/vazio e consulta por CEP.
+- **Telas migradas:** cadastro profissional, edição do perfil, cobertura de serviços, busca da homepage e filtro do catálogo `/servicos` já usam pesquisa remota. Perfis e relacionamentos continuam persistindo os UUIDs de `CIDADES`, não códigos IBGE.
+- **Testes:** há cobertura sintética da sincronização IBGE, da busca no Apps Script/gateway e do cliente ViaCEP em `tests/cities/city-api.test.js`; `npm run test:cities` foi incluído no workflow de validação. Os testes de integração também confirmam que o navegador não pode acionar `cities.sync`.
 
 ### O que ainda depende de operação externa
 
-1. Sincronizar \`apps-script/conecta-local/Code.gs\` no projeto Apps Script conectado à planilha.
-2. Publicar uma nova versão da implantação Web App usada pelo Preview \`dev\`.
-3. Validar a busca \`public.cities.search\` no Preview com o Apps Script atualizado.
-4. Fazer backup da aba \`CIDADES\` ou usar uma cópia de teste da planilha.
-5. Executar manualmente \`adminSyncCitiesFromIbge()\` no editor Apps Script.
-6. Conferir quantidade de municípios, códigos IBGE únicos, UUIDs, status e integridade dos vínculos em \`PROFISSIONAIS\` e \`SERVICO_CIDADES\`.
+1. Sincronizar `apps-script/conecta-local/Code.gs` no projeto Apps Script conectado à planilha.
+2. Publicar uma nova versão da implantação Web App usada pelo Preview `dev`.
+3. Validar a busca `public.cities.search` no Preview com o Apps Script atualizado.
+4. Fazer backup da aba `CIDADES` ou usar uma cópia de teste da planilha.
+5. Executar manualmente `adminSyncCitiesFromIbge()` no editor Apps Script.
+6. Conferir quantidade de municípios, códigos IBGE únicos, UUIDs, status e integridade dos vínculos em `PROFISSIONAIS` e `SERVICO_CIDADES`.
 7. Repetir a sincronização para confirmar idempotência e executar os cenários de cadastro, perfil, cobertura e busca pública.
+
+**Bloqueio de Preview identificado em 10/12/2026:** a criação do deploy pela API da Vercel retornou HTTP 402 (\`api-deployments-free-per-day\`, limite diário atingido, com indicação de nova tentativa após 24 horas). O Preview atualmente READY aponta para commit anterior e não contém esta implementação completa. Depois da liberação da cota, criar um novo Preview a partir da ponta de \`dev\` e somente então executar a homologação visual.
 
 **A carga nacional ainda não foi executada.** O código do GitHub não atualiza automaticamente o projeto Apps Script conectado, e nenhuma linha da planilha real foi alterada nesta etapa. Não afirmar que a cobertura nacional já está ativa até concluir a sincronização e a homologação acima.
 
@@ -46,8 +48,8 @@ O código IBGE será a identidade externa canônica do município. O UUID atual 
 ## 2. Diagnóstico confirmado na branch `dev`
 
 - A aba `CIDADES` possui sete colunas: `id_cidade`, `nome`, `uf`, `codigo_ibge`, `status`, `criado_em` e `atualizado_em`.
-- `appEnsureSeedData_()` cria Capelinha/MG somente quando a aba está vazia; o código IBGE desse seed está vazio.
-- `public.catalog` retorna categorias e todas as cidades ativas.
+- `appEnsureSeedData_()` cria Capelinha/MG somente quando a aba está vazia e agora informa o código IBGE `3112307`.
+- `public.catalog` mantém as categorias e devolve `cities: []`; a lista de municípios é consultada sob demanda pela ação `public.cities.search`.
 - O gateway Vercel tem limite de resposta de 32 KiB. Retornar milhares de municípios dentro de `public.catalog` não é uma solução segura para escalar o catálogo.
 - O cadastro e o perfil exigem um UUID existente em `CIDADES`; o backend rejeita IDs inexistentes ou cidades inativas com `CITY_INVALID`.
 - `SERVICO_CIDADES` já permite vários municípios por serviço. O modelo de dados já prevê unicidade por código IBGE.
@@ -245,13 +247,13 @@ Os arquivos podem ser ajustados após a leitura integral dos componentes e dos r
 ## 6. Ordem de implementação
 
 1. **Concluído no código:** rotina manual de sincronização IBGE e testes sintéticos.
-2. **Concluído no código:** ação \`public.cities.search\` no Apps Script e no gateway, com validação estrita e limite de 20 resultados.
+2. **Concluído no código:** ação `public.cities.search` no Apps Script e no gateway, com validação estrita e limite de 20 resultados.
 3. **Concluído no código:** cliente ViaCEP, resolução por IBGE e componente reutilizável de seleção.
-4. **Concluído no código:** migração de cadastro, perfil, serviços, homepage e filtro público; \`public.catalog\` não carrega a lista integral de municípios.
+4. **Concluído no código:** migração de cadastro, perfil, serviços, homepage e filtro público; `public.catalog` não carrega a lista integral de municípios.
 5. **Em validação automatizada:** suíte completa, lint e build. Corrigir falhas de código antes da homologação.
-6. Sincronizar/publicar a versão atual do Apps Script no projeto conectado ao Preview \`dev\`.
+6. Sincronizar/publicar a versão atual do Apps Script no projeto conectado ao Preview `dev`.
 7. Validar a busca remota e o fluxo CEP no Preview.
-8. Fazer backup/cópia de teste e executar manualmente \`adminSyncCitiesFromIbge()\`; revisar contagem, códigos, UUIDs, status e relacionamentos.
+8. Fazer backup/cópia de teste e executar manualmente `adminSyncCitiesFromIbge()`; revisar contagem, códigos, UUIDs, status e relacionamentos.
 9. Repetir a sincronização para confirmar idempotência e concluir homologação funcional.
 
 ## 7. Dependências operacionais e limites
