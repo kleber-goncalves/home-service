@@ -323,6 +323,9 @@ function appSafeUser_(user, profile) {
     var profilePhoto = profile && String(user.status) === "active"
         ? appGetProfilePhoto_(String(profile.id_profissional))
         : null;
+    var primaryCity = profile
+        ? appFind_("CIDADES", "id_cidade", String(profile.id_cidade_principal))
+        : null;
     return {
         idUsuario: String(user.id_usuario),
         idProfissional: profile ? String(profile.id_profissional) : null,
@@ -333,6 +336,13 @@ function appSafeUser_(user, profile) {
         publicName: profile ? String(profile.nome_publico) : "",
         presentation: profile ? String(profile.apresentacao) : "",
         cityId: profile ? String(profile.id_cidade_principal) : "",
+        city: primaryCity ? {
+            id: String(primaryCity.id_cidade),
+            name: String(primaryCity.nome),
+            state: String(primaryCity.uf),
+            ibgeCode: String(primaryCity.codigo_ibge || ""),
+            status: String(primaryCity.status)
+        } : null,
         neighborhoods: profile ? String(profile.bairros_regioes_atendidos || "") : "",
         whatsapp: profile ? String(profile.whatsapp || "") : "",
         photoId: profilePhoto ? String(profilePhoto.id_imagem) : "",
