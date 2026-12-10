@@ -644,9 +644,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** c5190c6f94e44ff3445fbe5d3ebb75dcf4209e77
-- **Data do commit:** 2026-12-10T10:18:10-03:00
-- **Mensagem do commit:** fix(cities): reset selected cities when switching service forms
+- **Commit de referência:** 45381c6cf1a1fd9a3d6ced36c07dbad83727b6d8
+- **Data do commit:** 2026-12-10T10:19:31-03:00
+- **Mensagem do commit:** docs(cities): registrar implementação completa do código e operação pendente
 - **Branch desta execução:** dev
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 18
@@ -826,13 +826,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| 45381c6 | 2026-12-10 | docs(cities): registrar implementação completa do código e operação pendente |
+| 768cbc9 | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
+| 90ef1a5 | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
 | c5190c6 | 2026-12-10 | fix(cities): reset selected cities when switching service forms |
 | 58b618e | 2026-12-10 | fix(cities): reset public city picker when clearing all filters |
 | 494f8a2 | 2026-12-10 | fix(cities): prevent stale suggestions after query changes |
 | 38dd6d1 | 2026-12-10 | refactor(cities): remove synchronous state updates from effects |
 | 4754e7b | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
-| 30bb335 | 2026-12-10 | test(ui): assert remote multi-city picker instead of static list |
-| 6180c04 | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
-| be0c7a9 | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
