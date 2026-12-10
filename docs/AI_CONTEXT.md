@@ -643,9 +643,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** c4630992721e6a4010262c0e75ad912f9d85db7a
-- **Data do commit:** 2026-12-10T10:26:06-03:00
-- **Mensagem do commit:** test(cities): cover city label search with state separator
+- **Commit de referência:** 9c4ccf4c92b2b4523ab2aa473e1e15426f45561d
+- **Data do commit:** 2026-12-10T10:26:36-03:00
+- **Mensagem do commit:** docs(cities): correct diagnostics and document preview deployment blocker
 - **Branch desta execução:** dev
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 18
@@ -826,13 +826,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| 9c4ccf4 | 2026-12-10 | docs(cities): correct diagnostics and document preview deployment blocker |
+| 561a497 | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
+| 4d88712 | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
 | c463099 | 2026-12-10 | test(cities): cover city label search with state separator |
 | 9d9a526 | 2026-12-10 | fix(cities): correct whitespace normalization patterns |
 | 9d461af | 2026-12-10 | fix(cities): normalize punctuation in municipality search |
 | 2b269a8 | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
 | 83b6236 | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
-| 78542d8 | 2026-12-10 | test(dialog): cover extracted portal context |
-| 84470a6 | 2026-12-10 | refactor(select): import extracted dialog portal context |
-| 1be8eb4 | 2026-12-10 | refactor(dialog): consume extracted portal context |
 
 <!-- END AUTO-GENERATED SECTION -->
