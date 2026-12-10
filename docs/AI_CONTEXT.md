@@ -2,14 +2,16 @@
 
 ## Frente proposta — desempenho, cache, concorrência e sincronização (2026-12-10)
 
-**Status: análise técnica e plano registrados; implementação não iniciada.** A investigação do fluxo `service.setStatus` encontrou chamadas redundantes no frontend, bloqueios globais, atualizações de atividade da sessão em Sheets, leituras completas de abas e sincronização de permissões no Drive durante a região crítica. Esses pontos são candidatos a gargalos, mas não há evidência suficiente para atribuir um 502 específico a uma causa única.
+**Status: Etapa 0 parcialmente implementada na branch `feat/observabilidade-operacional`; ainda não integrada à `dev`.** A investigação do fluxo `service.setStatus` encontrou chamadas redundantes no frontend, bloqueios globais, atualizações de atividade da sessão em Sheets, leituras completas de abas e sincronização de permissões no Drive durante a região crítica. Esses pontos são candidatos a gargalos, mas não há evidência suficiente para atribuir um 502 específico a uma causa única.
 
 - O plano detalhado está em [PLANO_DESEMPENHO_CACHE_E_SINCRONIZACAO.md](./PLANO_DESEMPENHO_CACHE_E_SINCRONIZACAO.md).
+- A instrumentação da Vercel registra duração total, duração das chamadas Apps Script, ação, requestId, resultado e código HTTP/lógico. O Apps Script registra tempos dos locks de nonce/negócio, leituras/gravações e chamadas de permissão no Drive.
+- Os eventos são JSON e correlacionados pelo `requestId`. Não registram payload, cookie, token, hash de token, CSRF, nonce, assinatura HMAC, senha, e-mail, nome ou ID de serviço.
+- Testes de gateway e Apps Script cobrem métricas e sanitização. CI ainda precisa ser confirmada; o Apps Script do branch precisa ser sincronizado/publicado e os cenários reais precisam ser executados antes de considerar a linha de base coletada.
 - Não criar uma aba `CACHE` para imitar Redis. Avaliar `CacheService` apenas para dados de leitura reconstruíveis, com TTL e invalidação; cache miss/eviction deve recorrer à fonte oficial.
 - `SERVICOS`, `SESSOES` e a proteção anti-replay HMAC continuam exigindo validação e persistência confiáveis. Não adiar a persistência do status, sessão ou revogação e não substituir nonce por cache volátil.
 - A resposta de `service.setStatus` já devolve o serviço atualizado; o frontend deve usá-la e evitar uma segunda `service.listMine` redundante. Em timeout/502, reconciliar o estado real uma única vez, sem repetir automaticamente a mutação.
 - Polling global a cada segundo não foi aprovado. Medir a linha de base e avaliar atualização por resposta, foco/visibilidade e polling adaptativo somente se houver necessidade.
-- A próxima etapa é observabilidade e medição em Preview isolado com dados fictícios. Nenhum código de backend, planilha, Apps Script ou configuração da Vercel foi alterado por esta proposta.
 
 ## Frente concluída — catálogo nacional de municípios e consulta por CEP (2026-12-10)
 
