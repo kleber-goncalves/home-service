@@ -297,7 +297,9 @@ test("formulário de serviço apresenta grupos claros e mantém os controles ess
         'id="service-form-description"',
         'id="service-form-price-mode"',
         'id="service-form-price-value"',
-        "service-form-dialog__city-options",
+        "CityPicker",
+        'mode="multiple"',
+        "allowCep",
         "serviceFormError.message",
         "showDiscardConfirmation",
         "Cadastrar serviço",
@@ -308,13 +310,15 @@ test("formulário de serviço apresenta grupos claros e mantém os controles ess
 
     assert.ok(dialog.includes('role="alert"'));
     assert.ok(dialog.includes("selectedCityCount === 0"));
-    assert.ok(dialog.includes("service-form-dialog__city-status"));
+    assert.ok(dialog.includes("initialSelectedCities={initialSelectedCities}"));
+    assert.ok(dialog.includes("handleCityChange"));
     assert.ok(dialog.includes("variant=\"ghost\" onClick={requestClose}"));
     assert.match(css, /\.service-form-dialog__footer \.ui-button\s*\{[\s\S]*?min-height: 44px;/);
 
     assert.match(css, /\.service-form-dialog__section\s*\{[\s\S]*?border-bottom: 1px solid #edf1f6;/);
     assert.match(css, /\.service-form-dialog__selection-count\s*\{/);
-    assert.match(css, /\.service-form-dialog__city-options\s*\{[\s\S]*?overflow-y: auto;/);
+    assert.match(css, /\.city-picker__selected\s*\{[\s\S]*?flex-wrap: wrap;/);
+    assert.match(css, /\.city-picker__results\s*\{[\s\S]*?max-height: 230px;/);
     assert.match(css, /@media \(max-width: 700px\)[\s\S]*?\.service-form-dialog__body \.demo-new-service-fields,[\s\S]*?grid-template-columns: minmax\(0, 1fr\);/);
     assert.match(css, /@media \(max-width: 380px\)[\s\S]*?\.service-form-dialog__footer\s*\{[\s\S]*?flex-direction: column-reverse;/);
 });
