@@ -518,7 +518,10 @@ O gateway encaminha somente ações explicitamente permitidas. Não criar métod
 ## 12. Erros, observabilidade e proteção de informações
 
 - Cada requisição terá requestId não secreto para correlação entre React, Vercel Function e Apps Script.
-- O log registra operação, resultado, duração e identificador de correlação, com dados minimizados.
+- A instrumentação inicial em `feat/observabilidade-operacional` emite eventos JSON `conecta_request_metrics` nas camadas Vercel e Apps Script, com ação, requestId, resultado, código de erro e durações.
+- A Vercel mede duração da operação e tempo total gasto nas chamadas Apps Script. O Apps Script mede duração de execução/dispatch, espera e retenção dos locks, quantidade/duração de leituras e gravações no Sheets e chamadas/duração das mudanças de permissão no Drive.
+- A instrumentação ainda precisa de CI, sincronização/publicação do Apps Script e ensaio integrado no Preview para gerar uma linha de base real. Ver `docs/PLANO_DESEMPENHO_CACHE_E_SINCRONIZACAO.md`.
+- Os logs são minimizados e não incluem payload, cookie, token/hash de token, CSRF, nonce, assinatura HMAC, senha, código, conteúdo de upload, e-mail ou IDs privados de registros.
 - Não registrar senha, hash/salt de senha, código, token, hash de token, segredo HMAC, conteúdo integral de upload ou dados pessoais desnecessários.
 - Erros internos serão registrados de forma sanitizada; o cliente recebe mensagem genérica e código lógico estável.
 - Limites de entrada, tamanho de texto, quantidade de itens e tamanho de upload devem ser verificados no backend.
