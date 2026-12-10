@@ -2104,6 +2104,13 @@ test("as imagens de serviço publicado ficam públicas e são restringidas ao pa
     assert.equal(paused.ok, true);
     assert.equal(file.sharing, "PRIVATE");
 
+    const statusMetrics = harness.metricsLogs()
+        .filter((line) => line.indexOf('"action":"service.setStatus"') !== -1)
+        .map((line) => JSON.parse(line));
+    assert.equal(statusMetrics.length, 1);
+    assert.equal(statusMetrics[0].drivePermissionCalls, 1);
+    assert.ok(statusMetrics[0].drivePermissionDurationMs >= 0);
+
     const published = harness.call("service.setStatus", {
         tokenHash: TOKEN_HASH_A,
         serviceId: SERVICE_A,
@@ -2860,7 +2867,9 @@ test("Apps Script registra métricas de Sheets e bloqueios sem dados sensíveis"
     assert.equal(metrics.errorCode, null);
     assert.ok(metrics.businessLockAcquisitions >= 1);
     assert.ok(metrics.sheetReadCalls >= 1);
+    assert.ok(metrics.sheetReadDurationMs >= 0);
     assert.ok(metrics.sheetWriteCalls >= 2);
+    assert.ok(metrics.sheetWriteDurationMs >= 0);
     assert.equal(metrics.drivePermissionCalls, 0);
 
     const serialized = JSON.stringify(metrics);
