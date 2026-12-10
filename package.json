@@ -19,7 +19,7 @@
     "test:images": "node --test tests/images/upload-gateway.test.js tests/images/image-api.test.js tests/images/public-image-gateway.test.js tests/images/managed-image-gateway.test.js",
     "test:public-catalog": "node --test tests/public-catalog/public-catalog.test.js tests/public-catalog/public-catalog-cache.test.js",
     "test:professional-services": "node --test tests/professional-services/professional-service-utils.test.js tests/professional-services/service-pricing.test.js",
-    "test:ui-effects": "node --test tests/ui/interactive-fill.test.js tests/ui/navigation-scroll.test.js",
+    "test:ui-effects": "node --test tests/ui/interactive-fill.test.js tests/ui/navigation-scroll.test.js tests/ui/auth-login-progress.test.js",
     "test:service-quote": "node --test tests/service-quote/service-quote.test.js"
   },
   "dependencies": {
