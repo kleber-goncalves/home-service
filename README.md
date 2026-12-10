@@ -65,7 +65,7 @@ O projeto é acadêmico, usa somente dados fictícios e não deve receber creden
 
 ## Próxima frente planejada — municípios e consulta por CEP
 
-**Status em 10/12/2026: planejamento documentado; implementação funcional ainda não iniciada.**
+**Status em 10/12/2026: implementação parcial.** A rotina manual de sincronização IBGE e os testes sintéticos já estão no código de `dev`; a planilha real ainda não foi alterada. A importação nacional ficará bloqueada até a busca remota e a migração dos consumidores, para não exceder o limite de 32 KiB do catálogo público.
 
 A próxima evolução do projeto ampliará o catálogo de municípios e facilitará a seleção de cidade nos formulários e na busca pública. O trabalho seguirá esta sequência:
 
