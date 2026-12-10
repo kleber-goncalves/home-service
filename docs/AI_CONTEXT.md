@@ -685,9 +685,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 61b4eb92142c0cc7fe282bb28d4ee9614017a1e9
-- **Data do commit:** 2026-12-10T14:26:56-03:00
-- **Mensagem do commit:** test(observability): validar medicao das permissoes no Drive
+- **Commit de referência:** b67b9463a84c74a13fdb4793ca07689b849bdccc
+- **Data do commit:** 2026-12-10T14:27:58-03:00
+- **Mensagem do commit:** fix(observability): medir chamadas Sheets que falham
 - **Branch desta execução:** feat/observabilidade-operacional
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 18
@@ -868,13 +868,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| b67b946 | 2026-12-10 | fix(observability): medir chamadas Sheets que falham |
+| 69ddbb1 | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
 | 61b4eb9 | 2026-12-10 | test(observability): validar medicao das permissoes no Drive |
 | 6c60a5b | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
 | ddc796c | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
 | 59f9c69 | 2026-12-10 | docs: registrar validacao inicial de observabilidade |
 | 10da055 | 2026-12-10 | docs: registrar validacoes da observabilidade |
 | 80dd21c | 2026-12-10 | docs: registrar CI da instrumentacao e pendencias de Preview |
-| 238cad4 | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
-| fd329d6 | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
