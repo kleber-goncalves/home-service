@@ -232,7 +232,7 @@ Regras:
 - A instrumentação é observabilidade, não otimização. Ainda não houve medição real do Preview, teste de carga, sincronização do Apps Script nem baseline de latência.
 
 **Próximos passos para concluir esta etapa:**
-1. Confirmar GitHub Actions PASS e revisar o diff da branch.
+1. **Concluído:** GitHub Actions Validate Home Service #1698 e AI Context — Synchronize #1085 passaram; o diff da branch foi revisado.
 2. Integrar a branch à `dev` somente depois da validação automatizada.
 3. Sincronizar `apps-script/conecta-local/Code.gs` com o projeto Apps Script existente e publicar uma nova versão da implantação Web App existente.
 4. Validar o Preview de `dev` com um serviço sem imagens, outro com imagem e um com até cinco imagens; executar ações isoladas e sequenciais, sem carga agressiva.
@@ -335,8 +335,8 @@ Os alvos numéricos de latência serão definidos após medir a linha de base; n
 
 - Instrumentação inicial implementada na branch `feat/observabilidade-operacional`, ainda não integrada à `dev`; PR #83 está aberta.
 - A camada Vercel registra duração da operação e tempo total das chamadas ao Apps Script; a camada Apps Script registra locks, leituras/gravações do Sheets e permissões de imagens no Drive.
-- Testes unitários de sanitização e estrutura das métricas foram adicionados. GitHub Actions **Validate Home Service #1689** e **AI Context — Synchronize #1081** concluíram SUCCESS.
-- **Baseline real ainda não coletada:** o código Apps Script da PR precisa ser integrado à `dev`, sincronizado com o projeto existente e publicado na implantação Web App. Em seguida, os cenários manuais controlados precisam ser executados no Preview. O check de Preview da Vercel desta branch retornou build-rate-limit; isso não altera o resultado PASS do workflow de qualidade.
+- Testes unitários de sanitização e estrutura das métricas foram adicionados. GitHub Actions **Validate Home Service #1698** e **AI Context — Synchronize #1085** concluíram SUCCESS, incluindo autorização, testes das métricas, ESLint e build.
+- **Baseline real ainda não coletada:** o código Apps Script da PR precisa ser integrado à `dev`, sincronizado com o projeto existente e publicado na implantação Web App. Em seguida, os cenários manuais controlados precisam ser executados no Preview. O check automático da Vercel retornou `build-rate-limit`; nenhum Preview desta revisão foi confirmado. Isso não altera o resultado PASS do workflow de qualidade.
 - Nenhuma aba `CACHE` foi criada e nenhuma otimização de cache, persistência, lock ou polling foi implementada nesta etapa.
 
 A branch `main`/Production permanece fora do escopo. Trabalhar cada etapa em branch derivada de `dev`, validar no Preview e integrar somente após os testes e a aprovação funcional correspondentes.
