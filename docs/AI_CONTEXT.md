@@ -683,9 +683,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 18ba828de40462a055144e0c84f593bedec5a0fa
-- **Data do commit:** 2026-12-10T14:23:05-03:00
-- **Mensagem do commit:** test(observability): corrigir expectativa de duracao total
+- **Commit de referência:** aa39540e3042a9a113a93b780a5b66a5a34aea5a
+- **Data do commit:** 2026-12-10T14:23:59-03:00
+- **Mensagem do commit:** feat(observability): medir latencia total do gateway
 - **Branch desta execução:** feat/observabilidade-operacional
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 18
@@ -866,13 +866,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| aa39540 | 2026-12-10 | feat(observability): medir latencia total do gateway |
+| bd2df0e | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
 | 18ba828 | 2026-12-10 | test(observability): corrigir expectativa de duracao total |
 | b1379f1 | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
 | 365eb29 | 2026-12-10 | test(observability): validar metricas sanitizadas do Apps Script |
 | de8b6cc | 2026-12-10 | test(observability): validar metricas sanitizadas do gateway |
 | b8e8b3f | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
 | e61b773 | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
-| 554b2ff | 2026-12-10 | feat(observability): ativar logs no gateway da API |
-| a5725e3 | 2026-12-10 | feat(observability): medir operacoes do Apps Script |
 
 <!-- END AUTO-GENERATED SECTION -->
