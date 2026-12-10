@@ -667,6 +667,7 @@ function appPrepareCitySync_(existingCities, officialCities, nowIso) {
 
     var matchedIds = Object.create(null);
     var nextById = Object.create(null);
+    var insertedRecords = [];
     var inserted = 0;
     var updated = 0;
     var unchanged = 0;
@@ -706,6 +707,7 @@ function appPrepareCitySync_(existingCities, officialCities, nowIso) {
             }
             seenIds[String(newCity.id_cidade)] = true;
             nextById[String(newCity.id_cidade)] = newCity;
+            insertedRecords.push(newCity);
             inserted += 1;
             return;
         }
@@ -743,11 +745,6 @@ function appPrepareCitySync_(existingCities, officialCities, nowIso) {
         nextRecords.push(nextById[String(existing.id_cidade)]);
     });
 
-    var existingCount = existingCities.length;
-    var insertedRecords = Object.keys(nextById)
-        .filter(function (id) { return !seenExistingCityId_(existingCities, id); })
-        .map(function (id) { return nextById[id]; });
-
     insertedRecords.forEach(function (record) { nextRecords.push(record); });
 
     return {
@@ -755,19 +752,8 @@ function appPrepareCitySync_(existingCities, officialCities, nowIso) {
         inserted: inserted,
         updated: updated,
         unchanged: unchanged,
-        preserved: existingCount - matchedIdsCount_(matchedIds)
+        preserved: existingCities.length - Object.keys(matchedIds).length
     };
-}
-
-function seenExistingCityId_(existingCities, id) {
-    for (var i = 0; i < existingCities.length; i += 1) {
-        if (String(existingCities[i].id_cidade) === String(id)) return true;
-    }
-    return false;
-}
-
-function matchedIdsCount_(matchedIds) {
-    return Object.keys(matchedIds).length;
 }
 
 function appEnsureSeedData_() {
