@@ -13,7 +13,7 @@ function formatCount(value) {
     return new Intl.NumberFormat("pt-BR").format(value);
 }
 
-export default function LocalServiceOverview({ realServices = [], demoServices = [], categories = [], cities = [], loading = false, error = false }) {
+export default function LocalServiceOverview({ realServices = [], demoServices = [], categories = [], loading = false, error = false }) {
     const introTrackRef = useRef(null);
     const galleryRef = useRef(null);
     const prefersReducedMotion = useReducedMotion();
@@ -105,6 +105,13 @@ export default function LocalServiceOverview({ realServices = [], demoServices =
         return () => context.revert();
     }, [prefersReducedMotion, photoServiceKey]);
 
+    const coveredCityCount = new Set(
+        realServices.flatMap((service) => Array.isArray(service.cities)
+            ? service.cities.map((city) => city.id || [city.name, city.state].filter(Boolean).join("|"))
+            : [],
+        ).filter(Boolean),
+    ).size;
+
     const metrics = [
         {
             value: loading || error ? "—" : formatCount(realServices.length),
@@ -119,8 +126,8 @@ export default function LocalServiceOverview({ realServices = [], demoServices =
             label: "categorias disponíveis",
         },
         {
-            value: loading || error ? "—" : formatCount(cities.length),
-            label: "localidades no filtro",
+            value: loading || error ? "—" : formatCount(coveredCityCount),
+            label: "municípios com serviços publicados",
         },
     ];
 
