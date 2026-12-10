@@ -932,6 +932,32 @@ test("public.cities.search permite busca por UF e limita a quantidade retornada"
     assert.ok(result.data.cities.every((city) => city.state === "MG"));
 });
 
+test("public.cities.search aceita rótulo de município com hífen e UF", () => {
+    const harness = createHarness({
+        cities: [
+            {
+                id_cidade: "city-capelinha",
+                nome: "Capelinha",
+                uf: "MG",
+                codigo_ibge: "3112307",
+                status: "active",
+                criado_em: "2026-01-01T00:00:00.000Z",
+                atualizado_em: "2026-01-01T00:00:00.000Z",
+            },
+        ],
+    });
+
+    const result = harness.call("public.cities.search", { query: "Capelinha - MG" });
+
+    assert.equal(result.ok, true);
+    assert.deepEqual(result.data.cities, [{
+        id: "city-capelinha",
+        name: "Capelinha",
+        state: "MG",
+        ibgeCode: "3112307",
+    }]);
+});
+
 test("public.cities.search consulta código IBGE exato e devolve o UUID interno", () => {
     const harness = createHarness({
         cities: [
