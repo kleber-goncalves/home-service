@@ -644,9 +644,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** c4ea80385d80f022a0722cc7e6af9ed5ad485c84
-- **Data do commit:** 2026-12-10T10:10:19-03:00
-- **Mensagem do commit:** fix(cities): propagate selected municipality label to search filters
+- **Commit de referência:** 13c5bea152786f08eabe1f55e09d3ce149da7745
+- **Data do commit:** 2026-12-10T10:10:35-03:00
+- **Mensagem do commit:** feat(cities): use remote city picker in professional registration
 - **Branch desta execução:** dev
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 18
@@ -826,13 +826,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| 13c5bea | 2026-12-10 | feat(cities): use remote city picker in professional registration |
+| 96bade3 | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
 | c4ea803 | 2026-12-10 | fix(cities): propagate selected municipality label to search filters |
 | 9f663b6 | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
 | c090ce1 | 2026-12-10 | feat(cities): support controlled search text in city picker |
 | fc5ed2e | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
 | 124cefe | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
 | b50bbbb | 2026-12-10 | style(cities): add responsive municipality picker styles |
-| 4a35fa6 | 2026-12-10 | fix(cities): align autocomplete options and remove unused icon |
-| 17645e6 | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
