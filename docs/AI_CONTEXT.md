@@ -590,9 +590,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 16369ccc546307b1ec8c0c02a27f77f60c1fda5f
-- **Data do commit:** 2026-12-09T17:35:51-03:00
-- **Mensagem do commit:** docs(home): explain featured services by environment
+- **Commit de referência:** e40fbe96c5df788b9c0b1c2039f7905e5e3eda80
+- **Data do commit:** 2026-12-10T09:21:14-03:00
+- **Mensagem do commit:** style(index.css): alterar a cor de fundo do avatar da conta
 - **Branch desta execução:** dev
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 17
@@ -768,13 +768,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| e40fbe9 | 2026-12-10 | style(index.css): alterar a cor de fundo do avatar da conta |
+| 15bd9e6 | 2026-12-09 | docs(ai-context): atualizar snapshot automaticamente |
 | 16369cc | 2026-12-09 | docs(home): explain featured services by environment |
 | fd59b3b | 2026-12-09 | docs(home): document featured service source rules |
 | bb88077 | 2026-12-09 | docs(ai-context): atualizar snapshot automaticamente |
 | 16ff709 | 2026-12-09 | test(catalog): assert spreadsheet connection availability |
 | ad30544 | 2026-12-09 | test(home): cover featured service source selection |
 | 3a15dad | 2026-12-09 | docs(ai-context): atualizar snapshot automaticamente |
-| 4abf4bc | 2026-12-09 | feat(catalog): expose spreadsheet availability to public pages |
-| 33fdc03 | 2026-12-09 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
