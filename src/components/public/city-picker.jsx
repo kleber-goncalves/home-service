@@ -35,6 +35,7 @@ export default function CityPicker({
     const listId = baseId + "-results";
     const cepId = baseId + "-cep";
     const searchSequence = useRef(0);
+    const previousInitialQuery = useRef(initialQuery || "");
     const [query, setQuery] = useState(initialQuery);
     const [results, setResults] = useState([]);
     const [activeIndex, setActiveIndex] = useState(-1);
@@ -62,8 +63,10 @@ export default function CityPicker({
     }, [selectionKey]);
 
     useEffect(() => {
+        const previousQuery = previousInitialQuery.current;
         setQuery(initialQuery || "");
-        if (!initialQuery) setSelectedCity(null);
+        if (previousQuery && !initialQuery) setSelectedCity(null);
+        previousInitialQuery.current = initialQuery || "";
     }, [initialQuery]);
 
     useEffect(() => {
