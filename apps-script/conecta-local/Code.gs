@@ -8,6 +8,7 @@
  * Dados de demonstração apenas. Não usar credenciais ou dados pessoais reais.
  */
 
+var APP_ACTIVE_REQUEST_METRICS_ = null;
 var APP_SECRET_PROPERTY = "CONECTA_LOCAL_HMAC_SECRET";
 var APP_SPREADSHEET_PROPERTY = "CONECTA_LOCAL_SPREADSHEET_ID";
 var APP_CANONICAL_DOMAIN = "CONECTA_LOCAL_APP_GATEWAY";
@@ -94,6 +95,7 @@ function doGet() {
 }
 
 function doPost(event) {
+    APP_ACTIVE_REQUEST_METRICS_ = null;
     var params = event && event.parameter ? event.parameter : {};
     var action = String(params.action || "");
     var requestId = String(params.requestId || "");
@@ -167,8 +169,14 @@ function doPost(event) {
         return appJson_(appError_(action, requestId, "AUTHENTICATION_FAILED", "A chamada interna não foi autenticada."));
     }
 
+    var requestMetrics = appCreateRequestMetrics_(action, requestId, nowMs);
+    APP_ACTIVE_REQUEST_METRICS_ = requestMetrics;
+
     var nonceResult = appReserveNonce_(nonce, nowMs);
     if (nonceResult !== "reserved") {
+        appLogRequestMetrics_(requestMetrics, false,
+            nonceResult === "replay" ? "REPLAY_DETECTED" : "NONCE_STORE_UNAVAILABLE");
+        APP_ACTIVE_REQUEST_METRICS_ = null;
         return appJson_(appError_(
             action,
             requestId,
@@ -181,15 +189,22 @@ function doPost(event) {
     try {
         payload = JSON.parse(payloadText);
     } catch (error) {
+        appLogRequestMetrics_(requestMetrics, false, "INVALID_PAYLOAD");
+        APP_ACTIVE_REQUEST_METRICS_ = null;
         return appJson_(appError_(action, requestId, "INVALID_PAYLOAD", "O payload não contém JSON válido."));
     }
 
     if (!appIsPlainObject_(payload)) {
+        appLogRequestMetrics_(requestMetrics, false, "INVALID_PAYLOAD");
+        APP_ACTIVE_REQUEST_METRICS_ = null;
         return appJson_(appError_(action, requestId, "INVALID_PAYLOAD", "O payload deve ser um objeto JSON."));
     }
 
+    var dispatchStartedAt = Date.now();
     try {
         var data = appDispatch_(action, payload, nowMs, secret);
+        requestMetrics.dispatchDurationMs = Date.now() - dispatchStartedAt;
+        appLogRequestMetrics_(requestMetrics, true, null);
         return appJson_({
             ok: true,
             action: action,
@@ -199,7 +214,11 @@ function doPost(event) {
     } catch (error) {
         var code = error && error.appCode ? error.appCode : "APP_OPERATION_FAILED";
         var message = error && error.appMessage ? error.appMessage : "Não foi possível concluir a operação.";
+        requestMetrics.dispatchDurationMs = Date.now() - dispatchStartedAt;
+        appLogRequestMetrics_(requestMetrics, false, code);
         return appJson_(appError_(action, requestId, code, message));
+    } finally {
+        APP_ACTIVE_REQUEST_METRICS_ = null;
     }
 }
 
@@ -263,6 +282,7 @@ function appSheet_(name) {
 function appHeaders_(sheet) {
     var count = sheet.getLastColumn();
     if (count < 1) throw appFault_("STORE_SCHEMA_INVALID", "A aba não possui cabeçalho.");
+    appMetricAdd_("sheetReadCalls", 1);
     return sheet.getRange(1, 1, 1, count).getValues()[0].map(String);
 }
 
@@ -271,6 +291,8 @@ function appRecords_(sheetName) {
     var headers = appHeaders_(sheet);
     var lastRow = sheet.getLastRow();
     if (lastRow < 2) return [];
+    appMetricAdd_("sheetReadCalls", 1);
+    appMetricAdd_("sheetRowsRead", lastRow - 1);
     var values = sheet.getRange(2, 1, lastRow - 1, headers.length).getValues();
     return values.map(function (row, index) {
         var item = { _row: index + 2 };
@@ -288,6 +310,8 @@ function appAppend_(sheetName, record) {
         return typeof record[header] === "undefined" ? "" : record[header];
     });
     sheet.appendRow(row);
+    appMetricAdd_("sheetWriteCalls", 1);
+    appMetricAdd_("sheetRowsWritten", 1);
     return sheet.getLastRow();
 }
 
@@ -295,11 +319,14 @@ function appUpdate_(sheetName, rowNumber, record) {
     var sheet = appSheet_(sheetName);
     var headers = appHeaders_(sheet);
     var range = sheet.getRange(rowNumber, 1, 1, headers.length);
+    appMetricAdd_("sheetReadCalls", 1);
     var current = range.getValues()[0];
     var next = headers.map(function (header, index) {
         return typeof record[header] === "undefined" ? current[index] : record[header];
     });
     range.setValues([next]);
+    appMetricAdd_("sheetWriteCalls", 1);
+    appMetricAdd_("sheetRowsWritten", 1);
 }
 
 function appFind_(sheetName, field, value) {
@@ -3334,11 +3361,15 @@ function appSetServiceImagesVisibility_(serviceId, publicAccess) {
     });
     var failedCount = 0;
     images.forEach(function (image) {
+        var driveStartedAt = Date.now();
+        appMetricAdd_("drivePermissionCalls", 1);
         try {
             if (publicAccess) appImageSetFilePublic_(String(image.id_arquivo_drive));
             else appImageSetFilePrivate_(String(image.id_arquivo_drive));
         } catch (error) {
             failedCount += 1;
+        } finally {
+            appMetricAdd_("drivePermissionDurationMs", Date.now() - driveStartedAt);
         }
     });
     if (failedCount > 0) {
@@ -3601,12 +3632,88 @@ function appAudit_(userId, actorType, action, entity, recordId, result, details)
 function appWithLock_(callback) {
     var lock = LockService.getScriptLock();
     var acquired = false;
+    var waitStartedAt = Date.now();
+    var holdStartedAt = 0;
     try {
         acquired = lock.tryLock(APP_LOCK_TIMEOUT_MS);
-        if (!acquired) throw appFault_("STORE_BUSY", "A planilha está ocupada. Tente novamente.");
+        appMetricAdd_("businessLockWaitMs", Date.now() - waitStartedAt);
+        if (!acquired) {
+            appMetricAdd_("businessLockTimeouts", 1);
+            throw appFault_("STORE_BUSY", "A planilha está ocupada. Tente novamente.");
+        }
+        holdStartedAt = Date.now();
+        appMetricAdd_("businessLockAcquisitions", 1);
         return callback();
     } finally {
-        if (acquired && lock.hasLock()) lock.releaseLock();
+        if (acquired && lock.hasLock()) {
+            appMetricAdd_("businessLockHoldMs", Date.now() - holdStartedAt);
+            lock.releaseLock();
+        }
+    }
+}
+
+function appCreateRequestMetrics_(action, requestId, startedAt) {
+    return {
+        action: action,
+        requestId: requestId,
+        startedAt: startedAt,
+        dispatchDurationMs: 0,
+        nonceLockWaitMs: 0,
+        nonceLockHoldMs: 0,
+        nonceLockTimeouts: 0,
+        businessLockAcquisitions: 0,
+        businessLockTimeouts: 0,
+        businessLockWaitMs: 0,
+        businessLockHoldMs: 0,
+        sheetReadCalls: 0,
+        sheetRowsRead: 0,
+        sheetWriteCalls: 0,
+        sheetRowsWritten: 0,
+        drivePermissionCalls: 0,
+        drivePermissionDurationMs: 0
+    };
+}
+
+function appMetricAdd_(name, amount) {
+    if (!APP_ACTIVE_REQUEST_METRICS_) return;
+    var current = Number(APP_ACTIVE_REQUEST_METRICS_[name] || 0);
+    APP_ACTIVE_REQUEST_METRICS_[name] = current + Number(amount || 0);
+}
+
+function appLogRequestMetrics_(metrics, success, errorCode) {
+    if (!metrics) return;
+    var record = {
+        event: "conecta_request_metrics",
+        layer: "apps_script",
+        requestId: metrics.requestId,
+        action: metrics.action,
+        outcome: success ? "success" : "error",
+        errorCode: errorCode || null,
+        durationMs: Math.max(0, Date.now() - metrics.startedAt),
+        dispatchDurationMs: Math.max(0, Number(metrics.dispatchDurationMs || 0)),
+        nonceLockWaitMs: Number(metrics.nonceLockWaitMs || 0),
+        nonceLockHoldMs: Number(metrics.nonceLockHoldMs || 0),
+        nonceLockTimeouts: Number(metrics.nonceLockTimeouts || 0),
+        businessLockAcquisitions: Number(metrics.businessLockAcquisitions || 0),
+        businessLockTimeouts: Number(metrics.businessLockTimeouts || 0),
+        businessLockWaitMs: Number(metrics.businessLockWaitMs || 0),
+        businessLockHoldMs: Number(metrics.businessLockHoldMs || 0),
+        sheetReadCalls: Number(metrics.sheetReadCalls || 0),
+        sheetRowsRead: Number(metrics.sheetRowsRead || 0),
+        sheetWriteCalls: Number(metrics.sheetWriteCalls || 0),
+        sheetRowsWritten: Number(metrics.sheetRowsWritten || 0),
+        drivePermissionCalls: Number(metrics.drivePermissionCalls || 0),
+        drivePermissionDurationMs: Number(metrics.drivePermissionDurationMs || 0)
+    };
+
+    try {
+        if (typeof console !== "undefined" && console && typeof console.log === "function") {
+            console.log(JSON.stringify(record));
+        } else if (typeof Logger !== "undefined" && Logger && typeof Logger.log === "function") {
+            Logger.log(JSON.stringify(record));
+        }
+    } catch (ignored) {
+        // Telemetry must never change the result of a business operation.
     }
 }
 
@@ -3660,9 +3767,16 @@ function appEmailChangeVerificationHmac_(secret, userId, email, code) {
 function appReserveNonce_(nonce, nowMs) {
     var lock = LockService.getScriptLock();
     var acquired = false;
+    var waitStartedAt = Date.now();
+    var holdStartedAt = 0;
     try {
         acquired = lock.tryLock(APP_LOCK_TIMEOUT_MS);
-        if (!acquired) return "busy";
+        appMetricAdd_("nonceLockWaitMs", Date.now() - waitStartedAt);
+        if (!acquired) {
+            appMetricAdd_("nonceLockTimeouts", 1);
+            return "busy";
+        }
+        holdStartedAt = Date.now();
 
         var properties = PropertiesService.getScriptProperties();
         var all = properties.getProperties();
@@ -3690,7 +3804,10 @@ function appReserveNonce_(nonce, nowMs) {
     } catch (error) {
         return "unavailable";
     } finally {
-        if (acquired && lock.hasLock()) lock.releaseLock();
+        if (acquired && lock.hasLock()) {
+            appMetricAdd_("nonceLockHoldMs", Date.now() - holdStartedAt);
+            lock.releaseLock();
+        }
     }
 }
 
