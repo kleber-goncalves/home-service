@@ -643,9 +643,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 78542d84024a6dbb31b18f53ebc9a2679162adcf
-- **Data do commit:** 2026-12-10T10:22:20-03:00
-- **Mensagem do commit:** test(dialog): cover extracted portal context
+- **Commit de referência:** 9d9a526d8c162f5867697a4b7fd724ccf4e60fec
+- **Data do commit:** 2026-12-10T10:25:58-03:00
+- **Mensagem do commit:** fix(cities): correct whitespace normalization patterns
 - **Branch desta execução:** dev
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 18
@@ -826,13 +826,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| 9d9a526 | 2026-12-10 | fix(cities): correct whitespace normalization patterns |
+| 9d461af | 2026-12-10 | fix(cities): normalize punctuation in municipality search |
+| 2b269a8 | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
+| 83b6236 | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
 | 78542d8 | 2026-12-10 | test(dialog): cover extracted portal context |
 | 84470a6 | 2026-12-10 | refactor(select): import extracted dialog portal context |
 | 1be8eb4 | 2026-12-10 | refactor(dialog): consume extracted portal context |
 | 0b010cb | 2026-12-10 | refactor(dialog): extract dialog portal context |
-| 72f8af0 | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
-| 0c2fbe4 | 2026-12-10 | docs(cities): update model to reflect remote city and CEP implementation |
-| 429594a | 2026-12-10 | docs(cities): update implementation and operational status |
-| a98e303 | 2026-12-10 | docs(cities): document remote search, CEP and pending Sheet sync |
 
 <!-- END AUTO-GENERATED SECTION -->
