@@ -683,10 +683,10 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** f03c5b577e7297720715e0807f586bdca6900d06
-- **Data do commit:** 2026-12-10T14:10:25-03:00
-- **Mensagem do commit:** refactor(city-picker): simplificar a renderização de botões e melhorar a legibilidade do código
-- **Branch desta execução:** dev
+- **Commit de referência:** cd4702b7f65d121d86c3c421b8c9e378edd9c341
+- **Data do commit:** 2026-12-10T14:14:46-03:00
+- **Mensagem do commit:** docs: listar plano de desempenho e sincronizacao
+- **Branch desta execução:** docs/plano-desempenho-cache-sincronizacao
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 18
 - **Dependências de runtime:** 9
@@ -866,13 +866,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| cd4702b | 2026-12-10 | docs: listar plano de desempenho e sincronizacao |
+| d173b29 | 2026-12-10 | docs: adicionar plano de desempenho, cache e sincronizacao |
+| 7b53f1f | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
 | f03c5b5 | 2026-12-10 | refactor(city-picker): simplificar a renderização de botões e melhorar a legibilidade do código |
 | e956eff | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
 | ba8166e | 2026-12-10 | chore(.gitignore): adicionar .vercel e .env* à lista de arquivos ignorados |
 | a3aaae4 | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
 | 0208bee | 2026-12-10 | Merge pull request #82 from fix/city-picker-dropdown-overlay |
-| ae4994c | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
-| 12db6d7 | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
-| c400b80 | 2026-12-10 | style(home): overlay city picker suggestions above hero form |
 
 <!-- END AUTO-GENERATED SECTION -->
