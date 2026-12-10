@@ -214,7 +214,7 @@ Somente administradores podem cadastrar, editar, desativar ou reativar. Categori
 | `id_cidade` | UUID (PK) | Sim | Gerado pelo backend; único e imutável. |
 | `nome` | Texto 2–60 | Sim | Nome do município com grafia preservada; comparação normalizada. |
 | `uf` | Texto 2 | Sim | Sigla em maiúsculas, limitada às 27 UFs brasileiras. |
-| `codigo_ibge` | Texto 7 dígitos | Não | Opcional; se informado, deve corresponder ao município/UF e ser único. |
+| `codigo_ibge` | Texto de 7 dígitos | Não durante a transição | Campo de reconciliação com a fonte oficial. Após a sincronização do catálogo, todo município ativo deverá possuir código IBGE válido e único, correspondente ao nome e à UF. |
 | `status` | ENUM | Sim | `active` ou `inactive`; novo cadastro inicia `active`. |
 | `criado_em` | DATETIME | Sim | Gerado pelo backend e imutável. |
 | `atualizado_em` | DATETIME | Sim | Atualizado em mudança efetiva. |
@@ -222,6 +222,8 @@ Somente administradores podem cadastrar, editar, desativar ou reativar. Categori
 **Unicidade:** nome normalizado + UF é único; código IBGE é único quando preenchido. A normalização de comparação desconsidera caixa e acentuação, preservando o nome oficial na exibição. Quando o código IBGE estiver presente, validar os sete dígitos e sua correspondência com município e UF. A lista inicial deverá ser conferida com fonte oficial do IBGE.
 
 Cidade inativa não poderá ser usada em novas associações nem selecionada para uma nova cidade principal. Vínculos existentes são preservados e não deixam de ser públicos apenas por desativação. A exclusão física fica bloqueada enquanto houver referências.
+
+**Evolução planejada do catálogo (ainda não implementada):** a lista será reconciliada com a API de Localidades do IBGE por uma rotina manual no Apps Script. Durante a migração, `codigo_ibge` poderá permanecer vazio apenas em registros legados ainda não reconciliados; o critério final é que todos os municípios ativos do catálogo tenham um código oficial válido, único e compatível com nome/UF. Capelinha/MG deverá receber `3112307`, preservando seu UUID atual e todos os vínculos em `PROFISSIONAIS` e `SERVICO_CIDADES`. A busca de municípios será remota e limitada; a consulta ViaCEP identificará o município pelo código IBGE, mas não criará linhas em `CIDADES` nem armazenará o CEP/endereço. O plano operacional e os contratos de integração estão em [PLANO_CIDADES_E_CONSULTA_CEP.md](./PLANO_CIDADES_E_CONSULTA_CEP.md).
 
 ### 3.9. SERVICO_CIDADES
 
