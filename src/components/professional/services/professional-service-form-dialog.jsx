@@ -274,16 +274,17 @@ export default function ProfessionalServiceFormDialog({
 
                                 <fieldset className="demo-service-cities service-form-dialog__cities">
                                     <legend className="sr-only">Municípios atendidos</legend>
-                                    <CityPicker
-                                        key={editingServiceId || "new-service"}
-                                        mode="multiple"
-                                        initialSelectedCities={initialSelectedCities}
-                                        onChange={handleCityChange}
-                                        allowCep
-                                        disabled={busy}
-                                        ariaLabel="Pesquisar municípios atendidos"
-                                        placeholder="Pesquise por município ou UF"
-                                    />
+                                    {open && (
+                                        <CityPicker
+                                            mode="multiple"
+                                            initialSelectedCities={initialSelectedCities}
+                                            onChange={handleCityChange}
+                                            allowCep
+                                            disabled={busy}
+                                            ariaLabel="Pesquisar municípios atendidos"
+                                            placeholder="Pesquise por município ou UF"
+                                        />
+                                    )}
                                     {selectedCityCount === 0 && (
                                         <p className="service-form-dialog__city-help" role="status">
                                             Selecione pelo menos um município para continuar.
