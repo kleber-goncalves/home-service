@@ -326,6 +326,7 @@ test("formulário de serviço apresenta grupos claros e mantém os controles ess
 test("menus Select usam o portal do diálogo e preservam o seletor público de categorias", async () => {
     const select = await readFile(new URL("../../src/components/ui/select.jsx", import.meta.url), "utf8");
     const dialog = await readFile(new URL("../../src/components/ui/dialog.jsx", import.meta.url), "utf8");
+    const dialogContext = await readFile(new URL("../../src/contexts/dialog-portal-context.js", import.meta.url), "utf8");
     const servicesPage = await readFile(new URL("../../src/pages/ServicesPage.jsx", import.meta.url), "utf8");
     const css = await readFile(new URL("../../src/index.css", import.meta.url), "utf8");
 
@@ -333,6 +334,9 @@ test("menus Select usam o portal do diálogo e preservam o seletor público de c
     assert.match(css, /\.service-form-dialog__body\s*\{[^}]*overflow-y:\s*auto;/);
     assert.match(css, /\.ui-select-content\s*\{[\s\S]*?z-index:\s*10000;/);
     assert.match(dialog, /DialogPortalContext\.Provider value=\{dialogRef\}/);
+    assert.match(dialog, /@\/contexts\/dialog-portal-context/);
+    assert.match(select, /@\/contexts\/dialog-portal-context/);
+    assert.match(dialogContext, /createContext\(null\)/);
     assert.match(select, /useContext, useEffect, useState/);
     assert.match(select, /const portalContainer = container \?\? \(dialogRef \? dialogContainer : undefined\)/);
     assert.match(select, /<SelectPrimitive\.Portal container=\{portalContainer\}>/);
