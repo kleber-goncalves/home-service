@@ -10,7 +10,7 @@
 
 ### Código implementado na branch `dev`
 
-**Status: implementação de código concluída; integração operacional ainda pendente.**
+**Status: implementação, integração operacional e homologação concluídas.** O registro da sincronização real e dos testes funcionais está nesta seção.
 
 - **Sincronização oficial:** `adminSyncCitiesFromIbge()` consulta a API de Localidades do IBGE manualmente pelo editor Apps Script. Não pertence à `APP_ALLOWED_ACTIONS`, não é encaminhada por `doPost` e não está acessível pelo navegador. A rotina valida a resposta, normaliza códigos de sete dígitos, nomes e UFs, prepara a reconciliação completa e grava em lote sob `LockService`.
 - **Integridade:** os municípios existentes são associados primeiro por código IBGE; registros legados sem código podem ser reconhecidos por nome normalizado + UF. A função preserva UUIDs, `status`, `criado_em` e vínculos; atualiza os metadados oficiais quando necessário; cria novos municípios com UUID e status `active`; não apaga registros locais ausentes na fonte. Conflitos, ambiguidades e duplicidades interrompem a execução antes de gravar.
@@ -77,7 +77,7 @@ O código IBGE será a identidade externa canônica do município. O UUID atual 
 - `SERVICO_CIDADES` já permite vários municípios por serviço. O modelo de dados já prevê unicidade por código IBGE.
 - Não há uma interface administrativa funcional para cadastrar ou manter cidades.
 
-## 3. Decisões técnicas propostas
+## 3. Decisões técnicas adotadas
 
 ### 3.1 Fonte oficial do catálogo
 
@@ -178,7 +178,7 @@ A inclusão de municípios continuará centralizada na sincronização oficial d
 
 ### 3.4 Experiência de seleção
 
-Criar um componente reutilizável de pesquisa de município, com seleção única ou múltipla conforme o contexto:
+O componente reutilizável de pesquisa de município foi implementado com seleção única ou múltipla conforme o contexto:
 
 - **Cadastro profissional:** cidade principal, com opção de localizar pelo CEP.
 - **Edição do perfil:** mesma experiência e mesmo comportamento do cadastro.
@@ -186,7 +186,7 @@ Criar um componente reutilizável de pesquisa de município, com seleção únic
 - **Homepage:** pesquisa de município com sugestões limitadas.
 - **Catálogo de serviços:** filtro por município usando os mesmos resultados oficiais.
 
-O componente deverá:
+O componente implementado:
 
 - consultar a ação pública após debounce de aproximadamente 300 ms e com ao menos dois caracteres;
 - limitar a lista exibida a 10–20 resultados;
@@ -200,13 +200,13 @@ O fluxo de CEP será oferecido nos campos de cidade do profissional e da cobertu
 
 ### 3.5 Compatibilidade com o catálogo atual
 
-- `public.catalog` deixará de carregar a lista completa de cidades; deverá continuar retornando categorias. Durante a transição, pode manter `cities: []` para evitar falhas em consumidores ainda não migrados.
-- Os componentes que hoje dependem de `catalog.cities` passarão a usar a busca de municípios.
-- O catálogo público de serviços continuará recebendo e exibindo as cidades associadas a cada serviço por `SERVICO_CIDADES`.
-- A pesquisa pública por cidade continuará comparando município e UF normalizados, mas deverá trabalhar com o município selecionado/identificado, sem exigir que milhares de opções estejam no HTML.
+- `public.catalog` mantém as categorias e retorna `cities: []`; não carrega a lista nacional completa.
+- Os componentes que dependem do catálogo usam a ação de busca remota de municípios.
+- O catálogo público de serviços continua recebendo e exibindo as cidades associadas por `SERVICO_CIDADES`.
+- A pesquisa pública por cidade compara município e UF normalizados com os filtros selecionados, sem renderizar milhares de opções no HTML.
 - Os UUIDs e relacionamentos existentes permanecem inalterados.
 
-## 4. Arquivos previstos
+## 4. Arquivos envolvidos
 
 | Arquivo | Alteração planejada |
 |---|---|
