@@ -333,10 +333,10 @@ Os alvos numéricos de latência serão definidos após medir a linha de base; n
 
 ## 13. Estado de implementação
 
-- Instrumentação inicial implementada na branch `feat/observabilidade-operacional`, ainda não integrada à `dev`.
+- Instrumentação inicial implementada na branch `feat/observabilidade-operacional`, ainda não integrada à `dev`; PR #83 está aberta.
 - A camada Vercel registra duração da operação e tempo total das chamadas ao Apps Script; a camada Apps Script registra locks, leituras/gravações do Sheets e permissões de imagens no Drive.
-- Testes unitários de sanitização e estrutura das métricas foram adicionados. O resultado do GitHub Actions ainda precisa ser consultado antes de abrir/atualizar a PR.
-- **Baseline real ainda não coletada:** o código Apps Script do branch ainda precisa ser sincronizado com o projeto existente e publicado na implantação Web App; em seguida, os cenários manuais controlados precisam ser executados no Preview.
+- Testes unitários de sanitização e estrutura das métricas foram adicionados. GitHub Actions **Validate Home Service #1689** e **AI Context — Synchronize #1081** concluíram SUCCESS.
+- **Baseline real ainda não coletada:** o código Apps Script da PR precisa ser integrado à `dev`, sincronizado com o projeto existente e publicado na implantação Web App. Em seguida, os cenários manuais controlados precisam ser executados no Preview. O check de Preview da Vercel desta branch retornou build-rate-limit; isso não altera o resultado PASS do workflow de qualidade.
 - Nenhuma aba `CACHE` foi criada e nenhuma otimização de cache, persistência, lock ou polling foi implementada nesta etapa.
 
 A branch `main`/Production permanece fora do escopo. Trabalhar cada etapa em branch derivada de `dev`, validar no Preview e integrar somente após os testes e a aprovação funcional correspondentes.
