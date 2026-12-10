@@ -156,12 +156,7 @@ export default function CityPicker({
                     {selectedCities.map((city) => (
                         <li className="city-picker__chip" key={city.id}>
                             <span>{formatCity(city)}</span>
-                            <button
-                                type="button"
-                                onClick={() => removeCity(city.id)}
-                                disabled={disabled}
-                                aria-label={"Remover " + formatCity(city)}
-                            >
+                            <button type="button" onClick={() => removeCity(city.id)} disabled={disabled} aria-label={"Remover " + formatCity(city)}>
                                 <X size={13} aria-hidden="true" />
                             </button>
                         </li>
@@ -171,13 +166,10 @@ export default function CityPicker({
 
             {mode === "single" && selectedCity && (
                 <div className="city-picker__single-selection">
-                    <span><MapPin size={15} aria-hidden="true" /> {formatCity(selectedCity)}</span>
-                    <button
-                        type="button"
-                        onClick={() => removeCity(selectedCity.id)}
-                        disabled={disabled}
-                        aria-label={"Alterar município " + formatCity(selectedCity)}
-                    >
+                    <span>
+                        <MapPin size={15} aria-hidden="true" /> {formatCity(selectedCity)}
+                    </span>
+                    <button type="button" onClick={() => removeCity(selectedCity.id)} disabled={disabled} aria-label={"Alterar município " + formatCity(selectedCity)}>
                         <X size={14} aria-hidden="true" />
                         Alterar
                     </button>
@@ -213,21 +205,13 @@ export default function CityPicker({
             )}
 
             {visibleResults.length > 0 && (
-                <div className="city-picker__results" id={listId} role="listbox" aria-label="Resultados de municípios">
+                <div className="city-picker__results" id={listId} role="listbox" aria-label="Resultados de municípios" data-lenis-prevent-wheel>
                     {visibleResults.map((city, index) => (
-                        <button
-                            type="button"
-                            id={baseId + "-option-" + index}
-                            key={city.id}
-                            role="option"
-                            aria-selected={activeIndex === index}
-                            className={activeIndex === index ? "is-active" : ""}
-                            onMouseEnter={() => setActiveIndex(index)}
-                            onClick={() => chooseCity(city)}
-                            disabled={disabled}
-                        >
+                        <button type="button" id={baseId + "-option-" + index} key={city.id} role="option" aria-selected={activeIndex === index} className={activeIndex === index ? "is-active" : ""} onMouseEnter={() => setActiveIndex(index)} onClick={() => chooseCity(city)} disabled={disabled}>
                             <span>{city.name}</span>
-                            <small>{city.state} {city.ibgeCode ? "· " + city.ibgeCode : ""}</small>
+                            <small>
+                                {city.state} {city.ibgeCode ? "· " + city.ibgeCode : ""}
+                            </small>
                         </button>
                     ))}
                 </div>
@@ -237,24 +221,8 @@ export default function CityPicker({
                 <div className="city-picker__cep">
                     <label htmlFor={cepId}>Ou informe o CEP</label>
                     <div className="city-picker__cep-controls">
-                        <Input
-                            id={cepId}
-                            type="text"
-                            inputMode="numeric"
-                            autoComplete="postal-code"
-                            placeholder="00000-000"
-                            value={cep}
-                            onChange={(event) => setCep(event.target.value)}
-                            disabled={disabled || cepLoading}
-                            maxLength={9}
-                        />
-                        <Button
-                            type="button"
-                            variant="secondary"
-                            size="sm"
-                            onClick={searchCep}
-                            disabled={disabled || cepLoading || cep.replace(/\D/g, "").length !== 8}
-                        >
+                        <Input id={cepId} type="text" inputMode="numeric" autoComplete="postal-code" placeholder="00000-000" value={cep} onChange={(event) => setCep(event.target.value)} disabled={disabled || cepLoading} maxLength={9} />
+                        <Button type="button" variant="secondary" size="sm" onClick={searchCep} disabled={disabled || cepLoading || cep.replace(/\D/g, "").length !== 8}>
                             {cepLoading ? "Consultando..." : "Buscar CEP"}
                         </Button>
                     </div>
@@ -267,9 +235,7 @@ export default function CityPicker({
                 </p>
             )}
 
-            {mode === "multiple" && !hasSelection && (
-                <p className="city-picker__hint">Pesquise e selecione ao menos um município.</p>
-            )}
+            {mode === "multiple" && !hasSelection && <p className="city-picker__hint">Pesquise e selecione ao menos um município.</p>}
         </div>
     );
 }
