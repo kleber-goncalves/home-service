@@ -632,9 +632,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** ef6e7ab0516524929851cd61e4c664939bf2ebb9
-- **Data do commit:** 2026-12-10T09:59:00-03:00
-- **Mensagem do commit:** test(cities): cover safe IBGE catalog synchronization
+- **Commit de referência:** bf4cba8e65a79461cfc0ac28907e8878c49fa757
+- **Data do commit:** 2026-12-10T10:00:58-03:00
+- **Mensagem do commit:** docs(cities): registrar sincronização IBGE implementada e adiar carga real
 - **Branch desta execução:** dev
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 17
@@ -811,13 +811,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| bf4cba8 | 2026-12-10 | docs(cities): registrar sincronização IBGE implementada e adiar carga real |
+| f6e36a2 | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
 | ef6e7ab | 2026-12-10 | test(cities): cover safe IBGE catalog synchronization |
 | ba752e6 | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
 | f432bb7 | 2026-12-10 | perf(cities): streamline IBGE reconciliation planning |
 | e3da58a | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
 | 7c50522 | 2026-12-10 | feat(cities): add guarded IBGE city catalog sync |
 | 31fe903 | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
-| 516a5b3 | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
-| 6960c3f | 2026-12-10 | docs(cities): registrar próxima frente no README |
 
 <!-- END AUTO-GENERATED SECTION -->
