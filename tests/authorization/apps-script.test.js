@@ -865,6 +865,127 @@ test("falha HTTP, erro de rede e JSON inválido do IBGE não alteram CIDADES", (
     });
 });
 
+test("public.cities.search pesquisa por nome sem diferenciar acentos e retorna somente cidades ativas", () => {
+    const harness = createHarness({
+        cities: [
+            {
+                id_cidade: "city-joao-monlevade",
+                nome: "João Monlevade",
+                uf: "MG",
+                codigo_ibge: "3136207",
+                status: "active",
+                criado_em: "2026-01-01T00:00:00.000Z",
+                atualizado_em: "2026-01-01T00:00:00.000Z",
+            },
+            {
+                id_cidade: "city-joao-pinheiro",
+                nome: "João Pinheiro",
+                uf: "MG",
+                codigo_ibge: "3136306",
+                status: "active",
+                criado_em: "2026-01-01T00:00:00.000Z",
+                atualizado_em: "2026-01-01T00:00:00.000Z",
+            },
+            {
+                id_cidade: "city-inactive",
+                nome: "João Pessoa",
+                uf: "PB",
+                codigo_ibge: "2507507",
+                status: "inactive",
+                criado_em: "2026-01-01T00:00:00.000Z",
+                atualizado_em: "2026-01-01T00:00:00.000Z",
+            },
+        ],
+    });
+
+    const result = harness.call("public.cities.search", { query: "joao", limit: 10 });
+
+    assert.equal(result.ok, true);
+    assert.deepEqual(result.data.cities.map((city) => city.id), [
+        "city-joao-monlevade",
+        "city-joao-pinheiro",
+    ]);
+    assert.equal(result.data.total, 2);
+    assert.equal(result.data.cities[0].ibgeCode, "3136207");
+    assert.equal(result.data.cities.some((city) => city.id === "city-inactive"), false);
+});
+
+test("public.cities.search permite busca por UF e limita a quantidade retornada", () => {
+    const harness = createHarness({
+        cities: Array.from({ length: 25 }, (_, index) => ({
+            id_cidade: "city-mg-" + index,
+            nome: "Cidade " + String(index).padStart(2, "0"),
+            uf: "MG",
+            codigo_ibge: String(3100000 + index),
+            status: "active",
+            criado_em: "2026-01-01T00:00:00.000Z",
+            atualizado_em: "2026-01-01T00:00:00.000Z",
+        })),
+    });
+
+    const result = harness.call("public.cities.search", { query: "mg", limit: 20 });
+
+    assert.equal(result.ok, true);
+    assert.equal(result.data.total, 25);
+    assert.equal(result.data.cities.length, 20);
+    assert.equal(result.data.limit, 20);
+    assert.ok(result.data.cities.every((city) => city.state === "MG"));
+});
+
+test("public.cities.search consulta código IBGE exato e devolve o UUID interno", () => {
+    const harness = createHarness({
+        cities: [
+            {
+                id_cidade: "city-capelinha-original-uuid",
+                nome: "Capelinha",
+                uf: "MG",
+                codigo_ibge: "3112307",
+                status: "active",
+                criado_em: "2020-01-01T00:00:00.000Z",
+                atualizado_em: "2026-01-01T00:00:00.000Z",
+            },
+            {
+                id_cidade: "city-capelinha-inactive",
+                nome: "Capelinha",
+                uf: "MG",
+                codigo_ibge: "3112308",
+                status: "inactive",
+                criado_em: "2020-01-01T00:00:00.000Z",
+                atualizado_em: "2026-01-01T00:00:00.000Z",
+            },
+        ],
+    });
+
+    const result = harness.call("public.cities.search", { ibgeCode: "3112307" });
+
+    assert.equal(result.ok, true);
+    assert.deepEqual(result.data.cities, [{
+        id: "city-capelinha-original-uuid",
+        name: "Capelinha",
+        state: "MG",
+        ibgeCode: "3112307",
+    }]);
+});
+
+test("public.cities.search rejeita consultas curtas, contraditórias e limites inválidos", () => {
+    const harness = createHarness();
+    const scenarios = [
+        { payload: { query: "a" } },
+        { payload: { query: "cap", ibgeCode: "3112307" } },
+        { payload: { query: "cap", extra: true } },
+        { payload: { ibgeCode: "123" } },
+        { payload: { query: "cap", limit: 21 } },
+        { payload: { query: "cap", limit: 0 } },
+        { payload: { query: "cap", limit: "10" } },
+    ];
+
+    scenarios.forEach(({ payload }) => {
+        const result = harness.call("public.cities.search", payload);
+        assert.equal(result.ok, false);
+        assert.equal(result.error.code, "INVALID_INPUT");
+    });
+});
+
 test("service.listMine retorna somente os serviços do profissional da sessão", () => {
     const harness = createHarness();
 
