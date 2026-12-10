@@ -17,6 +17,7 @@ import { FAQSection } from "@/components/home/home-sections";
 import ScrollReveal from "@/components/ui/scroll-reveal";
 import { CatalogState, CatalogInlineState } from "@/components/public/catalog-state";
 import { ServiceCardGridSkeleton } from "@/components/public/catalog-skeletons";
+import CityPicker from "@/components/public/city-picker";
 
 function readInitialFilters() {
     const params = new URLSearchParams(window.location.search);
@@ -135,21 +136,15 @@ export default function ServicesPage() {
                                     </Select>
                                 </label>
 
-                                <label className="services-page-filter-field">
+                                <div className="services-page-filter-field">
                                     <span>Cidade ou região</span>
-                                    <input
-                                        type="search"
-                                        list="catalog-city-options"
-                                        value={filters.city}
-                                        onChange={(event) => updateFilter("city", event.target.value)}
-                                        placeholder="Ex.: Capelinha - MG"
+                                    <CityPicker
+                                        initialQuery={filters.city}
+                                        onQueryChange={(value) => updateFilter("city", value)}
+                                        placeholder="Pesquise por município ou UF"
+                                        ariaLabel="Filtrar serviços por cidade"
                                     />
-                                    <datalist id="catalog-city-options">
-                                        {catalog.cities.map((city) => (
-                                            <option key={city.id} value={city.name + " - " + city.state} />
-                                        ))}
-                                    </datalist>
-                                </label>
+                                </div>
                             </div>
                         </ScrollReveal>
 
