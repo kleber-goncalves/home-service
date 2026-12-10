@@ -275,6 +275,7 @@ export default function ProfessionalServiceFormDialog({
                                 <fieldset className="demo-service-cities service-form-dialog__cities">
                                     <legend className="sr-only">Municípios atendidos</legend>
                                     <CityPicker
+                                        key={editingServiceId || "new-service"}
                                         mode="multiple"
                                         initialSelectedCities={initialSelectedCities}
                                         onChange={handleCityChange}
