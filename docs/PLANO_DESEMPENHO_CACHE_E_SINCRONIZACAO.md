@@ -222,11 +222,23 @@ Regras:
 
 ### Etapa 0 — Observabilidade e linha de base
 
-Adicionar métricas/logs estruturados e sanitizados no gateway e Apps Script. Correlacionar pelo `requestId` e registrar duração total, espera/tempo de lock, leituras/gravações e chamadas ao Drive.
+**Instrumentação implementada na branch `feat/observabilidade-operacional`; validação automatizada e medição integrada ainda pendentes.** A implementação atual registra métricas somente depois da validação do envelope no gateway e da autenticação HMAC no Apps Script.
 
-Medir cenários com serviço sem imagens, com uma imagem e com cinco imagens; operação isolada, operações sequenciais e pequenas concorrências controladas. Registrar p50/p95, códigos HTTP, códigos lógicos e quantidade de requisições.
+- `api/app.js` injeta o logger do runtime Vercel. O gateway emite um registro JSON `conecta_request_metrics` por operação válida, com `requestId`, `action`, `outcome`, `statusCode`, `errorCode`, `gatewayDurationMs`, `upstreamCalls` e `upstreamDurationMs`.
+- `apps-script/conecta-local/Code.gs` emite o mesmo evento lógico na camada Apps Script, incluindo `durationMs`, `dispatchDurationMs`, tempos de espera/permanência nos locks de nonce e de negócio, quantidade/duração de leituras e gravações no Sheets, linhas lidas/escritas e quantidade/duração das chamadas de permissão no Drive.
+- O gateway mede a duração do processamento desde o recebimento da requisição; o Apps Script mede a execução após a validação da assinatura HMAC. As duas camadas compartilham `requestId` para correlação.
+- Os registros não incluem corpo/payload, cookie, token, hash de token, CSRF, assinatura HMAC, nonce, senha, e-mail, nome, ID de serviço ou conteúdo de planilha. Os logs de autenticação inválida anteriores à verificação HMAC não são registrados para evitar transformar telemetria em vetor de abuso.
+- Testes foram adicionados a `tests/authorization/gateway.test.js` e `tests/authorization/apps-script.test.js` para verificar sucesso, timeout, métricas e ausência de dados sensíveis.
+- A instrumentação é observabilidade, não otimização. Ainda não houve medição real do Preview, teste de carga, sincronização do Apps Script nem baseline de latência.
 
-**Saída obrigatória:** relatório que identifica o maior componente de latência antes de otimizar.
+**Próximos passos para concluir esta etapa:**
+1. Confirmar GitHub Actions PASS e revisar o diff da branch.
+2. Integrar a branch à `dev` somente depois da validação automatizada.
+3. Sincronizar `apps-script/conecta-local/Code.gs` com o projeto Apps Script existente e publicar uma nova versão da implantação Web App existente.
+4. Validar o Preview de `dev` com um serviço sem imagens, outro com imagem e um com até cinco imagens; executar ações isoladas e sequenciais, sem carga agressiva.
+5. Correlacionar os logs Vercel/Apps Script pelo `requestId`, registrar p50/p95, tempos de lock, Sheets, Drive, quantidade de chamadas e códigos de falha.
+
+**Saída obrigatória:** relatório baseado em métricas reais que identifica o maior componente de latência antes de otimizar.
 
 ### Etapa 1 — Eliminar a requisição redundante no frontend
 
@@ -321,6 +333,10 @@ Os alvos numéricos de latência serão definidos após medir a linha de base; n
 
 ## 13. Estado de implementação
 
-Nenhum código de produção, aba, script, variável de ambiente ou configuração da Vercel foi alterado por este plano. Nenhuma nova aba `CACHE` foi criada. A implementação só deve começar após a revisão das decisões e a conclusão da Etapa 0 — linha de base.
+- Instrumentação inicial implementada na branch `feat/observabilidade-operacional`, ainda não integrada à `dev`.
+- A camada Vercel registra duração da operação e tempo total das chamadas ao Apps Script; a camada Apps Script registra locks, leituras/gravações do Sheets e permissões de imagens no Drive.
+- Testes unitários de sanitização e estrutura das métricas foram adicionados. O resultado do GitHub Actions ainda precisa ser consultado antes de abrir/atualizar a PR.
+- **Baseline real ainda não coletada:** o código Apps Script do branch ainda precisa ser sincronizado com o projeto existente e publicado na implantação Web App; em seguida, os cenários manuais controlados precisam ser executados no Preview.
+- Nenhuma aba `CACHE` foi criada e nenhuma otimização de cache, persistência, lock ou polling foi implementada nesta etapa.
 
 A branch `main`/Production permanece fora do escopo. Trabalhar cada etapa em branch derivada de `dev`, validar no Preview e integrar somente após os testes e a aprovação funcional correspondentes.
