@@ -644,9 +644,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 2e18bd10d1eb33d786fbbb06e1484190bd26fa82
-- **Data do commit:** 2026-12-10T10:04:19-03:00
-- **Mensagem do commit:** test(cities): cover bounded public city search
+- **Commit de referência:** 5282e2ba9c2160f454704cdee1925aec1ad8c1b8
+- **Data do commit:** 2026-12-10T10:04:40-03:00
+- **Mensagem do commit:** test(cities): verify gateway city search validation
 - **Branch desta execução:** dev
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 17
@@ -823,13 +823,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| 5282e2b | 2026-12-10 | test(cities): verify gateway city search validation |
+| adf2e1e | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
 | 2e18bd1 | 2026-12-10 | test(cities): cover bounded public city search |
 | fa30ea4 | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
 | 525c42a | 2026-12-10 | feat(cities): expose validated public city search through gateway |
 | 09354b0 | 2026-12-10 | feat(cities): add bounded remote city search in Apps Script |
 | 4d2942e | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
 | 8199d8b | 2026-12-10 | docs(cities): registrar sincronização parcial e ordem segura |
-| 207f93a | 2026-12-10 | docs(cities): corrigir formatação do registro de execução |
-| 32cfa9c | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
