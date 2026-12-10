@@ -16,7 +16,7 @@ A seção de serviços da Home exibe no máximo três cartões e escolhe uma ún
 A decisão usa o sucesso das consultas públicas ao catálogo pelo gateway, não o nome da branch. Portanto, a `dev` e qualquer outra branch Preview com as configurações de integração necessárias usam dados reais; branches sem acesso ao Apps Script/planilha permanecem com os exemplos fictícios. A grade não mistura serviços reais e fictícios para completar três posições.
 
 
-## Estado atual — 03/12/2026
+## Estado atual — 10/12/2026
 
 A branch `dev` contém a demonstração acadêmica funcional do Conecta Local. As principais entregas integradas incluem:
 
@@ -39,12 +39,12 @@ A branch `dev` contém a demonstração acadêmica funcional do Conecta Local. A
 - **PR #73 — busca profissional:** pesquisa local em Meus serviços, combinada com filtros e sem requisições por tecla.
 - **Atualização de 03/12 — detalhes do serviço:** o commit `e6a32b9` integrou a seção de FAQ compartilhada à página de detalhes.
 
-**Estado operacional verificado em 03/12/2026:**
+**Estado operacional verificado em 10/12/2026:**
 
-- Branch de integração: `dev`, commit `2e15e1780545bfeb7178539e63c05ebbc62b44e4`.
-- Preview: [abrir demonstração](https://home-service-git-dev-kleber-goncalves-s-projects.vercel.app/).
-- Deployment Vercel: `dpl_E88qGotTVjpT1Kdd6w6TL2GuCiXR`, estado `READY`, associado ao commit `2e15e1780545bfeb7178539e63c05ebbc62b44e4`.
-- PR #69 (rolagem suave entre páginas) e PR #70 (busca inteligente do catálogo) estão integradas em `dev`.
+- Branch de integração: `dev`; o código homologado no Preview corresponde ao commit `4333b5eeeae2d02e93de84a4349f037e0314e388`.
+- Preview: [abrir demonstração da branch dev](https://home-service-git-dev-kleber-goncalves-s-projects.vercel.app/).
+- Deployment Vercel: `dpl_z25r1DAyaDQs1wAMuy2TiWDrK5Eo`, estado `READY`, criado a partir do commit de código acima.
+- O Apps Script Web App foi atualizado/publicado pelo responsável; busca remota e fluxos de municípios/CEP foram confirmados no Preview.
 - Production (`main`) permanece no commit `49354a46863d5a5eb36ce32e450b975d4087fe3b`; não foi alterada.
 
 **Frente funcional em andamento:** perfil público do profissional na branch `feat/public-professional-profile`, com rota própria, dados públicos sanitizados e listagem paginada dos serviços publicados. Preços (PR #72) e busca local em Meus serviços (PR #73) já foram integrados e validados no Preview de `dev`.
@@ -63,23 +63,23 @@ O projeto é acadêmico, usa somente dados fictícios e não deve receber creden
 
 **Limitações conhecidas da demonstração:** não há envio real de e-mail, recuperação de senha, painel administrativo funcional, fluxo de denúncias/moderação ou gestão administrativa de categorias e cidades. O fluxo de alteração de e-mail é demonstrativo e não envia mensagens. A busca pública é lexical, controlada por sinônimos e executada no frontend; não é busca semântica por IA. Os preços foram integrados pela PR #72 e validados no Preview de `dev` após sincronização do Apps Script. A busca local em Meus serviços foi integrada pela PR #73 e validada manualmente. O perfil público do profissional está em desenvolvimento na branch `feat/public-professional-profile`; até o merge e a validação integrada, não considerá-lo disponível em `dev`. Métricas reais de visualizações/cliques ainda não existem. Agendamento, chat e pagamentos permanecem fora do MVP. A pesquisa com moradores e profissionais continua pendente de orientação do professor/orientador. Production permanece sem backend habilitado.
 
-## Municípios e consulta por CEP — código implementado em dev
+## Municípios e consulta por CEP — sincronizado e homologado em dev
 
-**Status em 10/12/2026: código implementado em `dev`; integração real e importação nacional pendentes.** A planilha conectada ainda não foi alterada.
-**Deploy Preview:** a última tentativa de criar uma implantação atualizada foi bloqueada pela cota diária da API da Vercel (HTTP 402, `api-deployments-free-per-day`, indicação de nova tentativa após 24 horas). O Preview atualmente READY aponta para commit anterior; não representa esta versão do código.
+**Status em 10/12/2026: concluído no Preview da branch `dev`.** O código foi implementado, o Apps Script Web App conectado foi atualizado/publicado e a planilha foi sincronizada com o catálogo oficial do IBGE.
 
-- A função manual `adminSyncCitiesFromIbge()` está em `apps-script/conecta-local/Code.gs`. Ela consulta o IBGE, valida a lista, preserva UUIDs/status/datas/vínculos e grava a reconciliação em lote. Não é uma ação pública do gateway.
+- A função manual `adminSyncCitiesFromIbge()` está em `apps-script/conecta-local/Code.gs`. Consulta o IBGE, valida a lista, preserva UUIDs/status/datas/vínculos e grava a reconciliação em lote. Não é uma ação pública do gateway.
 - A ação `public.cities.search` está implementada no Apps Script e no gateway, com pesquisa por nome/UF ou código IBGE, somente municípios ativos e limite de 20 resultados.
 - O catálogo público geral retorna categorias e `cities: []`; as telas pesquisam municípios sob demanda para evitar respostas acima do limite de 32 KiB.
 - A consulta ViaCEP e a resolução por código IBGE estão em `src/services/city-api.js`. O seletor reutilizável em `src/components/public/city-picker.jsx` permite seleção única/múltipla e consulta por CEP.
-- Cadastro, perfil, cobertura de serviços, homepage e filtro do catálogo já usam o seletor remoto. Os relacionamentos continuam usando `CIDADES.id_cidade`; o código IBGE não substitui UUIDs.
-- Os testes de sincronização sintética, busca e CEP estão no workflow, incluindo `npm run test:cities`.
+- Cadastro, perfil, cobertura de serviços, homepage e filtro do catálogo usam o seletor remoto. Os relacionamentos continuam usando `CIDADES.id_cidade`; o código IBGE não substitui UUIDs.
+- **Primeira sincronização:** `sourceCount=5571`, `totalRows=5571`, `inserted=5570`, `updated=1`, `unchanged=0`, `preserved=0`.
+- **Teste de idempotência:** segunda execução com `sourceCount=5571`, `totalRows=5571`, `inserted=0`, `updated=0`, `unchanged=5571`, `preserved=0`.
+- O responsável confirmou aprovação manual da busca remota, cadastro profissional, edição de perfil, inclusão/remoção de cidades na cobertura, filtro público por município e consulta de CEP.
+- Os testes automatizados de cidades/CEP fazem parte do workflow `Validate Home Service`; o plano técnico registra a execução automatizada aprovada e os cenários manuais.
 
-**Próximas operações:** sincronizar e publicar o código no projeto Apps Script conectado ao Preview `dev`; validar a busca remota; fazer backup/cópia de teste da planilha; executar manualmente `adminSyncCitiesFromIbge()`; conferir códigos, UUIDs, status e vínculos; repetir a sincronização e homologar os fluxos. Não declarar a cobertura nacional ativa antes desses passos.
+A cobertura nacional do catálogo não significa que existam profissionais em todos os municípios. A disponibilidade pública continua dependendo dos serviços publicados e de suas associações em `SERVICO_CIDADES`. A `main` e o ambiente Production permanecem fora desta frente.
 
-A cobertura nacional do catálogo não significa que existam profissionais em todos os municípios. A disponibilidade pública continuará dependendo dos serviços publicados e de suas associações em `SERVICO_CIDADES`. A `main` e o ambiente Production permanecem fora desta frente.
-
-Consulte o [plano técnico — catálogo de municípios e consulta por CEP](docs/PLANO_CIDADES_E_CONSULTA_CEP.md) para decisões, contratos, arquivos e critérios de conclusão.
+Consulte o [plano técnico — catálogo de municípios e consulta por CEP](docs/PLANO_CIDADES_E_CONSULTA_CEP.md) para decisões, contratos, contagens e registro da homologação.
 
 ## Executar localmente
 
