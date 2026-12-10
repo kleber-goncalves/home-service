@@ -63,6 +63,7 @@ export default function CityPicker({
 
     useEffect(() => {
         setQuery(initialQuery || "");
+        if (!initialQuery) setSelectedCity(null);
     }, [initialQuery]);
 
     useEffect(() => {
