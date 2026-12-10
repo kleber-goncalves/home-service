@@ -1,5 +1,38 @@
 # Conecta Local — Contexto técnico para IAs
 
+## Próxima frente planejada — catálogo nacional de municípios e consulta por CEP (2026-12-10)
+
+**Status: planejado; não implementado.** A especificação completa está em [PLANO_CIDADES_E_CONSULTA_CEP.md](./PLANO_CIDADES_E_CONSULTA_CEP.md). Não descrever os recursos abaixo como existentes até a implementação, sincronização do Apps Script e homologação no Preview.
+
+### O que será feito
+
+1. **Completar o catálogo interno de municípios:** usar a API de Localidades do IBGE como fonte oficial. Criar uma rotina de sincronização manual no Apps Script, idempotente e em lote, que inclua municípios ausentes em `CIDADES`, associe os códigos oficiais de sete dígitos e preserve os UUIDs, estados, datas de criação e vínculos já existentes. Reconciliar Capelinha/MG com o código IBGE `3112307`, sem trocar seu `id_cidade`.
+2. **Criar busca remota de municípios:** implementar a ação pública `public.cities.search` no Apps Script e liberá-la com validação estrita no gateway Vercel. A busca aceitará nome/UF ou código IBGE exato, retornará somente cidades ativas e terá limite máximo de 20 resultados. O catálogo geral não deverá enviar milhares de municípios em cada carregamento.
+3. **Adicionar consulta de CEP:** usar ViaCEP após o usuário informar oito dígitos e concluir a consulta. Extrair somente código IBGE, município e UF; consultar o catálogo interno pelo código IBGE e selecionar o UUID existente. Não criar município automaticamente a partir do texto do CEP, não fazer consultas por tecla e não persistir CEP, logradouro, bairro ou endereço.
+4. **Unificar a experiência de seleção:** criar um seletor reutilizável, pesquisável e acessível, com seleção única ou múltipla conforme o contexto. Disponibilizá-lo no cadastro/edição do perfil profissional, no cadastro/edição dos serviços, na busca da homepage e no filtro do catálogo público. A consulta por CEP será oferecida nos formulários de perfil e de cobertura de serviços.
+5. **Preservar os contratos internos:** continuar usando `CIDADES.id_cidade` como chave estrangeira em `PROFISSIONAIS` e `SERVICO_CIDADES`. O código IBGE será a identidade externa para reconciliação e consulta; não substituirá os UUIDs existentes.
+6. **Testar e homologar:** criar testes para sincronização idempotente, duplicidade, validação de CEP/IBGE, respostas inválidas, limites de busca, seleção e compatibilidade com cadastro, perfil, serviços e catálogo público. Validar primeiro com dados de teste e depois no Preview conectado à branch `dev`.
+
+### Ordem prevista de execução
+
+1. Testes de domínio e normalização de município/CEP.
+2. Rotina manual de sincronização IBGE no Apps Script, testada sem alterar relacionamentos existentes.
+3. Ação `public.cities.search` no Apps Script e no gateway.
+4. Cliente ViaCEP e componente reutilizável de seleção de municípios.
+5. Migração dos formulários de cadastro, perfil e serviços.
+6. Migração da homepage e do filtro do catálogo público.
+7. Suíte completa, revisão dos limites das respostas e atualização da documentação.
+8. Sincronização manual do Apps Script, publicação da versão Web App e homologação no Preview de `dev`.
+
+### Limites e cuidados de continuidade
+
+- O catálogo poderá conter municípios de todo o Brasil, mas isso não significa que existam profissionais ou serviços disponíveis em todos eles. A disponibilidade pública continuará dependendo das associações válidas em `SERVICO_CIDADES` e dos serviços publicados.
+- Um município que ainda não esteja em `CIDADES` será incluído pela rotina de sincronização oficial do IBGE, não por uma requisição livre do navegador nem pela consulta de CEP.
+- O código de `apps-script/conecta-local/Code.gs` no repositório não atualiza sozinho a implantação Web App. A sincronização e publicação deverão ser feitas pelo responsável antes da homologação integrada.
+- Manter a integração real restrita ao Preview conectado à branch `dev`; não ampliar segredos para branches de feature nem habilitar backend em Production.
+- Não implementar geolocalização, GPS, endereço residencial, armazenamento de CEP ou busca em massa pelo ViaCEP.
+- Preservar `main`; esta frente começa e é validada em `dev`.
+
 ## Atualização — feedback progressivo no botão de login profissional (2026-12-10)
 
 - O botão `.auth-demo-submit` do formulário de login apresenta três etapas vinculadas ao fluxo real: **Entrando...** enquanto `auth.login` é processado, **Quase lá...** enquanto `service.listMine` carrega os serviços do profissional e **Pronto!** somente depois de a sessão e os serviços terem sido estabelecidos no contexto.
