@@ -632,9 +632,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 7c50522f044e435560f3f03c951aee31253a78a5
-- **Data do commit:** 2026-12-10T09:57:56-03:00
-- **Mensagem do commit:** feat(cities): add guarded IBGE city catalog sync
+- **Commit de referência:** f432bb7b0e9fb55cc2594fb1aff64a61ced7331f
+- **Data do commit:** 2026-12-10T09:58:15-03:00
+- **Mensagem do commit:** perf(cities): streamline IBGE reconciliation planning
 - **Branch desta execução:** dev
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 17
@@ -811,13 +811,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| f432bb7 | 2026-12-10 | perf(cities): streamline IBGE reconciliation planning |
+| e3da58a | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
 | 7c50522 | 2026-12-10 | feat(cities): add guarded IBGE city catalog sync |
 | 31fe903 | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
 | 516a5b3 | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
 | 6960c3f | 2026-12-10 | docs(cities): registrar próxima frente no README |
 | 43c6ea7 | 2026-12-10 | docs(cities): documentar evolução planejada do modelo |
 | 790fa2f | 2026-12-10 | docs(cities): registrar próxima frente no contexto técnico |
-| 87aed97 | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
-| ac2af35 | 2026-12-10 | docs(cities): planejar catálogo IBGE e consulta por CEP |
 
 <!-- END AUTO-GENERATED SECTION -->
