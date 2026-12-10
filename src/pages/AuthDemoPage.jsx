@@ -8,6 +8,7 @@ import MorphLoading from "@/components/ui/morph-loading";
 import { appRequest } from "@/services/app-api";
 import { useAuth } from "@/hooks/use-auth";
 import { formatServicePriceInput, isServicePriceModeWithValue, parseServicePriceInput } from "@/lib/service-pricing";
+import { LOGIN_PROGRESS, LOGIN_READY_DISPLAY_MS, getLoginSubmitLabel } from "@/lib/auth-login-progress";
 const ProfessionalDashboardPage = lazy(() => import("@/pages/ProfessionalDashboardPage"));
 
 const EMPTY_REGISTER = {
@@ -67,6 +68,7 @@ export default function AuthDemoPage({ initialMode = "login" }) {
     const [pageLoading, setPageLoading] = useState(true);
     const [showReadyTransition, setShowReadyTransition] = useState(false);
     const [busy, setBusy] = useState(false);
+    const [loginProgress, setLoginProgress] = useState(LOGIN_PROGRESS.IDLE);
     const [catalogReady, setCatalogReady] = useState(false);
     const [isEditingProfile, setIsEditingProfile] = useState(false);
     const [profileForm, setProfileForm] = useState({
@@ -296,22 +298,30 @@ export default function AuthDemoPage({ initialMode = "login" }) {
     async function submitLogin(event) {
         event.preventDefault();
         setBusy(true);
+        setLoginProgress(LOGIN_PROGRESS.ENTERING);
         setNotice(null);
         try {
             const result = await appRequest("auth.login", {
                 email: loginForm.email,
                 password: loginForm.password,
             });
+
+            setLoginProgress(LOGIN_PROGRESS.ALMOST);
             const mine = await appRequest("service.listMine", {}, result.csrfToken || "");
+
+            setLoginProgress(LOGIN_PROGRESS.READY);
             establishSession({
                 user: result.user,
                 csrfToken: result.csrfToken || "",
                 services: mine.services || [],
             });
             setLoginForm((current) => ({ ...current, password: "" }));
+
+            await new Promise((resolve) => window.setTimeout(resolve, LOGIN_READY_DISPLAY_MS));
         } catch (error) {
             setNotice({ title: "Não foi possível entrar", message: error.message, tone: "warning" });
         } finally {
+            setLoginProgress(LOGIN_PROGRESS.IDLE);
             setBusy(false);
         }
     }
@@ -753,7 +763,7 @@ export default function AuthDemoPage({ initialMode = "login" }) {
         );
     }
 
-    if (currentUser) {
+    if (currentUser && loginProgress !== LOGIN_PROGRESS.READY) {
         return (
             <Suspense fallback={<ProfessionalDashboardSkeleton />}>
                 <ProfessionalDashboardPage
@@ -1004,7 +1014,8 @@ export default function AuthDemoPage({ initialMode = "login" }) {
                                     <Input id="login-password" name="password" type="password" autoComplete="current-password" placeholder="Digite sua senha fictícia" value={loginForm.password} onChange={updateLoginField} required />
                                 </div>
                                 <Button type="submit" className="auth-demo-submit" disabled={busy}>
-                                    {busy ? "Entrando..." : "Entrar na área profissional"} <ArrowRight size={17} aria-hidden="true" />
+                                    <span aria-live="polite" aria-atomic="true">{getLoginSubmitLabel(loginProgress)}</span>
+                                    <ArrowRight size={17} aria-hidden="true" />
                                 </Button>
                                 <p className="auth-demo-switch">
                                     Ainda não tem conta?{" "}
