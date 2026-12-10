@@ -644,9 +644,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 207f93ac90cced2d861c95cc2d661566adca4b70
-- **Data do commit:** 2026-12-10T10:02:10-03:00
-- **Mensagem do commit:** docs(cities): corrigir formatação do registro de execução
+- **Commit de referência:** 525c42ae0f1b4a3134bc563b434f6f0d45de8162
+- **Data do commit:** 2026-12-10T10:04:03-03:00
+- **Mensagem do commit:** feat(cities): expose validated public city search through gateway
 - **Branch desta execução:** dev
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 17
@@ -823,13 +823,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| 525c42a | 2026-12-10 | feat(cities): expose validated public city search through gateway |
+| 09354b0 | 2026-12-10 | feat(cities): add bounded remote city search in Apps Script |
+| 4d2942e | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
+| 8199d8b | 2026-12-10 | docs(cities): registrar sincronização parcial e ordem segura |
 | 207f93a | 2026-12-10 | docs(cities): corrigir formatação do registro de execução |
 | 32cfa9c | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
 | 99c55d7 | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
 | cc043c4 | 2026-12-10 | docs(cities): atualizar status da primeira etapa técnica |
-| 4e2fb8f | 2026-12-10 | docs(cities): registrar estado parcial da sincronização IBGE |
-| bf4cba8 | 2026-12-10 | docs(cities): registrar sincronização IBGE implementada e adiar carga real |
-| f6e36a2 | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
-| ef6e7ab | 2026-12-10 | test(cities): cover safe IBGE catalog synchronization |
 
 <!-- END AUTO-GENERATED SECTION -->
