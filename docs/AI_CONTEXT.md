@@ -1,51 +1,77 @@
 # Conecta Local — Contexto técnico para IAs
 
-## Próxima frente — catálogo nacional de municípios e consulta por CEP (2026-12-10)
+## Frente concluída — catálogo nacional de municípios e consulta por CEP (2026-12-10)
 
-**Status: código implementado em `dev`; sincronização/publicação do Apps Script real, carga na planilha e homologação ainda pendentes.** A especificação detalhada está em [PLANO_CIDADES_E_CONSULTA_CEP.md](./PLANO_CIDADES_E_CONSULTA_CEP.md). Nenhuma linha da planilha conectada foi alterada nesta implementação.
+**Status: concluído e homologado na branch `dev`.** O código, a implantação Web App do Apps Script, a sincronização nacional da planilha, a busca remota, a consulta por CEP e os fluxos de interface foram validados no Preview. A especificação e o registro operacional detalhado estão em [PLANO_CIDADES_E_CONSULTA_CEP.md](./PLANO_CIDADES_E_CONSULTA_CEP.md).
 
-### O que já está implementado no repositório
+### Implementação consolidada
 
-- `apps-script/conecta-local/Code.gs` contém `adminSyncCitiesFromIbge()`, função manual do editor Apps Script. Não está em `APP_ALLOWED_ACTIONS`, não é despachada por `doPost` e não pode ser chamada pelo navegador.
-- A rotina consulta a API de Localidades do IBGE, valida HTTP/JSON, exige ao menos 5.000 municípios e valida código de sete dígitos, nome, UF e duplicidades. A reconciliação é calculada antes da gravação, sob `LockService`, e gravada em lote com `setValues()`.
-- A conciliação preserva os UUIDs internos, `status`, `criado_em` e vínculos existentes. Associa primeiro pelo código IBGE e, para legado sem código, por nome normalizado + UF. Registros locais não encontrados na fonte são preservados. Conflitos e ambiguidades interrompem a execução antes da escrita.
-- O seed de Capelinha/MG inclui `codigo_ibge = 3112307`; na planilha já populada, a rotina deve preencher esse código sem substituir o `id_cidade`.
-- A ação `public.cities.search` está implementada no Apps Script e no gateway Vercel. Aceita consulta por nome/UF ou código IBGE exato, valida estritamente os campos, normaliza acentos/pontuação e rótulos como `Capelinha - MG`, e retorna somente cidades ativas, no máximo 20 resultados.
-- `public.catalog` mantém as categorias e devolve `cities: []`. A interface não depende mais de carregar a lista nacional junto ao catálogo público, respeitando o limite de resposta de 32 KiB do gateway.
-- `src/services/city-api.js` contém a busca municipal, cache curto e `resolveCityByCep()`. A consulta ViaCEP só ocorre após oito dígitos; a resolução usa o código IBGE e retorna o UUID interno. Fallback por nome + UF exige uma única correspondência exata.
-- `src/components/public/city-picker.jsx` oferece pesquisa com debounce de 300 ms, seleção única/múltipla, navegação por teclado, estados de carregamento/erro/vazio e opção de localizar a cidade pelo CEP. O componente não grava CEP, logradouro ou bairro.
-- Foram migrados: cadastro profissional (`AuthDemoPage.jsx`), edição do perfil (`ProfessionalDashboardPage.jsx`), cobertura de serviços (`professional-service-form-dialog.jsx`), busca da homepage (`hero-search.jsx`) e filtro do catálogo (`ServicesPage.jsx`). Relacionamentos continuam gravando `CIDADES.id_cidade`, nunca códigos IBGE.
-- `tests/authorization/apps-script.test.js`, `tests/authorization/gateway.test.js` e `tests/cities/city-api.test.js` cobrem sincronização sintética, busca, validação do gateway e resolução de CEP. `npm run test:cities` foi adicionado ao workflow `Validate Home Service`.
+- `apps-script/conecta-local/Code.gs` contém `adminSyncCitiesFromIbge()`, função manual do editor Apps Script. Não pertence à `APP_ALLOWED_ACTIONS`, não é despachada por `doPost` e não pode ser chamada pelo navegador.
+- A rotina consulta a API de Localidades do IBGE, valida HTTP/JSON, exige ao menos 5.000 municípios e valida código de sete dígitos, nome, UF e duplicidades. A reconciliação é calculada antes da gravação, sob `LockService`, e gravada em lote.
+- A conciliação preserva UUIDs internos, `status`, `criado_em` e vínculos existentes. Associa primeiro por código IBGE e, para legado sem código, por nome normalizado + UF. Registros locais ausentes na fonte são preservados; conflitos, ambiguidades e duplicidades interrompem a execução antes da escrita.
+- O seed de Capelinha/MG inclui `codigo_ibge = 3112307`. O código IBGE é identidade externa; relacionamentos continuam usando `CIDADES.id_cidade`.
+- A ação `public.cities.search` está implementada no Apps Script e no gateway Vercel. Aceita nome/UF ou código IBGE exato, normaliza acentos/pontuação, retorna somente cidades ativas e limita a resposta a 20 resultados.
+- `public.catalog` mantém as categorias e devolve `cities: []`; a interface consulta municípios sob demanda para respeitar o limite de resposta de 32 KiB.
+- `src/services/city-api.js` contém a busca municipal, cache curto e `resolveCityByCep()`. A consulta ViaCEP ocorre após oito dígitos; a resolução usa o código IBGE e retorna o UUID interno, com fallback restrito a correspondência exata e única por nome + UF. CEP, logradouro e bairro não são persistidos.
+- `src/components/public/city-picker.jsx` oferece pesquisa com debounce de 300 ms, seleção única/múltipla, navegação por teclado e estados de carregamento/erro/vazio.
+- Cadastro profissional, edição de perfil, cobertura de serviços, busca da homepage e filtro do catálogo usam o seletor remoto.
 
-### Próximos passos operacionais
+### Sincronização real da planilha — concluída em 10/12/2026
 
-1. Sincronizar o arquivo `apps-script/conecta-local/Code.gs` do repositório no projeto Apps Script conectado à planilha.
-2. Publicar uma nova versão da implantação Web App usada pelo Preview de `dev`.
-3. Validar `public.cities.search` no Preview e testar CEP válido, inexistente e inválido.
-4. Fazer backup de `CIDADES` ou usar uma cópia de teste da planilha.
-5. Executar manualmente `adminSyncCitiesFromIbge()` pelo editor Apps Script.
-6. Conferir total de linhas, código IBGE único, UUIDs preservados, status, datas e integridade em `PROFISSIONAIS` e `SERVICO_CIDADES`.
-7. Reexecutar a sincronização e validar idempotência; concluir cadastro, edição de perfil, cobertura de serviços e busca pública no Preview.
+O responsável confirmou a atualização/publicação do Web App do Apps Script e a busca remota no Preview.
 
-### Estado das validações
+**Primeira execução de `adminSyncCitiesFromIbge()`:**
 
-- GitHub Actions **Validate Home Service #1661** concluiu com sucesso no commit `d8342042356e03f808865dddb354fb4b2aa100a1`.
-- As suítes passaram: POC-01 (12), POC-02 (20), POC-03 (26), POC-04 (33), autorização (100), cidades/CEP (10), imagens (30), LOO (8), catálogo público (27), serviços profissionais (17), orçamento via WhatsApp (10) e efeitos/interações de UI (30).
-- ESLint passou. O erro anterior de Fast Refresh foi resolvido extraindo `DialogPortalContext` para `src/contexts/dialog-portal-context.js`; `dialog.jsx` e `select.jsx` importam o contexto compartilhado.
-- O build de produção Vite passou no mesmo workflow.
-- O seletor múltiplo do formulário de serviço é montado somente enquanto o diálogo está aberto, para não carregar cidades selecionadas em um cadastro anterior.
-- A criação de um Preview novo foi tentada para a branch `dev`, mas a API da Vercel respondeu HTTP 402 com o código `api-deployments-free-per-day` e `retryAfter = 86400`. Não tratar o Preview READY anterior como versão com esta implementação. Tentar novo deploy depois da janela de 24 horas e conferir o commit implantado.
+| Campo | Resultado |
+|---|---:|
+| `sourceCount` | 5.571 |
+| `totalRows` | 5.571 |
+| `inserted` | 5.570 |
+| `updated` | 1 |
+| `unchanged` | 0 |
+| `preserved` | 0 |
 
-**Não executar a carga nacional antes de sincronizar/publicar o Apps Script atualizado e fazer backup/cópia de teste.** A função de sincronização é manual e não foi disparada pelo navegador. O catálogo nacional só estará disponível depois dessa operação e da homologação real.
+**Segunda execução — validação de idempotência:**
+
+| Campo | Resultado |
+|---|---:|
+| `sourceCount` | 5.571 |
+| `totalRows` | 5.571 |
+| `inserted` | 0 |
+| `updated` | 0 |
+| `unchanged` | 5.571 |
+| `preserved` | 0 |
+
+A segunda execução não inseriu nem atualizou registros e reconheceu os 5.571 municípios sem alteração. O total permaneceu estável, comprovando o comportamento idempotente da rotina nas execuções realizadas.
+
+### Homologação funcional manual — aprovada
+
+O responsável confirmou que passaram no Preview os cenários de:
+
+- busca de municípios de diferentes estados;
+- seleção de cidade no cadastro profissional;
+- alteração da cidade no perfil;
+- inclusão e remoção de municípios na cobertura dos serviços;
+- filtro público de serviços por cidade;
+- consulta de CEP e resolução do município.
+
+A busca remota de Capelinha/MG também foi confirmada após a atualização do Web App.
+
+### Validação automatizada e implantação
+
+- GitHub Actions **Validate Home Service #1661** concluiu com sucesso no commit de código `d8342042356e03f808865dddb354fb4b2aa100a1`.
+- As suítes registradas nesse workflow passaram: POC-01 (12), POC-02 (20), POC-03 (26), POC-04 (33), autorização (100), cidades/CEP (10), imagens (30), LOO (8), catálogo público (27), serviços profissionais (17), orçamento via WhatsApp (10) e efeitos/interações de UI (30).
+- ESLint e build de produção Vite passaram no mesmo workflow. O commit posterior de referência da implementação é `4333b5eeeae2d02e93de84a4349f037e0314e388`; os commits subsequentes registrados nesta atualização são documentais.
+- Preview validado: [abrir ambiente dev](https://home-service-git-dev-kleber-goncalves-s-projects.vercel.app/). Deployment `dpl_z25r1DAyaDQs1wAMuy2TiWDrK5Eo`, estado `READY`, criado a partir do commit `4333b5eeeae2d02e93de84a4349f037e0314e388`.
+- A branch `main` permanece fora do escopo e não foi alterada. Não habilitar backend em Production.
 
 ### Limites e cuidados de continuidade
 
-- O catálogo poderá conter municípios de todo o Brasil, mas isso não significa que existam profissionais ou serviços disponíveis em todos eles. A disponibilidade pública continuará dependendo das associações válidas em `SERVICO_CIDADES` e dos serviços publicados.
-- Um município que ainda não esteja em `CIDADES` será incluído pela rotina de sincronização oficial do IBGE, não por uma requisição livre do navegador nem pela consulta de CEP.
-- O código de `apps-script/conecta-local/Code.gs` no repositório não atualiza sozinho a implantação Web App. A sincronização e publicação deverão ser feitas pelo responsável antes da homologação integrada.
-- Manter a integração real restrita ao Preview conectado à branch `dev`; não ampliar segredos para branches de feature nem habilitar backend em Production.
+- O catálogo contém municípios nacionais, mas isso não significa que existam profissionais ou serviços disponíveis em todos eles. A disponibilidade pública depende de serviços publicados e associações válidas em `SERVICO_CIDADES`.
+- A inclusão ou atualização futura do catálogo continua sendo uma operação administrativa manual pelo editor Apps Script; não deve ser exposta como ação pública do navegador.
+- O ViaCEP deve ser consultado pontualmente por iniciativa do usuário, nunca para importação ou varredura em massa.
 - Não implementar geolocalização, GPS, endereço residencial, armazenamento de CEP ou busca em massa pelo ViaCEP.
-- Preservar `main`; esta frente começa e é validada em `dev`.
+- Manter a integração real restrita ao Preview conectado à branch `dev`; não ampliar segredos para branches de feature nem habilitar backend em Production.
 
 ## Atualização — feedback progressivo no botão de login profissional (2026-12-10)
 
