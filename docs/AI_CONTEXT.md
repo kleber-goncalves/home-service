@@ -644,9 +644,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 019db33c0f70dda60b62f42c408c973c3ca52f50
-- **Data do commit:** 2026-12-10T10:13:37-03:00
-- **Mensagem do commit:** refactor(cities): remove full-city catalog state from registration page
+- **Commit de referência:** 807a62f820ae422fb2d1940e2be11fa82517033e
+- **Data do commit:** 2026-12-10T10:14:05-03:00
+- **Mensagem do commit:** fix(cities): preserve initial profile city when picker mounts
 - **Branch desta execução:** dev
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 18
@@ -826,6 +826,7 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| 807a62f | 2026-12-10 | fix(cities): preserve initial profile city when picker mounts |
 | 019db33 | 2026-12-10 | refactor(cities): remove full-city catalog state from registration page |
 | 227271b | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
 | d1004eb | 2026-12-10 | test(cities): remove unexpected token from public city query test |
@@ -833,6 +834,5 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 | 44e4747 | 2026-12-10 | fix(cities): keep picker inside a valid block-level search wrapper |
 | fcfe9be | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
 | 4fc3e4c | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
-| fc7bcbd | 2026-12-10 | refactor(cities): keep city catalog out of public catalog response |
 
 <!-- END AUTO-GENERATED SECTION -->
