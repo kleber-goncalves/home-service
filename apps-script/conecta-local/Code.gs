@@ -638,8 +638,8 @@ function appNormalizeCityNameForSync_(value) {
 
 function appNormalizeCitySearchText_(value) {
     return appNormalizeCityNameForSync_(value)
-        .replace(/[^a-z0-9\\s]/g, " ")
-        .replace(/\\s+/g, " ")
+        .replace(/[^a-z0-9\s]/g, " ")
+        .replace(/\s+/g, " ")
         .trim();
 }
 
