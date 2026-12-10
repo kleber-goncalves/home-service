@@ -672,9 +672,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 4798625db0b3d47a4d5d81e44a597faf27eb442a
-- **Data do commit:** 2026-12-10T11:04:01-03:00
-- **Mensagem do commit:** docs(readme): atualizar estado e homologacao do catalogo de cidades
+- **Commit de referência:** 7c750c4526618304896dd7f9f4afb660af19701d
+- **Data do commit:** 2026-12-10T11:04:36-03:00
+- **Mensagem do commit:** docs(architecture): atualizar estado das integrações no Preview
 - **Branch desta execução:** dev
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 18
@@ -855,13 +855,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| 7c750c4 | 2026-12-10 | docs(architecture): atualizar estado das integrações no Preview |
+| 1997a12 | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
+| 41088fa | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
 | 4798625 | 2026-12-10 | docs(readme): atualizar estado e homologacao do catalogo de cidades |
 | 360c3b4 | 2026-12-10 | docs(data-model): registrar catalogo IBGE sincronizado |
 | c850392 | 2026-12-10 | docs(cities): concluir plano e registrar homologacao real |
 | 535da89 | 2026-12-10 | docs(cities): registrar sincronizacao IBGE e homologacao concluida |
 | 4333b5e | 2026-12-10 | docs(ai-context): record final city implementation validation |
-| 15e7fa0 | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
-| 2e35f92 | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
-| d834204 | 2026-12-10 | test(ui): verify city picker resets with service dialog lifecycle |
 
 <!-- END AUTO-GENERATED SECTION -->
