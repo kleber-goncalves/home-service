@@ -63,6 +63,23 @@ O projeto é acadêmico, usa somente dados fictícios e não deve receber creden
 
 **Limitações conhecidas da demonstração:** não há envio real de e-mail, recuperação de senha, painel administrativo funcional, fluxo de denúncias/moderação ou gestão administrativa de categorias e cidades. O fluxo de alteração de e-mail é demonstrativo e não envia mensagens. A busca pública é lexical, controlada por sinônimos e executada no frontend; não é busca semântica por IA. Os preços foram integrados pela PR #72 e validados no Preview de `dev` após sincronização do Apps Script. A busca local em Meus serviços foi integrada pela PR #73 e validada manualmente. O perfil público do profissional está em desenvolvimento na branch `feat/public-professional-profile`; até o merge e a validação integrada, não considerá-lo disponível em `dev`. Métricas reais de visualizações/cliques ainda não existem. Agendamento, chat e pagamentos permanecem fora do MVP. A pesquisa com moradores e profissionais continua pendente de orientação do professor/orientador. Production permanece sem backend habilitado.
 
+## Próxima frente planejada — municípios e consulta por CEP
+
+**Status em 10/12/2026: planejamento documentado; implementação funcional ainda não iniciada.**
+
+A próxima evolução do projeto ampliará o catálogo de municípios e facilitará a seleção de cidade nos formulários e na busca pública. O trabalho seguirá esta sequência:
+
+1. Sincronizar manualmente o catálogo nacional do IBGE com a aba `CIDADES`, usando códigos oficiais e preservando UUIDs e relacionamentos existentes.
+2. Corrigir o registro de Capelinha/MG com o código IBGE `3112307`, sem substituir seu identificador interno.
+3. Criar a busca remota `public.cities.search`, com resultados limitados, pesquisa por nome/UF e consulta exata por código IBGE.
+4. Integrar o ViaCEP para identificar a cidade depois que o usuário informar um CEP válido; o CEP servirá apenas para localizar o município, sem criar cidades automaticamente ou armazenar endereço.
+5. Criar um seletor reutilizável e acessível para cadastro/perfil profissional, cobertura dos serviços, homepage e filtro do catálogo.
+6. Testar as regras de integridade e os fluxos existentes, sincronizar/publicar o Apps Script e homologar no Preview conectado à branch `dev`.
+
+O catálogo nacional não representa disponibilidade nacional de profissionais: serviços continuarão aparecendo somente nas cidades às quais estiverem efetivamente associados. A `main` e o ambiente Production ficam fora desta frente.
+
+Consulte o [plano técnico completo — catálogo de municípios e consulta por CEP](docs/PLANO_CIDADES_E_CONSULTA_CEP.md) para decisões, contratos de API, arquivos previstos, testes e critérios de conclusão.
+
 ## Executar localmente
 
 Recomendado: Node.js 24.
