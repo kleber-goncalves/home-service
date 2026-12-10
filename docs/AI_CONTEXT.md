@@ -644,9 +644,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** e1f300bb4ea308cd3401f83bd9899b66ba806f85
-- **Data do commit:** 2026-12-10T10:06:43-03:00
-- **Mensagem do commit:** test(cities): cover city search and CEP resolution
+- **Commit de referência:** 8bec302d52e0f9cb83ea9ac45d8359828b3a686d
+- **Data do commit:** 2026-12-10T10:06:49-03:00
+- **Mensagem do commit:** test(cities): add city integration test command
 - **Branch desta execução:** dev
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 18
@@ -676,7 +676,7 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 | npm run test:professional-services | node --test tests/professional-services/professional-service-utils.test.js tests/professional-services/service-pricing.test.js |
 | npm run test:ui-effects | node --test tests/ui/interactive-fill.test.js tests/ui/navigation-scroll.test.js tests/ui/auth-login-progress.test.js |
 | npm run test:service-quote | node --test tests/service-quote/service-quote.test.js |
-| npm run test:cities | node --test tests/cities/city-api.test.js tests/authorization/apps-script.test.js tests/authorization/gateway.test.js |
+| npm run test:cities | node --test tests/cities/city-api.test.js |
 
 ### Variáveis declaradas no .env.example
 
@@ -825,6 +825,7 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| 8bec302 | 2026-12-10 | test(cities): add city integration test command |
 | e1f300b | 2026-12-10 | test(cities): cover city search and CEP resolution |
 | c21721b | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
 | a18d21b | 2026-12-10 | feat(cities): add city search and CEP resolution client |
@@ -832,6 +833,5 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 | 5282e2b | 2026-12-10 | test(cities): verify gateway city search validation |
 | adf2e1e | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
 | 2e18bd1 | 2026-12-10 | test(cities): cover bounded public city search |
-| fa30ea4 | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
