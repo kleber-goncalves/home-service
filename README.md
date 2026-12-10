@@ -118,6 +118,7 @@ O GitHub Actions executa essas verificações em pushes e Pull Requests direcion
 - [Especificação funcional do MVP (em revisão)](docs/ESPECIFICACAO_MVP.md)
 - [Modelagem lógica e física dos dados](docs/MODELAGEM_DADOS.md)
 - [Arquitetura de integração Vercel Functions + Apps Script](docs/ARQUITETURA_APPS_SCRIPT.md)
+- [Plano de desempenho, cache, concorrência e sincronização](docs/PLANO_DESEMPENHO_CACHE_E_SINCRONIZACAO.md)
 - [POC-01 — Comunicação React, Vercel Functions e Apps Script](docs/POC_01_COMUNICACAO.md)
 - [POC-02 — HMAC e proteção contra replay](docs/POC_02_ASSINATURA_GATEWAY.md)
 - [POC-03 — Investigação de armazenamento de senhas](docs/POC_03_ARMAZENAMENTO_SENHAS.md)
