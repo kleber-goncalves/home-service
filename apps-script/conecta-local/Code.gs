@@ -890,9 +890,9 @@ function appGetCatalog_() {
         categories: appRecords_("CATEGORIAS")
             .filter(function (item) { return String(item.status) === "active"; })
             .map(function (item) { return { id: String(item.id_categoria), name: String(item.nome) }; }),
-        cities: appRecords_("CIDADES")
-            .filter(function (item) { return String(item.status) === "active"; })
-            .map(function (item) { return { id: String(item.id_cidade), name: String(item.nome), state: String(item.uf) }; })
+        // Municípios são consultados sob demanda por public.cities.search.
+        // Não serializar o catálogo nacional nesta resposta: o gateway limita 32 KiB.
+        cities: []
     };
 }
 
