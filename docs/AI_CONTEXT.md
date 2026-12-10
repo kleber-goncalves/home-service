@@ -590,9 +590,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** f088c00ebd0883cf1b25117f53a37b41f16f8a7d
-- **Data do commit:** 2026-12-10T09:22:03-03:00
-- **Mensagem do commit:** feat(auth): add staged login progress labels
+- **Commit de referência:** 71631fb068e24f74996131240b7f256f35c21902
+- **Data do commit:** 2026-12-10T09:22:09-03:00
+- **Mensagem do commit:** test(auth): cover staged login progress labels
 - **Branch desta execução:** dev
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 17
@@ -620,7 +620,7 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 | npm run test:images | node --test tests/images/upload-gateway.test.js tests/images/image-api.test.js tests/images/public-image-gateway.test.js tests/images/managed-image-gateway.test.js |
 | npm run test:public-catalog | node --test tests/public-catalog/public-catalog.test.js tests/public-catalog/public-catalog-cache.test.js |
 | npm run test:professional-services | node --test tests/professional-services/professional-service-utils.test.js tests/professional-services/service-pricing.test.js |
-| npm run test:ui-effects | node --test tests/ui/interactive-fill.test.js tests/ui/navigation-scroll.test.js |
+| npm run test:ui-effects | node --test tests/ui/interactive-fill.test.js tests/ui/navigation-scroll.test.js tests/ui/auth-login-progress.test.js |
 | npm run test:service-quote | node --test tests/service-quote/service-quote.test.js |
 
 ### Variáveis declaradas no .env.example
@@ -769,6 +769,7 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| 71631fb | 2026-12-10 | test(auth): cover staged login progress labels |
 | f088c00 | 2026-12-10 | feat(auth): add staged login progress labels |
 | 0aa2828 | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
 | e40fbe9 | 2026-12-10 | style(index.css): alterar a cor de fundo do avatar da conta |
@@ -776,6 +777,5 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 | 16369cc | 2026-12-09 | docs(home): explain featured services by environment |
 | fd59b3b | 2026-12-09 | docs(home): document featured service source rules |
 | bb88077 | 2026-12-09 | docs(ai-context): atualizar snapshot automaticamente |
-| 16ff709 | 2026-12-09 | test(catalog): assert spreadsheet connection availability |
 
 <!-- END AUTO-GENERATED SECTION -->
