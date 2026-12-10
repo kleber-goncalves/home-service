@@ -29,10 +29,11 @@
 
 ### Estado das validações
 
-- GitHub Actions **Validate Home Service #1658** concluiu com sucesso no commit `9c4ccf4c92b2b4523ab2aa473e1e15426f45561d`.
-- As suítes passaram: POC-01, POC-02, POC-03, POC-04, autorização, cidades/CEP, imagens, LOO, catálogo público, serviços profissionais, orçamento via WhatsApp e efeitos/interações de UI.
+- GitHub Actions **Validate Home Service #1661** concluiu com sucesso no commit `d8342042356e03f808865dddb354fb4b2aa100a1`.
+- As suítes passaram: POC-01 (12), POC-02 (20), POC-03 (26), POC-04 (33), autorização (100), cidades/CEP (10), imagens (30), LOO (8), catálogo público (27), serviços profissionais (17), orçamento via WhatsApp (10) e efeitos/interações de UI (30).
 - ESLint passou. O erro anterior de Fast Refresh foi resolvido extraindo `DialogPortalContext` para `src/contexts/dialog-portal-context.js`; `dialog.jsx` e `select.jsx` importam o contexto compartilhado.
 - O build de produção Vite passou no mesmo workflow.
+- O seletor múltiplo do formulário de serviço é montado somente enquanto o diálogo está aberto, para não carregar cidades selecionadas em um cadastro anterior.
 - A criação de um Preview novo foi tentada para a branch `dev`, mas a API da Vercel respondeu HTTP 402 com o código `api-deployments-free-per-day` e `retryAfter = 86400`. Não tratar o Preview READY anterior como versão com esta implementação. Tentar novo deploy depois da janela de 24 horas e conferir o commit implantado.
 
 **Não executar a carga nacional antes de sincronizar/publicar o Apps Script atualizado e fazer backup/cópia de teste.** A função de sincronização é manual e não foi disparada pelo navegador. O catálogo nacional só estará disponível depois dessa operação e da homologação real.
