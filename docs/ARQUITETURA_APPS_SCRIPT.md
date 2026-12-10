@@ -540,6 +540,12 @@ Diretrizes:
 - usar cache somente para dados públicos não sensíveis e nunca como fonte de verdade de autorização ou sessão;
 - reavaliar o desenho se volume de requisições ou registros ultrapassar a finalidade acadêmica.
 
+### Plano complementar — desempenho, cache, concorrência e sincronização
+
+O plano específico de 10/12/2026 está em [PLANO_DESEMPENHO_CACHE_E_SINCRONIZACAO.md](./PLANO_DESEMPENHO_CACHE_E_SINCRONIZACAO.md). Ele detalha a linha de base e a investigação da POC-09, inclusive o uso de `CacheService`, leituras redundantes, bloqueios globais, persistência de sessão, mutações de serviço e atualização da interface.
+
+A proposta não substitui esta arquitetura nem altera as decisões vigentes: Google Sheets continua sendo a fonte oficial; cache é temporário e reconstruível; sessão, autorização, status e proteção anti-replay não dependem de cache volátil. A proposta rejeita uma aba `CACHE` como imitação de Redis e polling de um segundo como padrão antes de medir a carga.
+
 ## 14. Provas de conceito obrigatórias e critérios de aceite
 
 Nenhuma implementação de autenticação, publicação anônima ou escrita operacional será liberada apenas porque a arquitetura parece viável. As PoCs devem ser isoladas, usar dados sintéticos e registrar evidências reproduzíveis.
