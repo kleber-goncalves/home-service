@@ -46,6 +46,7 @@ var APP_IBGE_VALID_UFS = [
 
 var APP_ALLOWED_ACTIONS = [
     "public.catalog",
+    "public.cities.search",
     "public.services",
     "public.professional",
     "public.image.resolve",
@@ -204,6 +205,7 @@ function doPost(event) {
 
 function appDispatch_(action, payload, nowMs, secret) {
     if (action === "public.catalog") return appGetCatalog_();
+    if (action === "public.cities.search") return appSearchCities_(payload);
     if (action === "public.services") return appGetPublicServices_();
     if (action === "public.professional") return appGetPublicProfessional_(payload);
     if (action === "public.image.resolve") return appResolvePublicImage_(payload);
@@ -792,6 +794,84 @@ function appEnsureSeedData_() {
             });
         });
     }
+}
+
+
+function appSearchCities_(payload) {
+    if (!appIsPlainObject_(payload)) {
+        throw appFault_("INVALID_INPUT", "Informe um município ou código IBGE para pesquisar.");
+    }
+
+    var allowedKeys = ["query", "ibgeCode", "limit"];
+    if (Object.keys(payload).some(function (key) { return allowedKeys.indexOf(key) === -1; })) {
+        throw appFault_("INVALID_INPUT", "A pesquisa contém campos não permitidos.");
+    }
+
+    var hasQuery = Object.prototype.hasOwnProperty.call(payload, "query");
+    var hasIbgeCode = Object.prototype.hasOwnProperty.call(payload, "ibgeCode");
+    if (hasQuery === hasIbgeCode) {
+        throw appFault_("INVALID_INPUT", "Informe somente o nome do município ou seu código IBGE.");
+    }
+
+    var limit = typeof payload.limit === "undefined" ? 10 : payload.limit;
+    if (typeof limit !== "number" || !Number.isInteger(limit) || limit < 1 || limit > 20) {
+        throw appFault_("INVALID_INPUT", "O limite da pesquisa deve ser um número entre 1 e 20.");
+    }
+
+    var normalizedQuery = "";
+    var ibgeCode = "";
+    if (hasQuery) {
+        if (typeof payload.query !== "string") {
+            throw appFault_("INVALID_INPUT", "Informe ao menos dois caracteres para pesquisar.");
+        }
+        normalizedQuery = appNormalizeCityNameForSync_(payload.query);
+        if (normalizedQuery.length < 2 || normalizedQuery.length > 80) {
+            throw appFault_("INVALID_INPUT", "Informe entre dois e 80 caracteres para pesquisar.");
+        }
+    } else {
+        if (typeof payload.ibgeCode !== "string" || !/^\d{7}$/.test(payload.ibgeCode.trim())) {
+            throw appFault_("INVALID_INPUT", "O código IBGE deve conter sete dígitos.");
+        }
+        ibgeCode = payload.ibgeCode.trim();
+    }
+
+    var records = appRecords_("CIDADES");
+    var matches = records.filter(function (item) {
+        if (String(item.status) !== "active") return false;
+        var code = String(item.codigo_ibge || "").trim();
+        if (ibgeCode) return code === ibgeCode;
+
+        var name = String(item.nome || "");
+        var state = String(item.uf || "").toUpperCase();
+        var searchable = appNormalizeCityNameForSync_(name + " " + state);
+        return searchable.indexOf(normalizedQuery) !== -1;
+    });
+
+    matches.sort(function (left, right) {
+        if (normalizedQuery) {
+            var leftName = appNormalizeCityNameForSync_(left.nome);
+            var rightName = appNormalizeCityNameForSync_(right.nome);
+            var leftExact = leftName === normalizedQuery ? 0 : leftName.indexOf(normalizedQuery) === 0 ? 1 : 2;
+            var rightExact = rightName === normalizedQuery ? 0 : rightName.indexOf(normalizedQuery) === 0 ? 1 : 2;
+            if (leftExact !== rightExact) return leftExact - rightExact;
+        }
+        var nameOrder = String(left.nome).localeCompare(String(right.nome), "pt-BR");
+        if (nameOrder !== 0) return nameOrder;
+        return String(left.uf).localeCompare(String(right.uf), "pt-BR");
+    });
+
+    return {
+        cities: matches.slice(0, limit).map(function (item) {
+            return {
+                id: String(item.id_cidade),
+                name: String(item.nome),
+                state: String(item.uf),
+                ibgeCode: String(item.codigo_ibge || "")
+            };
+        }),
+        total: matches.length,
+        limit: limit
+    };
 }
 
 function appGetCatalog_() {
