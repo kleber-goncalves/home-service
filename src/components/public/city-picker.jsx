@@ -8,14 +8,6 @@ function formatCity(city) {
     return [city?.name, city?.state].filter(Boolean).join(" - ");
 }
 
-function citySelectionKey(cities) {
-    return (Array.isArray(cities) ? cities : [])
-        .map((city) => String(city?.id || ""))
-        .filter(Boolean)
-        .sort()
-        .join("|");
-}
-
 export default function CityPicker({
     mode = "single",
     initialSelectedCity = null,
@@ -37,6 +29,7 @@ export default function CityPicker({
     const searchSequence = useRef(0);
     const [query, setQuery] = useState(initialQuery);
     const [results, setResults] = useState([]);
+    const [resultsQuery, setResultsQuery] = useState("");
     const [activeIndex, setActiveIndex] = useState(-1);
     const [loading, setLoading] = useState(false);
     const [cep, setCep] = useState("");
@@ -47,7 +40,7 @@ export default function CityPicker({
         Array.isArray(initialSelectedCities) ? initialSelectedCities : [],
     );
     const canSearch = !disabled && query.trim().length >= 2 && !(selectedCity && mode === "single");
-    const visibleResults = canSearch ? results : [];
+    const visibleResults = canSearch && resultsQuery === query.trim() ? results : [];
 
     useEffect(() => {
         const normalizedQuery = query.trim();
@@ -65,12 +58,14 @@ export default function CityPicker({
                     const selectedIds = new Set(selectedCities.map((city) => city.id));
                     const availableCities = cities.filter((city) => !selectedIds.has(city.id));
                     setResults(availableCities);
+                    setResultsQuery(normalizedQuery);
                     setActiveIndex(availableCities.length ? 0 : -1);
                     if (!availableCities.length) setMessage("Nenhum município encontrado.");
                 }
             } catch {
                 if (sequence === searchSequence.current) {
                     setResults([]);
+                    setResultsQuery(normalizedQuery);
                     setMessage("Não foi possível pesquisar municípios. Tente novamente.");
                 }
             } finally {
@@ -87,6 +82,7 @@ export default function CityPicker({
     function chooseCity(city) {
         setMessage("");
         setResults([]);
+        setResultsQuery("");
         setActiveIndex(-1);
         setQuery("");
 
@@ -146,6 +142,7 @@ export default function CityPicker({
             chooseCity(visibleResults[activeIndex]);
         } else if (event.key === "Escape") {
             setResults([]);
+            setResultsQuery("");
             setActiveIndex(-1);
         }
     }
@@ -196,6 +193,8 @@ export default function CityPicker({
                         value={query}
                         onChange={(event) => {
                             setQuery(event.target.value);
+                            setResultsQuery("");
+                            setActiveIndex(-1);
                             onQueryChange?.(event.target.value);
                         }}
                         onKeyDown={handleQueryKeyDown}
