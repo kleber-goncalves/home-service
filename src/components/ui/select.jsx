@@ -2,7 +2,7 @@ import { forwardRef, useContext, useEffect, useState } from "react";
 import * as SelectPrimitive from "@radix-ui/react-select";
 import { Check, ChevronDown, ChevronUp } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { DialogPortalContext } from "@/components/ui/dialog";
+import { DialogPortalContext } from "@/contexts/dialog-portal-context";
 
 export const Select = SelectPrimitive.Root;
 export const SelectGroup = SelectPrimitive.Group;
