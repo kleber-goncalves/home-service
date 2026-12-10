@@ -644,9 +644,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 44e47478cad45185898c78a43edab677599e7e40
-- **Data do commit:** 2026-12-10T10:12:46-03:00
-- **Mensagem do commit:** fix(cities): keep picker inside a valid block-level search wrapper
+- **Commit de referência:** d1004eb35d27e3aa5df5404a514bc411eee73eae
+- **Data do commit:** 2026-12-10T10:13:10-03:00
+- **Mensagem do commit:** test(cities): remove unexpected token from public city query test
 - **Branch desta execução:** dev
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 18
@@ -826,13 +826,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| d1004eb | 2026-12-10 | test(cities): remove unexpected token from public city query test |
+| ea7bb47 | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
 | 44e4747 | 2026-12-10 | fix(cities): keep picker inside a valid block-level search wrapper |
 | fcfe9be | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
 | 4fc3e4c | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
 | fc7bcbd | 2026-12-10 | refactor(cities): keep city catalog out of public catalog response |
 | f4f88e1 | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
 | 449f4ad | 2026-12-10 | feat(cities): add remote municipality search to public service filters |
-| 62cde39 | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
-| 5e5da90 | 2026-12-10 | refactor(cities): derive homepage city metric from published coverage |
 
 <!-- END AUTO-GENERATED SECTION -->
