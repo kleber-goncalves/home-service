@@ -685,9 +685,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 80dd21cf6c64e58b4428455fcfd20114baeb6443
-- **Data do commit:** 2026-12-10T14:26:28-03:00
-- **Mensagem do commit:** docs: registrar CI da instrumentacao e pendencias de Preview
+- **Commit de referência:** 59f9c69fd4020bbef248fba83ec8751eec24d321
+- **Data do commit:** 2026-12-10T14:26:35-03:00
+- **Mensagem do commit:** docs: registrar validacao inicial de observabilidade
 - **Branch desta execução:** feat/observabilidade-operacional
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 18
@@ -868,13 +868,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| 59f9c69 | 2026-12-10 | docs: registrar validacao inicial de observabilidade |
+| 10da055 | 2026-12-10 | docs: registrar validacoes da observabilidade |
 | 80dd21c | 2026-12-10 | docs: registrar CI da instrumentacao e pendencias de Preview |
 | 238cad4 | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
 | fd329d6 | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
 | 7c09cbc | 2026-12-10 | docs: detalhar observabilidade das integracoes |
 | 7be8ce1 | 2026-12-10 | docs: atualizar contexto da instrumentacao operacional |
 | 5d5f3eb | 2026-12-10 | docs: registrar instrumentacao inicial da etapa zero |
-| 7341551 | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
-| a5b631e | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
