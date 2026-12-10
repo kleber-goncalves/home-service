@@ -729,7 +729,6 @@ test("gateway encaminha busca pública de municípios somente com os parâmetros
     const response = await handler(buildRequest("public.cities.search", {
         query: "  João  ",
         limit: 8,
-        tokenHash: "9".repeat(64),
     }));
     const body = await response.json();
 
