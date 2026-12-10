@@ -590,9 +590,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** e40fbe96c5df788b9c0b1c2039f7905e5e3eda80
-- **Data do commit:** 2026-12-10T09:21:14-03:00
-- **Mensagem do commit:** style(index.css): alterar a cor de fundo do avatar da conta
+- **Commit de referência:** f088c00ebd0883cf1b25117f53a37b41f16f8a7d
+- **Data do commit:** 2026-12-10T09:22:03-03:00
+- **Mensagem do commit:** feat(auth): add staged login progress labels
 - **Branch desta execução:** dev
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 17
@@ -732,6 +732,7 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 - src/hooks/use-interactive-fill.js
 - src/hooks/use-public-catalog.js
 - src/hooks/use-scroll-reveal.js
+- src/lib/auth-login-progress.js
 - src/lib/home-featured-services.js
 - src/lib/interactive-fill.js
 - src/lib/navigation.js
@@ -768,13 +769,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| f088c00 | 2026-12-10 | feat(auth): add staged login progress labels |
+| 0aa2828 | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
 | e40fbe9 | 2026-12-10 | style(index.css): alterar a cor de fundo do avatar da conta |
 | 15bd9e6 | 2026-12-09 | docs(ai-context): atualizar snapshot automaticamente |
 | 16369cc | 2026-12-09 | docs(home): explain featured services by environment |
 | fd59b3b | 2026-12-09 | docs(home): document featured service source rules |
 | bb88077 | 2026-12-09 | docs(ai-context): atualizar snapshot automaticamente |
 | 16ff709 | 2026-12-09 | test(catalog): assert spreadsheet connection availability |
-| ad30544 | 2026-12-09 | test(home): cover featured service source selection |
-| 3a15dad | 2026-12-09 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
