@@ -91,6 +91,7 @@ O GitHub Actions executa essas verificações em pushes e Pull Requests direcion
 - [Etapa 4 — arquitetura de imagens no Google Drive](docs/ETAPA_4_IMAGENS_DRIVE.md)
 - [Plano — catálogo público, navegação e apresentação de imagens](docs/PLANO_CATALOGO_PUBLICO_E_NAVEGACAO.md)
 - [Plano de redesign visual e de experiência da interface](docs/PLANO_REDESIGN_INTERFACE.md)
+- [Plano técnico — catálogo de municípios e consulta por CEP](docs/PLANO_CIDADES_E_CONSULTA_CEP.md)
 - [Questionários preliminares para moradores e profissionais](PESQUISA_COMUNIDADE.md)
 - [Guia de aplicação da pesquisa com a comunidade](docs/GUIA_APLICACAO_PESQUISA_COMUNIDADE.md)
 - [Roteiro detalhado de pesquisa exploratória](docs/ROTEIRO_PESQUISA_EXPLORATORIA.md)
