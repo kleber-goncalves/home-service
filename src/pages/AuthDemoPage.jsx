@@ -8,7 +8,7 @@ import MorphLoading from "@/components/ui/morph-loading";
 import { appRequest } from "@/services/app-api";
 import { useAuth } from "@/hooks/use-auth";
 import { formatServicePriceInput, isServicePriceModeWithValue, parseServicePriceInput } from "@/lib/service-pricing";
-import { LOGIN_PROGRESS, LOGIN_READY_DISPLAY_MS, getLoginSubmitLabel } from "@/lib/auth-login-progress";
+import { LOGIN_PROGRESS, LOGIN_READY_DISPLAY_MS, getLoginSubmitLabel, shouldShowLoginSubmitArrow } from "@/lib/auth-login-progress";
 const ProfessionalDashboardPage = lazy(() => import("@/pages/ProfessionalDashboardPage"));
 
 const EMPTY_REGISTER = {
@@ -1015,7 +1015,7 @@ export default function AuthDemoPage({ initialMode = "login" }) {
                                 </div>
                                 <Button type="submit" className="auth-demo-submit" disabled={busy}>
                                     <span aria-live="polite" aria-atomic="true">{getLoginSubmitLabel(loginProgress)}</span>
-                                    <ArrowRight size={17} aria-hidden="true" />
+                                    {shouldShowLoginSubmitArrow(loginProgress) && <ArrowRight size={17} aria-hidden="true" />}
                                 </Button>
                                 <p className="auth-demo-switch">
                                     Ainda não tem conta?{" "}
