@@ -636,6 +636,13 @@ function appNormalizeCityNameForSync_(value) {
         .replace(/\s+/g, " ");
 }
 
+function appNormalizeCitySearchText_(value) {
+    return appNormalizeCityNameForSync_(value)
+        .replace(/[^a-z0-9\\s]/g, " ")
+        .replace(/\\s+/g, " ")
+        .trim();
+}
+
 /**
  * Prepara toda a reconciliação em memória. Nenhuma escrita ocorre até o plano completo
  * passar pelas verificações de duplicidade e de conflito entre código IBGE e nome/UF.
@@ -834,7 +841,7 @@ function appSearchCities_(payload) {
         if (typeof payload.query !== "string") {
             throw appFault_("INVALID_INPUT", "Informe ao menos dois caracteres para pesquisar.");
         }
-        normalizedQuery = appNormalizeCityNameForSync_(payload.query);
+        normalizedQuery = appNormalizeCitySearchText_(payload.query);
         if (normalizedQuery.length < 2 || normalizedQuery.length > 80) {
             throw appFault_("INVALID_INPUT", "Informe entre dois e 80 caracteres para pesquisar.");
         }
@@ -853,14 +860,14 @@ function appSearchCities_(payload) {
 
         var name = String(item.nome || "");
         var state = String(item.uf || "").toUpperCase();
-        var searchable = appNormalizeCityNameForSync_(name + " " + state);
+        var searchable = appNormalizeCitySearchText_(name + " " + state);
         return searchable.indexOf(normalizedQuery) !== -1;
     });
 
     matches.sort(function (left, right) {
         if (normalizedQuery) {
-            var leftName = appNormalizeCityNameForSync_(left.nome);
-            var rightName = appNormalizeCityNameForSync_(right.nome);
+            var leftName = appNormalizeCitySearchText_(left.nome);
+            var rightName = appNormalizeCitySearchText_(right.nome);
             var leftExact = leftName === normalizedQuery ? 0 : leftName.indexOf(normalizedQuery) === 0 ? 1 : 2;
             var rightExact = rightName === normalizedQuery ? 0 : rightName.indexOf(normalizedQuery) === 0 ? 1 : 2;
             if (leftExact !== rightExact) return leftExact - rightExact;
