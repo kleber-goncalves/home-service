@@ -3,6 +3,7 @@ import ScrollReveal from "@/components/ui/scroll-reveal";
 import { ArrowLeft, ArrowRight, Check, Info, LockKeyhole, Mail, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import CityPicker from "@/components/public/city-picker";
 import ProfessionalDashboardSkeleton from "@/components/professional/professional-dashboard-skeleton";
 import MorphLoading from "@/components/ui/morph-loading";
 import { appRequest } from "@/services/app-api";
@@ -55,6 +56,7 @@ export default function AuthDemoPage({ initialMode = "login" }) {
     const [registerStep, setRegisterStep] = useState(1);
     const [catalog, setCatalog] = useState({ categories: [], cities: [] });
     const [registerForm, setRegisterForm] = useState(EMPTY_REGISTER);
+    const [registerCity, setRegisterCity] = useState(null);
     const [loginForm, setLoginForm] = useState({ email: "", password: "" });
     const [verificationCode, setVerificationCode] = useState("");
     const [verificationCodeInput, setVerificationCodeInput] = useState("");
@@ -119,14 +121,11 @@ export default function AuthDemoPage({ initialMode = "login" }) {
             try {
                 const data = await appRequest("public.catalog");
                 if (active) {
-                    setCatalog(data || { categories: [], cities: [] });
+                    setCatalog({
+                        categories: Array.isArray(data?.categories) ? data.categories : [],
+                        cities: [],
+                    });
                     setCatalogReady(true);
-                    if (data?.cities?.[0]?.id) {
-                        setRegisterForm((current) => ({
-                            ...current,
-                            cityId: current.cityId || data.cities[0].id,
-                        }));
-                    }
                     if (data?.categories?.[0]?.id) {
                         setNewService((current) => ({
                             ...current,
@@ -200,10 +199,10 @@ export default function AuthDemoPage({ initialMode = "login" }) {
     function handleRegistrationStepSubmit(event) {
         event.preventDefault();
 
-        if (registerStep === 2 && (!catalogReady || !catalog.cities.length)) {
+        if (registerStep === 2 && !registerForm.cityId) {
             setNotice({
-                title: "Catálogo de cidades indisponível",
-                message: "Não foi possível carregar as cidades. Atualize a página e tente novamente.",
+                title: "Selecione sua cidade",
+                message: "Pesquise pelo nome do município ou informe seu CEP para localizar a cidade principal.",
                 tone: "warning",
             });
             return;
@@ -234,8 +233,8 @@ export default function AuthDemoPage({ initialMode = "login" }) {
             setNotice({ title: "As senhas não coincidem", message: "Confira os dois campos e tente novamente.", tone: "warning" });
             return;
         }
-        if (!catalog.cities.length) {
-            setNotice({ title: "Catálogo indisponível", message: "Não foi possível carregar as cidades da planilha.", tone: "warning" });
+        if (!registerForm.cityId) {
+            setNotice({ title: "Cidade não selecionada", message: "Pesquise e selecione seu município antes de concluir o cadastro.", tone: "warning" });
             return;
         }
 
@@ -531,7 +530,7 @@ export default function AuthDemoPage({ initialMode = "login" }) {
         setNewService({
             ...EMPTY_SERVICE,
             categoryId: catalog.categories[0]?.id || "",
-            cityIds: catalog.cities.some((city) => city.id === currentUser?.cityId) ? [currentUser.cityId] : catalog.cities[0]?.id ? [catalog.cities[0].id] : [],
+            cityIds: currentUser?.city?.status === "active" && currentUser?.cityId ? [currentUser.cityId] : [],
         });
     }
 
@@ -542,7 +541,7 @@ export default function AuthDemoPage({ initialMode = "login" }) {
         const initialForm = {
             ...EMPTY_SERVICE,
             categoryId: catalog.categories[0]?.id || "",
-            cityIds: catalog.cities.some((city) => city.id === currentUser?.cityId) ? [currentUser.cityId] : catalog.cities[0]?.id ? [catalog.cities[0].id] : [],
+            cityIds: currentUser?.city?.status === "active" && currentUser?.cityId ? [currentUser.cityId] : [],
         };
         setNewService(initialForm);
         setInitialServiceForm(initialForm);
@@ -950,15 +949,16 @@ export default function AuthDemoPage({ initialMode = "login" }) {
                                         </div>
                                         <div className="auth-demo-field">
                                             <label htmlFor="register-city">Cidade principal</label>
-                                            <select id="register-city" name="cityId" value={registerForm.cityId} onChange={updateRegisterField} disabled={!catalogReady || !catalog.cities.length} required>
-                                                <option value="">Selecione sua cidade</option>
-                                                {catalog.cities.map((city) => (
-                                                    <option key={city.id} value={city.id}>
-                                                        {city.name} - {city.state}
-                                                    </option>
-                                                ))}
-                                            </select>
-                                            {catalogReady && !catalog.cities.length && <p className="auth-demo-hint">Nenhuma cidade está disponível no catálogo neste momento.</p>}
+                                            <CityPicker
+                                                initialSelectedCity={registerCity}
+                                                onSelect={(city) => {
+                                                    setRegisterCity(city);
+                                                    setRegisterForm((current) => ({ ...current, cityId: city?.id || "" }));
+                                                }}
+                                                allowCep
+                                                disabled={busy}
+                                                ariaLabel="Pesquisar cidade principal"
+                                            />
                                         </div>
                                     </ScrollReveal>
                                 )}
