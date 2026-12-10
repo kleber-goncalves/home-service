@@ -62,6 +62,9 @@ jobs:
       - name: Run authorization and ownership tests
         run: npm run test:authorization
 
+      - name: Run city search and CEP tests
+        run: npm run test:cities
+
       - name: Run image upload gateway tests
         run: npm run test:images
 
