@@ -644,9 +644,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** fc5ce3f6735051e13017a486d355202876ebce10
-- **Data do commit:** 2026-12-10T10:08:22-03:00
-- **Mensagem do commit:** feat(cities): include primary city metadata in authenticated profile
+- **Commit de referência:** 1d1de3957eec938617d366f0fa0597ff1ee68bc7
+- **Data do commit:** 2026-12-10T10:08:49-03:00
+- **Mensagem do commit:** feat(cities): add accessible reusable municipality picker
 - **Branch desta execução:** dev
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 18
@@ -762,6 +762,7 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 - src/components/public/app-link.jsx
 - src/components/public/catalog-skeletons.jsx
 - src/components/public/catalog-state.jsx
+- src/components/public/city-picker.jsx
 - src/components/public/service-card.jsx
 - src/components/public/service-image.jsx
 - src/components/public/service-quote-dialog.jsx
@@ -825,13 +826,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| 1d1de39 | 2026-12-10 | feat(cities): add accessible reusable municipality picker |
+| a6e7eaf | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
 | fc5ce3f | 2026-12-10 | feat(cities): include primary city metadata in authenticated profile |
 | 5a77e48 | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
 | dc5273f | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
 | d52a62c | 2026-12-10 | ci(cities): run city search and CEP test suite |
 | aaeeda3 | 2026-12-10 | test(cities): isolate city client test command |
 | b9ec1ba | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
-| 8bec302 | 2026-12-10 | test(cities): add city integration test command |
-| e1f300b | 2026-12-10 | test(cities): cover city search and CEP resolution |
 
 <!-- END AUTO-GENERATED SECTION -->
