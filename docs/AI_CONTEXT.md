@@ -1,5 +1,13 @@
 # Conecta Local — Contexto técnico para IAs
 
+## Atualização — feedback progressivo no botão de login profissional (2026-12-10)
+
+- O botão `.auth-demo-submit` do formulário de login apresenta três etapas vinculadas ao fluxo real: **Entrando...** enquanto `auth.login` é processado, **Quase lá...** enquanto `service.listMine` carrega os serviços do profissional e **Pronto!** somente depois de a sessão e os serviços terem sido estabelecidos no contexto.
+- O estado final permanece visível por 700 ms antes da transição para `ProfessionalDashboardPage`, evitando que a confirmação desapareça no mesmo instante em que o contexto de autenticação é atualizado.
+- A regra de rótulos e a duração mínima ficam em `src/lib/auth-login-progress.js`; a UI mantém anúncio acessível por `aria-live="polite"`. Em caso de falha, o estado volta ao rótulo padrão e a mensagem de erro existente é preservada.
+- Testes unitários em `tests/ui/auth-login-progress.test.js` cobrem os rótulos, fallback e duração; o arquivo foi incluído no script `test:ui-effects`.
+- Não houve alteração no contrato de autenticação, gateway, Apps Script, cookies ou persistência. A navegação ao painel só ocorre depois da confirmação visual curta.
+
 ## Atualização — vitrine da Home limitada pela disponibilidade da planilha (2026-12-09)
 
 - A grade `.home-featured-service-grid` da Home exibe no máximo três cartões.
