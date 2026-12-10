@@ -644,9 +644,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 9f8f67436090ca93dd0996bfa9088824bbc38a51
-- **Data do commit:** 2026-12-10T10:11:09-03:00
-- **Mensagem do commit:** feat(cities): add remote multi-city search and CEP to service coverage
+- **Commit de referência:** 764d2d001a1cc3798ad2249921b0247941dcf24c
+- **Data do commit:** 2026-12-10T10:11:28-03:00
+- **Mensagem do commit:** fix(cities): reset selected city when public filter is cleared
 - **Branch desta execução:** dev
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 18
@@ -826,13 +826,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| 764d2d0 | 2026-12-10 | fix(cities): reset selected city when public filter is cleared |
+| 3977f41 | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
 | 9f8f674 | 2026-12-10 | feat(cities): add remote multi-city search and CEP to service coverage |
 | 21b493c | 2026-12-10 | feat(cities): use remote city picker in professional profile |
 | c90d58d | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
 | 13c5bea | 2026-12-10 | feat(cities): use remote city picker in professional registration |
 | 96bade3 | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
 | c4ea803 | 2026-12-10 | fix(cities): propagate selected municipality label to search filters |
-| 9f663b6 | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
-| c090ce1 | 2026-12-10 | feat(cities): support controlled search text in city picker |
 
 <!-- END AUTO-GENERATED SECTION -->
