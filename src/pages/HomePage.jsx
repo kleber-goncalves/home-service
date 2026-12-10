@@ -37,7 +37,9 @@ export default function HomePage() {
         <>
             <SiteHeader active="inicio" />
             <main id="conteudo" tabIndex="-1">
-                <HeroSearch query={query} city={city} onQueryChange={setQuery} onCityChange={setCity} onSubmit={submitSearch} />
+                <section className="hero-section" id="inicio" aria-labelledby="hero-title">
+                    <HeroSearch query={query} city={city} onQueryChange={setQuery} onCityChange={setCity} onSubmit={submitSearch} />
+                </section>
 
                 <CategoryFeaturedServices categories={catalog.categories} services={catalog.services} loading={catalog.loading} error={catalog.error} />
 

@@ -672,10 +672,10 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 7c6da4646b00ead45099703b60f00803d0088fae
-- **Data do commit:** 2026-12-10T11:05:38-03:00
-- **Mensagem do commit:** docs(cities): remover status pendente residual do plano
-- **Branch desta execução:** dev
+- **Commit de referência:** dca372a937115aeef8e484b0d83daa0a2489ecbd
+- **Data do commit:** 2026-12-10T11:23:52-03:00
+- **Mensagem do commit:** refactor(home): mover section do hero para a página
+- **Branch desta execução:** fix/homepage-search-section
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 18
 - **Dependências de runtime:** 9
@@ -855,13 +855,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| dca372a | 2026-12-10 | refactor(home): mover section do hero para a página |
+| 9c46fc4 | 2026-12-10 | refactor(home): manter HeroSearch focado no conteúdo |
+| 89447f2 | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
 | 7c6da46 | 2026-12-10 | docs(cities): remover status pendente residual do plano |
 | bba6828 | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
 | 7c750c4 | 2026-12-10 | docs(architecture): atualizar estado das integrações no Preview |
 | 1997a12 | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
 | 41088fa | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
-| 4798625 | 2026-12-10 | docs(readme): atualizar estado e homologacao do catalogo de cidades |
-| 360c3b4 | 2026-12-10 | docs(data-model): registrar catalogo IBGE sincronizado |
-| c850392 | 2026-12-10 | docs(cities): concluir plano e registrar homologacao real |
 
 <!-- END AUTO-GENERATED SECTION -->
