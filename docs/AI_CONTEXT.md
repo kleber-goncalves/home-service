@@ -632,9 +632,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 43c6ea76290b3e23bf07d91d556d01202816e8e7
-- **Data do commit:** 2026-12-10T09:52:57-03:00
-- **Mensagem do commit:** docs(cities): documentar evolução planejada do modelo
+- **Commit de referência:** 6960c3f36b7073854194b6b2178af113f1b96e21
+- **Data do commit:** 2026-12-10T09:53:00-03:00
+- **Mensagem do commit:** docs(cities): registrar próxima frente no README
 - **Branch desta execução:** dev
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 17
@@ -811,6 +811,7 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| 6960c3f | 2026-12-10 | docs(cities): registrar próxima frente no README |
 | 43c6ea7 | 2026-12-10 | docs(cities): documentar evolução planejada do modelo |
 | 790fa2f | 2026-12-10 | docs(cities): registrar próxima frente no contexto técnico |
 | 87aed97 | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
@@ -818,6 +819,5 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 | 9757315 | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
 | 1b83188 | 2026-12-10 | docs(auth): record arrow visibility in login feedback |
 | 8773937 | 2026-12-10 | fix(auth): hide arrow while login feedback is active |
-| 3e3a6a2 | 2026-12-10 | test(auth): verify arrow visibility during login progress |
 
 <!-- END AUTO-GENERATED SECTION -->
