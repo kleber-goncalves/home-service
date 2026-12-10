@@ -644,9 +644,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 8bec302d52e0f9cb83ea9ac45d8359828b3a686d
-- **Data do commit:** 2026-12-10T10:06:49-03:00
-- **Mensagem do commit:** test(cities): add city integration test command
+- **Commit de referência:** d52a62c0ad196ed8870a255dde363f172afca76f
+- **Data do commit:** 2026-12-10T10:07:00-03:00
+- **Mensagem do commit:** ci(cities): run city search and CEP test suite
 - **Branch desta execução:** dev
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 18
@@ -825,13 +825,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| d52a62c | 2026-12-10 | ci(cities): run city search and CEP test suite |
+| aaeeda3 | 2026-12-10 | test(cities): isolate city client test command |
+| b9ec1ba | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
 | 8bec302 | 2026-12-10 | test(cities): add city integration test command |
 | e1f300b | 2026-12-10 | test(cities): cover city search and CEP resolution |
 | c21721b | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
 | a18d21b | 2026-12-10 | feat(cities): add city search and CEP resolution client |
 | a7117c2 | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
-| 5282e2b | 2026-12-10 | test(cities): verify gateway city search validation |
-| adf2e1e | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
-| 2e18bd1 | 2026-12-10 | test(cities): cover bounded public city search |
 
 <!-- END AUTO-GENERATED SECTION -->
