@@ -54,7 +54,7 @@ export default function AuthDemoPage({ initialMode = "login" }) {
     const { user: currentUser, csrfToken, services, setServices, updateUser, establishSession, clearSession, logout: logoutSession, isLoading: authLoading } = useAuth();
     const [mode, setMode] = useState(initialMode === "register" ? "register" : "login");
     const [registerStep, setRegisterStep] = useState(1);
-    const [catalog, setCatalog] = useState({ categories: [], cities: [] });
+    const [catalog, setCatalog] = useState({ categories: [] });
     const [registerForm, setRegisterForm] = useState(EMPTY_REGISTER);
     const [registerCity, setRegisterCity] = useState(null);
     const [loginForm, setLoginForm] = useState({ email: "", password: "" });
@@ -71,7 +71,6 @@ export default function AuthDemoPage({ initialMode = "login" }) {
     const [showReadyTransition, setShowReadyTransition] = useState(false);
     const [busy, setBusy] = useState(false);
     const [loginProgress, setLoginProgress] = useState(LOGIN_PROGRESS.IDLE);
-    const [catalogReady, setCatalogReady] = useState(false);
     const [isEditingProfile, setIsEditingProfile] = useState(false);
     const [profileForm, setProfileForm] = useState({
         fullName: "",
@@ -123,9 +122,7 @@ export default function AuthDemoPage({ initialMode = "login" }) {
                 if (active) {
                     setCatalog({
                         categories: Array.isArray(data?.categories) ? data.categories : [],
-                        cities: [],
                     });
-                    setCatalogReady(true);
                     if (data?.categories?.[0]?.id) {
                         setNewService((current) => ({
                             ...current,
