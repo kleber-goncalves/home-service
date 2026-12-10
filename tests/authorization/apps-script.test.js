@@ -241,7 +241,7 @@ function createHarness(options = {}) {
                 atualizado_em: sessionCreatedAt,
             },
         ],
-        CIDADES: [
+        CIDADES: options.cities || [
             {
                 id_cidade: CITY_ID,
                 nome: "Cidade Fictícia",
@@ -418,6 +418,7 @@ function createHarness(options = {}) {
     const driveSessions = new Map();
     const driveFiles = new Map();
     const driveCalls = [];
+    const ibgeCalls = [];
     let omitNextChunkRange = false;
 
     function driveResponse(status, headers = {}, body = "") {
@@ -430,6 +431,18 @@ function createHarness(options = {}) {
 
     const fakeUrlFetch = {
         fetch(url, requestOptions = {}) {
+            if (String(url) === "https://servicodados.ibge.gov.br/api/v1/localidades/municipios") {
+                ibgeCalls.push({ url, options: requestOptions });
+                if (options.ibgeFetchError) throw options.ibgeFetchError;
+                const ibgeBody = options.ibgeBody !== undefined
+                    ? options.ibgeBody
+                    : options.ibgeMunicipalities || [];
+                return driveResponse(
+                    options.ibgeStatus ?? 200,
+                    {},
+                    typeof ibgeBody === "string" ? ibgeBody : JSON.stringify(ibgeBody),
+                );
+            }
             driveCalls.push({ url, options: requestOptions });
             if (String(url).indexOf("uploadType=resumable") !== -1 && String(requestOptions.method).toLowerCase() === "post") {
                 const sessionId = "synthetic-upload-" + driveSessionCounter++;
@@ -578,13 +591,279 @@ function createHarness(options = {}) {
     return {
         call,
         records,
+        prepareCitySync(existingCities, officialCities, nowIso = "2026-11-20T12:00:00.000Z") {
+            return JSON.parse(JSON.stringify(context.appPrepareCitySync_(existingCities, officialCities, nowIso)));
+        },
+        normalizeIbgeMunicipality(item) {
+            return JSON.parse(JSON.stringify(context.appNormalizeIbgeMunicipality_(item)));
+        },
+        parseIbgeMunicipalities(payload) {
+            return JSON.parse(JSON.stringify(context.appParseIbgeMunicipalities_(payload)));
+        },
+        syncCities() {
+            return JSON.parse(JSON.stringify(context.appSyncCitiesFromIbge_()));
+        },
         driveFiles,
         driveSessions,
         driveCalls,
+        ibgeCalls,
         properties,
         omitNextChunkRange() { omitNextChunkRange = true; },
     };
 }
+
+
+const CITY_SYNC_TIME = "2026-12-10T12:00:00.000Z";
+
+function ibgeMunicipality(id, nome, uf = "MG") {
+    return {
+        id,
+        nome,
+        microrregiao: {
+            mesorregiao: {
+                UF: { sigla: uf },
+            },
+        },
+    };
+}
+
+test("normalização IBGE aceita a hierarquia municipal e extrai código, nome e UF", () => {
+    const harness = createHarness();
+    const normalized = harness.normalizeIbgeMunicipality(
+        ibgeMunicipality(3112307, "Capelinha", "mg"),
+    );
+
+    assert.deepEqual(normalized, {
+        ibgeCode: "3112307",
+        name: "Capelinha",
+        state: "MG",
+    });
+});
+
+test("normalização IBGE aceita a estrutura geográfica intermediária e rejeita códigos inválidos", () => {
+    const harness = createHarness();
+    const normalized = harness.normalizeIbgeMunicipality({
+        id: 3106200,
+        nome: "Belo Horizonte",
+        "regiao-imediata": {
+            "regiao-intermediaria": {
+                UF: { sigla: "MG" },
+            },
+        },
+    });
+
+    assert.equal(normalized.ibgeCode, "3106200");
+    assert.equal(normalized.name, "Belo Horizonte");
+    assert.equal(normalized.state, "MG");
+
+    assert.throws(
+        () => harness.normalizeIbgeMunicipality(ibgeMunicipality("123", "Cidade Inválida")),
+        /código municipal inválido/,
+    );
+});
+
+test("reconciliação preenche o código IBGE sem trocar UUID, status ou data de criação", () => {
+    const harness = createHarness({
+        cities: [
+            {
+                id_cidade: "city-capelinha-fixed",
+                nome: "Capelinha",
+                uf: "MG",
+                codigo_ibge: "",
+                status: "inactive",
+                criado_em: "2020-01-01T00:00:00.000Z",
+                atualizado_em: "2020-01-01T00:00:00.000Z",
+            },
+            {
+                id_cidade: "city-legacy",
+                nome: "Cidade Legada",
+                uf: "MG",
+                codigo_ibge: "",
+                status: "active",
+                criado_em: "2021-01-01T00:00:00.000Z",
+                atualizado_em: "2021-01-01T00:00:00.000Z",
+            },
+        ],
+    });
+    const official = [
+        { ibgeCode: "3112307", name: "Capelinha", state: "MG" },
+        { ibgeCode: "3102858", name: "Angelândia", state: "MG" },
+    ];
+
+    const plan = harness.prepareCitySync(harness.records("CIDADES"), official, CITY_SYNC_TIME);
+    const capelinha = plan.records.find((city) => city.id_cidade === "city-capelinha-fixed");
+    const legacy = plan.records.find((city) => city.id_cidade === "city-legacy");
+    const angelAndia = plan.records.find((city) => city.codigo_ibge === "3102858");
+
+    assert.equal(plan.inserted, 1);
+    assert.equal(plan.updated, 1);
+    assert.equal(plan.unchanged, 0);
+    assert.equal(plan.preserved, 1);
+
+    assert.equal(capelinha.codigo_ibge, "3112307");
+    assert.equal(capelinha.id_cidade, "city-capelinha-fixed");
+    assert.equal(capelinha.status, "inactive");
+    assert.equal(capelinha.criado_em, "2020-01-01T00:00:00.000Z");
+    assert.equal(capelinha.atualizado_em, CITY_SYNC_TIME);
+
+    assert.equal(legacy.id_cidade, "city-legacy");
+    assert.equal(legacy.codigo_ibge, "");
+    assert.equal(angelAndia.nome, "Angelândia");
+    assert.equal(angelAndia.uf, "MG");
+    assert.equal(angelAndia.status, "active");
+    assert.match(angelAndia.id_cidade, /^[0-9a-f-]{36}$/i);
+});
+
+test("reconciliação IBGE é idempotente e preserva registros locais que não estão na fonte", () => {
+    const harness = createHarness({
+        cities: [
+            {
+                id_cidade: "city-capelinha-fixed",
+                nome: "Capelinha",
+                uf: "MG",
+                codigo_ibge: "",
+                status: "active",
+                criado_em: "2020-01-01T00:00:00.000Z",
+                atualizado_em: "2020-01-01T00:00:00.000Z",
+            },
+            {
+                id_cidade: "city-legacy",
+                nome: "Cidade Legada",
+                uf: "MG",
+                codigo_ibge: "",
+                status: "active",
+                criado_em: "2021-01-01T00:00:00.000Z",
+                atualizado_em: "2021-01-01T00:00:00.000Z",
+            },
+        ],
+    });
+    const official = [{ ibgeCode: "3112307", name: "Capelinha", state: "MG" }];
+    const first = harness.prepareCitySync(harness.records("CIDADES"), official, CITY_SYNC_TIME);
+    const second = harness.prepareCitySync(first.records, official, "2026-12-11T12:00:00.000Z");
+
+    assert.equal(first.inserted, 0);
+    assert.equal(first.updated, 1);
+    assert.equal(second.inserted, 0);
+    assert.equal(second.updated, 0);
+    assert.equal(second.unchanged, 1);
+    assert.equal(second.preserved, 1);
+    assert.equal(second.records.length, 2);
+    assert.equal(second.records.find((city) => city.id_cidade === "city-legacy").nome, "Cidade Legada");
+});
+
+test("reconciliação cancela em conflito entre código IBGE e nome/UF e não altera o plano existente", () => {
+    const harness = createHarness({
+        cities: [
+            {
+                id_cidade: "city-capelinha-fixed",
+                nome: "Capelinha",
+                uf: "MG",
+                codigo_ibge: "3106200",
+                status: "active",
+                criado_em: "2020-01-01T00:00:00.000Z",
+                atualizado_em: "2020-01-01T00:00:00.000Z",
+            },
+        ],
+    });
+
+    assert.throws(
+        () => harness.prepareCitySync(
+            harness.records("CIDADES"),
+            [{ ibgeCode: "3112307", name: "Capelinha", state: "MG" }],
+            CITY_SYNC_TIME,
+        ),
+        /código IBGE incompatível/,
+    );
+});
+
+test("sincronização manual consulta o IBGE uma vez e grava em lote preservando UUID e vínculos", () => {
+    const official = Array.from({ length: 5000 }, (_, index) =>
+        ibgeMunicipality(9000000 + index, "Município de Teste " + index, "MG"),
+    );
+    official.push(ibgeMunicipality(3112307, "Capelinha", "MG"));
+
+    const serviceCityLink = {
+        id_servico_cidade: "link-preserved",
+        id_servico: SERVICE_A,
+        id_cidade: "city-capelinha-fixed",
+        criado_em: "2026-01-01T00:00:00.000Z",
+    };
+    const harness = createHarness({
+        cities: [
+            {
+                id_cidade: "city-capelinha-fixed",
+                nome: "Capelinha",
+                uf: "MG",
+                codigo_ibge: "",
+                status: "inactive",
+                criado_em: "2020-01-01T00:00:00.000Z",
+                atualizado_em: "2020-01-01T00:00:00.000Z",
+            },
+            {
+                id_cidade: "city-legacy",
+                nome: "Cidade Legada",
+                uf: "MG",
+                codigo_ibge: "",
+                status: "active",
+                criado_em: "2021-01-01T00:00:00.000Z",
+                atualizado_em: "2021-01-01T00:00:00.000Z",
+            },
+        ],
+        ibgeMunicipalities: official,
+        serviceCityRecords: [serviceCityLink],
+    });
+
+    const result = harness.syncCities();
+
+    assert.equal(result.source, "IBGE");
+    assert.equal(result.sourceCount, 5001);
+    assert.equal(result.inserted, 5000);
+    assert.equal(result.updated, 1);
+    assert.equal(result.preserved, 1);
+    assert.equal(result.totalRows, 5002);
+    assert.equal(harness.ibgeCalls.length, 1);
+    assert.equal(harness.ibgeCalls[0].url, "https://servicodados.ibge.gov.br/api/v1/localidades/municipios");
+    assert.equal(harness.ibgeCalls[0].options.method, "get");
+
+    const cities = harness.records("CIDADES");
+    const capelinha = cities.find((city) => city.id_cidade === "city-capelinha-fixed");
+    assert.equal(cities.length, 5002);
+    assert.equal(capelinha.codigo_ibge, "3112307");
+    assert.equal(capelinha.status, "inactive");
+    assert.equal(capelinha.criado_em, "2020-01-01T00:00:00.000Z");
+    assert.deepEqual(harness.records("SERVICO_CIDADES"), [serviceCityLink]);
+
+    const publicSyncAttempt = harness.call("cities.sync", {});
+    assert.equal(publicSyncAttempt.ok, false);
+    assert.equal(publicSyncAttempt.error.code, "ACTION_NOT_ALLOWED");
+});
+
+test("resposta incompleta do IBGE é rejeitada sem alterar CIDADES", () => {
+    const harness = createHarness({
+        ibgeMunicipalities: [ibgeMunicipality(3112307, "Capelinha", "MG")],
+    });
+    const before = harness.records("CIDADES");
+
+    assert.throws(() => harness.syncCities(), /lista nacional de municípios/);
+    assert.deepEqual(harness.records("CIDADES"), before);
+    assert.equal(harness.ibgeCalls.length, 1);
+});
+
+test("falha HTTP, erro de rede e JSON inválido do IBGE não alteram CIDADES", () => {
+    const municipalities = [ibgeMunicipality(3112307, "Capelinha", "MG")];
+    const scenarios = [
+        { ibgeStatus: 503, ibgeMunicipalities: municipalities, message: /fonte oficial.*não respondeu/ },
+        { ibgeFetchError: new Error("synthetic network failure"), message: /consultar a fonte oficial/ },
+        { ibgeBody: "{invalid-json", message: /não contém JSON válido/ },
+    ];
+
+    scenarios.forEach((scenario) => {
+        const harness = createHarness(scenario);
+        const before = harness.records("CIDADES");
+        assert.throws(() => harness.syncCities(), scenario.message);
+        assert.deepEqual(harness.records("CIDADES"), before);
+    });
+});
 
 test("service.listMine retorna somente os serviços do profissional da sessão", () => {
     const harness = createHarness();
