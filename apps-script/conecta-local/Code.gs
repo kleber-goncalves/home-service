@@ -282,8 +282,11 @@ function appSheet_(name) {
 function appHeaders_(sheet) {
     var count = sheet.getLastColumn();
     if (count < 1) throw appFault_("STORE_SCHEMA_INVALID", "A aba não possui cabeçalho.");
+    var readStartedAt = Date.now();
+    var values = sheet.getRange(1, 1, 1, count).getValues();
     appMetricAdd_("sheetReadCalls", 1);
-    return sheet.getRange(1, 1, 1, count).getValues()[0].map(String);
+    appMetricAdd_("sheetReadDurationMs", Date.now() - readStartedAt);
+    return values[0].map(String);
 }
 
 function appRecords_(sheetName) {
@@ -291,9 +294,11 @@ function appRecords_(sheetName) {
     var headers = appHeaders_(sheet);
     var lastRow = sheet.getLastRow();
     if (lastRow < 2) return [];
+    var readStartedAt = Date.now();
+    var values = sheet.getRange(2, 1, lastRow - 1, headers.length).getValues();
     appMetricAdd_("sheetReadCalls", 1);
     appMetricAdd_("sheetRowsRead", lastRow - 1);
-    var values = sheet.getRange(2, 1, lastRow - 1, headers.length).getValues();
+    appMetricAdd_("sheetReadDurationMs", Date.now() - readStartedAt);
     return values.map(function (row, index) {
         var item = { _row: index + 2 };
         headers.forEach(function (header, column) {
@@ -309,9 +314,11 @@ function appAppend_(sheetName, record) {
     var row = headers.map(function (header) {
         return typeof record[header] === "undefined" ? "" : record[header];
     });
+    var writeStartedAt = Date.now();
     sheet.appendRow(row);
     appMetricAdd_("sheetWriteCalls", 1);
     appMetricAdd_("sheetRowsWritten", 1);
+    appMetricAdd_("sheetWriteDurationMs", Date.now() - writeStartedAt);
     return sheet.getLastRow();
 }
 
@@ -319,14 +326,18 @@ function appUpdate_(sheetName, rowNumber, record) {
     var sheet = appSheet_(sheetName);
     var headers = appHeaders_(sheet);
     var range = sheet.getRange(rowNumber, 1, 1, headers.length);
-    appMetricAdd_("sheetReadCalls", 1);
+    var readStartedAt = Date.now();
     var current = range.getValues()[0];
+    appMetricAdd_("sheetReadCalls", 1);
+    appMetricAdd_("sheetReadDurationMs", Date.now() - readStartedAt);
     var next = headers.map(function (header, index) {
         return typeof record[header] === "undefined" ? current[index] : record[header];
     });
+    var writeStartedAt = Date.now();
     range.setValues([next]);
     appMetricAdd_("sheetWriteCalls", 1);
     appMetricAdd_("sheetRowsWritten", 1);
+    appMetricAdd_("sheetWriteDurationMs", Date.now() - writeStartedAt);
 }
 
 function appFind_(sheetName, field, value) {
@@ -3666,8 +3677,10 @@ function appCreateRequestMetrics_(action, requestId, startedAt) {
         businessLockWaitMs: 0,
         businessLockHoldMs: 0,
         sheetReadCalls: 0,
+        sheetReadDurationMs: 0,
         sheetRowsRead: 0,
         sheetWriteCalls: 0,
+        sheetWriteDurationMs: 0,
         sheetRowsWritten: 0,
         drivePermissionCalls: 0,
         drivePermissionDurationMs: 0
@@ -3699,8 +3712,10 @@ function appLogRequestMetrics_(metrics, success, errorCode) {
         businessLockWaitMs: Number(metrics.businessLockWaitMs || 0),
         businessLockHoldMs: Number(metrics.businessLockHoldMs || 0),
         sheetReadCalls: Number(metrics.sheetReadCalls || 0),
+        sheetReadDurationMs: Number(metrics.sheetReadDurationMs || 0),
         sheetRowsRead: Number(metrics.sheetRowsRead || 0),
         sheetWriteCalls: Number(metrics.sheetWriteCalls || 0),
+        sheetWriteDurationMs: Number(metrics.sheetWriteDurationMs || 0),
         sheetRowsWritten: Number(metrics.sheetRowsWritten || 0),
         drivePermissionCalls: Number(metrics.drivePermissionCalls || 0),
         drivePermissionDurationMs: Number(metrics.drivePermissionDurationMs || 0)
