@@ -672,10 +672,10 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** c400b809cd06ab2c3cf4d354d93e06168d6fa2ee
-- **Data do commit:** 2026-12-10T12:44:23-03:00
-- **Mensagem do commit:** style(home): overlay city picker suggestions above hero form
-- **Branch desta execução:** fix/city-picker-dropdown-overlay
+- **Commit de referência:** 0208bee3c7cab966d04b53d4532b4eed6b1b4414
+- **Data do commit:** 2026-12-10T12:46:22-03:00
+- **Mensagem do commit:** Merge pull request #82 from fix/city-picker-dropdown-overlay
+- **Branch desta execução:** dev
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 18
 - **Dependências de runtime:** 9
@@ -855,13 +855,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| 0208bee | 2026-12-10 | Merge pull request #82 from fix/city-picker-dropdown-overlay |
+| ae4994c | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
+| 12db6d7 | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
 | c400b80 | 2026-12-10 | style(home): overlay city picker suggestions above hero form |
 | ec917b4 | 2026-12-10 | fix(home): render city suggestions as floating overlay |
 | ad70269 | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
 | 2e6e18d | 2026-12-10 | Merge pull request #81 from fix/homepage-search-section |
 | a4edcb8 | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
-| 3a0cfce | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
-| dca372a | 2026-12-10 | refactor(home): mover section do hero para a página |
-| 9c46fc4 | 2026-12-10 | refactor(home): manter HeroSearch focado no conteúdo |
 
 <!-- END AUTO-GENERATED SECTION -->
