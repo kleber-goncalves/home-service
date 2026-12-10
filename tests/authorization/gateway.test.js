@@ -763,3 +763,82 @@ test("gateway rejeita payloads inválidos de busca municipal antes de chamar o A
     assert.equal(fetchCalls, 0);
 });
 
+
+
+test("gateway registra durações por requisição sem expor dados da sessão ou payload", async () => {
+    const metrics = [];
+    let clock = 0;
+    const handler = createHarness(async (_url, options) => {
+        const form = new URLSearchParams(options.body);
+        return upstreamResponse(form);
+    }, {
+        logger: { info: (line) => metrics.push(JSON.parse(line)) },
+        monotonicNow: () => {
+            clock += 5;
+            return clock;
+        },
+    });
+
+    const response = await handler(buildRequest("service.setStatus", {
+        serviceId: "sensitive-service-id-for-test",
+        status: "paused",
+    }, { requestId: "metrics-request-01" }));
+
+    assert.equal(response.status, 200);
+    assert.equal(metrics.length, 1);
+    assert.deepEqual(metrics[0], {
+        event: "conecta_request_metrics",
+        layer: "vercel_gateway",
+        requestId: "metrics-request-01",
+        action: "service.setStatus",
+        outcome: "success",
+        statusCode: 200,
+        errorCode: null,
+        gatewayDurationMs: 10,
+        upstreamCalls: 1,
+        upstreamDurationMs: 5,
+    });
+
+    const serialized = JSON.stringify(metrics[0]);
+    for (const sensitiveValue of [
+        SECRET,
+        SESSION_TOKEN,
+        csrfToken(),
+        "sensitive-service-id-for-test",
+    ]) {
+        assert.equal(serialized.includes(sensitiveValue), false);
+    }
+    assert.equal(Object.hasOwn(metrics[0], "payload"), false);
+    assert.equal(Object.hasOwn(metrics[0], "cookie"), false);
+});
+
+test("gateway registra timeout do upstream sem registrar a mensagem original do erro", async () => {
+    const metrics = [];
+    const timeoutError = new Error("sensitive upstream diagnostic text");
+    timeoutError.name = "TimeoutError";
+    const handler = createHarness(async () => {
+        throw timeoutError;
+    }, {
+        logger: { info: (line) => metrics.push(JSON.parse(line)) },
+        monotonicNow: (() => {
+            let clock = 0;
+            return () => {
+                clock += 3;
+                return clock;
+            };
+        })(),
+    });
+
+    const response = await handler(buildRequest("service.setStatus", {
+        serviceId: "service-a",
+        status: "paused",
+    }, { requestId: "metrics-timeout-01" }));
+
+    assert.equal(response.status, 502);
+    assert.equal(metrics.length, 1);
+    assert.equal(metrics[0].errorCode, "UPSTREAM_TIMEOUT");
+    assert.equal(metrics[0].upstreamCalls, 1);
+    assert.equal(metrics[0].outcome, "error");
+    assert.equal(JSON.stringify(metrics[0]).includes("sensitive upstream diagnostic text"), false);
+    assert.equal(JSON.stringify(metrics[0]).includes(SECRET), false);
+});
