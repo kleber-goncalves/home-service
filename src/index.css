@@ -446,7 +446,7 @@ summary:focus-visible {
     place-items: center;
     overflow: hidden;
     color: #fff;
-    background: var(--brand);
+    background: #e8e8e8;
     border-radius: 50%;
 }
 .account-avatar-image {
