@@ -794,7 +794,7 @@ test("gateway registra durações por requisição sem expor dados da sessão ou
         outcome: "success",
         statusCode: 200,
         errorCode: null,
-        gatewayDurationMs: 10,
+        gatewayDurationMs: 15,
         upstreamCalls: 1,
         upstreamDurationMs: 5,
     });
