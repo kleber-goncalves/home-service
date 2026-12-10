@@ -644,9 +644,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 97f0f919eaa2e3ce898171402b58949782b4654b
-- **Data do commit:** 2026-12-10T10:11:54-03:00
-- **Mensagem do commit:** refactor(cities): remove full city catalog from homepage props
+- **Commit de referência:** 5e5da90425f0776d424a82f048e232fd260acfb9
+- **Data do commit:** 2026-12-10T10:11:58-03:00
+- **Mensagem do commit:** refactor(cities): derive homepage city metric from published coverage
 - **Branch desta execução:** dev
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 18
@@ -826,6 +826,7 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| 5e5da90 | 2026-12-10 | refactor(cities): derive homepage city metric from published coverage |
 | 97f0f91 | 2026-12-10 | refactor(cities): remove full city catalog from homepage props |
 | d973c7b | 2026-12-10 | feat(cities): use remote municipality suggestions in homepage search |
 | 1a77a02 | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
@@ -833,6 +834,5 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 | 3977f41 | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
 | 9f8f674 | 2026-12-10 | feat(cities): add remote multi-city search and CEP to service coverage |
 | 21b493c | 2026-12-10 | feat(cities): use remote city picker in professional profile |
-| c90d58d | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
