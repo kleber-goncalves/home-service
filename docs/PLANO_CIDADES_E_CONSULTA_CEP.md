@@ -1,6 +1,6 @@
 # Plano técnico — Catálogo de municípios e consulta por CEP
 
-**Status:** implementação parcial em `dev`: rotina de sincronização IBGE e testes sintéticos foram adicionados ao repositório. A rotina ainda não foi sincronizada no projeto Apps Script real nem executada na planilha. Busca remota, migração dos consumidores e consulta ViaCEP permanecem pendentes.  
+**Status:** código da funcionalidade implementado em `dev`; pendem sincronização/publicação do Apps Script real, carga nacional do IBGE na planilha de teste e homologação integrada. Nenhuma carga foi executada na planilha.  
 **Data da análise:** 10/12/2026.  
 **Branch de referência:** `dev`.  
 **Escopo:** demonstração acadêmica do AgiPerto / Conecta Local.  
@@ -8,20 +8,31 @@
 
 ## Registro de execução — 10/12/2026
 
-### Primeira etapa técnica — código de sincronização IBGE
+### Código implementado na branch \`dev\`
 
-**Status: código implementado em `dev`; importação real deliberadamente pendente.**
+**Status: implementação de código concluída; integração operacional ainda pendente.**
 
-- `adminSyncCitiesFromIbge()` é uma função de manutenção executável manualmente pelo editor Apps Script. Ela não está em `APP_ALLOWED_ACTIONS`, não é despachada por `doPost` e não pode ser chamada pelo navegador.
-- A função consulta `https://servicodados.ibge.gov.br/api/v1/localidades/municipios`, valida HTTP/JSON e exige pelo menos 5.000 municípios para evitar sincronizar uma resposta vazia ou claramente incompleta.
-- O normalizador aceita as estruturas geográficas municipal/intermediária do IBGE e valida código de sete dígitos, nome e uma das 27 UFs.
-- A reconciliação procura primeiro pelo código IBGE e usa nome normalizado + UF para associar registros legados sem código. Divergências, duplicidades e ambiguidades cancelam a execução antes da escrita.
-- Registros existentes preservam `id_cidade`, `status` e `criado_em`; somente nome, UF, código IBGE e `atualizado_em` podem ser atualizados quando necessário. Municípios novos recebem UUID e status `active`. Registros locais que não forem encontrados na fonte são preservados, não apagados.
-- A chamada HTTP acontece antes do `LockService`; a reconciliação é preparada por completo e gravada em uma única operação `setValues()` sob lock.
-- O seed de Capelinha passou a incluir `codigo_ibge = 3112307`, mantendo o UUID criado pelo seed quando a planilha ainda estiver vazia.
-- Testes sintéticos cobrem normalização, estrutura da UF, preservação de UUID/status/data, idempotência, conflito entre código e nome/UF, carga de 5.001 municípios, preservação de vínculos em `SERVICO_CIDADES`, rejeição de fonte incompleta e falhas HTTP/rede/JSON. Também confirmam que não existe ação HTTP pública para disparar a sincronização.
+- **Sincronização oficial:** \`adminSyncCitiesFromIbge()\` consulta a API de Localidades do IBGE manualmente pelo editor Apps Script. Não pertence à \`APP_ALLOWED_ACTIONS\`, não é encaminhada por \`doPost\` e não está acessível pelo navegador. A rotina valida a resposta, normaliza códigos de sete dígitos, nomes e UFs, prepara a reconciliação completa e grava em lote sob \`LockService\`.
+- **Integridade:** os municípios existentes são associados primeiro por código IBGE; registros legados sem código podem ser reconhecidos por nome normalizado + UF. A função preserva UUIDs, \`status\`, \`criado_em\` e vínculos; atualiza os metadados oficiais quando necessário; cria novos municípios com UUID e status \`active\`; não apaga registros locais ausentes na fonte. Conflitos, ambiguidades e duplicidades interrompem a execução antes de gravar.
+- **Capelinha:** o seed de uma planilha vazia agora informa \`codigo_ibge = 3112307\`. Na planilha que já possui Capelinha, a rotina de reconciliação preencherá o código sem substituir o UUID existente.
+- **Busca remota:** \`public.cities.search\` foi adicionada ao Apps Script e ao gateway Vercel. Aceita nome/UF ou código IBGE exato; retorna somente municípios ativos e limita a resposta a 20 registros. O gateway valida os campos permitidos antes de encaminhar a consulta.
+- **Catálogo geral:** \`public.catalog\` mantém as categorias, mas devolve \`cities: []\`. A aplicação não deve carregar o catálogo nacional em toda inicialização; municípios são pesquisados sob demanda, evitando o limite de 32 KiB do gateway.
+- **Consulta por CEP:** \`src/services/city-api.js\` usa ViaCEP após o usuário informar oito dígitos. A resposta é resolvida no catálogo interno por código IBGE; há fallback restrito a uma correspondência exata de nome + UF quando não há código utilizável. O resultado devolve o UUID interno. CEP, logradouro e bairro não são persistidos.
+- **Seletor reutilizável:** \`src/components/public/city-picker.jsx\` oferece seleção única ou múltipla, sugestões remotas com debounce de 300 ms, cache curto, navegação por teclado, estados de carregamento/erro/vazio e consulta por CEP.
+- **Telas migradas:** cadastro profissional, edição do perfil, cobertura de serviços, busca da homepage e filtro do catálogo \`/servicos\` já usam pesquisa remota. Perfis e relacionamentos continuam persistindo os UUIDs de \`CIDADES\`, não códigos IBGE.
+- **Testes:** há cobertura sintética da sincronização IBGE, da busca no Apps Script/gateway e do cliente ViaCEP em \`tests/cities/city-api.test.js\`; \`npm run test:cities\` foi incluído no workflow de validação. Os testes de integração também confirmam que o navegador não pode acionar \`cities.sync\`.
 
-**Importante — não executar a importação real ainda.** O `public.catalog` atual retorna todas as cidades ativas e o gateway Vercel limita a resposta a 32 KiB. Importar milhares de municípios antes de migrar os consumidores para a busca remota pode fazer o catálogo ultrapassar esse limite e interromper fluxos atuais. Por isso, o código de sincronização foi preparado e testado com dados sintéticos, mas a carga real só deverá ser executada depois que `public.cities.search` estiver implementada e os consumidores de `catalog.cities` tiverem sido migrados.
+### O que ainda depende de operação externa
+
+1. Sincronizar \`apps-script/conecta-local/Code.gs\` no projeto Apps Script conectado à planilha.
+2. Publicar uma nova versão da implantação Web App usada pelo Preview \`dev\`.
+3. Validar a busca \`public.cities.search\` no Preview com o Apps Script atualizado.
+4. Fazer backup da aba \`CIDADES\` ou usar uma cópia de teste da planilha.
+5. Executar manualmente \`adminSyncCitiesFromIbge()\` no editor Apps Script.
+6. Conferir quantidade de municípios, códigos IBGE únicos, UUIDs, status e integridade dos vínculos em \`PROFISSIONAIS\` e \`SERVICO_CIDADES\`.
+7. Repetir a sincronização para confirmar idempotência e executar os cenários de cadastro, perfil, cobertura e busca pública.
+
+**A carga nacional ainda não foi executada.** O código do GitHub não atualiza automaticamente o projeto Apps Script conectado, e nenhuma linha da planilha real foi alterada nesta etapa. Não afirmar que a cobertura nacional já está ativa até concluir a sincronização e a homologação acima.
 
 ## 1. Objetivo
 
@@ -233,14 +244,15 @@ Os arquivos podem ser ajustados após a leitura integral dos componentes e dos r
 
 ## 6. Ordem de implementação
 
-1. **Concluído no repositório:** implementar e testar a rotina manual de sincronização IBGE, sem executar a carga real antes da migração dos consumidores.
-2. Implementar `public.cities.search` no Apps Script e no gateway, com validação estrita e limite de resultados.
-3. Implementar o cliente ViaCEP e o componente reutilizável de municípios.
-4. Migrar cadastro, perfil e formulário de serviços.
-5. Migrar homepage e filtro do catálogo para pesquisa remota; remover a dependência da lista completa em `public.catalog`.
-6. Executar a carga real do IBGE somente depois da etapa 5, conferir códigos, UUIDs, estados e relacionamentos na planilha de teste.
-7. Atualizar a documentação, executar toda a suíte e revisar o tamanho de todas as respostas do gateway.
-8. Sincronizar/publicar o Apps Script e validar a integração no Preview conectado a `dev`.
+1. **Concluído no código:** rotina manual de sincronização IBGE e testes sintéticos.
+2. **Concluído no código:** ação \`public.cities.search\` no Apps Script e no gateway, com validação estrita e limite de 20 resultados.
+3. **Concluído no código:** cliente ViaCEP, resolução por IBGE e componente reutilizável de seleção.
+4. **Concluído no código:** migração de cadastro, perfil, serviços, homepage e filtro público; \`public.catalog\` não carrega a lista integral de municípios.
+5. **Em validação automatizada:** suíte completa, lint e build. Corrigir falhas de código antes da homologação.
+6. Sincronizar/publicar a versão atual do Apps Script no projeto conectado ao Preview \`dev\`.
+7. Validar a busca remota e o fluxo CEP no Preview.
+8. Fazer backup/cópia de teste e executar manualmente \`adminSyncCitiesFromIbge()\`; revisar contagem, códigos, UUIDs, status e relacionamentos.
+9. Repetir a sincronização para confirmar idempotência e concluir homologação funcional.
 
 ## 7. Dependências operacionais e limites
 
