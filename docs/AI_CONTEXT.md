@@ -1,5 +1,16 @@
 # Conecta Local — Contexto técnico para IAs
 
+## Frente proposta — desempenho, cache, concorrência e sincronização (2026-12-10)
+
+**Status: análise técnica e plano registrados; implementação não iniciada.** A investigação do fluxo `service.setStatus` encontrou chamadas redundantes no frontend, bloqueios globais, atualizações de atividade da sessão em Sheets, leituras completas de abas e sincronização de permissões no Drive durante a região crítica. Esses pontos são candidatos a gargalos, mas não há evidência suficiente para atribuir um 502 específico a uma causa única.
+
+- O plano detalhado está em [PLANO_DESEMPENHO_CACHE_E_SINCRONIZACAO.md](./PLANO_DESEMPENHO_CACHE_E_SINCRONIZACAO.md).
+- Não criar uma aba `CACHE` para imitar Redis. Avaliar `CacheService` apenas para dados de leitura reconstruíveis, com TTL e invalidação; cache miss/eviction deve recorrer à fonte oficial.
+- `SERVICOS`, `SESSOES` e a proteção anti-replay HMAC continuam exigindo validação e persistência confiáveis. Não adiar a persistência do status, sessão ou revogação e não substituir nonce por cache volátil.
+- A resposta de `service.setStatus` já devolve o serviço atualizado; o frontend deve usá-la e evitar uma segunda `service.listMine` redundante. Em timeout/502, reconciliar o estado real uma única vez, sem repetir automaticamente a mutação.
+- Polling global a cada segundo não foi aprovado. Medir a linha de base e avaliar atualização por resposta, foco/visibilidade e polling adaptativo somente se houver necessidade.
+- A próxima etapa é observabilidade e medição em Preview isolado com dados fictícios. Nenhum código de backend, planilha, Apps Script ou configuração da Vercel foi alterado por esta proposta.
+
 ## Frente concluída — catálogo nacional de municípios e consulta por CEP (2026-12-10)
 
 **Status: concluído e homologado na branch `dev`.** O código, a implantação Web App do Apps Script, a sincronização nacional da planilha, a busca remota, a consulta por CEP e os fluxos de interface foram validados no Preview. A especificação e o registro operacional detalhado estão em [PLANO_CIDADES_E_CONSULTA_CEP.md](./PLANO_CIDADES_E_CONSULTA_CEP.md).
