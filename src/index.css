@@ -13215,3 +13215,36 @@ button.ui-button.ui-button--primary.ui-button--default.sair_minha_conta {
         width: 100%;
     }
 }
+
+
+/* Home Hero city search — results float above the form instead of expanding its grid. */
+.hero-section {
+    z-index: 20;
+    overflow: visible;
+}
+
+.hero-search-form > .search-field--location {
+    position: relative;
+    z-index: 30;
+    overflow: visible;
+}
+
+.city-picker--overlay-results {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+}
+
+.city-picker--overlay-results .city-picker__results {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    left: 0;
+    z-index: 10000;
+    display: grid;
+    width: 100%;
+    max-height: min(230px, 42vh);
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}

@@ -35,6 +35,7 @@ export default function HeroSearch({ query, city, onQueryChange, onCityChange, o
                                     )}
                                     placeholder="Sua cidade ou região"
                                     ariaLabel="Pesquisar cidade ou região"
+                                    className="city-picker--overlay-results"
                                 />
                             </div>
                         </div>
