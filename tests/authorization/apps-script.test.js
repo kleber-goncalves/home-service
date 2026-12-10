@@ -353,6 +353,7 @@ function createHarness(options = {}) {
         }
     }
 
+    const metricsLogs = [];
     const context = {
         Date: FixedDate,
         Utilities: {
@@ -539,6 +540,11 @@ function createHarness(options = {}) {
         },
     };
 
+    context.console = {
+        log(...values) {
+            metricsLogs.push(values.map(String).join(" "));
+        },
+    };
     context.UrlFetchApp = fakeUrlFetch;
     context.ScriptApp = { getOAuthToken: () => "synthetic-drive-oauth-token-for-test-validation" };
     context.DriveApp = driveApp;
@@ -591,6 +597,7 @@ function createHarness(options = {}) {
     return {
         call,
         records,
+        metricsLogs() { return metricsLogs.slice(); },
         prepareCitySync(existingCities, officialCities, nowIso = "2026-11-20T12:00:00.000Z") {
             return JSON.parse(JSON.stringify(context.appPrepareCitySync_(existingCities, officialCities, nowIso)));
         },
@@ -2827,4 +2834,74 @@ test("public.professional rejeita paginação acima do limite e campos extras", 
     assert.equal(invalidLimit.error.code, "INVALID_INPUT");
     assert.equal(extraField.ok, false);
     assert.equal(extraField.error.code, "INVALID_INPUT");
+});
+
+
+test("Apps Script registra métricas de Sheets e bloqueios sem dados sensíveis", () => {
+    const harness = createHarness();
+    const result = harness.call("service.setStatus", {
+        tokenHash: TOKEN_HASH_A,
+        serviceId: SERVICE_A,
+        status: "paused",
+    });
+
+    assert.equal(result.ok, true);
+
+    const metricsEntries = harness.metricsLogs()
+        .filter((line) => line.indexOf('"event":"conecta_request_metrics"') !== -1)
+        .map((line) => JSON.parse(line));
+    assert.equal(metricsEntries.length, 1);
+
+    const metrics = metricsEntries[0];
+    assert.equal(metrics.layer, "apps_script");
+    assert.equal(metrics.requestId, "authz-request-0001");
+    assert.equal(metrics.action, "service.setStatus");
+    assert.equal(metrics.outcome, "success");
+    assert.equal(metrics.errorCode, null);
+    assert.ok(metrics.businessLockAcquisitions >= 1);
+    assert.ok(metrics.sheetReadCalls >= 1);
+    assert.ok(metrics.sheetWriteCalls >= 2);
+    assert.equal(metrics.drivePermissionCalls, 0);
+
+    const serialized = JSON.stringify(metrics);
+    for (const sensitiveValue of [
+        SECRET,
+        TOKEN_HASH_A,
+        SERVICE_A,
+        USER_A,
+        "profissional-a@example.test",
+    ]) {
+        assert.equal(serialized.includes(sensitiveValue), false);
+    }
+    for (const forbiddenKey of ["tokenHash", "serviceId", "userId", "payload", "email"]) {
+        assert.equal(Object.hasOwn(metrics, forbiddenKey), false);
+    }
+});
+
+test("Apps Script registra erro lógico e limpa o contexto de métricas entre chamadas", () => {
+    const harness = createHarness();
+    const denied = harness.call("service.setStatus", {
+        tokenHash: TOKEN_HASH_A,
+        serviceId: SERVICE_B,
+        status: "paused",
+    });
+    const accepted = harness.call("service.setStatus", {
+        tokenHash: TOKEN_HASH_A,
+        serviceId: SERVICE_A,
+        status: "paused",
+    });
+
+    assert.equal(denied.ok, false);
+    assert.equal(denied.error.code, "SERVICE_NOT_FOUND");
+    assert.equal(accepted.ok, true);
+
+    const metricsEntries = harness.metricsLogs()
+        .filter((line) => line.indexOf('"event":"conecta_request_metrics"') !== -1)
+        .map((line) => JSON.parse(line));
+    assert.equal(metricsEntries.length, 2);
+    assert.deepEqual(metricsEntries.map((entry) => entry.outcome), ["error", "success"]);
+    assert.equal(metricsEntries[0].errorCode, "SERVICE_NOT_FOUND");
+    assert.equal(metricsEntries[1].errorCode, null);
+    assert.equal(metricsEntries[0].requestId, "authz-request-0001");
+    assert.equal(metricsEntries[1].requestId, "authz-request-0002");
 });
