@@ -672,9 +672,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** c8503920080faecdfabce927387e48f741dffa0a
-- **Data do commit:** 2026-12-10T11:03:54-03:00
-- **Mensagem do commit:** docs(cities): concluir plano e registrar homologacao real
+- **Commit de referência:** 4798625db0b3d47a4d5d81e44a597faf27eb442a
+- **Data do commit:** 2026-12-10T11:04:01-03:00
+- **Mensagem do commit:** docs(readme): atualizar estado e homologacao do catalogo de cidades
 - **Branch desta execução:** dev
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 18
@@ -855,13 +855,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| 4798625 | 2026-12-10 | docs(readme): atualizar estado e homologacao do catalogo de cidades |
+| 360c3b4 | 2026-12-10 | docs(data-model): registrar catalogo IBGE sincronizado |
 | c850392 | 2026-12-10 | docs(cities): concluir plano e registrar homologacao real |
 | 535da89 | 2026-12-10 | docs(cities): registrar sincronizacao IBGE e homologacao concluida |
 | 4333b5e | 2026-12-10 | docs(ai-context): record final city implementation validation |
 | 15e7fa0 | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
 | 2e35f92 | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
 | d834204 | 2026-12-10 | test(ui): verify city picker resets with service dialog lifecycle |
-| e359374 | 2026-12-10 | fix(cities): remount city selector for each service dialog session |
-| 3ffa275 | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
