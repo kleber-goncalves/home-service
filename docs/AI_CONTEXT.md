@@ -672,9 +672,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** d8342042356e03f808865dddb354fb4b2aa100a1
-- **Data do commit:** 2026-12-10T10:29:02-03:00
-- **Mensagem do commit:** test(ui): verify city picker resets with service dialog lifecycle
+- **Commit de referência:** c8503920080faecdfabce927387e48f741dffa0a
+- **Data do commit:** 2026-12-10T11:03:54-03:00
+- **Mensagem do commit:** docs(cities): concluir plano e registrar homologacao real
 - **Branch desta execução:** dev
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 18
@@ -855,13 +855,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| c850392 | 2026-12-10 | docs(cities): concluir plano e registrar homologacao real |
+| 535da89 | 2026-12-10 | docs(cities): registrar sincronizacao IBGE e homologacao concluida |
+| 4333b5e | 2026-12-10 | docs(ai-context): record final city implementation validation |
+| 15e7fa0 | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
+| 2e35f92 | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
 | d834204 | 2026-12-10 | test(ui): verify city picker resets with service dialog lifecycle |
 | e359374 | 2026-12-10 | fix(cities): remount city selector for each service dialog session |
 | 3ffa275 | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
-| fa5bc98 | 2026-12-10 | docs(readme): normalize markdown and document preview deployment limit |
-| 83a6a18 | 2026-12-10 | docs(ai-context): normalize markdown and consolidate deployment blocker |
-| 01e4446 | 2026-12-10 | docs(cities): record green CI and current Vercel deployment limit |
-| 4ea67a0 | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
-| 9c4ccf4 | 2026-12-10 | docs(cities): correct diagnostics and document preview deployment blocker |
 
 <!-- END AUTO-GENERATED SECTION -->
