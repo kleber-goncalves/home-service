@@ -632,9 +632,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** ac2af35bcd8df99981e0bcb60c12c9236481dd2b
-- **Data do commit:** 2026-12-10T09:49:12-03:00
-- **Mensagem do commit:** docs(cities): planejar catálogo IBGE e consulta por CEP
+- **Commit de referência:** 43c6ea76290b3e23bf07d91d556d01202816e8e7
+- **Data do commit:** 2026-12-10T09:52:57-03:00
+- **Mensagem do commit:** docs(cities): documentar evolução planejada do modelo
 - **Branch desta execução:** dev
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 17
@@ -811,13 +811,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| 43c6ea7 | 2026-12-10 | docs(cities): documentar evolução planejada do modelo |
+| 790fa2f | 2026-12-10 | docs(cities): registrar próxima frente no contexto técnico |
+| 87aed97 | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
 | ac2af35 | 2026-12-10 | docs(cities): planejar catálogo IBGE e consulta por CEP |
 | 9757315 | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
 | 1b83188 | 2026-12-10 | docs(auth): record arrow visibility in login feedback |
 | 8773937 | 2026-12-10 | fix(auth): hide arrow while login feedback is active |
 | 3e3a6a2 | 2026-12-10 | test(auth): verify arrow visibility during login progress |
-| 23a9d66 | 2026-12-10 | feat(auth): hide submit arrow during login feedback |
-| 0f52ac1 | 2026-12-10 | docs(auth): record staged login feedback |
-| 9fd2dc8 | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
