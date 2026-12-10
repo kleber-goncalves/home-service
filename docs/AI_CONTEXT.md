@@ -683,10 +683,10 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** d173b291d1d092d47acbb77c94b85f0563101f0d
-- **Data do commit:** 2026-12-10T14:14:26-03:00
-- **Mensagem do commit:** docs: adicionar plano de desempenho, cache e sincronizacao
-- **Branch desta execução:** docs/plano-desempenho-cache-sincronizacao
+- **Commit de referência:** 73cdfb66d735b92e53174db7749d5212b6febe97
+- **Data do commit:** 2026-12-10T14:21:55-03:00
+- **Mensagem do commit:** feat(observability): medir latencia do gateway
+- **Branch desta execução:** feat/observabilidade-operacional
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 18
 - **Dependências de runtime:** 9
@@ -866,13 +866,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| 73cdfb6 | 2026-12-10 | feat(observability): medir latencia do gateway |
+| 0d46224 | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
+| a9250f1 | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
+| b8d254f | 2026-12-10 | docs: vincular plano de desempenho na arquitetura |
+| acc7dc4 | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
+| 7eabc6b | 2026-12-10 | docs: registrar frente proposta de desempenho e cache |
+| cd4702b | 2026-12-10 | docs: listar plano de desempenho e sincronizacao |
 | d173b29 | 2026-12-10 | docs: adicionar plano de desempenho, cache e sincronizacao |
-| 7b53f1f | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
-| f03c5b5 | 2026-12-10 | refactor(city-picker): simplificar a renderização de botões e melhorar a legibilidade do código |
-| e956eff | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
-| ba8166e | 2026-12-10 | chore(.gitignore): adicionar .vercel e .env* à lista de arquivos ignorados |
-| a3aaae4 | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
-| 0208bee | 2026-12-10 | Merge pull request #82 from fix/city-picker-dropdown-overlay |
-| ae4994c | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
