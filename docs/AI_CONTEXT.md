@@ -645,9 +645,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** fa5bc98ab71da5e1694bc42c427adb9754ba40bd
-- **Data do commit:** 2026-12-10T10:28:25-03:00
-- **Mensagem do commit:** docs(readme): normalize markdown and document preview deployment limit
+- **Commit de referência:** e3593745a9ab82597b3e87362580013128f3c31f
+- **Data do commit:** 2026-12-10T10:28:56-03:00
+- **Mensagem do commit:** fix(cities): remount city selector for each service dialog session
 - **Branch desta execução:** dev
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 18
@@ -828,13 +828,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| e359374 | 2026-12-10 | fix(cities): remount city selector for each service dialog session |
+| 3ffa275 | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
 | fa5bc98 | 2026-12-10 | docs(readme): normalize markdown and document preview deployment limit |
 | 83a6a18 | 2026-12-10 | docs(ai-context): normalize markdown and consolidate deployment blocker |
 | 01e4446 | 2026-12-10 | docs(cities): record green CI and current Vercel deployment limit |
 | 4ea67a0 | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
 | 9c4ccf4 | 2026-12-10 | docs(cities): correct diagnostics and document preview deployment blocker |
 | 561a497 | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
-| 4d88712 | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
-| c463099 | 2026-12-10 | test(cities): cover city label search with state separator |
 
 <!-- END AUTO-GENERATED SECTION -->
