@@ -714,3 +714,53 @@ test("gateway permite remover foto de perfil apenas com imageId e sessão deriva
         tokenHash: createHash("sha256").update(SESSION_TOKEN, "utf8").digest("hex"),
     });
 });
+
+test("gateway encaminha busca pública de municípios somente com os parâmetros permitidos", async () => {
+    let forwarded;
+    const handler = createHarness(async (_url, options) => {
+        const form = new URLSearchParams(options.body);
+        forwarded = {
+            action: form.get("action"),
+            payload: JSON.parse(form.get("payload")),
+        };
+        return upstreamResponse(form);
+    });
+
+    const response = await handler(buildRequest("public.cities.search", {
+        query: "  João  ",
+        limit: 8,
+        tokenHash: "9".repeat(64),
+    }));
+    const body = await response.json();
+
+    assert.equal(response.status, 200);
+    assert.equal(body.ok, true);
+    assert.equal(forwarded.action, "public.cities.search");
+    assert.deepEqual(forwarded.payload, { query: "João", limit: 8 });
+});
+
+test("gateway rejeita payloads inválidos de busca municipal antes de chamar o Apps Script", async () => {
+    let fetchCalls = 0;
+    const handler = createHarness(async () => {
+        fetchCalls += 1;
+        throw new Error("O Apps Script não deveria ser chamado.");
+    });
+    const invalidPayloads = [
+        { query: "a" },
+        { query: "Capelinha", ibgeCode: "3112307" },
+        { query: "Capelinha", extra: "campo" },
+        { ibgeCode: "123" },
+        { ibgeCode: "3112307", limit: 21 },
+        { query: "Capelinha", limit: "10" },
+    ];
+
+    for (const payload of invalidPayloads) {
+        const response = await handler(buildRequest("public.cities.search", payload));
+        const body = await response.json();
+        assert.equal(response.status, 400);
+        assert.equal(body.error.code, "INVALID_INPUT");
+    }
+
+    assert.equal(fetchCalls, 0);
+});
+
