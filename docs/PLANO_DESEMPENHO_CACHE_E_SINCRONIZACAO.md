@@ -1,0 +1,326 @@
+# Plano de desempenho, cache, concorrência e sincronização
+
+> **Versão:** 0.1  
+> **Data:** 10/12/2026  
+> **Status:** proposta técnica — análise concluída; implementação ainda não iniciada.  
+> **Ambiente-alvo:** branch `dev` e Preview isolado, com dados fictícios.  
+> **Fora do escopo:** habilitar backend em Production, alterar `main`, migrar o banco ou adicionar Redis sem uma decisão arquitetural separada.
+
+## 1. Objetivo
+
+Reduzir o tempo das operações do painel profissional, diminuir leituras e gravações desnecessárias no Google Sheets, controlar contenção entre requisições e fazer a interface recuperar o estado real sem depender de atualização manual da página.
+
+Esta proposta nasceu do relato de falhas HTTP 502 durante várias operações de pausar/publicar serviços, seguido da necessidade de clicar em **Atualizar lista**. A ocorrência demonstra uma falha observada, mas os cabeçalhos enviados não identificam isoladamente sua causa. Não há evidência suficiente para afirmar que a sessão foi desconectada, que a planilha caiu ou que uma cota diária foi atingida.
+
+**Regra de continuidade:** nenhuma alteração de backend, planilha, sessão, cache ou frequência de atualização deve ser implementada apenas com base na hipótese. Primeiro medir o fluxo atual; depois aplicar mudanças pequenas e testar cada etapa.
+
+## 2. Conclusão arquitetural antecipada
+
+A proposta de criar uma aba `CACHE` na planilha para imitar o Redis **não será adotada como solução inicial**.
+
+Uma aba adicional continuaria sendo lida e gravada pelo Apps Script/Google Sheets. Isso poderia acrescentar operações de armazenamento sem retirar o custo de comunicação com a planilha. Uma aba temporária também não oferece, por si só, expiração automática, isolamento de cache, eviction, concorrência atômica ou recuperação de falhas equivalentes às de um serviço de cache dedicado.
+
+A alternativa inicial a investigar é:
+
+- usar o `CacheService` nativo do Apps Script para dados de leitura adequados a cache;
+- aproveitar e ampliar somente quando necessário o cache em memória já existente no frontend;
+- manter o Google Sheets como fonte oficial dos dados;
+- manter as gravações críticas imediatas e confirmadas no armazenamento oficial;
+- fazer o frontend aplicar a resposta confirmada do backend e reconciliar o estado quando o resultado de uma chamada for desconhecido;
+- medir antes de alterar a frequência de sincronização.
+
+O `CacheService` é temporário e best-effort: o Google informa que um item pode desaparecer antes do vencimento e que uma leitura pode retornar `null`. Portanto, cache deve ser reconstruível a partir da fonte oficial e nunca pode ser o único registro de um dado essencial. Consulte a [referência oficial do CacheService](https://developers.google.com/apps-script/reference/cache/cache-service).
+
+## 3. Diagnóstico do código atual
+
+A análise estática da branch `dev` encontrou os seguintes pontos. São fatos sobre o código consultado, não medições de duração em produção.
+
+| Ponto observado | Comportamento atual | Efeito potencial |
+|---|---|---|
+| `toggleService()` em `src/pages/AuthDemoPage.jsx` | Envia `service.setStatus` e, depois do sucesso, envia `service.listMine`. | Um clique bem-sucedido gera duas chamadas ao gateway/Apps Script. |
+| Resposta de `service.setStatus` | O Apps Script já monta e devolve o serviço atualizado. | O frontend descarta essa resposta e consulta a lista inteira novamente. |
+| `appGetServicesForUser_()` | Lê categorias, associações de cidades e a lista de serviços para montar os cartões. | A atualização de um único serviço pode provocar leituras e mapeamentos de vários registros. |
+| `appSetServiceStatus_()` | Chama `appSetServiceImagesVisibility_()` dentro de `appWithLock_()`. | Operações no Google Drive mantêm o bloqueio global enquanto são processadas. |
+| `appWithLock_()` | Usa `LockService.getScriptLock()` com espera de até 8 segundos. | Requisições diferentes do mesmo projeto podem disputar a mesma região crítica. |
+| `appReserveNonce_()` | Usa novamente `getScriptLock()`, lê Script Properties, percorre as chaves de nonce, remove expiradas e grava a nova reserva. | Cada chamada autenticada também disputa o bloqueio usado pela proteção contra replay. |
+| `appRequireProfessionalSession_()` | Valida a sessão e, quando solicitado, atualiza `SESSOES.ultima_atividade_em`. | Operações protegidas podem escrever na planilha apenas para atualizar a atividade da sessão. |
+| `appRecords_()` | Lê o intervalo completo da aba solicitada e converte suas linhas em objetos. | Repetir `appFind_`/consultas de abas dentro do mesmo processamento pode repetir leituras. |
+| Timeout do gateway | `REQUEST_TIMEOUT_MS = 15.000` e `AbortSignal.timeout()` na chamada ao Apps Script. | A Vercel pode encerrar a espera e devolver erro enquanto o processamento remoto já começou ou ainda está em andamento. |
+| Interface após falha | `toggleService()` apenas apresenta aviso no `catch`; não reconcilia automaticamente. | A tela pode continuar exibindo o estado anterior mesmo quando a gravação já ocorreu. |
+
+### 3.1. Caminho atual de pausar/publicar
+
+1. O frontend envia `POST /api/app` com a ação `service.setStatus`.
+2. A Function valida a requisição, sessão/CSRF e assina a comunicação server-to-server.
+3. O Apps Script valida HMAC, timestamp e nonce. A reserva do nonce utiliza `ScriptLock` e Script Properties.
+4. `appSetServiceStatus_()` adquire o bloqueio global de negócio.
+5. O Apps Script revalida sessão e propriedade do serviço, atualizando a atividade da sessão.
+6. A operação sincroniza permissões das imagens no Drive e altera o status em `SERVICOS`. A ordem é diferente entre pausa e publicação e existe compensação em caso de falha na publicação.
+7. O Apps Script registra auditoria e monta a lista de serviços para devolver o serviço alterado.
+8. Depois da resposta de sucesso, o frontend executa uma segunda chamada `service.listMine` para atualizar a lista completa.
+
+O caminho de status não é apenas uma atualização de célula. Ele coordena sessão, nonce, bloqueios, Sheets, Drive, auditoria e montagem da resposta. Isso torna contenção e latência hipóteses plausíveis, mas não prova qual delas originou o 502 observado.
+
+### 3.2. Limites já identificados
+
+- `APP_LOCK_TIMEOUT_MS = 8000`: tempo configurado para obter o ScriptLock no Apps Script.
+- `REQUEST_TIMEOUT_MS = 15000`: timeout configurado pelo gateway para a comunicação com o Apps Script.
+- `APP_NONCE_RETENTION_MS = 10 minutos e 30 segundos` e `APP_MAX_ACTIVE_NONCES = 2500`: proteção contra replay baseada em Script Properties.
+- `APP_SESSION_IDLE_MS = 30 minutos`: limite de inatividade da sessão principal.
+- O timeout de 15 segundos é o limite da chamada HTTP do gateway; não é prova de que o Apps Script parou de executar quando a espera da Vercel termina.
+
+Não aumentar esses limites como primeira correção. Aumentar timeout sem remover trabalho desnecessário pode apenas prolongar a espera e a retenção de bloqueios.
+
+## 4. Fonte da verdade e separação das responsabilidades
+
+| Tipo de informação/operação | Fonte ou mecanismo proposto | Regra |
+|---|---|---|
+| Status do serviço (`published`/`paused`) | Aba `SERVICOS` | Persistir imediatamente no registro oficial, sob validação e proteção contra concorrência. |
+| Sessão, expiração e revogação | Aba `SESSOES` e validação server-side | Criar, revogar e validar de forma durável. Não adiar a persistência da sessão para outra aba temporária. |
+| Atividade da sessão | `SESSOES.ultima_atividade_em` | Avaliar redução de gravações repetidas com intervalo mínimo de atualização, sem enfraquecer o limite de inatividade. |
+| Nonce HMAC / prevenção de replay | Mecanismo durável e atômico validado | Não substituir por cache volátil: perder uma entrada de replay pode permitir a aceitação de uma requisição repetida. |
+| Categorias e municípios | `CacheService` e cache local quando apropriado | Dados relativamente estáveis, reconstruíveis a partir do Sheets e com invalidação definida. |
+| Serviços públicos | Fonte oficial + eventual cache curto após prova de invalidação | Não permitir que um status pausado permaneça elegível por causa de cache desatualizado. |
+| Lista privada do profissional | Fonte oficial e estado do frontend | Não compartilhar cache privado entre usuários; validar sessão e propriedade no backend. |
+| Permissões de imagens no Drive | Google Drive, coordenado com o status oficial | Tratar como efeito externo não atômico; não declarar concluída uma operação que ainda dependa de confirmação obrigatória do Drive. |
+| Apresentação e feedback | React | Pode atualizar a tela com dados retornados pelo backend, mas não substitui a confirmação do servidor. |
+
+**Não usar uma aba de cache como estágio intermediário para depois transferir sessão ou status de negócio à aba oficial.** Isso criaria dois estados concorrentes e uma janela em que a aplicação poderia confirmar algo que ainda não está persistido na fonte de verdade.
+
+## 5. Estratégia de cache a investigar
+
+### 5.1. CacheService no Apps Script
+
+Investigar `CacheService.getScriptCache()` primeiro para dados públicos compartilháveis entre as execuções do script. A leitura deve seguir o padrão *cache-aside*:
+
+1. tentar ler a chave;
+2. se houver valor válido, devolver o valor;
+3. em caso de ausência, ler a fonte oficial;
+4. reconstruir e armazenar o valor com TTL curto;
+5. sempre aceitar cache miss/eviction e recuperar do Sheets.
+
+As chaves devem ter namespace e versão, por exemplo `public:catalog:v1` e `public:cities:<query-normalizada>:v1`. O conteúdo precisa ser sanitizado e não pode carregar segredos, token de sessão, CSRF, credenciais, dados privados ou autorização já decidida.
+
+**Candidatos iniciais:**
+
+| Dado | Candidato | Condição para aceitar |
+|---|---|---|
+| Categorias públicas | Cache de script, TTL inicial a testar entre 5 e 10 minutos | Invalidar ao alterar categoria; cache miss deve ler Sheets. |
+| Municípios ativos / pesquisa de cidade | Cache de script por consulta normalizada, TTL inicial a testar entre 1 e 5 minutos | Invalidar após sincronização/alteração de cidades; respeitar limite de resultados e não guardar CEP/endereço pessoal. |
+| Catálogo público de baixa volatilidade | Avaliar depois dos anteriores | Separar dados estáveis do status de publicação; medir benefício e garantir invalidação. |
+| Serviços e status | Não cachear inicialmente como fonte de decisão | Status de pausa/publicação precisa refletir a fonte oficial; só considerar cache curto se invalidação e elegibilidade forem comprovadas. |
+| Sessões, papéis e autorizações | Não cachear inicialmente | Revogação, suspensão, expiração e propriedade devem continuar sendo verificadas no backend. |
+| Nonces/replay HMAC | Não usar CacheService | A proteção contra replay exige retenção/coordenação confiável; eviction prematura seria uma falha de segurança. |
+
+Os TTLs acima são hipóteses para a prova de conceito, não valores aprovados. Eviction antes do TTL é possível; o código precisa funcionar corretamente quando o valor não existir.
+
+### 5.2. Não criar a aba `CACHE`
+
+Uma aba chamada `CACHE` somente seria reavaliada se uma necessidade específica de fila/estado operacional durável fosse comprovada. Nesse caso, ela não seria chamada de cache: seria um registro de processamento, com estados, tentativas e reconciliação, seguindo uma arquitetura de *outbox*. Isso exigiria uma análise separada de atomicidade, retenção, concorrência, reprocessamento e limpeza.
+
+O objetivo desta frente é reduzir operações de Sheets, portanto adicionar uma aba sem evidência de benefício contraria a intenção principal.
+
+### 5.3. Cache no frontend
+
+Já existe cache em memória compartilhado para o catálogo público em `src/services/public-catalog-store.js`, com TTL configurado em dois minutos e proteção contra tentativas repetidas após erro.
+
+Aproveitar essa estrutura em vez de criar caches paralelos sem proprietário claro. Para a área profissional, atualizar o estado local com a resposta de uma mutação confirmada e consultar novamente o servidor somente quando necessário para reconciliação ou atualização externa.
+
+## 6. Concorrência, bloqueios e gravações
+
+### 6.1. Medir antes de redesenhar o LockService
+
+O código atual usa `ScriptLock` tanto para reserva do nonce como para regiões críticas de negócio. O bloqueio de script é compartilhado por usuários/processos do mesmo script; não deve ser simplesmente removido ou trocado por um lock de escopo menor, pois as abas/recursos compartilhados ainda precisam de proteção.
+
+A primeira etapa é instrumentar:
+- tempo esperando o lock;
+- tempo dentro do lock;
+- função/ação que solicitou o lock;
+- duração de leituras e gravações do Sheets;
+- duração e quantidade de chamadas ao Drive;
+- resultado e código lógico final.
+
+Não registrar token de sessão, cookie, CSRF, nonce, assinatura HMAC, senha, payload integral ou dados pessoais.
+
+### 6.2. Reduzir o tempo dentro das regiões críticas
+
+Investigar, nesta ordem:
+
+1. evitar leituras repetidas da mesma aba durante uma execução; carregar uma vez, reutilizar o conjunto em memória e invalidar essa cópia local após escrita;
+2. agrupar leituras/gravações quando a regra permitir;
+3. evitar montar todos os cartões para retornar somente o serviço que foi alterado;
+4. reduzir atualizações de `ultima_atividade_em` quando não houver necessidade de gravar em toda chamada, mantendo a semântica de expiração e testes de inatividade;
+5. rever a reserva de nonces e a limpeza/varredura de Script Properties, sem enfraquecer o bloqueio anti-replay;
+6. avaliar a separação entre transição de status e operações externas de permissão no Drive, com controle de estado intermediário e reconciliação.
+
+O Apps Script recomenda minimizar chamadas a serviços e agrupar operações de leitura/gravação. Isso apoia a investigação de acesso repetido ao Sheets, mas cada mudança deve preservar a integridade das regras. Consulte [Práticas recomendadas do Apps Script](https://developers.google.com/apps-script/guides/support/best-practices).
+
+### 6.3. Status e permissões do Drive
+
+O Sheets e o Drive não formam uma transação distribuída. O código atual executa a mudança de visibilidade das imagens dentro da seção protegida pelo ScriptLock.
+
+Antes de mover permissões do Drive para fora do bloqueio ou executá-las em segundo plano, confirmar:
+- se todas as formas de entrega de imagem revalidam a elegibilidade no backend;
+- se uma imagem pausada fica inacessível mesmo antes da revogação efetiva no Drive;
+- como representar uma operação parcialmente concluída;
+- como reprocessar falhas e evitar que uma tarefa antiga reverta uma alteração mais nova;
+- como impedir publicação/pausa concorrente do mesmo serviço.
+
+Uma possível evolução é uma transição explícita com versão/estado esperado e uma tarefa durável de reconciliação (*outbox*). Não implementar sem provar a proteção do conteúdo e a recuperação após falha.
+
+## 7. Sincronização automática e atualização da interface
+
+### 7.1. Por que não adotar polling global de um segundo
+
+Atualizar a interface a cada segundo significa até 60 consultas por minuto para cada aba aberta. Dez abas ativas, por exemplo, podem gerar até 600 consultas por minuto, antes das ações normais do usuário.
+
+Cada consulta a `/api/app` atravessa Vercel, assinatura HMAC, reserva de nonce, validação de sessão e chamadas ao Apps Script/Sheets. A frequência de um segundo pode aumentar exatamente a contenção que esta frente deseja reduzir.
+
+A atualização de um segundo deve ser apenas uma hipótese de experimento isolado, nunca o padrão inicial. Não criar gatilho do Apps Script para sincronizar a planilha a cada segundo.
+
+### 7.2. Estratégia proposta
+
+| Situação | Comportamento proposto |
+|---|---|
+| Usuário pausa/publica um serviço e o backend confirma | Atualizar imediatamente o cartão com o objeto devolvido por `service.setStatus`; não chamar `service.listMine` em seguida apenas para repetir a mesma leitura. |
+| Ação termina em timeout/502 | Não reenviar automaticamente a mutação. Fazer uma única consulta de reconciliação para descobrir o estado real. |
+| Usuário volta à aba ou janela recebe foco | Atualizar a lista se o snapshot estiver desatualizado. |
+| Painel visível e aberto, com necessidade de refletir alterações feitas por outra sessão | Provar polling adaptativo inicialmente entre 10 e 15 segundos; impedir consultas sobrepostas. |
+| Aba em segundo plano/oculta | Suspender polling periódico. |
+| Erros repetidos de sincronização | Aplicar backoff progressivo, por exemplo 15 s → 30 s → 60 s, com estado de erro visível. |
+| Nenhuma necessidade de atualização entre usuários | Preferir atualizar por ação, foco e navegação; não manter polling contínuo. |
+
+Os intervalos são parâmetros de teste, não compromisso de implementação. A frequência final depende do número de usuários simultâneos, da duração das chamadas, das cotas e da experiência observada.
+
+### 7.3. Opções para tempo real
+
+Polling é uma consulta periódica, não um mecanismo de atualização instantânea da planilha. Atualizações por push (SSE/WebSocket/mensageria) exigiriam uma infraestrutura de eventos com identidade, entrega, reconexão e autorização. Isso não está presente na arquitetura atual e não deve ser adicionado antes de existir uma necessidade real que justifique o custo.
+
+## 8. Feedback e recuperação no frontend
+
+O fluxo atual de `toggleService()` apresenta uma mensagem no `catch`, mas não reconcilia o estado do serviço. A melhoria proposta distingue falha confirmada de resultado desconhecido.
+
+| Estado | Feedback esperado |
+|---|---|
+| Ocioso | Botão Pausar/Publicar disponível conforme o status confirmado. |
+| Enviando | Rótulo contextual como **Pausando...** ou **Publicando...**; impedir clique repetido no mesmo serviço. |
+| Confirmado | Aplicar o objeto retornado pelo backend ao estado React e mostrar confirmação breve. |
+| Resultado desconhecido | Mostrar **Verificando status...** e consultar o estado oficial uma única vez. |
+| Reconciliação confirmou a alteração | Atualizar cartão e informar que o estado foi confirmado após a recuperação. |
+| Reconciliação não conseguiu confirmar | Manter o estado como não confirmado, explicar que a operação pode ter sido processada e oferecer atualização posterior; não inventar sucesso ou falha. |
+| Erro de regra/validação | Mostrar a mensagem específica e não executar reconciliação desnecessária. |
+
+Regras:
+- não marcar uma mutação como concluída antes da confirmação do backend;
+- não repetir automaticamente uma operação de mudança de estado após timeout;
+- considerar idempotência: solicitar novamente um estado já aplicado não deve repetir operações externas ou duplicar auditoria sem necessidade;
+- avaliar um identificador de operação/versão esperada para rejeitar alterações concorrentes obsoletas;
+- preferir estado ocupado por serviço, evitando bloquear toda a área profissional quando isso não for necessário;
+- não expor mensagens internas, payloads ou segredos.
+
+## 9. Plano de execução por etapas
+
+### Etapa 0 — Observabilidade e linha de base
+
+Adicionar métricas/logs estruturados e sanitizados no gateway e Apps Script. Correlacionar pelo `requestId` e registrar duração total, espera/tempo de lock, leituras/gravações e chamadas ao Drive.
+
+Medir cenários com serviço sem imagens, com uma imagem e com cinco imagens; operação isolada, operações sequenciais e pequenas concorrências controladas. Registrar p50/p95, códigos HTTP, códigos lógicos e quantidade de requisições.
+
+**Saída obrigatória:** relatório que identifica o maior componente de latência antes de otimizar.
+
+### Etapa 1 — Eliminar a requisição redundante no frontend
+
+Usar a resposta de `service.setStatus`, que já devolve o serviço atualizado, para atualizar o estado local. Manter `service.listMine` somente como reconciliação após resultado ambíguo ou atualização externa.
+
+Adicionar os estados de feedback descritos na seção 8, sem alterar ainda a arquitetura de armazenamento.
+
+**Saída esperada:** uma chamada para uma mutação concluída; consulta adicional apenas quando necessária.
+
+### Etapa 2 — Otimizar o caminho de dados do Apps Script
+
+Reutilizar leituras dentro da mesma execução, evitar remontar a lista inteira para devolver um único serviço, agrupar operações elegíveis e avaliar a atualização de atividade de sessão com intervalo mínimo.
+
+**Saída obrigatória:** testes de autorização, sessão, integridade e concorrência aprovados; comparação de duração e quantidade de operações com a linha de base.
+
+### Etapa 3 — Revisar bloqueios e nonce
+
+Instrumentar e reduzir seções críticas, sem retirar a proteção anti-replay nem migrar para `CacheService` como armazenamento de nonce. Estudar um mecanismo durável/atômico caso o custo do ScriptLock continue dominante.
+
+**Saída obrigatória:** ensaios de replay, chamadas duplicadas, simultaneidade entre contas e alterações concorrentes no mesmo serviço aprovados.
+
+### Etapa 4 — POC de CacheService
+
+Começar por categorias e municípios, com cache miss, TTL curto, namespace versionado, invalidação após alteração e leitura de fallback no Sheets. Não incluir sessão, autorização, nonce ou status de serviço na primeira prova.
+
+**Saída obrigatória:** cache hit reduz leituras, eviction não quebra funcionalidade, usuário não recebe dados privados de outro usuário e invalidação funciona após atualização.
+
+### Etapa 5 — Sincronização adaptativa
+
+Implementar atualização por resposta de mutação, foco/visibilidade e, se houver necessidade demonstrada, polling controlado com intervalo ajustável e backoff.
+
+Comparar 1 s, 5 s, 10–15 s e 30 s somente em ambiente isolado e com métricas. O intervalo de um segundo só poderia ser escolhido se o ganho justificar claramente a carga adicional.
+
+**Saída obrigatória:** número de requisições, latência, consistência visual e comportamento em abas ocultas documentados.
+
+### Etapa 6 — Reconciliação de Drive (se necessária)
+
+Somente depois de provar os caminhos de autorização e de entrega de imagens, decidir se existe benefício real em uma fila durável de tarefas para atualizar permissões. Definir idempotência, versionamento, tentativas, falhas permanentes, reconciliação e estado apresentado ao usuário.
+
+**Saída obrigatória:** imagens pausadas/suspensas nunca ficam acessíveis por uma rota pública devido a estado antigo ou tarefa atrasada.
+
+## 10. Plano de testes e critérios de aceitação
+
+Executar em cópia isolada da planilha e pasta de Drive, com dados sintéticos. Não fazer teste de carga agressivo na integração compartilhada.
+
+| Grupo | Cenário | Resultado esperado |
+|---|---|---|
+| Mutação | Pausar um serviço sem imagens | Estado confirmado e cartão atualizado sem segunda listagem redundante. |
+| Mutação | Pausar/publicar com 1 e 5 imagens | Resultado e permissões consistentes; duração e chamadas ao Drive medidas. |
+| Sequência | Alternar o mesmo serviço várias vezes em sequência | Estado final corresponde à última operação aceita; sem duplicidade indevida de auditoria. |
+| Concorrência | Duas requisições para o mesmo serviço | Uma ordem de transição determinística; nenhuma resposta antiga sobrescreve estado mais recente. |
+| Concorrência | Operações em serviços diferentes | Contenção e tempo de espera mensurados; integridade preservada. |
+| Falha ambígua | Forçar timeout depois de iniciar a mutação | Frontend consulta o estado oficial; não repete a mutação automaticamente. |
+| Sessão | Logout, revogação, expiração e conta suspensa | Operações protegidas continuam negadas mesmo com cache aquecido. |
+| Cache | Cache frio, aquecido, expirado e removido antecipadamente | Cache miss recupera a fonte oficial; nenhum dado essencial fica indisponível. |
+| Invalidação | Alterar/sincronizar cidade ou categoria | A próxima leitura não serve dado obsoleto além da regra aprovada. |
+| Imagens | Falha durante sincronização de permissões | Estado parcial é detectado, conteúdo permanece protegido e reconciliação é possível. |
+| Interface | Aba oculta, foco, retorno e queda de conexão | Sem polling desnecessário em segundo plano; atualização/reconciliação ao retornar. |
+
+### Critérios mínimos antes de integrar
+
+- Nenhum teste de autorização, CSRF, sessão, replay HMAC ou propriedade pode regredir.
+- Nenhuma sessão ou mudança crítica de status depende exclusivamente de cache.
+- Uma resposta de sucesso atualiza o painel sem uma segunda leitura completa e redundante.
+- Um timeout não leva a repetição automática de uma mutação.
+- O estado real depois de falha ambígua é consultado antes de a interface declarar sucesso/falha.
+- Cache miss e eviction são comportamentos normais e cobertos por testes.
+- Nenhum dado privado é compartilhado por chave de cache pública.
+- p50/p95, contagem de chamadas e erros são comparados com a linha de base.
+- A operação de pausa/publicação permanece consistente com a visibilidade e autorização das imagens.
+- A homologação manual no Preview de `dev` é registrada pelo responsável.
+
+Os alvos numéricos de latência serão definidos após medir a linha de base; não inventar metas sem conhecer o desempenho atual e a variação real dos serviços Google.
+
+## 11. Riscos e decisões que permanecem abertas
+
+1. O Apps Script pode continuar sendo o gargalo mesmo com cache, por causa de sessões, nonce, locks e operações externas.
+2. Cache público mal invalidado pode exibir conteúdo antigo. Cache não pode decidir autorização ou elegibilidade.
+3. Diminuir a espera do lock sem redesenhar as operações críticas pode provocar colisões e perda de integridade.
+4. Fazer Drive em segundo plano pode melhorar resposta inicial, mas exige proteger todas as rotas de imagem e manter uma reconciliação durável.
+5. Polling de um segundo pode aumentar tráfego, execuções e contenção sem produzir uma melhora percebida proporcional.
+6. Sheets permanece adequado ao escopo didático atual, mas não é um Redis nem um banco operacional projetado para alto volume concorrente. Se o protótipo evoluir para uso real, requisitos de escala, disponibilidade e transação devem reabrir a decisão de persistência — em vez de acumular abas auxiliares.
+7. Esta proposta não certifica segurança, capacidade ou escalabilidade e não autoriza dados pessoais reais.
+
+## 12. Referências técnicas
+
+- [Google Apps Script — CacheService](https://developers.google.com/apps-script/reference/cache/cache-service): escopo dos caches e comportamento best-effort.
+- [Google Apps Script — Práticas recomendadas](https://developers.google.com/apps-script/guides/support/best-practices): minimizar chamadas a serviços, agrupar leituras e gravações e usar cache.
+- [Google Apps Script — LockService](https://developers.google.com/apps-script/reference/lock/lock-service): escopos de bloqueio e exclusão mútua.
+- [Google Apps Script — Cotas e limites](https://developers.google.com/apps-script/guides/services/quotas): limites que podem interromper execuções e necessidade de monitoramento.
+- [Google Sheets API — spreadsheets.batchUpdate](https://developers.google.com/workspace/sheets/api/reference/rest/v4/spreadsheets/batchUpdate): atomicidade de operações dentro de um lote do mesmo arquivo; não constitui transação distribuída com Drive.
+
+## 13. Estado de implementação
+
+Nenhum código de produção, aba, script, variável de ambiente ou configuração da Vercel foi alterado por este plano. Nenhuma nova aba `CACHE` foi criada. A implementação só deve começar após a revisão das decisões e a conclusão da Etapa 0 — linha de base.
+
+A branch `main`/Production permanece fora do escopo. Trabalhar cada etapa em branch derivada de `dev`, validar no Preview e integrar somente após os testes e a aprovação funcional correspondentes.
