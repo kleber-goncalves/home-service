@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { DonutChart, HorizontalBarChart } from "@/components/ui/chart";
 import { Input } from "@/components/ui/input";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import CityPicker from "@/components/public/city-picker";
 import ProfessionalServiceList from "@/components/professional/services/professional-service-list";
 import ProfessionalServiceFormDialog from "@/components/professional/services/professional-service-form-dialog";
 import ProfilePhotoManager from "@/components/professional/profile-photo-manager";
@@ -503,7 +503,7 @@ export default function ProfessionalDashboardPage({ currentUser, csrfToken, serv
                             <section className="demo-panel demo-services-panel">
                                 <ProfessionalServiceList services={services} busy={busy} csrfToken={csrfToken} onServicesChange={setServices} onEdit={startEditingService} onToggle={toggleService} onRemove={removeService} />
 
-                                <ProfessionalServiceFormDialog open={showServiceForm} catalog={catalog} editingService={editingService} editingServiceId={editingServiceId} serviceForm={newService} initialServiceForm={initialServiceForm} serviceFormError={serviceFormError} busy={busy} onServiceFormChange={updateServiceFormField} onToggleCity={toggleServiceCity} onSubmit={saveService} onClose={cancelServiceForm} />
+                                <ProfessionalServiceFormDialog open={showServiceForm} catalog={catalog} editingService={editingService} editingServiceId={editingServiceId} serviceForm={newService} initialServiceForm={initialServiceForm} serviceFormError={serviceFormError} busy={busy} onServiceFormChange={updateServiceFormField} onToggleCity={toggleServiceCity} onSubmit={saveService} onClose={cancelServiceForm} defaultCity={currentUser?.city || null} />
                             </section>
                         </section>
                     )}
@@ -545,21 +545,16 @@ export default function ProfessionalDashboardPage({ currentUser, csrfToken, serv
                                                 Telefone / WhatsApp
                                                 <Input id="profile-whatsapp" name="whatsapp" type="tel" autoComplete="tel" value={profileForm.whatsapp} onChange={updateProfileField} maxLength={20} required />
                                             </label>
-                                            <label htmlFor="profile-city">
-                                                Cidade principal
-                                                <Select name="cityId" value={profileForm.cityId} onValueChange={(value) => updateProfileField({ name: "cityId", value })} required>
-                                                    <SelectTrigger id="profile-city">
-                                                        <SelectValue placeholder="Selecione sua cidade" />
-                                                    </SelectTrigger>
-                                                    <SelectContent>
-                                                        {catalog.cities.map((city) => (
-                                                            <SelectItem key={city.id} value={city.id}>
-                                                                {city.name} - {city.state}
-                                                            </SelectItem>
-                                                        ))}
-                                                    </SelectContent>
-                                                </Select>
-                                            </label>
+                                            <div className="demo-profile-city-field">
+                                                <span>Cidade principal</span>
+                                                <CityPicker
+                                                    initialSelectedCity={currentUser.city}
+                                                    onSelect={(city) => updateProfileField({ name: "cityId", value: city?.id || "" })}
+                                                    allowCep
+                                                    disabled={busy}
+                                                    ariaLabel="Pesquisar cidade principal"
+                                                />
+                                            </div>
                                         </div>
                                         <label htmlFor="profile-presentation">
                                             Apresentação profissional
@@ -569,7 +564,7 @@ export default function ProfessionalDashboardPage({ currentUser, csrfToken, serv
                                             <Button type="button" variant="ghost" onClick={cancelProfileEditing} disabled={busy}>
                                                 Cancelar
                                             </Button>
-                                            <Button type="submit" disabled={busy || !catalog.cities.length}>
+                                            <Button type="submit" disabled={busy || !profileForm.cityId}>
                                                 <Check size={15} aria-hidden="true" /> {busy ? "Salvando..." : "Salvar alterações"}
                                             </Button>
                                         </div>
@@ -591,7 +586,7 @@ export default function ProfessionalDashboardPage({ currentUser, csrfToken, serv
                                             </div>
                                             <div>
                                                 <span>Localidade</span>
-                                                <strong>{catalog.cities.find((city) => city.id === currentUser.cityId)?.name || currentUser.cityId}</strong>
+                                                <strong>{currentUser.city ? [currentUser.city.name, currentUser.city.state].filter(Boolean).join(" - ") : currentUser.cityId}</strong>
                                             </div>
                                         </div>
                                         <p className="demo-profile-description">{currentUser.presentation}</p>
