@@ -672,10 +672,10 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 2e6e18d50edbc5787bdc1d98ca35834918faf773
-- **Data do commit:** 2026-12-10T11:28:09-03:00
-- **Mensagem do commit:** Merge pull request #81 from fix/homepage-search-section
-- **Branch desta execução:** dev
+- **Commit de referência:** ec917b468140388739f811558d22d4d0c28c3e8d
+- **Data do commit:** 2026-12-10T12:44:20-03:00
+- **Mensagem do commit:** fix(home): render city suggestions as floating overlay
+- **Branch desta execução:** fix/city-picker-dropdown-overlay
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 18
 - **Dependências de runtime:** 9
@@ -855,13 +855,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| ec917b4 | 2026-12-10 | fix(home): render city suggestions as floating overlay |
+| ad70269 | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
 | 2e6e18d | 2026-12-10 | Merge pull request #81 from fix/homepage-search-section |
 | a4edcb8 | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
 | 3a0cfce | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
 | dca372a | 2026-12-10 | refactor(home): mover section do hero para a página |
 | 9c46fc4 | 2026-12-10 | refactor(home): manter HeroSearch focado no conteúdo |
 | 89447f2 | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
-| 7c6da46 | 2026-12-10 | docs(cities): remover status pendente residual do plano |
-| bba6828 | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
