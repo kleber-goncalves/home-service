@@ -119,6 +119,7 @@ export default function CityPicker({
         }
 
         setSelectedCity(city);
+        onQueryChange?.(formatCity(city));
         onSelect?.(city);
     }
 
