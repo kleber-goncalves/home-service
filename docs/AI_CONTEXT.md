@@ -685,9 +685,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 5d5f3eb109796aa7c8d46559260728b032723ecf
-- **Data do commit:** 2026-12-10T14:24:38-03:00
-- **Mensagem do commit:** docs: registrar instrumentacao inicial da etapa zero
+- **Commit de referência:** 7c09cbc7e5ed943db752f84724b19b6c9b4843eb
+- **Data do commit:** 2026-12-10T14:24:45-03:00
+- **Mensagem do commit:** docs: detalhar observabilidade das integracoes
 - **Branch desta execução:** feat/observabilidade-operacional
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 18
@@ -868,13 +868,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| 7c09cbc | 2026-12-10 | docs: detalhar observabilidade das integracoes |
+| 7be8ce1 | 2026-12-10 | docs: atualizar contexto da instrumentacao operacional |
 | 5d5f3eb | 2026-12-10 | docs: registrar instrumentacao inicial da etapa zero |
 | 7341551 | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
 | a5b631e | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
 | 8bfce2d | 2026-12-10 | feat(observability): medir duracao das operacoes Sheets |
 | aa39540 | 2026-12-10 | feat(observability): medir latencia total do gateway |
 | bd2df0e | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
-| 18ba828 | 2026-12-10 | test(observability): corrigir expectativa de duracao total |
-| b1379f1 | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
