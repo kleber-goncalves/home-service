@@ -317,6 +317,7 @@ export function createAppHandler({
     monotonicNow = () => Date.now(),
 } = {}) {
     return async function appHandler(request) {
+        const metricsStartedAt = monotonicNow();
         if (request.method !== "POST") {
             return fail(null, "METHOD_NOT_ALLOWED", "Esta rota aceita somente POST.", 405);
         }
@@ -407,7 +408,6 @@ export function createAppHandler({
             }
         }
 
-        const metricsStartedAt = monotonicNow();
         const requestMetrics = {
             upstreamCalls: 0,
             upstreamDurationMs: 0,
