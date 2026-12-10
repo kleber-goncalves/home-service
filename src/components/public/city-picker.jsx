@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState } from "react";
-import { Check, MapPin, Search, X } from "lucide-react";
+import { MapPin, Search, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { resolveCityByCep, searchCitiesByName } from "@/services/city-api";
@@ -81,9 +81,10 @@ export default function CityPicker({
                 const cities = await searchCitiesByName(normalizedQuery, { limit: 10 });
                 if (sequence === searchSequence.current) {
                     const selectedIds = new Set(selectedCities.map((city) => city.id));
-                    setResults(cities.filter((city) => !selectedIds.has(city.id)));
-                    setActiveIndex(cities.length ? 0 : -1);
-                    if (!cities.length) setMessage("Nenhum município encontrado.");
+                    const availableCities = cities.filter((city) => !selectedIds.has(city.id));
+                    setResults(availableCities);
+                    setActiveIndex(availableCities.length ? 0 : -1);
+                    if (!availableCities.length) setMessage("Nenhum município encontrado.");
                 }
             } catch {
                 if (sequence === searchSequence.current) {
