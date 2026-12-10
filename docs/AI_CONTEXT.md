@@ -2,36 +2,40 @@
 
 ## Próxima frente — catálogo nacional de municípios e consulta por CEP (2026-12-10)
 
-**Status: código implementado em \`dev\`; sincronização/publicação do Apps Script real, carga na planilha e homologação ainda pendentes.** A especificação detalhada está em [PLANO_CIDADES_E_CONSULTA_CEP.md](./PLANO_CIDADES_E_CONSULTA_CEP.md). Nenhuma linha da planilha conectada foi alterada nesta implementação.
+**Status: código implementado em `dev`; sincronização/publicação do Apps Script real, carga na planilha e homologação ainda pendentes.** A especificação detalhada está em [PLANO_CIDADES_E_CONSULTA_CEP.md](./PLANO_CIDADES_E_CONSULTA_CEP.md). Nenhuma linha da planilha conectada foi alterada nesta implementação.
 
 ### O que já está implementado no repositório
 
-- \`apps-script/conecta-local/Code.gs\` contém \`adminSyncCitiesFromIbge()\`, função manual do editor Apps Script. Não está em \`APP_ALLOWED_ACTIONS\`, não é despachada por \`doPost\` e não pode ser chamada pelo navegador.
-- A rotina consulta a API de Localidades do IBGE, valida HTTP/JSON, exige ao menos 5.000 municípios e valida código de sete dígitos, nome, UF e duplicidades. A reconciliação é calculada antes da gravação, sob \`LockService\`, e gravada em lote com \`setValues()\`.
-- A conciliação preserva os UUIDs internos, \`status\`, \`criado_em\` e vínculos existentes. Associa primeiro pelo código IBGE e, para legado sem código, por nome normalizado + UF. Registros locais não encontrados na fonte são preservados. Conflitos e ambiguidades interrompem a execução antes da escrita.
-- O seed de Capelinha/MG inclui \`codigo_ibge = 3112307\`; na planilha já populada, a rotina deve preencher esse código sem substituir o \`id_cidade\`.
-- A ação \`public.cities.search\` está implementada no Apps Script e no gateway Vercel. Aceita consulta por nome/UF ou código IBGE exato, valida estritamente os campos e retorna somente cidades ativas, no máximo 20 resultados.
-- \`public.catalog\` mantém as categorias e devolve \`cities: []\`. A interface não depende mais de carregar a lista nacional junto ao catálogo público, respeitando o limite de resposta de 32 KiB do gateway.
-- \`src/services/city-api.js\` contém a busca municipal, cache curto e \`resolveCityByCep()\`. A consulta ViaCEP só ocorre após oito dígitos; a resolução usa o código IBGE e retorna o UUID interno. Fallback por nome + UF exige uma única correspondência exata.
-- \`src/components/public/city-picker.jsx\` oferece pesquisa com debounce de 300 ms, seleção única/múltipla, navegação por teclado, estados de carregamento/erro/vazio e opção de localizar a cidade pelo CEP. O componente não grava CEP, logradouro ou bairro.
-- Foram migrados: cadastro profissional (\`AuthDemoPage.jsx\`), edição do perfil (\`ProfessionalDashboardPage.jsx\`), cobertura de serviços (\`professional-service-form-dialog.jsx\`), busca da homepage (\`hero-search.jsx\`) e filtro do catálogo (\`ServicesPage.jsx\`). Relacionamentos continuam gravando \`CIDADES.id_cidade\`, nunca códigos IBGE.
-- \`tests/authorization/apps-script.test.js\`, \`tests/authorization/gateway.test.js\` e \`tests/cities/city-api.test.js\` cobrem sincronização sintética, busca, validação do gateway e resolução de CEP. \`npm run test:cities\` foi adicionado ao workflow \`Validate Home Service\`.
+- `apps-script/conecta-local/Code.gs` contém `adminSyncCitiesFromIbge()`, função manual do editor Apps Script. Não está em `APP_ALLOWED_ACTIONS`, não é despachada por `doPost` e não pode ser chamada pelo navegador.
+- A rotina consulta a API de Localidades do IBGE, valida HTTP/JSON, exige ao menos 5.000 municípios e valida código de sete dígitos, nome, UF e duplicidades. A reconciliação é calculada antes da gravação, sob `LockService`, e gravada em lote com `setValues()`.
+- A conciliação preserva os UUIDs internos, `status`, `criado_em` e vínculos existentes. Associa primeiro pelo código IBGE e, para legado sem código, por nome normalizado + UF. Registros locais não encontrados na fonte são preservados. Conflitos e ambiguidades interrompem a execução antes da escrita.
+- O seed de Capelinha/MG inclui `codigo_ibge = 3112307`; na planilha já populada, a rotina deve preencher esse código sem substituir o `id_cidade`.
+- A ação `public.cities.search` está implementada no Apps Script e no gateway Vercel. Aceita consulta por nome/UF ou código IBGE exato, valida estritamente os campos, normaliza acentos/pontuação e rótulos como `Capelinha - MG`, e retorna somente cidades ativas, no máximo 20 resultados.
+- `public.catalog` mantém as categorias e devolve `cities: []`. A interface não depende mais de carregar a lista nacional junto ao catálogo público, respeitando o limite de resposta de 32 KiB do gateway.
+- `src/services/city-api.js` contém a busca municipal, cache curto e `resolveCityByCep()`. A consulta ViaCEP só ocorre após oito dígitos; a resolução usa o código IBGE e retorna o UUID interno. Fallback por nome + UF exige uma única correspondência exata.
+- `src/components/public/city-picker.jsx` oferece pesquisa com debounce de 300 ms, seleção única/múltipla, navegação por teclado, estados de carregamento/erro/vazio e opção de localizar a cidade pelo CEP. O componente não grava CEP, logradouro ou bairro.
+- Foram migrados: cadastro profissional (`AuthDemoPage.jsx`), edição do perfil (`ProfessionalDashboardPage.jsx`), cobertura de serviços (`professional-service-form-dialog.jsx`), busca da homepage (`hero-search.jsx`) e filtro do catálogo (`ServicesPage.jsx`). Relacionamentos continuam gravando `CIDADES.id_cidade`, nunca códigos IBGE.
+- `tests/authorization/apps-script.test.js`, `tests/authorization/gateway.test.js` e `tests/cities/city-api.test.js` cobrem sincronização sintética, busca, validação do gateway e resolução de CEP. `npm run test:cities` foi adicionado ao workflow `Validate Home Service`.
 
 ### Próximos passos operacionais
 
-1. Sincronizar o arquivo \`apps-script/conecta-local/Code.gs\` do repositório no projeto Apps Script conectado à planilha.
-2. Publicar uma nova versão da implantação Web App usada pelo Preview de \`dev\`.
-3. Validar \`public.cities.search\` no Preview e testar CEP válido, inexistente e inválido.
-4. Fazer backup de \`CIDADES\` ou usar uma cópia de teste da planilha.
-5. Executar manualmente \`adminSyncCitiesFromIbge()\` pelo editor Apps Script.
-6. Conferir total de linhas, código IBGE único, UUIDs preservados, status, datas e integridade em \`PROFISSIONAIS\` e \`SERVICO_CIDADES\`.
+1. Sincronizar o arquivo `apps-script/conecta-local/Code.gs` do repositório no projeto Apps Script conectado à planilha.
+2. Publicar uma nova versão da implantação Web App usada pelo Preview de `dev`.
+3. Validar `public.cities.search` no Preview e testar CEP válido, inexistente e inválido.
+4. Fazer backup de `CIDADES` ou usar uma cópia de teste da planilha.
+5. Executar manualmente `adminSyncCitiesFromIbge()` pelo editor Apps Script.
+6. Conferir total de linhas, código IBGE único, UUIDs preservados, status, datas e integridade em `PROFISSIONAIS` e `SERVICO_CIDADES`.
 7. Reexecutar a sincronização e validar idempotência; concluir cadastro, edição de perfil, cobertura de serviços e busca pública no Preview.
 
 ### Estado das validações
 
-- Os testes automatizados de autorização, busca de cidades/CEP e os testes estruturais de interface já passaram em uma execução anterior do workflow.
-- A execução mais recente está validando as correções do \`CityPicker\` e do teste visual do formulário. Não declarar CI integralmente aprovado antes de confirmar lint e build.
-- O erro preexistente em \`src/components/ui/dialog.jsx\` (\`react-refresh/only-export-components\`) foi reportado pelo ESLint em execução anterior. Se continuar presente após as correções de \`CityPicker\`, tratar como pendência separada; não mascarar nem alterar esse arquivo como parte da funcionalidade de cidades sem investigação própria.
+- GitHub Actions **Validate Home Service #1658** concluiu com sucesso no commit \`9c4ccf4c92b2b4523ab2aa473e1e15426f45561d\`.
+- As suítes passaram: POC-01, POC-02, POC-03, POC-04, autorização, cidades/CEP, imagens, LOO, catálogo público, serviços profissionais, orçamento via WhatsApp e efeitos/interações de UI.
+- ESLint passou. O erro anterior de Fast Refresh foi resolvido extraindo \`DialogPortalContext\` para \`src/contexts/dialog-portal-context.js\`; \`dialog.jsx\` e \`select.jsx\` importam o contexto compartilhado.
+- O build de produção Vite passou no mesmo workflow.
+- A criação de um Preview novo foi tentada para a branch \`dev\`, mas a API da Vercel respondeu HTTP 402 com o código \`api-deployments-free-per-day\` e \`retryAfter = 86400\`. Não tratar o Preview READY anterior como versão com esta implementação. Tentar novo deploy depois da janela de 24 horas e conferir o commit implantado.
+
+**Bloqueio de deploy:** a Vercel atingiu o limite diário da API de deploy (HTTP 402, \`api-deployments-free-per-day\`, nova tentativa indicada após 24 horas). A homologação visual no Preview atualizado depende de liberar a cota e criar um deploy da ponta atual de \`dev\`.
 
 **Não executar a carga nacional antes de sincronizar/publicar o Apps Script atualizado e fazer backup/cópia de teste.** A função de sincronização é manual e não foi disparada pelo navegador. O catálogo nacional só estará disponível depois dessa operação e da homologação real.
 
