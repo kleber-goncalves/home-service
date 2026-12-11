@@ -690,9 +690,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 75ab008c9128e79bb3f7dd8d27b8188a77da0e31
-- **Data do commit:** 2026-12-11T18:44:24-03:00
-- **Mensagem do commit:** feat(professionals): adicionar recomendações e diretório público
+- **Commit de referência:** f6f55ea5b885c75a5b4a8158d97c7681e25b8746
+- **Data do commit:** 2026-12-11T18:45:21-03:00
+- **Mensagem do commit:** fix(professionals): corrigir normalização e documentar rotas
 - **Branch desta execução:** dev
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 18
@@ -880,13 +880,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| f6f55ea | 2026-12-11 | fix(professionals): corrigir normalização e documentar rotas |
+| be4a293 | 2026-12-11 | docs(ai-context): atualizar snapshot automaticamente |
 | 75ab008 | 2026-12-11 | feat(professionals): adicionar recomendações e diretório público |
 | 9312c32 | 2026-12-11 | docs(ai-context): atualizar snapshot automaticamente |
 | 7e2370e | 2026-12-11 | feat(sync): atualizar catálogo público automaticamente (#88) |
 | 83be481 | 2026-12-11 | docs(ai-context): atualizar snapshot automaticamente |
 | c43a399 | 2026-12-11 | feat: adicionar títulos descritivos a botões e melhorar acessibilidade |
 | 30c9b62 | 2026-12-11 | docs(ai-context): atualizar snapshot automaticamente |
-| ed2a1da | 2026-12-11 | feat(feedback): centralizar notificações globais (#86) |
-| eac95a7 | 2026-12-11 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
