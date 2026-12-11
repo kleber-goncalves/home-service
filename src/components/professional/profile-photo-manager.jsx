@@ -59,7 +59,6 @@ export default function ProfilePhotoManager({ user, csrfToken, onPhotoChange }) 
         const controller = new AbortController();
         abortControllerRef.current = controller;
         setUploading(true);
-        setMessage("");
         setProgress(0);
         try {
             const result = await uploadProfilePhoto({
@@ -93,7 +92,6 @@ export default function ProfilePhotoManager({ user, csrfToken, onPhotoChange }) 
         if (!confirmed) return;
 
         setRemoving(true);
-        setMessage("");
         try {
             await removeProfilePhoto(user.photoId, csrfToken);
             onPhotoChange({ photoId: "", photoUrl: "" });
