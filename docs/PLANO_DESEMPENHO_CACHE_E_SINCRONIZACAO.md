@@ -2,7 +2,7 @@
 
 > **Versão:** 0.1  
 > **Data:** 10/12/2026  
-> **Status:** proposta técnica — análise concluída; implementação ainda não iniciada.  
+> **Status:** implementação incremental em `dev`; validação real após sincronização do Apps Script ainda pendente.  
 > **Ambiente-alvo:** branch `dev` e Preview isolado, com dados fictícios.  
 > **Fora do escopo:** habilitar backend em Production, alterar `main`, migrar o banco ou adicionar Redis sem uma decisão arquitetural separada.
 
@@ -56,10 +56,12 @@ A análise estática da branch `dev` encontrou os seguintes pontos. São fatos s
 4. `appSetServiceStatus_()` adquire o bloqueio global de negócio.
 5. O Apps Script revalida sessão e propriedade do serviço, atualizando a atividade da sessão.
 6. A operação sincroniza permissões das imagens no Drive e altera o status em `SERVICOS`. A ordem é diferente entre pausa e publicação e existe compensação em caso de falha na publicação.
-7. O Apps Script registra auditoria e monta a lista de serviços para devolver o serviço alterado.
-8. Depois da resposta de sucesso, o frontend executa uma segunda chamada `service.listMine` para atualizar a lista completa.
+7. O Apps Script registra auditoria sob lock; depois libera a região crítica e monta a resposta do serviço com leituras de categorias, cidades, relações, serviços e imagens.
+8. Depois da resposta de sucesso, o frontend ainda pode executar uma segunda chamada `service.listMine`; a eliminação dessa consulta redundante permanece como etapa separada do frontend.
 
-O caminho de status não é apenas uma atualização de célula. Ele coordena sessão, nonce, bloqueios, Sheets, Drive, auditoria e montagem da resposta. Isso torna contenção e latência hipóteses plausíveis, mas não prova qual delas originou o 502 observado.
+O caminho de status não é apenas uma atualização de célula. Ele coordena sessão, nonce, bloqueios, Sheets, Drive, auditoria e montagem da resposta.
+
+**Linha de base real na Preview (11/12/2026):** as execuções de pausa e retomada concluíram com HTTP 200, mas levaram 11.361 ms e 11.178 ms no Apps Script. Cada uma fez 27 leituras, leu 5.718 linhas, executou três escritas e duas chamadas de permissão no Drive. O lock ficou retido por 10.862 ms e 10.555 ms; as permissões do Drive consumiram 1.209 ms e 2.852 ms, respectivamente. A leitura de 5.718 linhas inclui a reconstrução de índices completos de `CIDADES` e `SERVICO_CIDADES` para hidratar uma resposta que contém somente o serviço alterado. São duas observações funcionais individuais, não média/p95.
 
 ### 3.2. Limites já identificados
 
@@ -149,15 +151,16 @@ Investigar, nesta ordem:
 1. evitar leituras repetidas da mesma aba durante uma execução; carregar uma vez, reutilizar o conjunto em memória e invalidar essa cópia local após escrita;
 2. agrupar leituras/gravações quando a regra permitir;
 3. evitar montar todos os cartões para retornar somente o serviço que foi alterado;
-4. reduzir atualizações de `ultima_atividade_em` quando não houver necessidade de gravar em toda chamada, mantendo a semântica de expiração e testes de inatividade;
-5. rever a reserva de nonces e a limpeza/varredura de Script Properties, sem enfraquecer o bloqueio anti-replay;
-6. avaliar a separação entre transição de status e operações externas de permissão no Drive, com controle de estado intermediário e reconciliação.
+4. mover a hidratação somente de leitura da resposta de `service.setStatus` para depois do lock, sem mover a sincronização de permissões do Drive nesta etapa;
+5. reduzir atualizações de `ultima_atividade_em` quando não houver necessidade de gravar em toda chamada, mantendo a semântica de expiração e testes de inatividade;
+6. rever a reserva de nonces e a limpeza/varredura de Script Properties, sem enfraquecer o bloqueio anti-replay;
+7. avaliar a separação entre transição de status e operações externas de permissão no Drive, com controle de estado intermediário e reconciliação.
 
 O Apps Script recomenda minimizar chamadas a serviços e agrupar operações de leitura/gravação. Isso apoia a investigação de acesso repetido ao Sheets, mas cada mudança deve preservar a integridade das regras. Consulte [Práticas recomendadas do Apps Script](https://developers.google.com/apps-script/guides/support/best-practices).
 
 ### 6.3. Status e permissões do Drive
 
-O Sheets e o Drive não formam uma transação distribuída. O código atual executa a mudança de visibilidade das imagens dentro da seção protegida pelo ScriptLock.
+O Sheets e o Drive não formam uma transação distribuída. O código atual executa a mudança de visibilidade das imagens dentro da seção protegida pelo ScriptLock. A primeira otimização implementada em 11/12/2026 mantém esse comportamento: apenas a montagem de resposta somente de leitura foi movida para fora do lock. A duração da sincronização de permissões e a contenção restante serão medidas separadamente antes de qualquer redesenho.
 
 Antes de mover permissões do Drive para fora do bloqueio ou executá-las em segundo plano, confirmar:
 - se todas as formas de entrega de imagem revalidam a elegibilidade no backend;
@@ -265,7 +268,15 @@ Reutilizar leituras dentro da mesma execução, evitar remontar a lista inteira 
 - A reserva de nonce continua em `ScriptProperties` sob `ScriptLock`. O contador ativo é mantido incrementalmente e as chaves expiradas são varridas na inicialização/migração, a cada 60 segundos ou antes de atingir o limite de 2.500. O controle de replay permanece fechado e os nonces não migram para `CacheService`.
 - Os testes verificam a rejeição de replay, a migração de chaves legadas, a limpeza periódica, o limite de atualização de atividade e a execução das leituras de hidratação fora do lock.
 
-**Próximos itens desta etapa:** evitar remontar a lista inteira para devolver um único serviço após mutações; medir novamente os tempos reais no Preview após publicar o novo `Code.gs`; avaliar agrupamento de operações somente quando houver evidência e testes de concorrência.
+**Subetapa implementada diretamente na `dev` — hidratação de `service.setStatus` fora do lock:**
+
+- A sessão/papel, propriedade, sincronização de permissões no Drive, status e auditoria permanecem protegidos pela mesma região crítica e na mesma ordem anterior.
+- Após a auditoria e liberação, `appGetServicesForUser_()` monta o serviço retornado. As leituras de categorias, `CIDADES`, `SERVICO_CIDADES`, `SERVICOS` e `IMAGENS` não bloqueiam mais outras execuções enquanto compõem a resposta.
+- Sete tempos medem autorização, perfil, serviço, permissões no Drive, atualização, auditoria e hidratação. O gateway só encaminha campos numéricos permitidos e remove `internalMetrics` da resposta pública.
+- Os testes mantêm a resposta com o serviço atualizado, confirmam a gravação/auditoria e verificam que as leituras de hidratação ocorreram fora do lock.
+- A sincronização Drive continua sob lock porque mover o efeito externo sem versionamento/reconciliação permitiria que uma pausa antiga terminasse depois de uma publicação mais recente e revertesse indevidamente a permissão. Não alterar essa ordem sem uma solução para concorrência e falha parcial.
+
+**Próximos itens desta etapa:** publicar manualmente a nova versão do `Code.gs` e medir novamente pausa/despausa na Preview; analisar as métricas granulares antes de otimizar leituras ou separar Drive; remover a consulta frontend redundante apenas quando seu estado React estiver atualizado pela resposta confirmada.
 
 **Saída obrigatória:** testes de autorização, sessão, integridade e concorrência aprovados; comparação de duração e quantidade de operações com a linha de base.
 
@@ -277,7 +288,7 @@ A primeira redução de contenção foi implementada diretamente na `dev` e publ
 
 **Medição após a publicação dessa revisão (11/12/2026):** uma nova chamada real `auth.login` concluiu com HTTP 200. `session.create` levou 9.140 ms, com lock de negócio em 5.732 ms (contra 6.204 ms na medição anterior, redução observada de 7,6%), espera do lock em 121 ms, 12 leituras/5.595 linhas e três escritas/541 ms. `auth.login` totalizou 13.560 ms. Trata-se de uma observação isolada, não de uma média ou p95; o tempo total aumentou apesar da pequena redução na retenção do lock.
 
-**Próxima instrumentação:** a nova revisão mede separadamente sete etapas internas de `appCreateSession_`: busca de usuário, busca de perfil, inclusão em `SESSOES`, atualização de `USUARIOS`, auditoria, índice de imagens e montagem dos campos do usuário. O gateway faz allowlist desses tempos e mantém o metadado fora da resposta ao navegador. Depois da CI, sincronizar/publicar manualmente o novo `Code.gs` na implantação Web App existente e executar logout/login na Preview para localizar a etapa dominante antes de alterar a arquitetura.
+**Instrumentação já integrada à `dev`:** sete etapas de `appCreateSession_` e sete etapas de `appSetServiceStatus_` são medidas separadamente. Para status, o conjunto diferencia validação/autorização, consultas de perfil/serviço, permissões no Drive, atualização do registro, auditoria e hidratação pós-lock. O gateway faz allowlist numérica e mantém o metadado fora da resposta ao navegador. A próxima medição deve ocorrer após sincronizar/publicar manualmente o novo `Code.gs` na implantação Web App existente e executar uma pausa e uma retomada reais na Preview.
 
 **Saída obrigatória:** CI aprovada; testes de replay, duplicidade, expiração, falha fechada do limite, sessão, autorização e propriedade aprovados; nova coleta de métricas reais para confirmar redução de espera/hold e ausência de novos `NONCE_STORE_UNAVAILABLE`.
 
@@ -358,7 +369,8 @@ Os alvos numéricos de latência serão definidos após medir a linha de base; n
 - O índice de imagens por execução foi integrado pela PR #85. A amostra observada reduziu `public.services` de 28 para 18 leituras e `service.listMine` de 22 para 18.
 - A primeira redução de contenção em `session.me`, `service.listMine`, `profile.publicSettings.get` e a reserva de nonce foi publicada no Web App Apps Script existente. Na amostra real de 11/12/2026, os holds observados foram 943 ms, 1.928 ms e 1.512 ms, respectivamente; a espera de nonce ainda chegou a 4.797 ms em uma chamada.
 - A revisão anterior manteve as validações e gravações críticas de `session.create` sob lock e transferiu a hidratação de cidade/foto para depois da liberação. Em uma medição real isolada, o hold caiu de 6.204 ms para 5.732 ms (-7,6%), enquanto o tempo total de `session.create` subiu para 9.140 ms.
-- A revisão atual acrescenta tempos individuais para as sete etapas de `session.create`, com allowlist no gateway e sem dados pessoais. **Aguardando CI e publicação manual do novo `Code.gs`.**
+- A instrumentação granular de `session.create` está integrada em `dev`; os logs reais de login já mostraram sete tempos de etapa.
+- A nova revisão também desloca a hidratação da resposta de `service.setStatus` para fora do lock e adiciona sete métricas de etapa. A CI e a validação no harness ainda precisam ser executadas; a medição real exige publicação manual do novo `Code.gs`.
 - O lock global ainda permanece. Essas mudanças reduzem a retenção em caminhos específicos; não afirmam eliminar contenção nem resolver, por si sós, timeouts upstream observados.
 - Nenhuma aba `CACHE` foi criada; sessão, autorização, status e nonce continuam usando a fonte persistente, sem dependência de cache volátil.
 

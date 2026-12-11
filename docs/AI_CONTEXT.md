@@ -2,7 +2,7 @@
 
 ## Frente — desempenho, cache, concorrência e sincronização (2026-12-11)
 
-**Status:** a instrumentação geral, correlação Apps Script → Vercel, índice de imagens por execução e primeira redução de contenção/nonce estão integrados à `dev`. A otimização recente de `session.create` transferiu somente as leituras de apresentação para fora do lock. Na medição real de 11/12/2026, uma execução de login reduziu o hold de 6.204 ms para 5.732 ms (-7,6%), mas o tempo de `session.create` aumentou para 9.140 ms; é uma observação isolada, não uma tendência.
+**Status:** a instrumentação geral, correlação Apps Script → Vercel, índice de imagens por execução e primeira redução de contenção/nonce estão integrados à `dev`. A otimização de `session.create` transferiu somente leituras de apresentação para fora do lock. A nova subetapa de `service.setStatus` mantém autorização, gravações, auditoria e sincronização Drive na região crítica, mas desloca a hidratação somente de leitura da resposta para depois da liberação; sete tempos adicionais medem cada etapa. Na linha de base real de pausa/despausa (11/12/2026), o lock ficou retido por 10.862 ms e 10.555 ms, com 27 leituras/5.718 linhas em cada chamada. A alteração ainda precisa passar pela CI e ser publicada manualmente no Apps Script para nova medição real.
 
 - O plano detalhado está em [PLANO_DESEMPENHO_CACHE_E_SINCRONIZACAO.md](./PLANO_DESEMPENHO_CACHE_E_SINCRONIZACAO.md).
 - A instrumentação correlaciona `requestId`, duração do gateway/Apps Script, locks, leituras/gravações do Sheets e operações de permissão no Drive. `internalMetrics` é validado por allowlist e removido antes da resposta ao navegador.
@@ -10,9 +10,11 @@
 - A PR #85 integrou `appBuildImageIndexes_()`. A amostra real após sua publicação reduziu `public.services` de 28 para 18 leituras e `service.listMine` de 22 para 18.
 - A primeira redução de lock/nonce baixou holds observados em `session.me`, `service.listMine` e `profile.publicSettings.get` para 943 ms, 1.928 ms e 1.512 ms em amostra pequena. Ainda foram observados espera de nonce de até 4.797 ms e timeout isolado de 15 s em `auth.me`.
 - O primeiro login medido após a otimização de `session.create` levou 13.560 ms no gateway; `session.create` levou 9.140 ms e reteve o lock por 5.732 ms (antes: 6.204 ms). O resultado indica pequena redução de lock, mas não redução do tempo total.
-- A revisão atual adiciona sete tempos internos: busca de usuário, busca de perfil, gravação de sessão, atualização do usuário, auditoria, índice de imagens e montagem da resposta do usuário. Gateway aceita somente campos numéricos definidos e continua removendo o metadado da resposta ao cliente. CI e publicação manual do novo `Code.gs` ainda são necessárias.
+- A instrumentação de `session.create` mede as sete etapas de gravação e hidratação com allowlist numérica no gateway.
+- A linha de base de `service.setStatus` (pausar e despausar) registrou 11.361 ms/11.178 ms no Apps Script, 10.862 ms/10.555 ms de lock, 27 leituras/5.718 linhas e duas chamadas de permissão no Drive por ação. Foram execuções individuais, sem inferir média.
+- A nova revisão move a hidratação de `appGetServicesForUser_()` para depois do lock e mede sete etapas de `service.setStatus`. A sincronização de permissões no Drive permanece protegida até existir transição versionada/reconciliação que resolva falhas parciais e chamadas concorrentes. CI e publicação manual do novo `Code.gs` ainda são necessárias.
 - Não criar uma aba `CACHE` para imitar Redis. Avaliar `CacheService` somente para leituras reconstruíveis com TTL/invalidação. Sessão, autorização, status e nonce continuam na fonte persistente; nonce segue sob reserva atômica.
-- A resposta de `service.setStatus` deve ser usada para evitar segunda leitura redundante. Em timeout/502, reconciliar estado real uma única vez, sem repetir automaticamente a mutação.
+- A resposta de `service.setStatus` deve ser usada para evitar segunda leitura redundante. A montagem server-side do objeto já foi movida para fora do lock; a integração do estado devolvido diretamente ao React permanece etapa separada. Em timeout/502, reconciliar estado real uma única vez, sem repetir automaticamente a mutação.
 - Polling global a cada segundo não foi aprovado. Priorizar atualização por resposta, foco/visibilidade e polling adaptativo somente se houver necessidade medida.
 
 ## Frente concluída — catálogo nacional de municípios e consulta por CEP (2026-12-10)
