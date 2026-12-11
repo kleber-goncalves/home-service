@@ -690,9 +690,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** e9c249703e28e2715a264611c865c5bc372827bb
-- **Data do commit:** 2026-12-11T17:08:15-03:00
-- **Mensagem do commit:** feat(feedback): montar notificacoes globais na aplicacao
+- **Commit de referência:** b216b9073fb6b0395a15097eb3cd86b96ed71901
+- **Data do commit:** 2026-12-11T17:08:18-03:00
+- **Mensagem do commit:** style(feedback): adicionar animacoes responsivas para notificacoes
 - **Branch desta execução:** feat/global-toast-feedback
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 18
@@ -876,6 +876,7 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| b216b90 | 2026-12-11 | style(feedback): adicionar animacoes responsivas para notificacoes |
 | e9c2497 | 2026-12-11 | feat(feedback): montar notificacoes globais na aplicacao |
 | 111e23a | 2026-12-11 | docs(ai-context): atualizar snapshot automaticamente |
 | 722eb07 | 2026-12-11 | docs(ai-context): atualizar snapshot automaticamente |
@@ -883,6 +884,5 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 | bbe1373 | 2026-12-11 | feat(feedback): criar infraestrutura global de notificações |
 | 1bbbd89 | 2026-12-11 | feat(feedback): criar infraestrutura global de notificações |
 | eac95a7 | 2026-12-11 | docs(ai-context): atualizar snapshot automaticamente |
-| d12ffb9 | 2026-12-11 | fix(services): reduzir timeout ao editar serviço |
 
 <!-- END AUTO-GENERATED SECTION -->
