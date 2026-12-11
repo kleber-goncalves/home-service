@@ -56,10 +56,14 @@ export default function AuthDemoPage({ initialMode = "login" }) {
     const toast = useToast();
     const setNotice = useCallback((nextNotice) => {
         if (!nextNotice) return;
-        const type = ["success", "error", "warning", "info"].includes(nextNotice.tone)
-            ? nextNotice.tone
-            : "info";
-        toast[type](nextNotice.title || "Aviso", nextNotice.message || "");
+        const title = nextNotice.title || "Aviso";
+        const isFailure = /^(não foi possível|falha ao|erro ao)/i.test(title);
+        const type = isFailure
+            ? "error"
+            : ["success", "error", "warning", "info"].includes(nextNotice.tone)
+                ? nextNotice.tone
+                : "info";
+        toast[type](title, nextNotice.message || "");
     }, [toast]);
     const [mode, setMode] = useState(initialMode === "register" ? "register" : "login");
     const [registerStep, setRegisterStep] = useState(1);
@@ -263,7 +267,7 @@ export default function AuthDemoPage({ initialMode = "login" }) {
             setNotice({
                 title: "Cadastro gravado na planilha",
                 message: "A conta e o perfil foram registrados. Use o código demonstrativo abaixo para ativar o acesso.",
-                tone: "info",
+                tone: "success",
             });
         } catch (error) {
             setNotice({ title: "Não foi possível cadastrar", message: error.message, tone: "warning" });
@@ -290,7 +294,7 @@ export default function AuthDemoPage({ initialMode = "login" }) {
             setNotice({
                 title: "Cadastro confirmado",
                 message: "Seu cadastro foi ativado na planilha. Entre com o e-mail e a senha que acabou de criar.",
-                tone: "info",
+                tone: "success",
             });
         } catch (error) {
             setNotice({ title: "Não foi possível confirmar", message: error.message, tone: "warning" });
@@ -320,6 +324,7 @@ export default function AuthDemoPage({ initialMode = "login" }) {
                 services: mine.services || [],
             });
             setLoginForm((current) => ({ ...current, password: "" }));
+            setNotice({ title: "Acesso realizado com sucesso", message: "Bem-vindo ao painel profissional.", tone: "success" });
 
             await new Promise((resolve) => window.setTimeout(resolve, LOGIN_READY_DISPLAY_MS));
         } catch (error) {
@@ -384,7 +389,7 @@ export default function AuthDemoPage({ initialMode = "login" }) {
             setNotice({
                 title: "Perfil atualizado",
                 message: "Suas informações foram validadas e salvas na planilha.",
-                tone: "info",
+                tone: "success",
             });
         } catch (error) {
             setNotice({
@@ -490,7 +495,7 @@ export default function AuthDemoPage({ initialMode = "login" }) {
             setNotice({
                 title: "E-mail alterado com sucesso",
                 message: "Todas as sessões anteriores foram encerradas por segurança. Entre novamente usando o novo e-mail e sua senha atual.",
-                tone: "info",
+                tone: "success",
             });
         } catch (error) {
             setNotice({
@@ -519,7 +524,7 @@ export default function AuthDemoPage({ initialMode = "login" }) {
         try {
             const result = await appRequest("service.listMine", {}, csrfToken);
             setServices(result.services || []);
-            setNotice({ title: "Lista atualizada", message: "Os serviços foram recarregados da planilha.", tone: "info" });
+            setNotice({ title: "Lista atualizada", message: "Os serviços foram recarregados da planilha.", tone: "success" });
         } catch (error) {
             setNotice({ title: "Não foi possível atualizar", message: error.message, tone: "warning" });
         } finally {
@@ -761,7 +766,7 @@ export default function AuthDemoPage({ initialMode = "login" }) {
             await logoutSession();
             setMode("login");
             setLoginForm({ email: "", password: "" });
-            setNotice({ title: "Sessão encerrada", message: "A sessão foi revogada no armazenamento.", tone: "info" });
+            setNotice({ title: "Sessão encerrada", message: "A sessão foi revogada no armazenamento.", tone: "success" });
         } catch (error) {
             setNotice({ title: "Falha ao encerrar sessão", message: error.message, tone: "warning" });
         } finally {
