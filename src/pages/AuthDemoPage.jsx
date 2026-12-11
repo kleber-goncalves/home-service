@@ -629,21 +629,43 @@ export default function AuthDemoPage({ initialMode = "login" }) {
                 priceMode,
                 priceCents: isServicePriceModeWithValue(priceMode) ? parsedPrice.cents : null,
             };
+
             if (wasEditing) {
-                await appRequest("service.update", { serviceId: editingServiceId, ...payload }, csrfToken);
+                const result = await appRequest(
+                    "service.update",
+                    { serviceId: editingServiceId, ...payload },
+                    csrfToken,
+                );
+                const updatedService = result?.service;
+
+                if (result?.updated === true && updatedService?.id === editingServiceId) {
+                    setServices((current) => current.map((service) => (
+                        service.id === updatedService.id ? updatedService : service
+                    )));
+                } else {
+                    // Reconcile only when the mutation response does not satisfy its contract.
+                    const latest = await appRequest("service.listMine", {}, csrfToken);
+                    setServices(latest.services || []);
+                }
             } else {
                 await appRequest("service.create", payload, csrfToken);
+                const latest = await appRequest("service.listMine", {}, csrfToken);
+                setServices(latest.services || []);
             }
 
-            const latest = await appRequest("service.listMine", {}, csrfToken);
-            setServices(latest.services || []);
-
             cancelServiceForm();
-            setNotice(wasEditing ? { title: "Serviço atualizado", message: "As alterações foram confirmadas e salvas na planilha.", tone: "info" } : { title: "Serviço salvo na planilha", message: "O serviço foi cadastrado e já pode aparecer na vitrine pública.", tone: "info" });
+            setNotice(wasEditing
+                ? { title: "Serviço atualizado", message: "As alterações foram confirmadas e salvas na planilha.", tone: "info" }
+                : { title: "Serviço salvo na planilha", message: "O serviço foi cadastrado e já pode aparecer na vitrine pública.", tone: "info" });
         } catch (error) {
+            const timedOut = error?.code === "UPSTREAM_TIMEOUT";
             setServiceFormError({
-                title: wasEditing ? "Não foi possível atualizar" : "Não foi possível salvar",
-                message: error.message || "Ocorreu um erro ao salvar o serviço. Tente novamente.",
+                title: wasEditing
+                    ? (timedOut ? "Não foi possível confirmar a atualização" : "Não foi possível atualizar")
+                    : (timedOut ? "Não foi possível confirmar o salvamento" : "Não foi possível salvar"),
+                message: timedOut
+                    ? "O servidor não respondeu a tempo. A alteração pode ter sido gravada; atualize a lista de serviços antes de tentar novamente."
+                    : error.message || "Ocorreu um erro ao salvar o serviço. Tente novamente.",
             });
         } finally {
             setBusy(false);

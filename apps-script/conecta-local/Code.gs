@@ -617,6 +617,75 @@ function appNormalizeServiceCityIds_(cityIds, preservedCityIds, index) {
     });
 }
 
+function appPrepareServiceCityUpdate_(serviceId, cityIds, fallbackCityId) {
+    var existingRows = appFindRowsByExactValue_("SERVICO_CIDADES", "id_servico", String(serviceId));
+    var existingIds = [];
+    existingRows.forEach(function (link) {
+        var cityId = String(link.id_cidade);
+        if (existingIds.indexOf(cityId) === -1) existingIds.push(cityId);
+    });
+
+    var preservedIds = existingIds.length
+        ? existingIds
+        : (fallbackCityId ? [String(fallbackCityId)] : []);
+    var citySearchIds = Array.isArray(cityIds) ? cityIds.slice() : [];
+    preservedIds.forEach(function (cityId) {
+        if (citySearchIds.indexOf(cityId) === -1) citySearchIds.push(cityId);
+    });
+
+    var cityRows = appFindRowsByExactValues_("CIDADES", "id_cidade", citySearchIds);
+    var citiesById = {};
+    cityRows.forEach(function (city) {
+        citiesById[String(city.id_cidade)] = city;
+    });
+
+    var cityIndex = {
+        citiesById: citiesById,
+        cityIdsByService: {}
+    };
+    cityIndex.cityIdsByService[String(serviceId)] = existingIds.slice();
+
+    // Validate every requested city before mutating SERVICOS or SERVICO_CIDADES.
+    var normalizedIds = appNormalizeServiceCityIds_(cityIds, preservedIds, cityIndex);
+    return { existingRows: existingRows, normalizedIds: normalizedIds };
+}
+
+
+function appApplyServiceCityUpdate_(serviceId, prepared, nowMs) {
+    var desired = {};
+    prepared.normalizedIds.forEach(function (cityId) {
+        desired[String(cityId)] = true;
+    });
+
+    var kept = {};
+    var rowsToDelete = [];
+    prepared.existingRows.forEach(function (link) {
+        var cityId = String(link.id_cidade);
+        if (!desired[cityId] || kept[cityId]) rowsToDelete.push(link);
+        else kept[cityId] = true;
+    });
+
+    var nowIso = new Date(nowMs).toISOString();
+    prepared.normalizedIds.forEach(function (cityId) {
+        if (kept[cityId]) return;
+        appAppend_("SERVICO_CIDADES", {
+            id_servico_cidade: Utilities.getUuid(),
+            id_servico: String(serviceId),
+            id_cidade: String(cityId),
+            criado_em: nowIso
+        });
+    });
+
+    rowsToDelete.sort(function (left, right) {
+        return right._row - left._row;
+    }).forEach(function (link) {
+        appSheet_("SERVICO_CIDADES").deleteRow(link._row);
+    });
+
+    return prepared.normalizedIds;
+}
+
+
 function appReplaceServiceCities_(serviceId, cityIds, fallbackCityId, nowMs) {
     var existingRows = appRecords_("SERVICO_CIDADES").filter(function (link) {
         return String(link.id_servico) === String(serviceId);
@@ -1985,17 +2054,23 @@ function appGetServicesForUser_(userId) {
     });
 }
 
-function appGetServiceForProfessional_(profileId, fallbackCityId, serviceId) {
-    var item = appMeasureRequestMetric_("serviceStatusResponseServiceLookupMs", function () {
+function appGetServiceForProfessional_(profileId, fallbackCityId, serviceId, measureResponseStages) {
+    function measureResponseStage(metricName, callback) {
+        return measureResponseStages === false
+            ? callback()
+            : appMeasureRequestMetric_(metricName, callback);
+    }
+
+    var item = measureResponseStage("serviceStatusResponseServiceLookupMs", function () {
         return appFindByExactValue_("SERVICOS", "id_servico", String(serviceId));
     });
     if (!item || String(item.id_profissional) !== String(profileId)) return null;
 
-    var category = appMeasureRequestMetric_("serviceStatusResponseCategoryLookupMs", function () {
+    var category = measureResponseStage("serviceStatusResponseCategoryLookupMs", function () {
         return appFindByExactValue_("CATEGORIAS", "id_categoria", String(item.id_categoria));
     });
 
-    var cityLinks = appMeasureRequestMetric_("serviceStatusResponseCityRelationsMs", function () {
+    var cityLinks = measureResponseStage("serviceStatusResponseCityRelationsMs", function () {
         return appFindRowsByExactValue_("SERVICO_CIDADES", "id_servico", String(item.id_servico));
     });
     var cityIds = [];
@@ -2005,7 +2080,7 @@ function appGetServiceForProfessional_(profileId, fallbackCityId, serviceId) {
     });
     if (!cityIds.length && fallbackCityId) cityIds.push(String(fallbackCityId));
 
-    var cities = appMeasureRequestMetric_("serviceStatusResponseCityLookupMs", function () {
+    var cities = measureResponseStage("serviceStatusResponseCityLookupMs", function () {
         var cityRows = appFindRowsByExactValues_("CIDADES", "id_cidade", cityIds);
         var citiesById = {};
         cityRows.forEach(function (city) {
@@ -2022,7 +2097,7 @@ function appGetServiceForProfessional_(profileId, fallbackCityId, serviceId) {
     });
 
     var serviceImagesByService = {};
-    serviceImagesByService[String(item.id_servico)] = appMeasureRequestMetric_(
+    serviceImagesByService[String(item.id_servico)] = measureResponseStage(
         "serviceStatusResponseImageLookupMs",
         function () {
             return appFindRowsByExactValue_("IMAGENS", "id_servico", String(item.id_servico))
@@ -2050,7 +2125,6 @@ function appGetServiceForProfessional_(profileId, fallbackCityId, serviceId) {
         )
     };
 }
-
 
 function appListMyServices_(payload, nowMs) {
     if (!appHasKeys_(payload, ["tokenHash"])) throw appFault_("SESSION_INVALID", "Entre novamente para continuar.");
@@ -2103,25 +2177,33 @@ function appUpdateService_(payload, nowMs) {
     if (!appHasKeys_(payload, ["tokenHash", "serviceId", "categoryId", "title", "description", "cityIds"])) {
         throw appFault_("INVALID_INPUT", "Preencha os campos obrigatórios do serviço.");
     }
-    return appWithLock_(function () {
+
+    // Authorization, ownership, validation, all writes and audit stay serialized.
+    // Only read-only hydration of the returned service runs after lock release.
+    var transition = appWithLock_(function () {
         var state = appRequireProfessionalSession_(String(payload.tokenHash), nowMs, true);
         var profile = appGetProfile_(String(state.user.id_usuario));
         if (!profile) throw appFault_("PROFILE_UNAVAILABLE", "O perfil profissional não está disponível.");
-        var service = appFind_("SERVICOS", "id_servico", String(payload.serviceId));
+
+        var service = appFindByExactValue_("SERVICOS", "id_servico", String(payload.serviceId));
         if (!service || String(service.id_profissional) !== String(profile.id_profissional)) {
             throw appFault_("SERVICE_NOT_FOUND", "Serviço não encontrado.");
         }
         if (["suspended", "removed"].indexOf(String(service.status)) !== -1) {
             throw appFault_("SERVICE_STATE_LOCKED", "Este serviço não pode mais ser alterado pelo profissional.");
         }
-        var category = appFind_("CATEGORIAS", "id_categoria", String(payload.categoryId));
+
+        var category = appFindByExactValue_("CATEGORIAS", "id_categoria", String(payload.categoryId));
         var keepsExistingCategory = String(payload.categoryId) === String(service.id_categoria);
         if (!category || (!keepsExistingCategory && String(category.status) !== "active")) {
             throw appFault_("CATEGORY_INVALID", "Selecione uma categoria ativa.");
         }
-        var cityIndex = appBuildServiceCityIndex_();
-        var currentCityIds = appGetServiceCityIds_(service.id_servico, profile.id_cidade_principal, cityIndex);
-        var cityIds = appNormalizeServiceCityIds_(payload.cityIds, currentCityIds, cityIndex);
+
+        var cityUpdate = appPrepareServiceCityUpdate_(
+            String(service.id_servico),
+            payload.cityIds,
+            profile.id_cidade_principal
+        );
         var title = appText_(payload.title, 5, 100, "Nome do serviço");
         var description = appText_(payload.description, 10, 1000, "Descrição");
         var hasPriceInput = Object.prototype.hasOwnProperty.call(payload, "priceMode")
@@ -2129,6 +2211,7 @@ function appUpdateService_(payload, nowMs) {
         var price = hasPriceInput
             ? appNormalizeServicePrice_(payload.priceMode, payload.priceCents)
             : null;
+
         var nowIso = new Date(nowMs).toISOString();
         var serviceChanges = {
             id_categoria: String(category.id_categoria),
@@ -2140,17 +2223,34 @@ function appUpdateService_(payload, nowMs) {
             serviceChanges.modalidade_preco = price.priceMode;
             serviceChanges.valor_preco = price.priceValue;
         }
+
         appUpdate_("SERVICOS", service._row, serviceChanges);
-        appReplaceServiceCities_(String(service.id_servico), cityIds, profile.id_cidade_principal, nowMs);
-        appAudit_(String(state.user.id_usuario), "user", "service.update", "SERVICOS", String(service.id_servico), "success", "Dados do serviço atualizados. Cidades: " + cityIds.join(", "));
+        appApplyServiceCityUpdate_(String(service.id_servico), cityUpdate, nowMs);
+        appAudit_(
+            String(state.user.id_usuario),
+            "user",
+            "service.update",
+            "SERVICOS",
+            String(service.id_servico),
+            "success",
+            "Dados do serviço atualizados. Cidades: " + cityUpdate.normalizedIds.join(", ")
+        );
+
         return {
-            updated: true,
-            service: appGetServicesForUser_(String(state.user.id_usuario))
-                .filter(function (item) { return item.id === String(service.id_servico); })[0]
+            profileId: String(profile.id_profissional),
+            fallbackCityId: String(profile.id_cidade_principal || ""),
+            serviceId: String(service.id_servico)
         };
     });
-}
 
+    var updatedService = appGetServiceForProfessional_(
+        transition.profileId,
+        transition.fallbackCityId,
+        transition.serviceId,
+        false
+    );
+    return { updated: true, service: updatedService };
+}
 function appRemoveService_(payload, nowMs) {
     if (!appHasKeys_(payload, ["tokenHash", "serviceId"])) {
         throw appFault_("INVALID_INPUT", "Não foi possível remover o serviço.");

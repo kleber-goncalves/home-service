@@ -205,7 +205,7 @@ Polling é uma consulta periódica, não um mecanismo de atualização instantâ
 
 ## 8. Feedback e recuperação no frontend
 
-O fluxo de `toggleService()` aplica diretamente o serviço confirmado pelo backend e evita uma segunda listagem no caminho normal. Em caso de timeout/502, a mutação não é repetida automaticamente; o resultado precisa ser reconciliado por uma única consulta ao estado oficial. O fallback de listagem também protege contra uma resposta de sucesso que não corresponda ao contrato esperado.
+Os fluxos de edição e de pausar/publicar aplicam diretamente o serviço confirmado pelo backend e evitam uma segunda listagem no caminho normal. A edição usa a resposta unitária de `service.update`; o cadastro de um serviço ainda usa `service.listMine` após `service.create`, pois essa mutação não faz parte desta otimização. Em caso de timeout/502, a mutação não é repetida automaticamente: a execução remota pode continuar depois que o gateway encerra a espera. O usuário deve atualizar a lista oficial antes de tentar novamente. O fallback de listagem também protege contra uma resposta de sucesso que não corresponda ao contrato esperado.
 
 | Estado | Feedback esperado |
 |---|---|
@@ -244,11 +244,11 @@ A instrumentação inicial foi integrada pela PR #83; a correlação das métric
 
 ### Etapa 1 — Eliminar a requisição redundante no frontend
 
-Usar a resposta de `service.setStatus`, que já devolve o serviço atualizado, para atualizar o estado local. Manter `service.listMine` somente como reconciliação após resultado ambíguo ou atualização externa.
+Usar as respostas unitárias de `service.setStatus` e `service.update`, que já devolvem o serviço atualizado, para atualizar o estado local. Manter `service.listMine` somente como fallback quando a resposta não respeitar o contrato, para reconciliação após timeout/resultado ambíguo e após `service.create` (fora desta subetapa).
 
-Adicionar os estados de feedback descritos na seção 8, sem alterar ainda a arquitetura de armazenamento.
+Adicionar os estados de feedback descritos na seção 8. Um timeout nunca deve disparar repetição automática da mutação: primeiro reconciliar com o estado persistido.
 
-**Saída esperada:** uma chamada para uma mutação concluída; consulta adicional apenas quando necessária.
+**Saída esperada:** uma chamada para cada edição/alteração de status concluída, sem listagem redundante; consulta adicional apenas quando necessária.
 
 ### Etapa 2 — Otimizar o caminho de dados do Apps Script
 
@@ -291,6 +291,18 @@ A autorização, propriedade, gravação do status, sincronização de permissõ
 **Próximos itens desta etapa:** sincronizar/publicar manualmente a nova versão de `Code.gs` e medir pausa/despausa na Preview; comparar a hidratação direcionada com a versão anterior em tempo, leituras, linhas e chamadas TextFinder. Não separar as permissões Drive sem desenho explícito de versão e reconciliação.
 
 **Saída obrigatória:** testes de autorização, sessão, integridade e concorrência aprovados; comparação de duração e quantidade de operações com a linha de base.
+
+**Subetapa implementada na `dev` — edição unitária de serviço (`service.update`):**
+
+- A instrumentação real da Preview registrou duas tentativas de edição em 11/12/2026 com `502 UPSTREAM_TIMEOUT`, encerradas pelo gateway em 15.007 ms e 15.010 ms. Como `appsScriptCalls` veio vazio, não houve resposta do Apps Script para confirmar o resultado dessas tentativas.
+- A análise do caminho antigo encontrou leituras completas repetidas de `CIDADES` e `SERVICO_CIDADES` para validar/substituir relações, seguidas da reconstrução de toda a lista de serviços ainda dentro do lock global. O problema não era apenas o segundo pedido do frontend: o próprio Apps Script mantinha trabalho excessivo na região crítica.
+- `appPrepareServiceCityUpdate_()` agora busca somente as relações do serviço e as cidades selecionadas/necessárias, validando todos os IDs antes de qualquer mutação. `appApplyServiceCityUpdate_()` aplica inclusões/remoções sob o mesmo lock, preservando deduplicação e ordem.
+- A validação de sessão/papel, propriedade, estado, categoria, cidades, preço, atualização de `SERVICOS`, alterações em `SERVICO_CIDADES` e auditoria permanecem sob `ScriptLock`. Nenhuma gravação de negócio foi deslocada para fora da região crítica.
+- Depois da liberação, `appGetServiceForProfessional_()` hidrata somente o serviço editado usando as buscas direcionadas já exercitadas em `service.setStatus`. A resposta mantém o contrato `{ updated: true, service }`; a suíte compara a resposta com a listagem completa.
+- O frontend aplica o objeto retornado e não chama `service.listMine` depois de uma edição confirmada. O fluxo de cadastro (`service.create`) continua com sua reconciliação existente.
+- Em `UPSTREAM_TIMEOUT`, a interface informa que o resultado é desconhecido e orienta atualizar a lista antes de repetir; não repete a mutação automaticamente, pois o Apps Script pode concluir depois que a Vercel encerra a espera.
+
+**Validação pendente após integração:** CI, Preview atualizada e sincronização/publicação manual do novo `Code.gs` no Web App Apps Script existente; somente então repetir a edição real e confirmar HTTP 200/métricas. A edição ainda não pode ser declarada resolvida em runtime até essa validação.
 
 ### Etapa 3 — Revisar bloqueios e nonce
 
@@ -382,7 +394,8 @@ Os alvos numéricos de latência serão definidos após medir a linha de base; n
 - A primeira redução de contenção em `session.me`, `service.listMine`, `profile.publicSettings.get` e a reserva de nonce foi publicada no Web App Apps Script existente. Na amostra real de 11/12/2026, os holds observados foram 943 ms, 1.928 ms e 1.512 ms, respectivamente; a espera de nonce ainda chegou a 4.797 ms em uma chamada.
 - A revisão anterior manteve as validações e gravações críticas de `session.create` sob lock e transferiu a hidratação de cidade/foto para depois da liberação. Em uma medição real isolada, o hold caiu de 6.204 ms para 5.732 ms (-7,6%), enquanto o tempo total de `session.create` subiu para 9.140 ms.
 - A instrumentação granular de `session.create` está integrada em `dev`; os logs reais de login já mostraram sete tempos de etapa.
-- A nova revisão também desloca a hidratação da resposta de `service.setStatus` para fora do lock e adiciona sete métricas de etapa. A CI e a validação no harness ainda precisam ser executadas; a medição real exige publicação manual do novo `Code.gs`.
+- A hidratação direcionada de `service.setStatus` está validada na CI, Preview e em logs reais: duas mutações HTTP 200 reduziram as linhas completas lidas de uma média anterior de aproximadamente 5.719 para 124; o tempo médio do Apps Script caiu de 10.556 ms para 9.130 ms. Amostra pequena, sem valor de SLA.
+- A edição unitária `service.update` foi otimizada na `dev` para eliminar leituras completas repetidas e hidratar a resposta após o lock. A validação da nova implementação depende da CI/Preview e da sincronização/publicação manual do novo `Code.gs`.
 - O lock global ainda permanece. Essas mudanças reduzem a retenção em caminhos específicos; não afirmam eliminar contenção nem resolver, por si sós, timeouts upstream observados.
 - Nenhuma aba `CACHE` foi criada; sessão, autorização, status e nonce continuam usando a fonte persistente, sem dependência de cache volátil.
 

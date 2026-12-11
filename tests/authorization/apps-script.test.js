@@ -1884,6 +1884,22 @@ test("service.update altera somente os campos permitidos do próprio serviço e 
     assert.equal(serviceA.publicado_em, serviceA.criado_em);
     assert.equal(serviceB.nome_servico, "Serviço da conta B");
 
+    assert.ok(
+        harness.lockReadAudit.readsWhileLocked < 25,
+        "A edição não deve reconstruir listas/catálogos completos dentro do lock.",
+    );
+    assert.ok(
+        harness.lockReadAudit.readsOutsideLock >= 8 && harness.lockReadAudit.readsOutsideLock < 15,
+        "A resposta unitária deve hidratar somente as linhas do serviço, categoria, relações, cidades e imagens após liberar o lock.",
+    );
+    assert.ok(result.internalMetrics.sheetFindCalls >= 7);
+    assert.ok(result.internalMetrics.sheetRowsRead < 40);
+    assert.deepEqual(
+        result.data.service,
+        harness.listServicesForUser(USER_A).find((item) => item.id === SERVICE_A),
+        "A resposta unitária deve manter o mesmo contrato da listagem completa.",
+    );
+
     const audit = harness.records("AUDITORIA").find((event) =>
         event.acao === "service.update" && event.id_registro_afetado === SERVICE_A,
     );
