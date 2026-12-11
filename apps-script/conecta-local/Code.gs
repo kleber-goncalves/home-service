@@ -424,23 +424,48 @@ function appGetProfilePhoto_(profileId) {
     return rows.length === 1 ? rows[0] : null;
 }
 
-// Creates one index for public catalog responses instead of scanning IMAGENS per service.
-function appBuildPublicProfilePhotoIndex_() {
-    var rowsByProfileId = {};
+// Builds request-scoped indexes so each Apps Script execution reads IMAGENS only once.
+function appBuildImageIndexes_() {
+    var serviceImagesByService = {};
+    var profilePhotoRowsById = {};
+
     appRecords_("IMAGENS").forEach(function (item) {
+        if (String(item.status) !== "active") return;
+
+        var serviceId = String(item.id_servico || "");
+        if (serviceId) {
+            if (!serviceImagesByService[serviceId]) serviceImagesByService[serviceId] = [];
+            serviceImagesByService[serviceId].push(item);
+            return;
+        }
+
         var profileId = String(item.id_profissional || "");
-        if (!profileId || String(item.id_servico || "") !== "" || String(item.status) !== "active") return;
-        if (!rowsByProfileId[profileId]) rowsByProfileId[profileId] = [];
-        rowsByProfileId[profileId].push(item);
+        if (!profileId) return;
+        if (!profilePhotoRowsById[profileId]) profilePhotoRowsById[profileId] = [];
+        profilePhotoRowsById[profileId].push(item);
     });
 
-    var index = {};
-    Object.keys(rowsByProfileId).forEach(function (profileId) {
-        var rows = rowsByProfileId[profileId];
-        if (rows.length !== 1 || Number(rows[0].ordem_exibicao) !== 1) return;
-        index[profileId] = rows[0];
+    var profilePhotoById = {};
+    var publicProfilePhotoById = {};
+    Object.keys(profilePhotoRowsById).forEach(function (profileId) {
+        var rows = profilePhotoRowsById[profileId];
+        if (rows.length !== 1) return;
+        profilePhotoById[profileId] = rows[0];
+        if (Number(rows[0].ordem_exibicao) === 1) {
+            publicProfilePhotoById[profileId] = rows[0];
+        }
     });
-    return index;
+
+    return {
+        serviceImagesByService: serviceImagesByService,
+        profilePhotoById: profilePhotoById,
+        publicProfilePhotoById: publicProfilePhotoById
+    };
+}
+
+// Preserves the public catalog rule for one active profile photo in order 1.
+function appBuildPublicProfilePhotoIndex_() {
+    return appBuildImageIndexes_().publicProfilePhotoById;
 }
 
 function appImageProxyUrl_(imageId) {
@@ -1810,27 +1835,35 @@ function appGetServicesForUser_(userId) {
     var categoryMap = {};
     categories.forEach(function (item) { categoryMap[String(item.id_categoria)] = String(item.nome); });
     var cityIndex = appBuildServiceCityIndex_();
-    return appRecords_("SERVICOS")
-        .filter(function (item) { return String(item.id_profissional) === String(profile.id_profissional); })
-        .map(function (item) {
-            var cityIds = appGetServiceCityIds_(item.id_servico, profile.id_cidade_principal, cityIndex);
-            var cities = appGetServiceCities_(cityIds, cityIndex);
-            var servicePrice = appReadServicePrice_(item);
-            return {
-                id: String(item.id_servico),
-                categoryId: String(item.id_categoria),
-                category: categoryMap[String(item.id_categoria)] || "Outros",
-                title: String(item.nome_servico),
-                description: String(item.descricao),
-                status: String(item.status),
-                priceMode: servicePrice.priceMode,
-                priceCents: servicePrice.priceCents,
-                cityIds: cityIds,
-                cities: cities,
-                city: appServiceCityLabel_(cities),
-                images: appGetServiceImages_(String(item.id_servico), String(item.status) === "published")
-            };
-        });
+    var services = appRecords_("SERVICOS")
+        .filter(function (item) { return String(item.id_profissional) === String(profile.id_profissional); });
+    var serviceImagesByService = services.length
+        ? appBuildImageIndexes_().serviceImagesByService
+        : {};
+
+    return services.map(function (item) {
+        var cityIds = appGetServiceCityIds_(item.id_servico, profile.id_cidade_principal, cityIndex);
+        var cities = appGetServiceCities_(cityIds, cityIndex);
+        var servicePrice = appReadServicePrice_(item);
+        return {
+            id: String(item.id_servico),
+            categoryId: String(item.id_categoria),
+            category: categoryMap[String(item.id_categoria)] || "Outros",
+            title: String(item.nome_servico),
+            description: String(item.descricao),
+            status: String(item.status),
+            priceMode: servicePrice.priceMode,
+            priceCents: servicePrice.priceCents,
+            cityIds: cityIds,
+            cities: cities,
+            city: appServiceCityLabel_(cities),
+            images: appGetServiceImages_(
+                String(item.id_servico),
+                String(item.status) === "published",
+                serviceImagesByService
+            )
+        };
+    });
 }
 
 function appListMyServices_(payload, nowMs) {
@@ -2037,12 +2070,11 @@ function appGetPublicServices_() {
     var categoryById = {};
     var profileById = {};
     var cityIndex = appBuildServiceCityIndex_();
-    var profilePhotoById = appBuildPublicProfilePhotoIndex_();
     users.forEach(function (item) { usersById[String(item.id_usuario)] = item; });
     categories.forEach(function (item) { categoryById[String(item.id_categoria)] = item; });
     profiles.forEach(function (item) { profileById[String(item.id_profissional)] = item; });
 
-    return appRecords_("SERVICOS")
+    var services = appRecords_("SERVICOS")
         .filter(function (service) {
             var profile = profileById[String(service.id_profissional)];
             var user = profile ? usersById[String(profile.id_usuario)] : null;
@@ -2050,46 +2082,55 @@ function appGetPublicServices_() {
             return String(service.status) === "published" && profile && user
                 && String(user.status) === "active" && category;
         })
-        .slice(-100).reverse()
-        .map(function (service) {
-            var profile = profileById[String(service.id_profissional)];
-            var category = categoryById[String(service.id_categoria)];
-            var cityIds = appGetServiceCityIds_(service.id_servico, profile.id_cidade_principal, cityIndex);
-            var cities = appGetServiceCities_(cityIds, cityIndex);
-            var servicePrice = appReadServicePrice_(service);
-            var professionalPhoto = profilePhotoById[String(profile.id_profissional)] || null;
-            return {
-                id: String(service.id_servico),
-                professionalId: String(profile.id_profissional),
-                categoryId: String(service.id_categoria),
-                title: String(service.nome_servico),
-                description: String(service.descricao),
-                category: String(category.nome),
-                professional: String(profile.nome_publico),
-                professionalPhoto: professionalPhoto ? {
-                    id: String(professionalPhoto.id_imagem),
-                    order: Number(professionalPhoto.ordem_exibicao),
-                    mimeType: String(professionalPhoto.tipo_mime || ""),
-                    sizeBytes: Number(professionalPhoto.tamanho_bytes),
-                    status: String(professionalPhoto.status || "")
-                } : null,
-                cityIds: cityIds,
-                cities: cities,
-                city: appServiceCityLabel_(cities),
-                whatsapp: String(profile.whatsapp || ""),
-                priceMode: servicePrice.priceMode,
-                priceCents: servicePrice.priceCents,
-                images: appGetServiceImages_(String(service.id_servico), true).map(function (image) {
-                    return {
-                        id: image.id,
-                        order: image.order,
-                        mimeType: image.mimeType,
-                        sizeBytes: image.sizeBytes,
-                        status: image.status
-                    };
-                })
-            };
-        });
+        .slice(-100).reverse();
+    var imageIndexes = services.length
+        ? appBuildImageIndexes_()
+        : { serviceImagesByService: {}, profilePhotoById: {}, publicProfilePhotoById: {} };
+    var profilePhotoById = imageIndexes.publicProfilePhotoById;
+
+    return services.map(function (service) {
+        var profile = profileById[String(service.id_profissional)];
+        var category = categoryById[String(service.id_categoria)];
+        var cityIds = appGetServiceCityIds_(service.id_servico, profile.id_cidade_principal, cityIndex);
+        var cities = appGetServiceCities_(cityIds, cityIndex);
+        var servicePrice = appReadServicePrice_(service);
+        var professionalPhoto = profilePhotoById[String(profile.id_profissional)] || null;
+        return {
+            id: String(service.id_servico),
+            professionalId: String(profile.id_profissional),
+            categoryId: String(service.id_categoria),
+            title: String(service.nome_servico),
+            description: String(service.descricao),
+            category: String(category.nome),
+            professional: String(profile.nome_publico),
+            professionalPhoto: professionalPhoto ? {
+                id: String(professionalPhoto.id_imagem),
+                order: Number(professionalPhoto.ordem_exibicao),
+                mimeType: String(professionalPhoto.tipo_mime || ""),
+                sizeBytes: Number(professionalPhoto.tamanho_bytes),
+                status: String(professionalPhoto.status || "")
+            } : null,
+            cityIds: cityIds,
+            cities: cities,
+            city: appServiceCityLabel_(cities),
+            whatsapp: String(profile.whatsapp || ""),
+            priceMode: servicePrice.priceMode,
+            priceCents: servicePrice.priceCents,
+            images: appGetServiceImages_(
+                String(service.id_servico),
+                true,
+                imageIndexes.serviceImagesByService
+            ).map(function (image) {
+                return {
+                    id: image.id,
+                    order: image.order,
+                    mimeType: image.mimeType,
+                    sizeBytes: image.sizeBytes,
+                    status: image.status
+                };
+            })
+        };
+    });
 }
 
 
@@ -2121,7 +2162,8 @@ function appGetPublicProfessional_(payload) {
     }
 
     var city = appFind_("CIDADES", "id_cidade", String(profile.id_cidade_principal || ""));
-    var photo = appGetProfilePhoto_(profileId);
+    var imageIndexes = appBuildImageIndexes_();
+    var photo = imageIndexes.profilePhotoById[profileId] || null;
     var publicProfile = {
         id: profileId,
         serviceDisplayMode: String(profile.modo_exibicao_servicos || "") === "featured" ? "featured" : "all",
@@ -2190,7 +2232,11 @@ function appGetPublicProfessional_(payload) {
             whatsapp: String(profile.whatsapp || ""),
             priceMode: servicePrice.priceMode,
             priceCents: servicePrice.priceCents,
-            images: appGetServiceImages_(String(service.id_servico), true).map(function (image) {
+            images: appGetServiceImages_(
+                String(service.id_servico),
+                true,
+                imageIndexes.serviceImagesByService
+            ).map(function (image) {
                 return {
                     id: image.id,
                     order: image.order,
@@ -3414,11 +3460,14 @@ function appSetServiceImagesVisibility_(serviceId, publicAccess) {
     }
 }
 
-function appGetServiceImages_(serviceId, publicAccess) {
-    return appRecords_("IMAGENS")
-        .filter(function (item) {
+function appGetServiceImages_(serviceId, publicAccess, serviceImagesByService) {
+    var rows = serviceImagesByService
+        ? (serviceImagesByService[String(serviceId)] || [])
+        : appRecords_("IMAGENS").filter(function (item) {
             return String(item.id_servico) === String(serviceId) && String(item.status) === "active";
-        })
+        });
+
+    return rows.slice()
         .sort(function (left, right) { return Number(left.ordem_exibicao) - Number(right.ordem_exibicao); })
         .map(function (item) {
             return {
