@@ -685,10 +685,10 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 33a3d1a93c70dc1655f29dcfeb5045c97c3abe70
-- **Data do commit:** 2026-12-11T14:24:02-03:00
-- **Mensagem do commit:** feat(observability): correlacionar métricas Apps Script e Vercel
-- **Branch desta execução:** dev
+- **Commit de referência:** e1bdbe7dd518527f6efcf937125655e2620c82a2
+- **Data do commit:** 2026-12-11T14:43:09-03:00
+- **Mensagem do commit:** docs(performance): detalhar contagem de leituras do harness
+- **Branch desta execução:** perf/apps-script-image-index
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 18
 - **Dependências de runtime:** 9
@@ -868,13 +868,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
-| 33a3d1a | 2026-12-11 | feat(observability): correlacionar métricas Apps Script e Vercel |
-| a9cd9e3 | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
-| 6afa59d | 2026-12-10 | feat: adicionar observabilidade operacional |
-| 7b53f1f | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
-| f03c5b5 | 2026-12-10 | refactor(city-picker): simplificar a renderização de botões e melhorar a legibilidade do código |
-| e956eff | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
-| ba8166e | 2026-12-10 | chore(.gitignore): adicionar .vercel e .env* à lista de arquivos ignorados |
-| a3aaae4 | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
+| e1bdbe7 | 2026-12-11 | docs(performance): detalhar contagem de leituras do harness |
+| 708a612 | 2026-12-11 | test(apps-script): corrigir contagens esperadas de leituras |
+| a9badeb | 2026-12-11 | docs(ai-context): atualizar snapshot automaticamente |
+| 4654e14 | 2026-12-11 | docs(architecture): documentar índice local de imagens |
+| 17fd6b1 | 2026-12-11 | docs(performance): registrar índice de imagens por execução |
+| fe1eea1 | 2026-12-11 | test(apps-script): limitar leituras de imagens por listagem |
+| c6a3c65 | 2026-12-11 | perf(apps-script): indexar imagens uma vez por execução |
+| 0662bb8 | 2026-12-11 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
