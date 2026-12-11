@@ -3,6 +3,7 @@ import { Camera, LoaderCircle, Trash2, UploadCloud, UserRound, X } from "lucide-
 import { Button } from "@/components/ui/button";
 import Skeleton from "@/components/ui/skeleton";
 import { removeProfilePhoto, uploadProfilePhoto } from "@/services/image-api";
+import { useToast } from "@/hooks/use-toast";
 
 const MAX_FILE_BYTES = 5_000_000;
 const ACCEPTED_TYPES = new Set(["image/jpeg", "image/png", "image/webp"]);
@@ -12,6 +13,7 @@ function formatFileSize(bytes) {
 }
 
 export default function ProfilePhotoManager({ user, csrfToken, onPhotoChange }) {
+    const toast = useToast();
     const [selectedFile, setSelectedFile] = useState(null);
     const [previewUrl, setPreviewUrl] = useState("");
     const [loadedPhotoUrl, setLoadedPhotoUrl] = useState("");
@@ -19,7 +21,6 @@ export default function ProfilePhotoManager({ user, csrfToken, onPhotoChange }) 
     const [uploading, setUploading] = useState(false);
     const [removing, setRemoving] = useState(false);
     const [progress, setProgress] = useState(0);
-    const [message, setMessage] = useState("");
     const abortControllerRef = useRef(null);
 
     useEffect(() => {
@@ -36,15 +37,14 @@ export default function ProfilePhotoManager({ user, csrfToken, onPhotoChange }) 
     function selectPhoto(event) {
         const file = event.target.files?.[0] || null;
         event.target.value = "";
-        setMessage("");
 
         if (!file) return;
         if (!ACCEPTED_TYPES.has(file.type)) {
-            setMessage("Use uma foto JPG, PNG ou WebP.");
+            toast.warning("Formato de imagem não aceito", "Use uma foto JPG, PNG ou WebP.");
             return;
         }
         if (file.size < 12 || file.size > MAX_FILE_BYTES) {
-            setMessage("A foto deve ter entre 12 bytes e 5 MB.");
+            toast.warning("Tamanho de imagem inválido", "A foto deve ter entre 12 bytes e 5 MB.");
             return;
         }
 
@@ -74,11 +74,13 @@ export default function ProfilePhotoManager({ user, csrfToken, onPhotoChange }) 
                 photoUrl: result.url || "",
             });
             clearSelection();
-            setMessage("Foto de perfil atualizada.");
+            toast.success("Foto de perfil atualizada com sucesso", "Sua nova foto já está vinculada ao perfil.");
         } catch (error) {
-            setMessage(error.name === "AbortError"
-                ? "Envio cancelado. A foto anterior foi preservada."
-                : error.message || "Não foi possível atualizar a foto de perfil.");
+            if (error.name === "AbortError") {
+                toast.info("Envio cancelado", "A foto anterior foi preservada.");
+            } else {
+                toast.error("Não foi possível atualizar a foto de perfil", error.message || "Tente novamente.");
+            }
         } finally {
             abortControllerRef.current = null;
             setUploading(false);
@@ -96,9 +98,9 @@ export default function ProfilePhotoManager({ user, csrfToken, onPhotoChange }) 
             await removeProfilePhoto(user.photoId, csrfToken);
             onPhotoChange({ photoId: "", photoUrl: "" });
             clearSelection();
-            setMessage("Foto removida e acesso restringido.");
+            toast.success("Foto removida com sucesso", "O acesso ao arquivo anterior foi restringido.");
         } catch (error) {
-            setMessage(error.message || "Não foi possível remover a foto de perfil.");
+            toast.error("Não foi possível remover a foto de perfil", error.message || "Tente novamente.");
         } finally {
             setRemoving(false);
         }
@@ -176,7 +178,6 @@ export default function ProfilePhotoManager({ user, csrfToken, onPhotoChange }) 
                     </div>
                 )}
                 {selectedFile && <small className="demo-profile-photo-file">{selectedFile.name} · {formatFileSize(selectedFile.size)}</small>}
-                {message && <p className="demo-service-images-message" role="status" aria-live="polite">{message}</p>}
             </div>
         </section>
     );
