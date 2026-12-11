@@ -375,6 +375,16 @@ function appFind_(sheetName, field, value) {
     return null;
 }
 
+function appEscapeRegularExpressionValue_(value) {
+    var escapeCharacter = String.fromCharCode(92);
+    var specialCharacters = escapeCharacter + "^$.*+?()[]{}|";
+    return String(value).split("").map(function (character) {
+        return specialCharacters.indexOf(character) >= 0
+            ? escapeCharacter + character
+            : character;
+    }).join("");
+}
+
 function appFindRowsByExactValues_(sheetName, field, values) {
     var exactValues = [];
     (Array.isArray(values) ? values : []).forEach(function (value) {
@@ -394,16 +404,7 @@ function appFindRowsByExactValues_(sheetName, field, values) {
     var lastRow = sheet.getLastRow();
     if (lastRow < 2) return [];
 
-    var expression = "^(?:" + exactValues.map(function (value) {
-        return value.replace(/[.*+?^$\{\}()|[\]\\]/g, "\\function appFind_(sheetName, field, value) {
-    var records = appRecords_(sheetName);
-    for (var i = 0; i < records.length; i += 1) {
-        if (String(records[i][field]) === String(value)) return records[i];
-    }
-    return null;
-}
-");
-    }).join("|") + ")$";
+    var expression = "^(?:" + exactValues.map(appEscapeRegularExpressionValue_).join("|") + ")$";
     var matches;
     var searchStartedAt = Date.now();
     appMetricAdd_("sheetFindCalls", 1);
