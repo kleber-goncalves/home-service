@@ -690,9 +690,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 4e9d322bcb266151be7dfbceb2e993349c3b19b2
-- **Data do commit:** 2026-12-11T17:29:34-03:00
-- **Mensagem do commit:** docs: preservar guia e registrar upload por arraste
+- **Commit de referência:** 366461d04196e33846e2949bb63e3d408b4df84c
+- **Data do commit:** 2026-12-11T17:30:38-03:00
+- **Mensagem do commit:** fix(images): remover import não utilizado no seletor
 - **Branch desta execução:** feat/drag-drop-service-images
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 18
@@ -876,13 +876,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| 366461d | 2026-12-11 | fix(images): remover import não utilizado no seletor |
+| f39951f | 2026-12-11 | docs(ai-context): atualizar snapshot automaticamente |
+| 81fb99f | 2026-12-11 | docs(ai-context): atualizar snapshot automaticamente |
 | 4e9d322 | 2026-12-11 | docs: preservar guia e registrar upload por arraste |
 | 800df37 | 2026-12-11 | style(images): preservar folha completa e estilizar dropzone |
 | 6c77aac | 2026-12-11 | docs(ai-context): atualizar snapshot automaticamente |
 | 072a409 | 2026-12-11 | docs: registrar upload de imagens por arraste |
 | cd5acb0 | 2026-12-11 | style(images): destacar área de arraste do upload |
-| ed9f65b | 2026-12-11 | feat(images): reutilizar validação na seleção e no drop |
-| d83e82a | 2026-12-11 | feat(images): adicionar arraste e solte no seletor |
-| 30c9b62 | 2026-12-11 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
