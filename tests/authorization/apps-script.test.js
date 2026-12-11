@@ -676,7 +676,8 @@ test("service.listMine e profile.publicSettings.get liberam o lock antes da mont
     assert.equal(settings.ok, true);
     assert.equal(settings.data.mode, "featured");
     assert.ok(Array.isArray(settings.data.featuredServiceIds));
-    assert.ok(settingsHarness.lockReadAudit.readsOutsideLock > settingsHarness.lockReadAudit.readsWhileLocked);
+    assert.ok(settingsHarness.lockReadAudit.readsOutsideLock >= 4, "Perfil e configuração devem ser consultados fora do lock");
+    assert.ok(settingsHarness.lockReadAudit.readsWhileLocked <= 6, "O lock deve conter somente autenticação e atualização de atividade");
 });
 
 test("atividade de sessão é persistida no máximo a cada 60 segundos sem alterar o timeout ocioso", () => {
