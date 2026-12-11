@@ -690,9 +690,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 8bf0045e5d8347972c5573f30250a454f1287485
-- **Data do commit:** 2026-12-11T17:07:56-03:00
-- **Mensagem do commit:** feat(feedback): criar infraestrutura global de notificações
+- **Commit de referência:** e9c249703e28e2715a264611c865c5bc372827bb
+- **Data do commit:** 2026-12-11T17:08:15-03:00
+- **Mensagem do commit:** feat(feedback): montar notificacoes globais na aplicacao
 - **Branch desta execução:** feat/global-toast-feedback
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 18
@@ -876,13 +876,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| e9c2497 | 2026-12-11 | feat(feedback): montar notificacoes globais na aplicacao |
+| 111e23a | 2026-12-11 | docs(ai-context): atualizar snapshot automaticamente |
+| 722eb07 | 2026-12-11 | docs(ai-context): atualizar snapshot automaticamente |
 | 8bf0045 | 2026-12-11 | feat(feedback): criar infraestrutura global de notificações |
 | bbe1373 | 2026-12-11 | feat(feedback): criar infraestrutura global de notificações |
 | 1bbbd89 | 2026-12-11 | feat(feedback): criar infraestrutura global de notificações |
 | eac95a7 | 2026-12-11 | docs(ai-context): atualizar snapshot automaticamente |
 | d12ffb9 | 2026-12-11 | fix(services): reduzir timeout ao editar serviço |
-| d6956a8 | 2026-12-11 | docs(ai-context): registrar hidratação direcionada validada |
-| 41543e8 | 2026-12-11 | docs(ai-context): atualizar snapshot automaticamente |
-| 2447733 | 2026-12-11 | test(apps-script): alinhar contagem com abas sintéticas vazias |
 
 <!-- END AUTO-GENERATED SECTION -->
