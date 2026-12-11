@@ -685,9 +685,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 708a61264d9f1bcd5942503de592d721f99fb5fc
-- **Data do commit:** 2026-12-11T14:43:06-03:00
-- **Mensagem do commit:** test(apps-script): corrigir contagens esperadas de leituras
+- **Commit de referência:** e1bdbe7dd518527f6efcf937125655e2620c82a2
+- **Data do commit:** 2026-12-11T14:43:09-03:00
+- **Mensagem do commit:** docs(performance): detalhar contagem de leituras do harness
 - **Branch desta execução:** perf/apps-script-image-index
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 18
@@ -868,6 +868,7 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| e1bdbe7 | 2026-12-11 | docs(performance): detalhar contagem de leituras do harness |
 | 708a612 | 2026-12-11 | test(apps-script): corrigir contagens esperadas de leituras |
 | a9badeb | 2026-12-11 | docs(ai-context): atualizar snapshot automaticamente |
 | 4654e14 | 2026-12-11 | docs(architecture): documentar índice local de imagens |
@@ -875,6 +876,5 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 | fe1eea1 | 2026-12-11 | test(apps-script): limitar leituras de imagens por listagem |
 | c6a3c65 | 2026-12-11 | perf(apps-script): indexar imagens uma vez por execução |
 | 0662bb8 | 2026-12-11 | docs(ai-context): atualizar snapshot automaticamente |
-| 33a3d1a | 2026-12-11 | feat(observability): correlacionar métricas Apps Script e Vercel |
 
 <!-- END AUTO-GENERATED SECTION -->
