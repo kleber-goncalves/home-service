@@ -123,3 +123,85 @@ test("preserva os últimos dados quando a revalidação falha e tenta novamente 
     assert.equal(recovered.error, false);
     assert.deepEqual(recovered.services, ["dados recuperados"]);
 });
+
+
+test("compartilha um polling de 15 segundos, suspende em abas ocultas e revalida ao voltar", async () => {
+    let calls = 0;
+    let currentTime = 1_000;
+    let pollCallback;
+    let pollDelay = null;
+    let clearedTimer = null;
+    const documentListeners = new Map();
+    const windowListeners = new Map();
+    const documentRef = {
+        visibilityState: "visible",
+        addEventListener: (name, callback) => documentListeners.set(name, callback),
+        removeEventListener: (name, callback) => {
+            if (documentListeners.get(name) === callback) documentListeners.delete(name);
+        },
+    };
+    const windowRef = {
+        addEventListener: (name, callback) => windowListeners.set(name, callback),
+        removeEventListener: (name, callback) => {
+            if (windowListeners.get(name) === callback) windowListeners.delete(name);
+        },
+    };
+    const store = createPublicCatalogStore(
+        async () => {
+            calls += 1;
+            return catalogSnapshot(["versão " + calls]);
+        },
+        {
+            cacheTtlMs: 15_000,
+            retryDelayMs: 30_000,
+            pollIntervalMs: 15_000,
+            now: () => currentTime,
+            documentRef,
+            windowRef,
+            setIntervalImpl: (callback, delay) => {
+                pollCallback = callback;
+                pollDelay = delay;
+                return "catalog-poll";
+            },
+            clearIntervalImpl: (timer) => {
+                clearedTimer = timer;
+            },
+        },
+    );
+
+    const unsubscribeFirst = store.subscribe(() => {});
+    const unsubscribeSecond = store.subscribe(() => {});
+
+    assert.equal(pollDelay, 15_000);
+    assert.equal(documentListeners.has("visibilitychange"), true);
+    assert.equal(windowListeners.has("focus"), true);
+
+    await store.refreshIfStale();
+    assert.equal(calls, 1);
+
+    currentTime += 15_001;
+    pollCallback();
+    await store.refreshIfStale();
+    assert.equal(calls, 2);
+    assert.deepEqual(store.getSnapshot().services, ["versão 2"]);
+
+    documentRef.visibilityState = "hidden";
+    documentListeners.get("visibilitychange")();
+    currentTime += 30_001;
+    pollCallback();
+    await Promise.resolve();
+    assert.equal(calls, 2);
+
+    documentRef.visibilityState = "visible";
+    documentListeners.get("visibilitychange")();
+    await store.refreshIfStale();
+    assert.equal(calls, 3);
+    assert.deepEqual(store.getSnapshot().services, ["versão 3"]);
+
+    unsubscribeFirst();
+    assert.equal(clearedTimer, null);
+    unsubscribeSecond();
+    assert.equal(clearedTimer, "catalog-poll");
+    assert.equal(documentListeners.has("visibilitychange"), false);
+    assert.equal(windowListeners.has("focus"), false);
+});

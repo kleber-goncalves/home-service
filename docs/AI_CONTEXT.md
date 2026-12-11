@@ -16,7 +16,7 @@
 - Não criar uma aba `CACHE` para imitar Redis. Avaliar `CacheService` somente para leituras reconstruíveis com TTL/invalidação. Sessão, autorização, status e nonce continuam na fonte persistente; nonce segue sob reserva atômica.
 - `toggleService()` agora aplica diretamente o serviço validado retornado por `service.setStatus`; `service.listMine` só é chamado como fallback se a resposta não satisfizer o contrato esperado. Em timeout/502, reconciliar o estado oficial uma única vez, sem repetir automaticamente a mutação.
 - `appRequireProfessionalSession_()` mantém a checagem de papel antes da atualização de atividade e grava `ultima_atividade_em` somente quando decorrerem pelo menos 60 segundos desde a última gravação. Os testes cobrem atividade aos 30 segundos, no limite de 60 segundos e recusa de papel diferente de professional. A alteração do Apps Script ainda depende de sincronização/publicação manual no Web App de Preview.
-- Polling global a cada segundo não foi aprovado. Priorizar atualização por resposta, foco/visibilidade e polling adaptativo somente se houver necessidade medida.
+- Polling global a cada segundo não foi aprovado: o catálogo atual dispara duas ações Apps Script por ciclo (`public.services` e `public.catalog`), até 120 chamadas/minuto por aba. Para atender a necessidade de refletir alterações feitas por outra sessão, a branch `feat/atualizacao-adaptativa-catalogo` implementa polling compartilhado do catálogo a cada 15 segundos enquanto a aba estiver visível, com single-flight, suspensão em segundo plano, revalidação por foco/visibilidade e retry de 30 segundos. A planilha continua sendo a fonte oficial; não foi criado gatilho de execução a cada segundo. CI/Preview e homologação manual desta subetapa ainda estão pendentes.
 
 ## Frente concluída — catálogo nacional de municípios e consulta por CEP (2026-12-10)
 
@@ -690,10 +690,10 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** c43a3994391ec610edb42b774eea8cf6ed5a9e63
-- **Data do commit:** 2026-12-11T18:16:17-03:00
-- **Mensagem do commit:** feat: adicionar títulos descritivos a botões e melhorar acessibilidade
-- **Branch desta execução:** dev
+- **Commit de referência:** 84f2ff65e5f4bc91d2fb9c9b61a315632570ce0c
+- **Data do commit:** 2026-12-11T18:32:36-03:00
+- **Mensagem do commit:** test(ui): alinhar expectativa à montagem atual do CityPicker
+- **Branch desta execução:** feat/atualizacao-adaptativa-catalogo
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 18
 - **Dependências de runtime:** 9
@@ -876,13 +876,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| 84f2ff6 | 2026-12-11 | test(ui): alinhar expectativa à montagem atual do CityPicker |
+| 29562cb | 2026-12-11 | docs(ai-context): atualizar snapshot automaticamente |
+| b7b3a30 | 2026-12-11 | docs(context): registrar atualização periódica do catálogo |
+| 4d8f4db | 2026-12-11 | docs(sync): registrar polling adaptativo seguro |
+| 379ea83 | 2026-12-11 | test(sync): cobrir polling adaptativo do catálogo |
+| a23cd92 | 2026-12-11 | feat(sync): revalidar catálogo a cada 15 segundos |
+| 83be481 | 2026-12-11 | docs(ai-context): atualizar snapshot automaticamente |
 | c43a399 | 2026-12-11 | feat: adicionar títulos descritivos a botões e melhorar acessibilidade |
-| 30c9b62 | 2026-12-11 | docs(ai-context): atualizar snapshot automaticamente |
-| ed2a1da | 2026-12-11 | feat(feedback): centralizar notificações globais (#86) |
-| eac95a7 | 2026-12-11 | docs(ai-context): atualizar snapshot automaticamente |
-| d12ffb9 | 2026-12-11 | fix(services): reduzir timeout ao editar serviço |
-| d6956a8 | 2026-12-11 | docs(ai-context): registrar hidratação direcionada validada |
-| 41543e8 | 2026-12-11 | docs(ai-context): atualizar snapshot automaticamente |
-| 2447733 | 2026-12-11 | test(apps-script): alinhar contagem com abas sintéticas vazias |
 
 <!-- END AUTO-GENERATED SECTION -->

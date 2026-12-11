@@ -5,7 +5,7 @@ import {
 } from "../lib/public-catalog.js";
 import { appRequest } from "./app-api.js";
 
-const PUBLIC_CATALOG_CACHE_TTL_MS = 2 * 60 * 1000;
+const PUBLIC_CATALOG_CACHE_TTL_MS = 15 * 1000;
 const PUBLIC_CATALOG_RETRY_DELAY_MS = 30 * 1000;
 
 function createInitialCatalog() {
@@ -30,7 +30,12 @@ export function createPublicCatalogStore(
     {
         cacheTtlMs = PUBLIC_CATALOG_CACHE_TTL_MS,
         retryDelayMs = PUBLIC_CATALOG_RETRY_DELAY_MS,
+        pollIntervalMs = PUBLIC_CATALOG_CACHE_TTL_MS,
         now = Date.now,
+        documentRef = typeof document === "undefined" ? null : document,
+        windowRef = typeof window === "undefined" ? null : window,
+        setIntervalImpl = globalThis.setInterval?.bind(globalThis),
+        clearIntervalImpl = globalThis.clearInterval?.bind(globalThis),
     } = {},
 ) {
     if (typeof loadCatalog !== "function") {
@@ -42,15 +47,63 @@ export function createPublicCatalogStore(
     let lastAttemptAt = null;
     let inFlight = null;
     const listeners = new Set();
+    let pollTimer = null;
+
+    function isPageVisible() {
+        return !documentRef || documentRef.visibilityState !== "hidden";
+    }
+
+    function refreshWhenVisible() {
+        if (!isPageVisible()) return Promise.resolve(snapshot);
+        return refreshIfStale();
+    }
+
+    function handleVisibilityChange() {
+        if (isPageVisible()) void refreshIfStale();
+    }
+
+    function handleWindowFocus() {
+        void refreshIfStale();
+    }
+
+    function startSynchronization() {
+        if (
+            pollIntervalMs > 0
+            && typeof setIntervalImpl === "function"
+            && pollTimer === null
+        ) {
+            pollTimer = setIntervalImpl(() => {
+                void refreshWhenVisible();
+            }, pollIntervalMs);
+        }
+
+        documentRef?.addEventListener?.("visibilitychange", handleVisibilityChange);
+        windowRef?.addEventListener?.("focus", handleWindowFocus);
+    }
+
+    function stopSynchronization() {
+        if (pollTimer !== null) {
+            clearIntervalImpl?.(pollTimer);
+            pollTimer = null;
+        }
+
+        documentRef?.removeEventListener?.("visibilitychange", handleVisibilityChange);
+        windowRef?.removeEventListener?.("focus", handleWindowFocus);
+    }
 
     function getSnapshot() {
         return snapshot;
     }
 
     function subscribe(listener) {
+        const shouldStartSynchronization = listeners.size === 0;
         listeners.add(listener);
+
+        if (shouldStartSynchronization) startSynchronization();
+
         return () => {
             listeners.delete(listener);
+            if (listeners.size === 0) stopSynchronization();
         };
     }
 

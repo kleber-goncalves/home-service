@@ -298,7 +298,7 @@ test("formulário de serviço apresenta grupos claros e mantém os controles ess
         'id="service-form-price-mode"',
         'id="service-form-price-value"',
         "CityPicker",
-        "{open && (",
+        "{open && <CityPicker",
         'mode="multiple"',
         "initialSelectedCities={initialSelectedCities}",
         "allowCep",

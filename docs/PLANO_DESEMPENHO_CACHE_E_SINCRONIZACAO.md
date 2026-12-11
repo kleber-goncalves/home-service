@@ -179,11 +179,11 @@ Uma possível evolução é uma transição explícita com versão/estado espera
 
 ### 7.1. Por que não adotar polling global de um segundo
 
-Atualizar a interface a cada segundo significa até 60 consultas por minuto para cada aba aberta. Dez abas ativas, por exemplo, podem gerar até 600 consultas por minuto, antes das ações normais do usuário.
+No catálogo atual, cada ciclo do frontend consulta separadamente `public.services` e `public.catalog`. Um polling a cada segundo pode gerar até **120 requisições de gateway/Apps Script por minuto para cada aba aberta** (duas ações por ciclo); dez abas abertas podem chegar a 1.200 requisições por minuto, antes das ações normais do usuário.
 
-Cada consulta a `/api/app` atravessa Vercel, assinatura HMAC, reserva de nonce, validação de sessão e chamadas ao Apps Script/Sheets. A frequência de um segundo pode aumentar exatamente a contenção que esta frente deseja reduzir.
+Cada ação atravessa a Function Vercel, a assinatura HMAC e a reserva de nonce em `Script Properties` protegida por `ScriptLock`. Além disso, `public.services` reconstrói índices e lê registros de usuários, profissionais, categorias, cidades, serviços e imagens; `public.catalog` consulta categorias. Não é uma simples leitura de uma célula. O aumento de frequência pode elevar leituras, execuções e contenção do mesmo lock usado por outras operações.
 
-A atualização de um segundo deve ser apenas uma hipótese de experimento isolado, nunca o padrão inicial. Não criar gatilho do Apps Script para sincronizar a planilha a cada segundo.
+A atualização de um segundo não será o padrão desta arquitetura. Também não será criado gatilho do Apps Script para executar/sincronizar a planilha a cada segundo. A fonte de dados continua sendo o Sheets; a aplicação consulta novamente a fonte quando precisa revalidar a interface.
 
 ### 7.2. Estratégia proposta
 
@@ -192,12 +192,14 @@ A atualização de um segundo deve ser apenas uma hipótese de experimento isola
 | Usuário pausa/publica um serviço e o backend confirma | Aplicar imediatamente o objeto devolvido por `service.setStatus`; usar `service.listMine` apenas como fallback se a resposta estiver incompleta/incompatível. |
 | Ação termina em timeout/502 | Não reenviar automaticamente a mutação. Fazer uma única consulta de reconciliação para descobrir o estado real. |
 | Usuário volta à aba ou janela recebe foco | Atualizar a lista se o snapshot estiver desatualizado. |
-| Painel visível e aberto, com necessidade de refletir alterações feitas por outra sessão | Provar polling adaptativo inicialmente entre 10 e 15 segundos; impedir consultas sobrepostas. |
-| Aba em segundo plano/oculta | Suspender polling periódico. |
-| Erros repetidos de sincronização | Aplicar backoff progressivo, por exemplo 15 s → 30 s → 60 s, com estado de erro visível. |
+| Catálogo público em uma aba visível | Revalidar o snapshot compartilhado a cada 15 segundos; o store mantém uma única consulta em andamento e publica o resultado para Home, catálogo, categorias e detalhes de serviços. |
+| Aba em segundo plano/oculta | Suspender consultas periódicas; revalidar ao voltar para a aba. |
+| Usuário retorna à janela (focus) | Solicitar revalidação, respeitando o TTL e evitando uma chamada redundante recém-concluída. |
+| Falha na sincronização | Preservar o último snapshot válido e respeitar o intervalo de retry de 30 segundos. |
+| Mutação confirmada no próprio fluxo | Continuar aplicando imediatamente a resposta do backend; o polling atende mudanças feitas por outra sessão/planilha. |
 | Nenhuma necessidade de atualização entre usuários | Preferir atualizar por ação, foco e navegação; não manter polling contínuo. |
 
-Os intervalos são parâmetros de teste, não compromisso de implementação. A frequência final depende do número de usuários simultâneos, da duração das chamadas, das cotas e da experiência observada.
+**Implementação inicial:** o `publicCatalogStore` usa TTL/polling de 15 segundos, um único timer compartilhado entre todos os componentes inscritos, suspensão em abas ocultas, revalidação ao recuperar visibilidade/foco e proteção single-flight contra consultas sobrepostas. O retry após erro permanece em 30 segundos. O intervalo é uma decisão conservadora inicial, não garantia de atualização em tempo real: a mudança aparece após a consulta e o tempo de resposta do Apps Script.
 
 ### 7.3. Opções para tempo real
 
@@ -353,6 +355,7 @@ Executar em cópia isolada da planilha e pasta de Drive, com dados sintéticos. 
 | Invalidação | Alterar/sincronizar cidade ou categoria | A próxima leitura não serve dado obsoleto além da regra aprovada. |
 | Imagens | Falha durante sincronização de permissões | Estado parcial é detectado, conteúdo permanece protegido e reconciliação é possível. |
 | Interface | Aba oculta, foco, retorno e queda de conexão | Sem polling desnecessário em segundo plano; atualização/reconciliação ao retornar. |
+| Polling público | Abas visíveis/ocultas, vários componentes inscritos, requisição em andamento e erro | Um único timer compartilhado; sem requisições sobrepostas; atualização em 15 s e retry de 30 s. |
 
 ### Critérios mínimos antes de integrar
 
@@ -390,6 +393,7 @@ Os alvos numéricos de latência serão definidos após medir a linha de base; n
 ## 13. Estado de implementação
 
 - A instrumentação e a correlação Apps Script → Vercel estão integradas à `dev` pelas PRs #83 e #84; eventos reais da Preview já confirmaram `appsScriptCalls`.
+- O polling adaptativo inicial do catálogo público está implementado na branch `feat/atualizacao-adaptativa-catalogo`: TTL de 15 segundos, timer único enquanto houver assinantes, suspensão em aba oculta, revalidação ao recuperar foco/visibilidade e retry de 30 segundos. A suíte de store cobre intervalo, deduplicação, aba oculta, retorno e limpeza do timer. A homologação da CI/Preview ainda está pendente.
 - O índice de imagens por execução foi integrado pela PR #85. A amostra observada reduziu `public.services` de 28 para 18 leituras e `service.listMine` de 22 para 18.
 - A primeira redução de contenção em `session.me`, `service.listMine`, `profile.publicSettings.get` e a reserva de nonce foi publicada no Web App Apps Script existente. Na amostra real de 11/12/2026, os holds observados foram 943 ms, 1.928 ms e 1.512 ms, respectivamente; a espera de nonce ainda chegou a 4.797 ms em uma chamada.
 - A revisão anterior manteve as validações e gravações críticas de `session.create` sob lock e transferiu a hidratação de cidade/foto para depois da liberação. Em uma medição real isolada, o hold caiu de 6.204 ms para 5.732 ms (-7,6%), enquanto o tempo total de `session.create` subiu para 9.140 ms.
