@@ -17,6 +17,9 @@ var APP_NONCE_PREFIX = "CONECTA_LOCAL_APP_NONCE_V1_";
 var APP_CLOCK_SKEW_MS = 5 * 60 * 1000;
 var APP_NONCE_RETENTION_MS = 10 * 60 * 1000 + 30 * 1000;
 var APP_MAX_ACTIVE_NONCES = 2500;
+var APP_NONCE_ACTIVE_COUNT_PROPERTY = APP_NONCE_PREFIX + "META_ACTIVE_COUNT";
+var APP_NONCE_LAST_SWEEP_PROPERTY = APP_NONCE_PREFIX + "META_LAST_SWEEP_MS";
+var APP_NONCE_CLEANUP_INTERVAL_MS = 60 * 1000;
 var APP_LOCK_TIMEOUT_MS = 8000;
 var APP_MAX_PAYLOAD_BYTES = 16 * 1024;
 var APP_IMAGE_MAX_PAYLOAD_BYTES = 2 * 1024 * 1024;
@@ -30,6 +33,7 @@ var APP_IMAGE_UPLOAD_TTL_MS = 24 * 60 * 60 * 1000;
 var APP_IMAGE_IN_FLIGHT_STALE_MS = 90 * 1000;
 var APP_SESSION_IDLE_MS = 30 * 60 * 1000;
 var APP_SESSION_ABSOLUTE_MS = 8 * 60 * 60 * 1000;
+var APP_SESSION_ACTIVITY_WRITE_INTERVAL_MS = 60 * 1000;
 var APP_VERIFICATION_TTL_MS = 10 * 60 * 1000;
 var APP_VERIFICATION_MAX_ATTEMPTS = 5;
 var APP_EMAIL_CHANGE_RESEND_MS = 60 * 1000;
@@ -1497,6 +1501,7 @@ function appCreateSession_(payload, nowMs) {
     });
 }
 
+
 function appRequireSession_(tokenHash, nowMs, updateActivity) {
     if (typeof tokenHash !== "string" || !/^[0-9a-f]{64}$/.test(tokenHash)) {
         throw appFault_("SESSION_INVALID", "Entre novamente para continuar.");
@@ -1528,7 +1533,8 @@ function appRequireSession_(tokenHash, nowMs, updateActivity) {
         throw appFault_("SESSION_INVALID", "Entre novamente para continuar.");
     }
 
-    if (updateActivity) {
+    // A one-minute write interval keeps a 30-minute idle policy without writing on every request.
+    if (updateActivity && nowMs - lastActivity >= APP_SESSION_ACTIVITY_WRITE_INTERVAL_MS) {
         appUpdate_("SESSOES", session._row, {
             ultima_atividade_em: new Date(nowMs).toISOString()
         });
@@ -1536,7 +1542,6 @@ function appRequireSession_(tokenHash, nowMs, updateActivity) {
 
     return { session: session, user: user };
 }
-
 function appRequireProfessionalSession_(tokenHash, nowMs, updateActivity) {
     var state = appRequireSession_(tokenHash, nowMs, false);
     if (String(state.user.papel) !== "professional") {
@@ -1552,20 +1557,25 @@ function appRequireProfessionalSession_(tokenHash, nowMs, updateActivity) {
     return state;
 }
 
+
 function appSessionMe_(payload, nowMs) {
     if (!appHasKeys_(payload, ["tokenHash"])) throw appFault_("SESSION_INVALID", "Entre novamente para continuar.");
-    return appWithLock_(function () {
-        var state = appRequireSession_(String(payload.tokenHash), nowMs, true);
-        var profile = appGetProfile_(String(state.user.id_usuario));
-        if (!profile) throw appFault_("PROFILE_UNAVAILABLE", "O perfil profissional não está disponível.");
-        return {
-            authenticated: true,
-            user: appSafeUser_(state.user, profile),
-            services: appGetServicesForUser_(String(state.user.id_usuario))
-        };
-    });
-}
 
+    // Keep only session authorization and its bounded activity write inside the global lock.
+    var state = appWithLock_(function () {
+        return appRequireSession_(String(payload.tokenHash), nowMs, true);
+    });
+
+    // Profile, city, image and service hydration is read-only and must not serialize other requests.
+    var profile = appGetProfile_(String(state.user.id_usuario));
+    if (!profile) throw appFault_("PROFILE_UNAVAILABLE", "O perfil profissional não está disponível.");
+
+    return {
+        authenticated: true,
+        user: appSafeUser_(state.user, profile),
+        services: appGetServicesForUser_(String(state.user.id_usuario))
+    };
+}
 function appLogout_(payload, nowMs) {
     if (!appHasKeys_(payload, ["tokenHash"])) throw appFault_("SESSION_INVALID", "A sessão não foi localizada.");
     return appWithLock_(function () {
@@ -1627,27 +1637,28 @@ function appGetPublicProfileFeaturedRows_(profileId) {
     });
 }
 
+
 function appGetPublicProfileSettings_(payload, nowMs) {
     if (!appHasKeys_(payload, ["tokenHash"])
         || Object.keys(payload).some(function (key) { return key !== "tokenHash"; })) {
         throw appFault_("INVALID_INPUT", "A consulta das configurações do perfil é inválida.");
     }
 
-    return appWithLock_(function () {
-        var state = appRequireProfessionalSession_(String(payload.tokenHash), nowMs, true);
-        var profile = appGetProfile_(String(state.user.id_usuario));
-        if (!profile) throw appFault_("PROFILE_UNAVAILABLE", "O perfil não está disponível.");
-        var featuredRows = appGetPublicProfileFeaturedRows_(String(profile.id_profissional));
-        featuredRows.sort(function (left, right) {
-            return Number(left.ordem_exibicao || 0) - Number(right.ordem_exibicao || 0);
-        });
-        return {
-            mode: String(profile.modo_exibicao_servicos || "") === "featured" ? "featured" : "all",
-            featuredServiceIds: featuredRows.map(function (item) { return String(item.id_servico); })
-        };
+    // Authorization and activity touch stay serialized; profile settings are read-only.
+    var state = appWithLock_(function () {
+        return appRequireProfessionalSession_(String(payload.tokenHash), nowMs, true);
     });
+    var profile = appGetProfile_(String(state.user.id_usuario));
+    if (!profile) throw appFault_("PROFILE_UNAVAILABLE", "O perfil não está disponível.");
+    var featuredRows = appGetPublicProfileFeaturedRows_(String(profile.id_profissional));
+    featuredRows.sort(function (left, right) {
+        return Number(left.ordem_exibicao || 0) - Number(right.ordem_exibicao || 0);
+    });
+    return {
+        mode: String(profile.modo_exibicao_servicos || "") === "featured" ? "featured" : "all",
+        featuredServiceIds: featuredRows.map(function (item) { return String(item.id_servico); })
+    };
 }
-
 function appUpdatePublicProfileSettings_(payload, nowMs) {
     var allowedKeys = ["tokenHash", "mode", "featuredServiceIds"];
     if (!appHasKeys_(payload, allowedKeys)
@@ -1866,14 +1877,16 @@ function appGetServicesForUser_(userId) {
     });
 }
 
+
 function appListMyServices_(payload, nowMs) {
     if (!appHasKeys_(payload, ["tokenHash"])) throw appFault_("SESSION_INVALID", "Entre novamente para continuar.");
-    return appWithLock_(function () {
-        var state = appRequireProfessionalSession_(String(payload.tokenHash), nowMs, true);
-        return { services: appGetServicesForUser_(String(state.user.id_usuario)) };
-    });
-}
 
+    // Validate ownership and touch activity under the lock; build the read-only list after release.
+    var state = appWithLock_(function () {
+        return appRequireProfessionalSession_(String(payload.tokenHash), nowMs, true);
+    });
+    return { services: appGetServicesForUser_(String(state.user.id_usuario)) };
+}
 function appCreateService_(payload, nowMs) {
     var required = ["tokenHash", "categoryId", "title", "description", "cityIds"];
     if (!appHasKeys_(payload, required)) throw appFault_("INVALID_INPUT", "Preencha nome, categoria, descrição e cidades do serviço.");
@@ -3850,6 +3863,29 @@ function appEmailChangeVerificationHmac_(secret, userId, email, code) {
     return appBytesToHex_(Utilities.computeHmacSha256Signature(message, secret, Utilities.Charset.UTF_8));
 }
 
+
+function appSweepExpiredNonces_(properties, nowMs) {
+    var all = properties.getProperties();
+    var active = 0;
+
+    Object.keys(all).forEach(function (propertyKey) {
+        if (propertyKey.indexOf(APP_NONCE_PREFIX) !== 0) return;
+        var nonceSuffix = propertyKey.substring(APP_NONCE_PREFIX.length);
+        if (!/^[a-f0-9]{64}$/.test(nonceSuffix)) return;
+
+        var expiryAt = Number(all[propertyKey]);
+        if (!Number.isFinite(expiryAt) || expiryAt <= nowMs) {
+            properties.deleteProperty(propertyKey);
+        } else {
+            active += 1;
+        }
+    });
+
+    properties.setProperty(APP_NONCE_ACTIVE_COUNT_PROPERTY, String(active));
+    properties.setProperty(APP_NONCE_LAST_SWEEP_PROPERTY, String(nowMs));
+    return active;
+}
+
 function appReserveNonce_(nonce, nowMs) {
     var lock = LockService.getScriptLock();
     var acquired = false;
@@ -3865,26 +3901,33 @@ function appReserveNonce_(nonce, nowMs) {
         holdStartedAt = Date.now();
 
         var properties = PropertiesService.getScriptProperties();
-        var all = properties.getProperties();
         var key = APP_NONCE_PREFIX + nonce;
-        if (Object.prototype.hasOwnProperty.call(all, key)) {
-            var expiry = Number(all[key]);
+        var storedExpiry = properties.getProperty(key);
+        if (storedExpiry !== null) {
+            var expiry = Number(storedExpiry);
             if (!Number.isFinite(expiry) || expiry > nowMs) return "replay";
             properties.deleteProperty(key);
         }
 
-        var active = 0;
-        Object.keys(all).forEach(function (propertyKey) {
-            if (propertyKey.indexOf(APP_NONCE_PREFIX) !== 0) return;
-            var expiryAt = Number(all[propertyKey]);
-            if (!Number.isFinite(expiryAt) || expiryAt <= nowMs) {
-                properties.deleteProperty(propertyKey);
-            } else {
-                active += 1;
-            }
-        });
+        var activeCountValue = properties.getProperty(APP_NONCE_ACTIVE_COUNT_PROPERTY);
+        var lastSweepValue = properties.getProperty(APP_NONCE_LAST_SWEEP_PROPERTY);
+        var activeCount = Number(activeCountValue);
+        var lastSweepAt = Number(lastSweepValue);
+        var needsSweep = activeCountValue === null
+            || !Number.isSafeInteger(activeCount)
+            || activeCount < 0
+            || lastSweepValue === null
+            || !Number.isFinite(lastSweepAt)
+            || nowMs < lastSweepAt
+            || nowMs - lastSweepAt >= APP_NONCE_CLEANUP_INTERVAL_MS
+            || activeCount >= APP_MAX_ACTIVE_NONCES;
 
-        if (active >= APP_MAX_ACTIVE_NONCES) return "busy";
+        // Rebuild legacy/corrupt metadata, clean periodically, and recheck before the hard cap.
+        if (needsSweep) activeCount = appSweepExpiredNonces_(properties, nowMs);
+        if (activeCount >= APP_MAX_ACTIVE_NONCES) return "busy";
+
+        // Count first: a partial property-store failure can overcount temporarily, never undercount.
+        properties.setProperty(APP_NONCE_ACTIVE_COUNT_PROPERTY, String(activeCount + 1));
         properties.setProperty(key, String(nowMs + APP_NONCE_RETENTION_MS));
         return "reserved";
     } catch (error) {
@@ -3896,7 +3939,6 @@ function appReserveNonce_(nonce, nowMs) {
         }
     }
 }
-
 function appBytesToHex_(bytes) {
     return bytes.map(function (value) {
         var unsigned = value < 0 ? value + 256 : value;
