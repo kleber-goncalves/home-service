@@ -690,9 +690,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** dc3e99073d6cfcc72fe6b4944a7d16680168d3ce
-- **Data do commit:** 2026-12-11T17:13:23-03:00
-- **Mensagem do commit:** fix(feedback): exibir notificacoes acima de dialogs nativos
+- **Commit de referência:** 91eb9ade5a2b41fbf62943953e9b1cd4b0131e7b
+- **Data do commit:** 2026-12-11T17:13:26-03:00
+- **Mensagem do commit:** fix(feedback): declarar dependencia do contexto de notificacoes
 - **Branch desta execução:** feat/global-toast-feedback
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 18
@@ -876,6 +876,7 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| 91eb9ad | 2026-12-11 | fix(feedback): declarar dependencia do contexto de notificacoes |
 | dc3e990 | 2026-12-11 | fix(feedback): exibir notificacoes acima de dialogs nativos |
 | 26c4224 | 2026-12-11 | docs(ai-context): atualizar snapshot automaticamente |
 | 57f42e2 | 2026-12-11 | docs(ai-context): atualizar snapshot automaticamente |
@@ -883,6 +884,5 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 | 0cfb558 | 2026-12-11 | fix(feedback): limitar notificacoes simultaneas |
 | 52b6f3e | 2026-12-11 | docs(ai-context): atualizar snapshot automaticamente |
 | 00a16a0 | 2026-12-11 | feat(feedback): diferenciar erros e confirmacoes de sucesso |
-| daab0b5 | 2026-12-11 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
