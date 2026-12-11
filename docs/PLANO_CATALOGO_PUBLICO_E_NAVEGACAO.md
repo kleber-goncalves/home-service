@@ -15,6 +15,16 @@
 - O card é compartilhado pela Home e pelo perfil público do profissional. Na Home, a foto vem de `public.services`; no perfil público, é reaproveitada de `professional.photo` já carregada e distribuída aos cards por `mapPublicProfessionalServices()`. Não há endpoint, coluna, aba, permissão de Drive ou alteração no Gateway.
 - Após a integração à `dev`, sincronizar o `Code.gs` com o projeto Apps Script existente, publicar nova versão da implantação Web App e validar foto ativa, ausência de foto, foto removida/ambígua e erro HTTP no Preview integrado.
 
+
+## Atualização — recomendações e diretório público de profissionais (2026-12-11)
+
+- A página de perfil público `/profissionais/:professionalId` ganhou a seção **Outros profissionais**, posicionada depois dos serviços do perfil e antes do FAQ. Ela mostra até três perfis diferentes do profissional atual.
+- Cada card usa somente dados públicos disponíveis no catálogo: foto de perfil elegível, nome público, cidades atendidas, categorias associadas e quantidade de serviços publicados. A ação individual abre `/profissionais/:professionalId`; o CTA da seção abre `/profissionais`.
+- A nova rota `/profissionais` lista os perfis públicos deduplicados por `professionalId`. A página compartilha a mesma função de agregação usada pelas recomendações, para manter contagem, categorias e localidade consistentes.
+- Fonte: `usePublicCatalog().realServices`, alimentada pela operação pública existente `public.services`. A consulta atual retorna no máximo 100 serviços; portanto, o diretório representa os profissionais identificados nesses registros, e não perfis sem serviços publicados nem uma consulta ilimitada a toda a aba `PROFISSIONAIS`.
+- O sistema ainda não possui avaliações/notas/reviews de clientes. Nenhuma estrela ou contagem de avaliações é simulada; o card apresenta a quantidade real de serviços publicados.
+- Não houve alteração no schema da planilha, na operação Apps Script, no Gateway, nas permissões do Drive ou em dados privados. A implementação reutiliza o contrato público vigente.
+
 ## 1. Objetivo
 
 Evoluir a vitrine pública do Conecta Local para que a pessoa consiga entender a proposta rapidamente, descobrir serviços por pesquisa e filtros e visualizar as imagens cadastradas por cada profissional.
@@ -63,7 +73,7 @@ Não alterar permissões do Drive, não tornar a pasta pública e não introduzi
 
 ## 3. Estrutura pública integrada e decisões mantidas
 
-A navegação atual possui quatro destinos principais:
+A navegação pública atual possui cinco destinos principais:
 
 | Rota | Finalidade |
 |---|---|

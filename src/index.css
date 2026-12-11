@@ -13495,3 +13495,381 @@ button.ui-button.ui-button--primary.ui-button--default.sair_minha_conta {
         width: auto;
     }
 }
+
+
+/* Diretório público de profissionais e recomendações no perfil. */
+.professional-directory-page {
+    background: #fff;
+}
+
+.professional-directory-hero {
+    padding: clamp(48px, 6.8vw, 88px) 0 clamp(40px, 5vw, 64px);
+    background: #fff;
+}
+
+.professional-directory-hero .catalog-back-link {
+    margin-bottom: clamp(34px, 4.5vw, 58px);
+}
+
+.professional-directory-heading {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(260px, 0.8fr);
+    align-items: end;
+    gap: clamp(28px, 6vw, 86px);
+}
+
+.professional-directory-heading h1 {
+    max-width: 820px;
+    margin: 10px 0 0;
+    color: #111820;
+    font-size: clamp(2.5rem, 5.1vw, 4.65rem);
+    font-weight: 850;
+    letter-spacing: -0.075em;
+    line-height: 1.04;
+}
+
+.professional-directory-heading > p {
+    max-width: 450px;
+    margin: 0 0 6px;
+    color: #596575;
+    font-size: clamp(0.9rem, 1.2vw, 1rem);
+    line-height: 1.75;
+}
+
+.professional-directory-content {
+    min-height: 360px;
+    padding: clamp(38px, 5vw, 66px) 0 clamp(64px, 7vw, 94px);
+    background: #f6f7f7;
+}
+
+.professional-directory-loading {
+    display: flex;
+    min-height: 220px;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: #5c6875;
+    font-size: 0.88rem;
+    font-weight: 650;
+}
+
+.professional-directory-loading-icon {
+    display: grid;
+    width: 38px;
+    height: 38px;
+    place-items: center;
+    color: var(--brand);
+    background: #fff;
+    border: 1px solid #e7ecef;
+    border-radius: 50%;
+}
+
+.professional-directory-results-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.professional-directory-results-heading h2 {
+    margin: 0;
+    color: #17202a;
+    font-size: clamp(1.2rem, 2vw, 1.55rem);
+    font-weight: 820;
+    letter-spacing: -0.045em;
+}
+
+.professional-directory-results-heading > span {
+    color: #71808e;
+    font-size: 0.76rem;
+    font-weight: 650;
+}
+
+.professional-directory-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.professional-directory-grid--preview {
+    margin-top: 24px;
+}
+
+.professional-directory-card {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 24px;
+    padding: clamp(17px, 2vw, 23px);
+    background: #f3f5f1;
+    border: 1px solid #edf0eb;
+    border-radius: 23px;
+    box-shadow: 0 6px 20px rgba(20, 33, 45, 0.025);
+    transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+
+.professional-directory-card:hover {
+    border-color: #dce5ec;
+    box-shadow: 0 14px 30px rgba(20, 33, 45, 0.075);
+    transform: translateY(-2px);
+}
+
+.professional-directory-card-top {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.professional-directory-identity {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 14px;
+}
+
+.professional-directory-avatar {
+    display: grid;
+    width: 66px;
+    height: 66px;
+    flex: 0 0 66px;
+    overflow: hidden;
+    place-items: center;
+    color: #687b8d;
+    background: #dce7e6;
+    border: 2px solid rgba(255, 255, 255, 0.88);
+    border-radius: 50%;
+}
+
+.professional-directory-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 35%;
+}
+
+.professional-directory-person {
+    min-width: 0;
+}
+
+.professional-directory-person h3 {
+    overflow: hidden;
+    margin: 0 0 6px;
+    color: #18212a;
+    font-size: 0.96rem;
+    font-weight: 820;
+    letter-spacing: -0.035em;
+    text-overflow: ellipsis;
+}
+
+.professional-directory-person p {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin: 0;
+    color: #5f6b75;
+    font-size: 0.72rem;
+    line-height: 1.4;
+}
+
+.professional-directory-person p svg {
+    flex: 0 0 auto;
+}
+
+.professional-directory-card-action {
+    display: inline-flex;
+    min-height: 39px;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 0 12px;
+    color: #fff;
+    background: #2563eb;
+    border: 1px solid #2563eb;
+    border-radius: 10px;
+    font-size: 0.7rem;
+    font-weight: 800;
+    text-decoration: none;
+    transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+
+.professional-directory-card-action:hover {
+    background: #1d4ed8;
+    border-color: #1d4ed8;
+    transform: translateY(-1px);
+}
+
+.professional-directory-card-action:focus-visible,
+.professional-directory-all-link:focus-visible {
+    outline: 3px solid rgba(37, 99, 235, 0.28);
+    outline-offset: 3px;
+}
+
+.professional-directory-card-meta {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+    gap: 12px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(85, 103, 116, 0.12);
+}
+
+.professional-directory-card-meta > div {
+    display: grid;
+    min-width: 0;
+    gap: 8px;
+}
+
+.professional-directory-card-meta > div > span {
+    color: #7b858d;
+    font-size: 0.68rem;
+    font-weight: 600;
+}
+
+.professional-directory-card-meta strong {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 6px;
+    overflow-wrap: anywhere;
+    color: #1d2730;
+    font-size: 0.72rem;
+    font-weight: 760;
+}
+
+.professional-directory-card-meta strong svg {
+    flex: 0 0 auto;
+    color: #263746;
+}
+
+.professional-directory-note {
+    margin: 20px 0 0;
+    color: #7b858d;
+    font-size: 0.72rem;
+    line-height: 1.65;
+}
+
+.professional-recommendations-section {
+    padding: clamp(54px, 6vw, 82px) 0;
+    background: #f7f8f6;
+}
+
+.professional-recommendations-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.professional-recommendations-eyebrow {
+    display: inline-block;
+    color: var(--brand);
+    font-size: 0.69rem;
+    font-weight: 820;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.professional-recommendations-heading h2 {
+    margin: 9px 0 0;
+    color: #17202a;
+    font-size: clamp(1.65rem, 3vw, 2.25rem);
+    font-weight: 850;
+    letter-spacing: -0.06em;
+    line-height: 1.1;
+}
+
+.professional-recommendations-heading p {
+    margin: 9px 0 0;
+    color: #68737d;
+    font-size: 0.84rem;
+    line-height: 1.6;
+}
+
+.professional-recommendations-action {
+    display: flex;
+    justify-content: center;
+    margin-top: 28px;
+}
+
+.professional-directory-all-link {
+    display: inline-flex;
+    min-height: 46px;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 0 19px;
+    color: #fff;
+    background: #2563eb;
+    border: 1px solid #2563eb;
+    border-radius: 11px;
+    font-size: 0.76rem;
+    font-weight: 800;
+    text-decoration: none;
+    transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+
+.professional-directory-all-link:hover {
+    background: #1d4ed8;
+    border-color: #1d4ed8;
+    transform: translateY(-1px);
+}
+
+@media (max-width: 1000px) {
+    .professional-directory-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .professional-directory-heading {
+        grid-template-columns: minmax(0, 1fr) minmax(230px, 0.72fr);
+        gap: 32px;
+    }
+}
+
+@media (max-width: 700px) {
+    .professional-directory-heading {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 18px;
+    }
+
+    .professional-directory-heading > p {
+        max-width: 620px;
+    }
+
+    .professional-directory-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .professional-directory-card {
+        gap: 19px;
+    }
+
+    .professional-directory-card-meta {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 430px) {
+    .professional-directory-card-top {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .professional-directory-card-action {
+        margin-left: 80px;
+    }
+
+    .professional-directory-results-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .professional-recommendations-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}

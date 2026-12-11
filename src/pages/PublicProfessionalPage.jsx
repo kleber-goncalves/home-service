@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { ArrowLeft, BriefcaseBusiness, MapPin, MessageCircle, UserRound } from "lucide-react";
 import SiteHeader from "@/components/home/site-header";
 import SiteFooter from "@/components/public/site-footer";
@@ -12,6 +12,9 @@ import { PublicProfessionalSkeleton } from "@/components/public/catalog-skeleton
 import { mapPublicProfessional, mapPublicProfessionalServices } from "@/lib/public-catalog";
 import { appRequest } from "@/services/app-api";
 import { FAQSection } from "@/components/home/home-sections";
+import usePublicCatalog from "@/hooks/use-public-catalog";
+import { selectPublicProfessionals } from "@/lib/public-professionals";
+import ProfessionalRecommendations from "@/components/public/professional-recommendations";
 
 const PAGE_SIZE = 12;
 
@@ -29,6 +32,7 @@ function formatServiceCount(total, mode) {
 }
 
 export default function PublicProfessionalPage({ professionalId }) {
+    const catalog = usePublicCatalog();
     const [status, setStatus] = useState("loading");
     const [professional, setProfessional] = useState(null);
     const [services, setServices] = useState([]);
@@ -87,6 +91,11 @@ export default function PublicProfessionalPage({ professionalId }) {
             setLoadingMore(false);
         }
     }
+
+    const recommendedProfessionals = useMemo(
+        () => selectPublicProfessionals(catalog.realServices, { excludeProfessionalId: professional?.id }).slice(0, 3),
+        [catalog.realServices, professional?.id],
+    );
 
     const whatsappUrl = professional ? createWhatsappUrl(professional.whatsapp, professional.name) : null;
     const cityLabel = professional?.city ? [professional.city.name, professional.city.state].filter(Boolean).join(" - ") : "Localidade não informada";
@@ -194,6 +203,9 @@ export default function PublicProfessionalPage({ professionalId }) {
                         )}
                     </div>
                 </section>
+                {status === "ready" && recommendedProfessionals.length > 0 && (
+                    <ProfessionalRecommendations professionals={recommendedProfessionals} />
+                )}
                 <FAQSection />
             </main>
             <SiteFooter />
