@@ -55,22 +55,53 @@ function createHarness(fetchImpl, options = {}) {
     });
 }
 
-function upstreamResponse(form) {
+function upstreamResponse(form, options = {}) {
     const action = form.get("action");
     const requestId = form.get("requestId");
+    const output = {
+        ok: true,
+        action,
+        requestId,
+        data: Object.hasOwn(options, "data") ? options.data : { accepted: true },
+    };
+    if (options.internalMetrics) output.internalMetrics = options.internalMetrics;
     return {
         ok: true,
         status: 200,
         redirected: true,
         url: "https://script.googleusercontent.com/macros/echo?authorization-test=1",
         async text() {
-            return JSON.stringify({
-                ok: true,
-                action,
-                requestId,
-                data: { accepted: true },
-            });
+            return JSON.stringify(output);
         },
+    };
+}
+
+function appsScriptMetricsFor(form, overrides = {}) {
+    return {
+        event: "conecta_request_metrics",
+        layer: "apps_script",
+        requestId: form.get("requestId"),
+        action: form.get("action"),
+        outcome: "success",
+        errorCode: null,
+        durationMs: 27,
+        dispatchDurationMs: 22,
+        nonceLockWaitMs: 1,
+        nonceLockHoldMs: 2,
+        nonceLockTimeouts: 0,
+        businessLockAcquisitions: 1,
+        businessLockTimeouts: 0,
+        businessLockWaitMs: 3,
+        businessLockHoldMs: 9,
+        sheetReadCalls: 2,
+        sheetReadDurationMs: 7,
+        sheetRowsRead: 14,
+        sheetWriteCalls: 1,
+        sheetWriteDurationMs: 4,
+        sheetRowsWritten: 1,
+        drivePermissionCalls: 0,
+        drivePermissionDurationMs: 0,
+        ...overrides,
     };
 }
 
@@ -770,7 +801,9 @@ test("gateway registra durações por requisição sem expor dados da sessão ou
     let clock = 0;
     const handler = createHarness(async (_url, options) => {
         const form = new URLSearchParams(options.body);
-        return upstreamResponse(form);
+        return upstreamResponse(form, {
+            internalMetrics: appsScriptMetricsFor(form),
+        });
     }, {
         logger: { info: (line) => metrics.push(JSON.parse(line)) },
         monotonicNow: () => {
@@ -797,7 +830,34 @@ test("gateway registra durações por requisição sem expor dados da sessão ou
         gatewayDurationMs: 15,
         upstreamCalls: 1,
         upstreamDurationMs: 5,
+        appsScriptCalls: [{
+            action: "service.setStatus",
+            outcome: "success",
+            errorCode: null,
+            durationMs: 27,
+            dispatchDurationMs: 22,
+            nonceLockWaitMs: 1,
+            nonceLockHoldMs: 2,
+            nonceLockTimeouts: 0,
+            businessLockAcquisitions: 1,
+            businessLockTimeouts: 0,
+            businessLockWaitMs: 3,
+            businessLockHoldMs: 9,
+            sheetReadCalls: 2,
+            sheetReadDurationMs: 7,
+            sheetRowsRead: 14,
+            sheetWriteCalls: 1,
+            sheetWriteDurationMs: 4,
+            sheetRowsWritten: 1,
+            drivePermissionCalls: 0,
+            drivePermissionDurationMs: 0,
+        }],
     });
+
+    const publicBody = await response.json();
+    assert.equal(publicBody.ok, true);
+    assert.deepEqual(publicBody.data, { accepted: true });
+    assert.equal(Object.hasOwn(publicBody, "internalMetrics"), false);
 
     const serialized = JSON.stringify(metrics[0]);
     for (const sensitiveValue of [
@@ -810,6 +870,49 @@ test("gateway registra durações por requisição sem expor dados da sessão ou
     }
     assert.equal(Object.hasOwn(metrics[0], "payload"), false);
     assert.equal(Object.hasOwn(metrics[0], "cookie"), false);
+});
+
+test("gateway agrega métricas de cada chamada Apps Script em operações compostas", async () => {
+    const records = [];
+    const handler = createHarness(async (_url, options) => {
+        const form = new URLSearchParams(options.body);
+        const action = form.get("action");
+        if (action === "auth.lookup") {
+            return upstreamResponse(form, {
+                data: {
+                    algoritmo: "argon2id$v=19$m=19456,t=2,p=1",
+                    salt: "a".repeat(32),
+                    hash: Buffer.from("m".repeat(32), "utf8").toString("hex"),
+                    idUsuario: "synthetic-user",
+                },
+                internalMetrics: appsScriptMetricsFor(form, { durationMs: 31 }),
+            });
+        }
+        return upstreamResponse(form, {
+            data: { created: true },
+            internalMetrics: appsScriptMetricsFor(form, { durationMs: 19 }),
+        });
+    }, {
+        derivePasswordHashImpl: async () => Buffer.from("m".repeat(32), "utf8"),
+        logger: { info: (line) => records.push(JSON.parse(line)) },
+    });
+
+    const response = await handler(buildRequest("auth.login", {
+        email: "synthetic@example.test",
+        password: "synthetic-password",
+    }, { requestId: "metrics-login-01" }));
+    const body = await response.json();
+
+    assert.equal(response.status, 200);
+    assert.equal(body.ok, true);
+    assert.equal(Object.hasOwn(body, "internalMetrics"), false);
+    assert.deepEqual(records[0].appsScriptCalls.map((call) => ({
+        action: call.action,
+        durationMs: call.durationMs,
+    })), [
+        { action: "auth.lookup", durationMs: 31 },
+        { action: "session.create", durationMs: 19 },
+    ]);
 });
 
 test("gateway registra timeout do upstream sem registrar a mensagem original do erro", async () => {
