@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useMemo, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from "react";
 import ScrollReveal from "@/components/ui/scroll-reveal";
 import { ArrowLeft, ArrowRight, Check, Info, LockKeyhole, Mail, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -8,6 +8,7 @@ import ProfessionalDashboardSkeleton from "@/components/professional/professiona
 import MorphLoading from "@/components/ui/morph-loading";
 import { appRequest } from "@/services/app-api";
 import { useAuth } from "@/hooks/use-auth";
+import { useToast } from "@/hooks/use-toast";
 import { formatServicePriceInput, isServicePriceModeWithValue, parseServicePriceInput } from "@/lib/service-pricing";
 import { LOGIN_PROGRESS, LOGIN_READY_DISPLAY_MS, getLoginSubmitLabel, shouldShowLoginSubmitArrow } from "@/lib/auth-login-progress";
 const ProfessionalDashboardPage = lazy(() => import("@/pages/ProfessionalDashboardPage"));
@@ -52,6 +53,14 @@ function getPasswordValidation(password) {
 
 export default function AuthDemoPage({ initialMode = "login" }) {
     const { user: currentUser, csrfToken, services, setServices, updateUser, establishSession, clearSession, logout: logoutSession, isLoading: authLoading } = useAuth();
+    const toast = useToast();
+    const setNotice = useCallback((nextNotice) => {
+        if (!nextNotice) return;
+        const type = ["success", "error", "warning", "info"].includes(nextNotice.tone)
+            ? nextNotice.tone
+            : "info";
+        toast[type](nextNotice.title || "Aviso", nextNotice.message || "");
+    }, [toast]);
     const [mode, setMode] = useState(initialMode === "register" ? "register" : "login");
     const [registerStep, setRegisterStep] = useState(1);
     const [catalog, setCatalog] = useState({ categories: [] });
@@ -66,7 +75,6 @@ export default function AuthDemoPage({ initialMode = "login" }) {
     const [showServiceForm, setShowServiceForm] = useState(false);
     const [editingServiceId, setEditingServiceId] = useState(null);
     const [serviceFormError, setServiceFormError] = useState(null);
-    const [notice, setNotice] = useState(null);
     const [pageLoading, setPageLoading] = useState(true);
     const [showReadyTransition, setShowReadyTransition] = useState(false);
     const [busy, setBusy] = useState(false);
@@ -655,18 +663,18 @@ export default function AuthDemoPage({ initialMode = "login" }) {
 
             cancelServiceForm();
             setNotice(wasEditing
-                ? { title: "Serviço atualizado", message: "As alterações foram confirmadas e salvas na planilha.", tone: "info" }
-                : { title: "Serviço salvo na planilha", message: "O serviço foi cadastrado e já pode aparecer na vitrine pública.", tone: "info" });
+                ? { title: "Serviço editado com sucesso", message: "As alterações foram confirmadas e salvas na planilha.", tone: "success" }
+                : { title: "Serviço criado com sucesso", message: "O serviço foi cadastrado e já pode aparecer na vitrine pública.", tone: "success" });
         } catch (error) {
             const timedOut = error?.code === "UPSTREAM_TIMEOUT";
-            setServiceFormError({
-                title: wasEditing
-                    ? (timedOut ? "Não foi possível confirmar a atualização" : "Não foi possível atualizar")
-                    : (timedOut ? "Não foi possível confirmar o salvamento" : "Não foi possível salvar"),
-                message: timedOut
-                    ? "O servidor não respondeu a tempo. A alteração pode ter sido gravada; atualize a lista de serviços antes de tentar novamente."
-                    : error.message || "Ocorreu um erro ao salvar o serviço. Tente novamente.",
-            });
+            const title = wasEditing
+                ? (timedOut ? "Não foi possível confirmar a edição" : "Não foi possível editar o serviço")
+                : (timedOut ? "Não foi possível confirmar o cadastro" : "Não foi possível criar o serviço");
+            const message = timedOut
+                ? "O servidor não respondeu a tempo. A alteração pode ter sido gravada; atualize a lista de serviços antes de tentar novamente."
+                : error.message || "Ocorreu um erro ao salvar o serviço. Tente novamente.";
+            setServiceFormError({ title, message });
+            setNotice({ title, message, tone: "error" });
         } finally {
             setBusy(false);
         }
@@ -689,9 +697,9 @@ export default function AuthDemoPage({ initialMode = "login" }) {
             const latest = await appRequest("service.listMine", {}, csrfToken);
             setServices(latest.services || []);
             setNotice({
-                title: "Serviço removido",
-                message: "O serviço foi retirado da vitrine. Seu registro e histórico foram preservados.",
-                tone: "info",
+                title: "Serviço removido com sucesso",
+                message: "O anúncio foi retirado da vitrine. Seu registro e histórico foram preservados.",
+                tone: "success",
             });
         } catch (error) {
             setNotice({ title: "Não foi possível remover", message: error.message, tone: "warning" });
@@ -726,10 +734,22 @@ export default function AuthDemoPage({ initialMode = "login" }) {
             } else {
                 // Reconcile only when the mutation response does not satisfy its contract.
                 const latest = await appRequest("service.listMine", {}, csrfToken);
+                const confirmedService = (latest.services || []).find((item) => item.id === service.id);
+                if (confirmedService?.status !== nextStatus) {
+                    throw new Error("A lista atualizada não confirmou a mudança de situação do serviço.");
+                }
                 setServices(latest.services || []);
             }
+
+            setNotice({
+                title: nextStatus === "paused" ? "Serviço pausado com sucesso" : "Serviço publicado com sucesso",
+                message: nextStatus === "paused"
+                    ? "O serviço foi pausado e não será exibido na vitrine pública."
+                    : "O serviço voltou a ficar disponível na vitrine pública.",
+                tone: "success",
+            });
         } catch (error) {
-            setNotice({ title: "Não foi possível atualizar", message: error.message, tone: "warning" });
+            setNotice({ title: "Não foi possível atualizar o serviço", message: error.message, tone: "error" });
         } finally {
             setBusy(false);
         }
@@ -804,7 +824,6 @@ export default function AuthDemoPage({ initialMode = "login" }) {
                     activeServices={activeServices}
                     pausedServices={pausedServices}
                     removedServices={removedServices}
-                    notice={notice}
                     busy={busy}
                     isEditingProfile={isEditingProfile}
                     cancelProfileEditing={cancelProfileEditing}
@@ -912,13 +931,6 @@ export default function AuthDemoPage({ initialMode = "login" }) {
                                 <strong>Protótipo acadêmico:</strong> use dados fictícios. O cadastro, o hash de senha, a sessão e os serviços são gravados na planilha do projeto. O código de confirmação é mostrado na tela; nenhum e-mail é enviado.
                             </p>
                         </div>
-
-                        {notice && (
-                            <div className={"auth-demo-feedback auth-demo-feedback--" + notice.tone} role="status" aria-live="polite">
-                                <strong>{notice.title}</strong>
-                                <p>{notice.message}</p>
-                            </div>
-                        )}
 
                         {isVerify ? (
                             <form className="auth-demo-form" onSubmit={submitVerification}>
