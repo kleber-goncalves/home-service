@@ -690,9 +690,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** e36bc38241cabcb6cce469150e5c5082a444a0cd
-- **Data do commit:** 2026-12-11T17:10:21-03:00
-- **Mensagem do commit:** feat(feedback): centralizar retorno das configuracoes publicas
+- **Commit de referência:** 00a16a094c1c2fa2ec7aeee6738eae3378f2f126
+- **Data do commit:** 2026-12-11T17:10:58-03:00
+- **Mensagem do commit:** feat(feedback): diferenciar erros e confirmacoes de sucesso
 - **Branch desta execução:** feat/global-toast-feedback
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 18
@@ -876,13 +876,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| 00a16a0 | 2026-12-11 | feat(feedback): diferenciar erros e confirmacoes de sucesso |
+| daab0b5 | 2026-12-11 | docs(ai-context): atualizar snapshot automaticamente |
 | e36bc38 | 2026-12-11 | feat(feedback): centralizar retorno das configuracoes publicas |
 | 0ce349f | 2026-12-11 | fix(feedback): remover estado legado da foto de perfil |
 | e34183f | 2026-12-11 | docs(ai-context): atualizar snapshot automaticamente |
 | 75c728b | 2026-12-11 | feat(feedback): notificar operacoes de imagens dos servicos |
 | beb8ba6 | 2026-12-11 | docs(ai-context): atualizar snapshot automaticamente |
 | 681b681 | 2026-12-11 | feat(feedback): notificar edicao e remocao da foto de perfil |
-| 5f8b50c | 2026-12-11 | refactor(feedback): remover alertas locais do painel |
-| d957523 | 2026-12-11 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
