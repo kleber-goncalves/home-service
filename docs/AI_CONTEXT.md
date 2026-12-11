@@ -690,10 +690,10 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 9fb9fab1e03991b6b3e7a6f5e41f20b3c3bca035
-- **Data do commit:** 2026-12-11T17:13:48-03:00
-- **Mensagem do commit:** fix(feedback): preservar posicao responsiva no popover
-- **Branch desta execução:** feat/global-toast-feedback
+- **Commit de referência:** ed2a1da6ba52ed0b004da76e0e2d6746f3aebc7f
+- **Data do commit:** 2026-12-11T17:16:09-03:00
+- **Mensagem do commit:** feat(feedback): centralizar notificações globais (#86)
+- **Branch desta execução:** dev
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 18
 - **Dependências de runtime:** 9
@@ -876,13 +876,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
-| 9fb9fab | 2026-12-11 | fix(feedback): preservar posicao responsiva no popover |
-| 377f493 | 2026-12-11 | docs(ai-context): atualizar snapshot automaticamente |
-| f5dc459 | 2026-12-11 | fix(feedback): posicionar notificacoes na camada superior |
-| 37d1f38 | 2026-12-11 | docs(ai-context): atualizar snapshot automaticamente |
-| 91eb9ad | 2026-12-11 | fix(feedback): declarar dependencia do contexto de notificacoes |
-| dc3e990 | 2026-12-11 | fix(feedback): exibir notificacoes acima de dialogs nativos |
-| 26c4224 | 2026-12-11 | docs(ai-context): atualizar snapshot automaticamente |
-| 57f42e2 | 2026-12-11 | docs(ai-context): atualizar snapshot automaticamente |
+| ed2a1da | 2026-12-11 | feat(feedback): centralizar notificações globais (#86) |
+| eac95a7 | 2026-12-11 | docs(ai-context): atualizar snapshot automaticamente |
+| d12ffb9 | 2026-12-11 | fix(services): reduzir timeout ao editar serviço |
+| d6956a8 | 2026-12-11 | docs(ai-context): registrar hidratação direcionada validada |
+| 41543e8 | 2026-12-11 | docs(ai-context): atualizar snapshot automaticamente |
+| 2447733 | 2026-12-11 | test(apps-script): alinhar contagem com abas sintéticas vazias |
+| 89ed5b1 | 2026-12-11 | docs(ai-context): atualizar snapshot automaticamente |
+| b5c5207 | 2026-12-11 | test(apps-script): ajustar expectativa de pesquisas na hidratação |
 
 <!-- END AUTO-GENERATED SECTION -->
