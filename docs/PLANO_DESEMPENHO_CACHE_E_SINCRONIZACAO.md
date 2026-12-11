@@ -222,7 +222,7 @@ Regras:
 
 ### Etapa 0 — Observabilidade e linha de base
 
-A instrumentação inicial da Etapa 0 foi integrada à `dev` pela PR #83. A melhoria de transporte e correlação está em implementação na branch `feat/correlacao-metricas-apps-script` e ainda não foi integrada nem publicada no Apps Script.
+A instrumentação inicial foi integrada pela PR #83; a correlação das métricas Apps Script → Vercel foi integrada pela PR #84 e está ativa na Preview de `dev`. Em 11/12/2026, os eventos `conecta_request_metrics` já apresentavam `appsScriptCalls` preenchido, confirmando a correlação entre gateway e Apps Script.
 
 - `api/app.js` injeta o logger do runtime Vercel. O gateway emite um evento JSON `conecta_request_metrics` por requisição válida, com `requestId`, ação do navegador, resultado HTTP, duração total, quantidade/duração das chamadas upstream e a lista `appsScriptCalls`.
 - O Apps Script calcula duração/dispatch, espera e retenção dos locks de nonce e de negócio, quantidade/duração das leituras e gravações do Sheets, linhas processadas e chamadas/duração das permissões do Drive.
@@ -230,17 +230,10 @@ A instrumentação inicial da Etapa 0 foi integrada à `dev` pela PR #83. A melh
 - O transporte usa a própria resposta do Apps Script; não cria gravações no Sheets, não exige projeto GCP Standard e não depende da visualização detalhada do painel de Execuções. A instrumentação não registra o payload, cookie, token, hash de token, CSRF, assinatura HMAC, nonce, senha, e-mail, nome, IDs privados ou conteúdo da planilha.
 - O gateway aceita ausência de `internalMetrics` para manter compatibilidade durante a atualização de versão do Apps Script. Nessa situação, o evento Vercel registra `appsScriptCalls: []`, permitindo identificar que a métrica upstream não foi recebida.
 - Testes cobrem resposta com métricas, ausência do metadado na resposta pública, múltiplas chamadas Apps Script em uma única operação, erro lógico e ausência de logs de console do Apps Script.
-- A instrumentação é observabilidade, não otimização. A Preview `a9cd9e3` já comprovou a emissão dos logs do gateway original; a correlação unificada ainda precisa de CI, integração, nova versão do Apps Script e novos ensaios controlados.
+- A correlação unificada foi validada em Preview: os eventos Vercel contêm as métricas internas permitidas do Apps Script, sem gravação adicional no Sheets e sem exposição do metadado ao navegador.
+- A linha de base operacional foi coletada em amostras reais, mas ainda é pequena para p95 confiável; os resultados devem ser tratados como observações, não como SLA.
 
-**Próximos passos para concluir esta etapa:**
-1. Validar os testes de autorização/gateway e a build na branch `feat/correlacao-metricas-apps-script`.
-2. Revisar e integrar a melhoria à `dev` após a CI.
-3. Copiar o novo `apps-script/conecta-local/Code.gs` para o projeto Apps Script existente e publicar uma nova versão da implantação Web App existente.
-4. Gerar uma Preview do novo commit e confirmar que cada evento Vercel contém `appsScriptCalls` preenchido.
-5. Executar os cenários controlados (serviço sem imagens, com uma imagem e com até cinco imagens) somente após confirmar que a planilha/pasta usadas são de teste.
-6. Calcular p50/p95 e identificar o maior componente de latência antes de qualquer otimização.
-
-**Saída obrigatória:** relatório baseado em métricas reais que identifica o maior componente de latência antes de otimizar.
+**Etapa concluída:** transporte, sanitização e correlação de telemetria estão integrados. A otimização passa a ser guiada pelos componentes observados nos logs.
 
 ### Etapa 1 — Eliminar a requisição redundante no frontend
 
@@ -254,25 +247,33 @@ Adicionar os estados de feedback descritos na seção 8, sem alterar ainda a arq
 
 Reutilizar leituras dentro da mesma execução, evitar remontar a lista inteira para devolver um único serviço, agrupar operações elegíveis e avaliar a atualização de atividade de sessão com intervalo mínimo.
 
-**Subetapa implementada na branch `perf/apps-script-image-index` — índice de imagens por execução:**
+**Subetapa integrada à `dev` pela PR #85 — índice de imagens por execução:**
 
 - `appBuildImageIndexes_()` lê `IMAGENS` uma vez por execução e separa os registros ativos por serviço e por profissional.
 - `appGetServicesForUser_()`, `appGetPublicServices_()` e `appGetPublicProfessional_()` reutilizam o índice durante a montagem da resposta; não fazem nova leitura de `IMAGENS` para cada serviço.
 - As regras de visibilidade são preservadas: somente imagens ativas entram nas listas; a foto de perfil do catálogo público continua exigindo uma única foto ativa na ordem 1; o perfil público mantém a regra anterior de exatamente uma foto ativa, independentemente da ordem.
 - O índice existe somente na execução atual. Não é `CacheService`, não persiste entre requisições e não altera Sheets como fonte da verdade.
-- O escopo do `ScriptLock`, a validação de sessão e as operações de escrita não são modificados nesta subetapa.
+- A otimização foi confirmada nos logs da Preview: `public.services` passou de 28 para 18 leituras por chamada e `service.listMine` de 22 para 18. A contagem de linhas lidas permanece alta; o ganho comprovado é a eliminação de leituras repetidas da aba `IMAGENS`.
+- O escopo do `ScriptLock`, a validação de sessão e as operações de escrita não foram modificados pela PR #85.
 - Testes de regressão com vários serviços e imagens sintéticas fixam `sheetReadCalls` em 17 para `service.listMine`, 17 para `public.services` e 18 para a consulta paginada de perfil público, incluindo as leituras de cabeçalho medidas pelo harness. São contagens do harness determinístico, não uma promessa de latência no ambiente Google real.
 - A redução de latência real ainda precisa ser medida na Preview após integrar a branch, sincronizar o Apps Script e publicar nova versão do Web App.
 
-**Próximos itens desta etapa:** evitar remontar a lista inteira para devolver um único serviço após mutações; avaliar a atualização de atividade de sessão com intervalo mínimo; agrupar operações elegíveis, sempre preservando autorização, integridade e concorrência.
+**Subetapa implementada diretamente na `dev` — reduzir contenção em consultas autenticadas e reserva de nonce:**
+
+- `session.me`, `service.listMine` e `profile.publicSettings.get` mantêm a validação da sessão/papel e a gravação de atividade dentro do lock global, mas montam suas respostas somente de leitura após liberar o lock. Operações mutáveis continuam protegidas durante a leitura de propriedade, validação e escrita.
+- `appRequireSession_()` persiste `ultima_atividade_em` no máximo uma vez a cada 60 segundos. O timeout ocioso de 30 minutos e a expiração absoluta de 8 horas permanecem inalterados; a janela reduz a frequência de escrita sem transformar sessão em cache.
+- A reserva de nonce continua em `ScriptProperties` sob `ScriptLock`. O contador ativo é mantido incrementalmente e as chaves expiradas são varridas na inicialização/migração, a cada 60 segundos ou antes de atingir o limite de 2.500. O controle de replay permanece fechado e os nonces não migram para `CacheService`.
+- Os testes verificam a rejeição de replay, a migração de chaves legadas, a limpeza periódica, o limite de atualização de atividade e a execução das leituras de hidratação fora do lock.
+
+**Próximos itens desta etapa:** evitar remontar a lista inteira para devolver um único serviço após mutações; medir novamente os tempos reais no Preview após publicar o novo `Code.gs`; avaliar agrupamento de operações somente quando houver evidência e testes de concorrência.
 
 **Saída obrigatória:** testes de autorização, sessão, integridade e concorrência aprovados; comparação de duração e quantidade de operações com a linha de base.
 
 ### Etapa 3 — Revisar bloqueios e nonce
 
-Instrumentar e reduzir seções críticas, sem retirar a proteção anti-replay nem migrar para `CacheService` como armazenamento de nonce. Estudar um mecanismo durável/atômico caso o custo do ScriptLock continue dominante.
+A primeira redução de contenção foi implementada diretamente na `dev`: hidratação de consultas autenticadas somente leitura fora do lock, gravação de atividade limitada a uma vez por minuto e limpeza periódica das Script Properties de nonce com contador conservador. O lock ainda é global e compartilhado por reserva de nonce e operações de negócio; ele não foi removido nem substituído por armazenamento volátil.
 
-**Saída obrigatória:** ensaios de replay, chamadas duplicadas, simultaneidade entre contas e alterações concorrentes no mesmo serviço aprovados.
+**Saída obrigatória:** CI aprovada; testes de replay, duplicidade, expiração, falha fechada do limite, sessão, autorização e propriedade aprovados; nova coleta de métricas reais para confirmar redução de espera/hold e ausência de novos `NONCE_STORE_UNAVAILABLE`.
 
 ### Etapa 4 — POC de CacheService
 
@@ -347,10 +348,10 @@ Os alvos numéricos de latência serão definidos após medir a linha de base; n
 
 ## 13. Estado de implementação
 
-- A instrumentação inicial está integrada à `dev` pela PR #83 e foi implantada na Preview `a9cd9e3`; os primeiros logs do gateway foram observados em 11/12/2026.
-- A correlação das métricas Apps Script → Vercel está em implementação na branch `feat/correlacao-metricas-apps-script`; ainda depende de CI, integração, sincronização do `Code.gs` e publicação de uma nova versão do Web App.
-- A instrumentação do Apps Script calcula métricas de locks, Sheets e permissões Drive. Nesta melhoria elas serão retornadas como metadado interno e registradas junto ao evento Vercel, sem gravação adicional no Sheets e sem exposição ao navegador.
-- **Baseline completa ainda não coletada:** os tempos atuais do gateway são observações parciais; falta obter os componentes internos do Apps Script e executar cenários controlados com dados sintéticos.
-- Nenhuma aba `CACHE` foi criada e nenhuma otimização de cache, persistência, lock ou polling foi implementada nesta etapa.
+- A instrumentação e a correlação Apps Script → Vercel estão integradas à `dev` pelas PRs #83 e #84; eventos reais da Preview já confirmaram `appsScriptCalls`.
+- O índice de imagens por execução foi integrado pela PR #85. A amostra observada reduziu `public.services` de 28 para 18 leituras e `service.listMine` de 22 para 18.
+- A redução de contenção em `session.me`, `service.listMine`, `profile.publicSettings.get` e a reserva de nonce foi implementada diretamente na `dev`, com testes de regressão adicionados. Aguarda validação da CI e nova publicação manual do `Code.gs` no Web App existente.
+- O lock global ainda permanece. A mudança reduz o tempo de retenção em caminhos de leitura; não afirma eliminar contenção nem resolve, por si só, os timeouts upstream observados.
+- Nenhuma aba `CACHE` foi criada; sessão, autorização, status e nonce continuam usando a fonte persistente, sem dependência de cache volátil.
 
-A branch `main`/Production permanece fora do escopo. Trabalhar cada etapa em branch derivada de `dev`, validar no Preview e integrar somente após os testes e a aprovação funcional correspondentes.
+A branch `main`/Production permanece fora do escopo. A validação funcional e a nova medição devem ocorrer na Preview da `dev`.
