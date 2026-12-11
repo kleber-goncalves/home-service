@@ -690,10 +690,10 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 84f2ff65e5f4bc91d2fb9c9b61a315632570ce0c
-- **Data do commit:** 2026-12-11T18:32:36-03:00
-- **Mensagem do commit:** test(ui): alinhar expectativa à montagem atual do CityPicker
-- **Branch desta execução:** feat/atualizacao-adaptativa-catalogo
+- **Commit de referência:** 7e2370e4cc0754af1220dd3b99efb26fbb99a0b8
+- **Data do commit:** 2026-12-11T18:34:43-03:00
+- **Mensagem do commit:** feat(sync): atualizar catálogo público automaticamente (#88)
+- **Branch desta execução:** dev
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 18
 - **Dependências de runtime:** 9
@@ -876,13 +876,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
-| 84f2ff6 | 2026-12-11 | test(ui): alinhar expectativa à montagem atual do CityPicker |
-| 29562cb | 2026-12-11 | docs(ai-context): atualizar snapshot automaticamente |
-| b7b3a30 | 2026-12-11 | docs(context): registrar atualização periódica do catálogo |
-| 4d8f4db | 2026-12-11 | docs(sync): registrar polling adaptativo seguro |
-| 379ea83 | 2026-12-11 | test(sync): cobrir polling adaptativo do catálogo |
-| a23cd92 | 2026-12-11 | feat(sync): revalidar catálogo a cada 15 segundos |
+| 7e2370e | 2026-12-11 | feat(sync): atualizar catálogo público automaticamente (#88) |
 | 83be481 | 2026-12-11 | docs(ai-context): atualizar snapshot automaticamente |
 | c43a399 | 2026-12-11 | feat: adicionar títulos descritivos a botões e melhorar acessibilidade |
+| 30c9b62 | 2026-12-11 | docs(ai-context): atualizar snapshot automaticamente |
+| ed2a1da | 2026-12-11 | feat(feedback): centralizar notificações globais (#86) |
+| eac95a7 | 2026-12-11 | docs(ai-context): atualizar snapshot automaticamente |
+| d12ffb9 | 2026-12-11 | fix(services): reduzir timeout ao editar serviço |
+| d6956a8 | 2026-12-11 | docs(ai-context): registrar hidratação direcionada validada |
 
 <!-- END AUTO-GENERATED SECTION -->
