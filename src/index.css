@@ -13456,3 +13456,17 @@ button.ui-button.ui-button--primary.ui-button--default.sair_minha_conta {
         transition: none;
     }
 }
+
+
+/* Manual popover keeps global notices visible above native dialog top layers. */
+.app-toast-viewport[popover] {
+    position: fixed;
+    inset: auto;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    color: inherit;
+    background: transparent;
+    border: 0;
+    max-height: none;
+}
