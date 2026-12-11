@@ -2104,12 +2104,12 @@ test("as imagens de serviço publicado ficam públicas e são restringidas ao pa
     assert.equal(paused.ok, true);
     assert.equal(file.sharing, "PRIVATE");
 
-    const statusMetrics = harness.metricsLogs()
-        .filter((line) => line.indexOf('"action":"service.setStatus"') !== -1)
-        .map((line) => JSON.parse(line));
-    assert.equal(statusMetrics.length, 1);
-    assert.equal(statusMetrics[0].drivePermissionCalls, 1);
-    assert.ok(statusMetrics[0].drivePermissionDurationMs >= 0);
+    const statusMetrics = paused.internalMetrics;
+    assert.ok(statusMetrics);
+    assert.equal(statusMetrics.action, "service.setStatus");
+    assert.equal(statusMetrics.drivePermissionCalls, 1);
+    assert.ok(statusMetrics.drivePermissionDurationMs >= 0);
+    assert.deepEqual(harness.metricsLogs(), []);
 
     const published = harness.call("service.setStatus", {
         tokenHash: TOKEN_HASH_A,
@@ -2854,12 +2854,9 @@ test("Apps Script registra métricas de Sheets e bloqueios sem dados sensíveis"
 
     assert.equal(result.ok, true);
 
-    const metricsEntries = harness.metricsLogs()
-        .filter((line) => line.indexOf('"event":"conecta_request_metrics"') !== -1)
-        .map((line) => JSON.parse(line));
-    assert.equal(metricsEntries.length, 1);
-
-    const metrics = metricsEntries[0];
+    const metrics = result.internalMetrics;
+    assert.ok(metrics);
+    assert.deepEqual(harness.metricsLogs(), []);
     assert.equal(metrics.layer, "apps_script");
     assert.equal(metrics.requestId, "authz-request-0001");
     assert.equal(metrics.action, "service.setStatus");
@@ -2904,13 +2901,13 @@ test("Apps Script registra erro lógico e limpa o contexto de métricas entre ch
     assert.equal(denied.error.code, "SERVICE_NOT_FOUND");
     assert.equal(accepted.ok, true);
 
-    const metricsEntries = harness.metricsLogs()
-        .filter((line) => line.indexOf('"event":"conecta_request_metrics"') !== -1)
-        .map((line) => JSON.parse(line));
-    assert.equal(metricsEntries.length, 2);
-    assert.deepEqual(metricsEntries.map((entry) => entry.outcome), ["error", "success"]);
-    assert.equal(metricsEntries[0].errorCode, "SERVICE_NOT_FOUND");
-    assert.equal(metricsEntries[1].errorCode, null);
-    assert.equal(metricsEntries[0].requestId, "authz-request-0001");
-    assert.equal(metricsEntries[1].requestId, "authz-request-0002");
+    assert.deepEqual([
+        denied.internalMetrics.outcome,
+        accepted.internalMetrics.outcome,
+    ], ["error", "success"]);
+    assert.equal(denied.internalMetrics.errorCode, "SERVICE_NOT_FOUND");
+    assert.equal(accepted.internalMetrics.errorCode, null);
+    assert.equal(denied.internalMetrics.requestId, "authz-request-0001");
+    assert.equal(accepted.internalMetrics.requestId, "authz-request-0002");
+    assert.deepEqual(harness.metricsLogs(), []);
 });
