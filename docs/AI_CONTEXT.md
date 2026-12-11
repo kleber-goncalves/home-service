@@ -690,10 +690,10 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** d12ffb97e986179a8461ce22ee905fb37cbc0cc4
-- **Data do commit:** 2026-12-11T16:56:26-03:00
-- **Mensagem do commit:** fix(services): reduzir timeout ao editar serviço
-- **Branch desta execução:** dev
+- **Commit de referência:** 1bbbd89d73b716a27f374e00574df88052051386
+- **Data do commit:** 2026-12-11T17:07:51-03:00
+- **Mensagem do commit:** feat(feedback): criar infraestrutura global de notificações
+- **Branch desta execução:** feat/global-toast-feedback
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 18
 - **Dependências de runtime:** 9
@@ -830,11 +830,14 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 - src/contexts/auth-provider.jsx
 - src/contexts/dialog-portal-context.js
 - src/contexts/smooth-scroll-provider.jsx
+- src/contexts/toast-context.jsx
+- src/contexts/toast-provider.jsx
 - src/data/homepage.js
 - src/hooks/use-auth.js
 - src/hooks/use-interactive-fill.js
 - src/hooks/use-public-catalog.js
 - src/hooks/use-scroll-reveal.js
+- src/hooks/use-toast.js
 - src/lib/auth-login-progress.js
 - src/lib/home-featured-services.js
 - src/lib/interactive-fill.js
@@ -873,13 +876,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| 1bbbd89 | 2026-12-11 | feat(feedback): criar infraestrutura global de notificações |
+| eac95a7 | 2026-12-11 | docs(ai-context): atualizar snapshot automaticamente |
 | d12ffb9 | 2026-12-11 | fix(services): reduzir timeout ao editar serviço |
 | d6956a8 | 2026-12-11 | docs(ai-context): registrar hidratação direcionada validada |
 | 41543e8 | 2026-12-11 | docs(ai-context): atualizar snapshot automaticamente |
 | 2447733 | 2026-12-11 | test(apps-script): alinhar contagem com abas sintéticas vazias |
 | 89ed5b1 | 2026-12-11 | docs(ai-context): atualizar snapshot automaticamente |
 | b5c5207 | 2026-12-11 | test(apps-script): ajustar expectativa de pesquisas na hidratação |
-| 41c1170 | 2026-12-11 | docs(ai-context): atualizar snapshot automaticamente |
-| 0132176 | 2026-12-11 | fix(apps-script): corrigir escape do TextFinder |
 
 <!-- END AUTO-GENERATED SECTION -->
