@@ -29,7 +29,7 @@
 6. Criação e edição dos próprios serviços; pausa, publicação e remoção lógica.
 7. O formulário atual de serviço recebe nome, categoria, descrição e municípios atendidos. A criação publica o serviço após a validação; a interface ainda não oferece salvar rascunho.
 8. Associação de um ou mais municípios por serviço.
-9. Upload, substituição e remoção de até cinco imagens por serviço, conforme as regras de elegibilidade. No painel, as imagens podem ser adicionadas tanto pela seleção tradicional de arquivos quanto por arrastar e soltar na área de upload; ambos os caminhos usam a mesma validação de JPG/PNG/WebP, limite de 5 MB e fila de pré-visualização.
+9. Upload, substituição e remoção de até cinco imagens por serviço, conforme as regras de elegibilidade. No painel, as imagens podem ser adicionadas pela seleção tradicional de arquivos ou por arrastar e soltar na área de upload; ambos os caminhos usam a mesma validação de JPG/PNG/WebP, limite de 5 MB e fila de pré-visualização.
 10. Solicitação de alteração de e-mail com reautenticação e confirmação demonstrativa; após a confirmação, as sessões anteriores são revogadas e é necessário entrar novamente.
 11. Dashboard profissional com resumo de serviços, distribuição por categoria/cidade, situação e cobertura de imagens. Os indicadores representam dados de gestão da conta, não audiência.
 12. Em **Meus serviços**, existem filtros por situação (todos, publicados, em pausa, rascunhos, suspensos e removidos); ainda não existe pesquisa textual por nome, categoria ou cidade.
@@ -63,3 +63,18 @@
 
 ## Roteiro de apresentação
 
+1. Mostrar a homepage e realizar uma pesquisa pública por sinônimo (por exemplo, `faxina`) e por nome de profissional.
+2. Abrir o catálogo, combinar pesquisa com categoria/cidade e verificar os resultados.
+3. Entrar em um detalhe, navegar pela galeria e demonstrar o contato pelo WhatsApp de um serviço fictício.
+4. Entrar na área do profissional, editar o perfil e mostrar a foto de perfil.
+5. Criar ou editar um serviço, alterar seu estado e mostrar a cobertura por cidades.
+6. Demonstrar os filtros por situação em Meus serviços e o dashboard de gestão.
+7. Mostrar o gerenciamento de imagens de um serviço.
+8. Demonstrar a solicitação de alteração de e-mail, deixando claro que nenhum e-mail real é enviado.
+9. Sair e entrar novamente para demonstrar persistência e sessão.
+
+## Ativação e publicação
+
+O ambiente integrado já está configurado para o Preview da branch `dev`. O código de `apps-script/conecta-local/Code.gs` não se sincroniza automaticamente com o Web App publicado: quando uma alteração futura modificar esse arquivo, sincronizar o código no projeto Apps Script existente e publicar uma nova versão da implantação Web App existente antes da validação integrada. Não criar uma implantação nova nem alterar o endpoint utilizado.
+
+As variáveis Vercel que conectam o Apps Script/Sheets/Drive permanecem restritas a `gitBranch: dev`. Não duplicar nem ampliar o escopo dos segredos para branches de feature. Production permanece sem backend habilitado.
