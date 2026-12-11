@@ -690,9 +690,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 4d8f4db64b43c28eb9047a6de50cc3578b19ff4a
-- **Data do commit:** 2026-12-11T18:31:00-03:00
-- **Mensagem do commit:** docs(sync): registrar polling adaptativo seguro
+- **Commit de referência:** 84f2ff65e5f4bc91d2fb9c9b61a315632570ce0c
+- **Data do commit:** 2026-12-11T18:32:36-03:00
+- **Mensagem do commit:** test(ui): alinhar expectativa à montagem atual do CityPicker
 - **Branch desta execução:** feat/atualizacao-adaptativa-catalogo
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 18
@@ -876,13 +876,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| 84f2ff6 | 2026-12-11 | test(ui): alinhar expectativa à montagem atual do CityPicker |
+| 29562cb | 2026-12-11 | docs(ai-context): atualizar snapshot automaticamente |
+| b7b3a30 | 2026-12-11 | docs(context): registrar atualização periódica do catálogo |
 | 4d8f4db | 2026-12-11 | docs(sync): registrar polling adaptativo seguro |
 | 379ea83 | 2026-12-11 | test(sync): cobrir polling adaptativo do catálogo |
 | a23cd92 | 2026-12-11 | feat(sync): revalidar catálogo a cada 15 segundos |
 | 83be481 | 2026-12-11 | docs(ai-context): atualizar snapshot automaticamente |
 | c43a399 | 2026-12-11 | feat: adicionar títulos descritivos a botões e melhorar acessibilidade |
-| 30c9b62 | 2026-12-11 | docs(ai-context): atualizar snapshot automaticamente |
-| ed2a1da | 2026-12-11 | feat(feedback): centralizar notificações globais (#86) |
-| eac95a7 | 2026-12-11 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
