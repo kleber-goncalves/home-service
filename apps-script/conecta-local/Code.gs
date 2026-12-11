@@ -1574,7 +1574,13 @@ function appRequireProfessionalSession_(tokenHash, nowMs, updateActivity) {
         throw appFault_("ROLE_FORBIDDEN", "A conta não possui permissão para esta operação.");
     }
 
-    if (updateActivity) {
+    // Preserve the one-minute activity-write interval after confirming the professional role.
+    var lastActivity = new Date(state.session.ultima_atividade_em).getTime();
+    if (
+        updateActivity
+        && Number.isFinite(lastActivity)
+        && nowMs - lastActivity >= APP_SESSION_ACTIVITY_WRITE_INTERVAL_MS
+    ) {
         appUpdate_("SESSOES", state.session._row, {
             ultima_atividade_em: new Date(nowMs).toISOString()
         });

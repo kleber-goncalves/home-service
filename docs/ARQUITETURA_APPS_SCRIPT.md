@@ -486,6 +486,7 @@ Em toda operação protegida:
 **Implementação observada no protótipo atual:**
 - `appRequireSession_` resolve a sessão pelo hash do token e retorna o registro de usuário confiável; operações de perfil/serviço não usam um `id_usuario` escolhido pelo navegador como identidade.
 - `appRequireProfessionalSession_` exige que o papel armazenado no registro confiável da conta seja exatamente `professional`; papel enviado pelo navegador não é consultado. O gate é usado em atualização de perfil, listagem, criação e alteração de estado de serviços. Falha retorna `ROLE_FORBIDDEN` (HTTP 403 no gateway).
+- Quando a operação solicita atualização de atividade, o gate profissional só grava `SESSOES.ultima_atividade_em` se já decorreram pelo menos 60 segundos desde a última gravação. A checagem do papel acontece antes dessa escrita; contas com outro papel são recusadas sem renovar a atividade. Os limites de 30 minutos de inatividade e 8 horas de expiração absoluta permanecem inalterados.
 - `appUpdateProfile_` encontra o perfil por `state.user.id_usuario` e atualiza somente nome público, apresentação, cidade principal, WhatsApp e data de atualização.
 - `appListMyServices_` obtém a lista através do perfil ligado ao usuário da sessão.
 - `appCreateService_` deriva `id_profissional` do perfil ligado à sessão; não aceita o proprietário do payload como fonte de verdade.

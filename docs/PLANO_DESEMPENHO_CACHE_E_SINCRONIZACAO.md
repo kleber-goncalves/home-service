@@ -37,13 +37,13 @@ A análise estática da branch `dev` encontrou os seguintes pontos. São fatos s
 
 | Ponto observado | Comportamento atual | Efeito potencial |
 |---|---|---|
-| `toggleService()` em `src/pages/AuthDemoPage.jsx` | Envia `service.setStatus` e, depois do sucesso, envia `service.listMine`. | Um clique bem-sucedido gera duas chamadas ao gateway/Apps Script. |
-| Resposta de `service.setStatus` | O Apps Script já monta e devolve o serviço atualizado. | O frontend descarta essa resposta e consulta a lista inteira novamente. |
+| `toggleService()` em `src/pages/AuthDemoPage.jsx` | Aplica ao estado React o serviço confirmado devolvido por `service.setStatus`; consulta `service.listMine` somente como fallback quando a resposta não satisfaz o contrato. | O fluxo normal evita uma segunda chamada ao gateway/Apps Script. |
+| Resposta de `service.setStatus` | O Apps Script devolve `{ updated: true, service }` depois de hidratar o serviço fora do lock. | O objeto devolvido é suficiente para atualizar o cartão sem reler a lista inteira. |
 | `appGetServicesForUser_()` | Lê categorias, associações de cidades e a lista de serviços para montar os cartões. | A atualização de um único serviço pode provocar leituras e mapeamentos de vários registros. |
 | `appSetServiceStatus_()` | Chama `appSetServiceImagesVisibility_()` dentro de `appWithLock_()`. | Operações no Google Drive mantêm o bloqueio global enquanto são processadas. |
 | `appWithLock_()` | Usa `LockService.getScriptLock()` com espera de até 8 segundos. | Requisições diferentes do mesmo projeto podem disputar a mesma região crítica. |
 | `appReserveNonce_()` | Usa novamente `getScriptLock()`, lê Script Properties, percorre as chaves de nonce, remove expiradas e grava a nova reserva. | Cada chamada autenticada também disputa o bloqueio usado pela proteção contra replay. |
-| `appRequireProfessionalSession_()` | Valida a sessão e, quando solicitado, atualiza `SESSOES.ultima_atividade_em`. | Operações protegidas podem escrever na planilha apenas para atualizar a atividade da sessão. |
+| `appRequireProfessionalSession_()` | Valida a sessão, confirma o papel profissional e aplica o intervalo mínimo de 60 segundos antes de atualizar `SESSOES.ultima_atividade_em`. | Evita a escrita de atividade em operações profissionais muito próximas, sem renovar sessão de papel indevido. |
 | `appRecords_()` | Lê o intervalo completo da aba solicitada e converte suas linhas em objetos. | Repetir `appFind_`/consultas de abas dentro do mesmo processamento pode repetir leituras. |
 | Timeout do gateway | `REQUEST_TIMEOUT_MS = 15.000` e `AbortSignal.timeout()` na chamada ao Apps Script. | A Vercel pode encerrar a espera e devolver erro enquanto o processamento remoto já começou ou ainda está em andamento. |
 | Interface após falha | `toggleService()` apenas apresenta aviso no `catch`; não reconcilia automaticamente. | A tela pode continuar exibindo o estado anterior mesmo quando a gravação já ocorreu. |
@@ -57,11 +57,15 @@ A análise estática da branch `dev` encontrou os seguintes pontos. São fatos s
 5. O Apps Script revalida sessão e propriedade do serviço, atualizando a atividade da sessão.
 6. A operação sincroniza permissões das imagens no Drive e altera o status em `SERVICOS`. A ordem é diferente entre pausa e publicação e existe compensação em caso de falha na publicação.
 7. O Apps Script registra auditoria sob lock; depois libera a região crítica e monta a resposta do serviço com leituras de categorias, cidades, relações, serviços e imagens.
-8. Depois da resposta de sucesso, o frontend ainda pode executar uma segunda chamada `service.listMine`; a eliminação dessa consulta redundante permanece como etapa separada do frontend.
+8. Depois da liberação do lock, o Apps Script hidrata e devolve o serviço atualizado. O React aplica esse objeto diretamente; `service.listMine` fica reservado ao fallback quando a resposta não satisfaz o contrato ou à reconciliação após resultado ambíguo.
 
 O caminho de status não é apenas uma atualização de célula. Ele coordena sessão, nonce, bloqueios, Sheets, Drive, auditoria e montagem da resposta.
 
 **Linha de base real na Preview (11/12/2026):** as execuções de pausa e retomada concluíram com HTTP 200, mas levaram 11.361 ms e 11.178 ms no Apps Script. Cada uma fez 27 leituras, leu 5.718 linhas, executou três escritas e duas chamadas de permissão no Drive. O lock ficou retido por 10.862 ms e 10.555 ms; as permissões do Drive consumiram 1.209 ms e 2.852 ms, respectivamente. A leitura de 5.718 linhas inclui a reconstrução de índices completos de `CIDADES` e `SERVICO_CIDADES` para hidratar uma resposta que contém somente o serviço alterado. São duas observações funcionais individuais, não média/p95.
+
+**Medição posterior à otimização de hidratação no backend (11/12/2026, antes da retirada da chamada redundante do frontend):** duas alterações de status retornaram HTTP 200. O Apps Script levou 9.308 ms e 10.883 ms; o lock de negócio ficou retido por 5.698 ms e 6.191 ms. A retenção média observada dessas duas execuções foi 5.944,5 ms, cerca de 44,5% abaixo da linha de base de 10.708,5 ms. A amostra é pequena e não representa p50/p95 nem garante a mesma redução sob outra carga. A hidratação fora do lock levou 3.094 ms e 4.244 ms; portanto, continua relevante para o tempo total, mas não para a contenção do lock.
+
+Na mesma janela, o frontend ainda fez uma chamada `service.listMine` após cada alteração: 18 leituras e 5.692 linhas por chamada, com 9.387 ms e 7.116 ms no gateway. A atualização local com o serviço retornado por `service.setStatus` elimina essa consulta no caminho normal. O fallback de listagem permanece somente para resposta incompleta/incompatível e para reconciliação de um resultado ambíguo.
 
 ### 3.2. Limites já identificados
 
@@ -152,7 +156,7 @@ Investigar, nesta ordem:
 2. agrupar leituras/gravações quando a regra permitir;
 3. evitar montar todos os cartões para retornar somente o serviço que foi alterado;
 4. mover a hidratação somente de leitura da resposta de `service.setStatus` para depois do lock, sem mover a sincronização de permissões do Drive nesta etapa;
-5. reduzir atualizações de `ultima_atividade_em` quando não houver necessidade de gravar em toda chamada, mantendo a semântica de expiração e testes de inatividade;
+5. limitar a escrita de `ultima_atividade_em` a no máximo uma vez a cada 60 segundos também em `appRequireProfessionalSession_()`, após confirmar o papel profissional; a alteração foi implementada e coberta por testes com atividade recente e exatamente no limite;
 6. rever a reserva de nonces e a limpeza/varredura de Script Properties, sem enfraquecer o bloqueio anti-replay;
 7. avaliar a separação entre transição de status e operações externas de permissão no Drive, com controle de estado intermediário e reconciliação.
 
@@ -185,7 +189,7 @@ A atualização de um segundo deve ser apenas uma hipótese de experimento isola
 
 | Situação | Comportamento proposto |
 |---|---|
-| Usuário pausa/publica um serviço e o backend confirma | Atualizar imediatamente o cartão com o objeto devolvido por `service.setStatus`; não chamar `service.listMine` em seguida apenas para repetir a mesma leitura. |
+| Usuário pausa/publica um serviço e o backend confirma | Aplicar imediatamente o objeto devolvido por `service.setStatus`; usar `service.listMine` apenas como fallback se a resposta estiver incompleta/incompatível. |
 | Ação termina em timeout/502 | Não reenviar automaticamente a mutação. Fazer uma única consulta de reconciliação para descobrir o estado real. |
 | Usuário volta à aba ou janela recebe foco | Atualizar a lista se o snapshot estiver desatualizado. |
 | Painel visível e aberto, com necessidade de refletir alterações feitas por outra sessão | Provar polling adaptativo inicialmente entre 10 e 15 segundos; impedir consultas sobrepostas. |
@@ -201,7 +205,7 @@ Polling é uma consulta periódica, não um mecanismo de atualização instantâ
 
 ## 8. Feedback e recuperação no frontend
 
-O fluxo atual de `toggleService()` apresenta uma mensagem no `catch`, mas não reconcilia o estado do serviço. A melhoria proposta distingue falha confirmada de resultado desconhecido.
+O fluxo de `toggleService()` aplica diretamente o serviço confirmado pelo backend e evita uma segunda listagem no caminho normal. Em caso de timeout/502, a mutação não é repetida automaticamente; o resultado precisa ser reconciliado por uma única consulta ao estado oficial. O fallback de listagem também protege contra uma resposta de sucesso que não corresponda ao contrato esperado.
 
 | Estado | Feedback esperado |
 |---|---|
@@ -334,7 +338,7 @@ Executar em cópia isolada da planilha e pasta de Drive, com dados sintéticos. 
 
 - Nenhum teste de autorização, CSRF, sessão, replay HMAC ou propriedade pode regredir.
 - Nenhuma sessão ou mudança crítica de status depende exclusivamente de cache.
-- Uma resposta de sucesso atualiza o painel sem uma segunda leitura completa e redundante.
+- Uma resposta de sucesso atualiza o painel sem uma segunda leitura completa e redundante no caminho normal; a consulta completa fica restrita a fallback/reconciliação.
 - Um timeout não leva a repetição automática de uma mutação.
 - O estado real depois de falha ambígua é consultado antes de a interface declarar sucesso/falha.
 - Cache miss e eviction são comportamentos normais e cobertos por testes.

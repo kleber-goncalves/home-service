@@ -774,6 +774,40 @@ test("atividade de sessão é persistida no máximo a cada 60 segundos sem alter
     );
 });
 
+test("operação profissional não grava atividade novamente antes de completar 60 segundos", () => {
+    const harness = createHarness({ sessionLastActivityOffsetMs: 30_000 });
+    const previousActivity = harness.records("SESSOES")
+        .find((session) => session.token_hash === TOKEN_HASH_A).ultima_atividade_em;
+    const result = harness.call("service.setStatus", {
+        tokenHash: TOKEN_HASH_A,
+        serviceId: SERVICE_A,
+        status: "paused",
+    });
+
+    assert.equal(result.ok, true);
+    assert.equal(
+        harness.records("SESSOES").find((session) => session.token_hash === TOKEN_HASH_A).ultima_atividade_em,
+        previousActivity,
+        "Uma operação profissional dentro do intervalo não deve gravar atividade novamente",
+    );
+});
+
+test("operação profissional atualiza atividade ao completar 60 segundos", () => {
+    const harness = createHarness({ sessionLastActivityOffsetMs: 60_000 });
+    const result = harness.call("service.setStatus", {
+        tokenHash: TOKEN_HASH_A,
+        serviceId: SERVICE_A,
+        status: "paused",
+    });
+
+    assert.equal(result.ok, true);
+    assert.equal(
+        harness.records("SESSOES").find((session) => session.token_hash === TOKEN_HASH_A).ultima_atividade_em,
+        new Date(NOW).toISOString(),
+        "A atividade deve ser persistida ao atingir o intervalo configurado",
+    );
+});
+
 test("reserva de nonce migra chaves antigas e evita varredura completa em toda requisição", () => {
     const harness = createHarness();
     const prefix = "CONECTA_LOCAL_APP_NONCE_V1_";

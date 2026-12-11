@@ -684,7 +684,7 @@ export default function AuthDemoPage({ initialMode = "login" }) {
         setBusy(true);
         setNotice(null);
         try {
-            await appRequest(
+            const result = await appRequest(
                 "service.setStatus",
                 {
                     serviceId: service.id,
@@ -692,8 +692,20 @@ export default function AuthDemoPage({ initialMode = "login" }) {
                 },
                 csrfToken,
             );
-            const latest = await appRequest("service.listMine", {}, csrfToken);
-            setServices(latest.services || []);
+            const updatedService = result?.service;
+            if (
+                result?.updated === true
+                && updatedService?.id === service.id
+                && updatedService.status === nextStatus
+            ) {
+                setServices((current) => current.map((item) => (
+                    item.id === updatedService.id ? updatedService : item
+                )));
+            } else {
+                // Reconcile only when the mutation response does not satisfy its contract.
+                const latest = await appRequest("service.listMine", {}, csrfToken);
+                setServices(latest.services || []);
+            }
         } catch (error) {
             setNotice({ title: "Não foi possível atualizar", message: error.message, tone: "warning" });
         } finally {
