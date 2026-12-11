@@ -685,10 +685,10 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 6afa59d28d7778ba565d34a05b8353617b0d928d
-- **Data do commit:** 2026-12-10T14:43:20-03:00
-- **Mensagem do commit:** feat: adicionar observabilidade operacional
-- **Branch desta execução:** dev
+- **Commit de referência:** 8a84e76e74aaf2067344ef91348ad702995947e7
+- **Data do commit:** 2026-12-11T14:18:27-03:00
+- **Mensagem do commit:** test(observability): validar correlacao e sanitizacao das metricas
+- **Branch desta execução:** feat/correlacao-metricas-apps-script
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 18
 - **Dependências de runtime:** 9
@@ -868,13 +868,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| 8a84e76 | 2026-12-11 | test(observability): validar correlacao e sanitizacao das metricas |
+| 71fbd5a | 2026-12-11 | test(observability): validar correlacao e sanitizacao das metricas |
+| 9b1551a | 2026-12-11 | feat(observability): correlacionar metricas do Apps Script |
+| 3d2097e | 2026-12-11 | feat(observability): retornar metricas internas ao gateway |
+| a9cd9e3 | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
 | 6afa59d | 2026-12-10 | feat: adicionar observabilidade operacional |
 | 7b53f1f | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
 | f03c5b5 | 2026-12-10 | refactor(city-picker): simplificar a renderização de botões e melhorar a legibilidade do código |
-| e956eff | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
-| ba8166e | 2026-12-10 | chore(.gitignore): adicionar .vercel e .env* à lista de arquivos ignorados |
-| a3aaae4 | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
-| 0208bee | 2026-12-10 | Merge pull request #82 from fix/city-picker-dropdown-overlay |
-| ae4994c | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
