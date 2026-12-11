@@ -39,7 +39,7 @@ export default function PublicProfileSettings({ currentUser, csrfToken, services
         return () => {
             active = false;
         };
-    }, [csrfToken, reloadKey]);
+    }, [csrfToken, reloadKey, toast]);
 
     const serviceList = Array.isArray(services) ? services : [];
     const serviceById = useMemo(() => new Map(serviceList.map((service) => [String(service.id), service])), [serviceList]);
