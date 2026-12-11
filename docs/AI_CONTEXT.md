@@ -685,9 +685,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** c60c9787024e82d01ab7ff0020459578f81143f0
-- **Data do commit:** 2026-12-11T14:46:28-03:00
-- **Mensagem do commit:** perf(apps-script): reutilizar índice de imagens por execução
+- **Commit de referência:** d69888d8b1ef5cad1f088cd643759e43aecacf1d
+- **Data do commit:** 2026-12-11T15:02:40-03:00
+- **Mensagem do commit:** docs(architecture): atualizar política de lock e nonce
 - **Branch desta execução:** dev
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 18
@@ -868,13 +868,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| d69888d | 2026-12-11 | docs(architecture): atualizar política de lock e nonce |
+| ca0b371 | 2026-12-11 | docs(performance): registrar otimização de lock e nonce |
+| 6b5d6dd | 2026-12-11 | test(apps-script): cobrir locks de leitura e reserva incremental de nonce |
+| 7959681 | 2026-12-11 | perf(apps-script): reduzir contenção de nonce e consultas autenticadas |
+| daf0069 | 2026-12-11 | docs(ai-context): atualizar snapshot automaticamente |
 | c60c978 | 2026-12-11 | perf(apps-script): reutilizar índice de imagens por execução |
 | 0662bb8 | 2026-12-11 | docs(ai-context): atualizar snapshot automaticamente |
 | 33a3d1a | 2026-12-11 | feat(observability): correlacionar métricas Apps Script e Vercel |
-| a9cd9e3 | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
-| 6afa59d | 2026-12-10 | feat: adicionar observabilidade operacional |
-| 7b53f1f | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
-| f03c5b5 | 2026-12-10 | refactor(city-picker): simplificar a renderização de botões e melhorar a legibilidade do código |
-| e956eff | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
