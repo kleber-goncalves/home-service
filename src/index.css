@@ -3271,25 +3271,57 @@ summary:focus-visible {
 .demo-service-image-picker {
     position: relative;
     display: flex;
-    min-height: 68px;
-    flex-wrap: wrap;
+    min-height: 124px;
+    flex-direction: column;
     align-items: center;
-    gap: 7px 9px;
-    padding: 11px;
+    justify-content: center;
+    gap: 5px;
+    padding: 16px 12px;
     color: var(--brand);
+    text-align: center;
     background: #fff;
     border: 1px dashed #b7cbe5;
     border-radius: 9px;
     cursor: pointer;
     font-size: 0.67rem;
     font-weight: 800;
+    transition: background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+}
+.demo-service-image-picker > svg {
+    color: #7692b4;
+}
+.demo-service-image-picker-title {
+    color: #355170;
+    font-size: 0.71rem;
+    font-weight: 800;
+}
+.demo-service-image-picker-action {
+    color: #7b8ca2;
+    font-size: 0.63rem;
+    font-weight: 600;
+}
+.demo-service-image-picker-action strong {
+    color: var(--brand);
+    text-decoration: underline;
+    text-underline-offset: 2px;
 }
 .demo-service-image-picker small {
-    flex-basis: 100%;
-    padding-left: 26px;
+    flex-basis: auto;
+    padding-left: 0;
     color: #7b8ca2;
     font-size: 0.58rem;
     font-weight: 600;
+    text-align: center;
+}
+.demo-service-image-picker[data-dragging="true"] {
+    background: #f0f6ff;
+    border-color: #477fbe;
+    border-style: solid;
+    box-shadow: inset 0 0 0 1px #477fbe;
+}
+.demo-service-image-picker[data-disabled="true"] {
+    cursor: not-allowed;
+    opacity: 0.55;
 }
 .demo-service-image-picker input {
     position: absolute;
@@ -3304,6 +3336,11 @@ summary:focus-visible {
 .demo-service-image-picker:focus-within {
     outline: 3px solid #74a9ff;
     outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+    .demo-service-image-picker {
+        transition: none;
+    }
 }
 .demo-service-image-pending {
     display: grid;

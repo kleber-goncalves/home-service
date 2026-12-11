@@ -690,10 +690,10 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** ed2a1da6ba52ed0b004da76e0e2d6746f3aebc7f
-- **Data do commit:** 2026-12-11T17:16:09-03:00
-- **Mensagem do commit:** feat(feedback): centralizar notificações globais (#86)
-- **Branch desta execução:** dev
+- **Commit de referência:** 366461d04196e33846e2949bb63e3d408b4df84c
+- **Data do commit:** 2026-12-11T17:30:38-03:00
+- **Mensagem do commit:** fix(images): remover import não utilizado no seletor
+- **Branch desta execução:** feat/drag-drop-service-images
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 18
 - **Dependências de runtime:** 9
@@ -876,13 +876,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
-| ed2a1da | 2026-12-11 | feat(feedback): centralizar notificações globais (#86) |
-| eac95a7 | 2026-12-11 | docs(ai-context): atualizar snapshot automaticamente |
-| d12ffb9 | 2026-12-11 | fix(services): reduzir timeout ao editar serviço |
-| d6956a8 | 2026-12-11 | docs(ai-context): registrar hidratação direcionada validada |
-| 41543e8 | 2026-12-11 | docs(ai-context): atualizar snapshot automaticamente |
-| 2447733 | 2026-12-11 | test(apps-script): alinhar contagem com abas sintéticas vazias |
-| 89ed5b1 | 2026-12-11 | docs(ai-context): atualizar snapshot automaticamente |
-| b5c5207 | 2026-12-11 | test(apps-script): ajustar expectativa de pesquisas na hidratação |
+| 366461d | 2026-12-11 | fix(images): remover import não utilizado no seletor |
+| f39951f | 2026-12-11 | docs(ai-context): atualizar snapshot automaticamente |
+| 81fb99f | 2026-12-11 | docs(ai-context): atualizar snapshot automaticamente |
+| 4e9d322 | 2026-12-11 | docs: preservar guia e registrar upload por arraste |
+| 800df37 | 2026-12-11 | style(images): preservar folha completa e estilizar dropzone |
+| 6c77aac | 2026-12-11 | docs(ai-context): atualizar snapshot automaticamente |
+| 072a409 | 2026-12-11 | docs: registrar upload de imagens por arraste |
+| cd5acb0 | 2026-12-11 | style(images): destacar área de arraste do upload |
 
 <!-- END AUTO-GENERATED SECTION -->

@@ -29,7 +29,7 @@
 6. Criação e edição dos próprios serviços; pausa, publicação e remoção lógica.
 7. O formulário atual de serviço recebe nome, categoria, descrição e municípios atendidos. A criação publica o serviço após a validação; a interface ainda não oferece salvar rascunho.
 8. Associação de um ou mais municípios por serviço.
-9. Upload, substituição e remoção de até cinco imagens por serviço, conforme as regras de elegibilidade.
+9. Upload, substituição e remoção de até cinco imagens por serviço, conforme as regras de elegibilidade. No painel, as imagens podem ser adicionadas pela seleção tradicional de arquivos ou por arrastar e soltar na área de upload; ambos os caminhos usam a mesma validação de JPG/PNG/WebP, limite de 5 MB e fila de pré-visualização.
 10. Solicitação de alteração de e-mail com reautenticação e confirmação demonstrativa; após a confirmação, as sessões anteriores são revogadas e é necessário entrar novamente.
 11. Dashboard profissional com resumo de serviços, distribuição por categoria/cidade, situação e cobertura de imagens. Os indicadores representam dados de gestão da conta, não audiência.
 12. Em **Meus serviços**, existem filtros por situação (todos, publicados, em pausa, rascunhos, suspensos e removidos); ainda não existe pesquisa textual por nome, categoria ou cidade.
