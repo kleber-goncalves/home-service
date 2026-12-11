@@ -9,6 +9,8 @@ import {
 } from "lucide-react";
 import { ToastContext } from "@/contexts/toast-context";
 
+const MAX_VISIBLE_TOASTS = 4;
+
 const TOAST_DURATION = {
     success: 4300,
     error: 6800,
@@ -88,7 +90,7 @@ export function ToastProvider({ children }) {
             : TOAST_DURATION[type];
 
         setItems((current) => [
-            ...current,
+            ...current.slice(-(MAX_VISIBLE_TOASTS - 1)),
             {
                 id,
                 type,
