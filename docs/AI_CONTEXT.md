@@ -689,9 +689,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** bd4d84c0be48fcf120cbbf076f06c8a2722edd96
-- **Data do commit:** 2026-12-11T15:55:54-03:00
-- **Mensagem do commit:** perf(apps-script): hidratar resposta de status fora do lock
+- **Commit de referência:** 733037442a6267c83ed6eb64d965cdfc9fef9534
+- **Data do commit:** 2026-12-11T15:56:29-03:00
+- **Mensagem do commit:** docs(performance): registrar otimizacao do status de servico
 - **Branch desta execução:** dev
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 18
@@ -872,13 +872,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| 7330374 | 2026-12-11 | docs(performance): registrar otimizacao do status de servico |
+| 7cc7c22 | 2026-12-11 | docs(ai-context): atualizar snapshot automaticamente |
 | bd4d84c | 2026-12-11 | perf(apps-script): hidratar resposta de status fora do lock |
 | 8ff1d3d | 2026-12-11 | docs(ai-context): atualizar snapshot automaticamente |
 | 54f7a0f | 2026-12-11 | perf(observability): detalhar etapas de criacao de sessao |
 | bea6183 | 2026-12-11 | docs(ai-context): reconciliar snapshot após otimização de sessão |
 | e726a2a | 2026-12-11 | perf(apps-script): reduzir lock durante criação de sessão |
 | b4fcf2e | 2026-12-11 | docs(ai-context): atualizar snapshot automaticamente |
-| 6242a1c | 2026-12-11 | test(apps-script): ajustar critério de leitura fora do lock |
-| d358542 | 2026-12-11 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
