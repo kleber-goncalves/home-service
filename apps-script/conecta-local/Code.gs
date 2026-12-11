@@ -174,49 +174,54 @@ function doPost(event) {
 
     var nonceResult = appReserveNonce_(nonce, nowMs);
     if (nonceResult !== "reserved") {
-        appLogRequestMetrics_(requestMetrics, false,
-            nonceResult === "replay" ? "REPLAY_DETECTED" : "NONCE_STORE_UNAVAILABLE");
+        var nonceErrorCode = nonceResult === "replay" ? "REPLAY_DETECTED" : "NONCE_STORE_UNAVAILABLE";
         APP_ACTIVE_REQUEST_METRICS_ = null;
-        return appJson_(appError_(
+        return appJsonWithMetrics_(appError_(
             action,
             requestId,
-            nonceResult === "replay" ? "REPLAY_DETECTED" : "NONCE_STORE_UNAVAILABLE",
+            nonceErrorCode,
             "A chamada não passou pelo controle de uso único."
-        ));
+        ), requestMetrics, false, nonceErrorCode);
     }
 
     var payload;
     try {
         payload = JSON.parse(payloadText);
     } catch (error) {
-        appLogRequestMetrics_(requestMetrics, false, "INVALID_PAYLOAD");
         APP_ACTIVE_REQUEST_METRICS_ = null;
-        return appJson_(appError_(action, requestId, "INVALID_PAYLOAD", "O payload não contém JSON válido."));
+        return appJsonWithMetrics_(
+            appError_(action, requestId, "INVALID_PAYLOAD", "O payload não contém JSON válido."),
+            requestMetrics,
+            false,
+            "INVALID_PAYLOAD"
+        );
     }
 
     if (!appIsPlainObject_(payload)) {
-        appLogRequestMetrics_(requestMetrics, false, "INVALID_PAYLOAD");
         APP_ACTIVE_REQUEST_METRICS_ = null;
-        return appJson_(appError_(action, requestId, "INVALID_PAYLOAD", "O payload deve ser um objeto JSON."));
+        return appJsonWithMetrics_(
+            appError_(action, requestId, "INVALID_PAYLOAD", "O payload deve ser um objeto JSON."),
+            requestMetrics,
+            false,
+            "INVALID_PAYLOAD"
+        );
     }
 
     var dispatchStartedAt = Date.now();
     try {
         var data = appDispatch_(action, payload, nowMs, secret);
         requestMetrics.dispatchDurationMs = Date.now() - dispatchStartedAt;
-        appLogRequestMetrics_(requestMetrics, true, null);
-        return appJson_({
+        return appJsonWithMetrics_({
             ok: true,
             action: action,
             requestId: requestId,
             data: data
-        });
+        }, requestMetrics, true, null);
     } catch (error) {
         var code = error && error.appCode ? error.appCode : "APP_OPERATION_FAILED";
         var message = error && error.appMessage ? error.appMessage : "Não foi possível concluir a operação.";
         requestMetrics.dispatchDurationMs = Date.now() - dispatchStartedAt;
-        appLogRequestMetrics_(requestMetrics, false, code);
-        return appJson_(appError_(action, requestId, code, message));
+        return appJsonWithMetrics_(appError_(action, requestId, code, message), requestMetrics, false, code);
     } finally {
         APP_ACTIVE_REQUEST_METRICS_ = null;
     }
@@ -3711,9 +3716,9 @@ function appMetricAdd_(name, amount) {
     APP_ACTIVE_REQUEST_METRICS_[name] = current + Number(amount || 0);
 }
 
-function appLogRequestMetrics_(metrics, success, errorCode) {
-    if (!metrics) return;
-    var record = {
+function appBuildRequestMetrics_(metrics, success, errorCode) {
+    if (!metrics) return null;
+    return {
         event: "conecta_request_metrics",
         layer: "apps_script",
         requestId: metrics.requestId,
@@ -3738,16 +3743,15 @@ function appLogRequestMetrics_(metrics, success, errorCode) {
         drivePermissionCalls: Number(metrics.drivePermissionCalls || 0),
         drivePermissionDurationMs: Number(metrics.drivePermissionDurationMs || 0)
     };
+}
 
-    try {
-        if (typeof console !== "undefined" && console && typeof console.log === "function") {
-            console.log(JSON.stringify(record));
-        } else if (typeof Logger !== "undefined" && Logger && typeof Logger.log === "function") {
-            Logger.log(JSON.stringify(record));
-        }
-    } catch (ignored) {
-        // Telemetry must never change the result of a business operation.
-    }
+function appJsonWithMetrics_(value, metrics, success, errorCode) {
+    var response = {};
+    Object.keys(value || {}).forEach(function (key) {
+        response[key] = value[key];
+    });
+    response.internalMetrics = appBuildRequestMetrics_(metrics, success, errorCode);
+    return appJson_(response);
 }
 
 function appNormalizeEmail_(value) {

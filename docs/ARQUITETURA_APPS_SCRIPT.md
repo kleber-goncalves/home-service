@@ -518,9 +518,10 @@ O gateway encaminha somente ações explicitamente permitidas. Não criar métod
 ## 12. Erros, observabilidade e proteção de informações
 
 - Cada requisição terá requestId não secreto para correlação entre React, Vercel Function e Apps Script.
-- A instrumentação inicial em `feat/observabilidade-operacional` emite eventos JSON `conecta_request_metrics` nas camadas Vercel e Apps Script, com ação, requestId, resultado, código de erro e durações.
-- A Vercel mede duração da operação e tempo total gasto nas chamadas Apps Script. O Apps Script mede duração de execução/dispatch, espera e retenção dos locks, quantidade/duração de leituras e gravações no Sheets e chamadas/duração das mudanças de permissão no Drive.
-- GitHub Actions Validate Home Service #1698 e AI Context — Synchronize #1085 concluíram SUCCESS. O check de Preview da Vercel desta branch sinalizou `build-rate-limit`; nenhum Preview desta revisão foi confirmado. A sincronização/publicação do Apps Script e o ensaio integrado no Preview ainda são necessários para gerar uma linha de base real. Ver `docs/PLANO_DESEMPENHO_CACHE_E_SINCRONIZACAO.md`.
+- A instrumentação inicial foi integrada à `dev` pela PR #83 e registra eventos JSON `conecta_request_metrics` no gateway Vercel e no Apps Script.
+- A Vercel mede duração total e chamadas upstream. O Apps Script calcula duração de execução/dispatch, espera/retenção dos locks, leituras/gravações do Sheets e permissões no Drive.
+- A melhoria em `feat/correlacao-metricas-apps-script` transporta as métricas em `internalMetrics` na resposta autenticada. O gateway valida e incorpora os campos permitidos em `appsScriptCalls` no log Vercel e remove o metadado antes de responder ao navegador. Não há gravação adicional no Sheets nem dependência de um projeto GCP Standard.
+- A melhoria ainda depende de CI, integração à `dev`, sincronização do `Code.gs` e publicação de nova versão do Web App. Ver `docs/PLANO_DESEMPENHO_CACHE_E_SINCRONIZACAO.md`.
 - Os logs são minimizados e não incluem payload, cookie, token/hash de token, CSRF, nonce, assinatura HMAC, senha, código, conteúdo de upload, e-mail ou IDs privados de registros.
 - Não registrar senha, hash/salt de senha, código, token, hash de token, segredo HMAC, conteúdo integral de upload ou dados pessoais desnecessários.
 - Erros internos serão registrados de forma sanitizada; o cliente recebe mensagem genérica e código lógico estável.
