@@ -47,9 +47,8 @@ export default function ServiceImageManager({ service, csrfToken, onServicesChan
         onServicesChange(result.services || []);
     }
 
-    function selectFiles(event) {
-        const files = Array.from(event.target.files || []);
-        event.target.value = "";
+    function selectFiles(fileList) {
+        const files = Array.from(fileList || []);
         const accepted = [];
         const errors = [];
 
