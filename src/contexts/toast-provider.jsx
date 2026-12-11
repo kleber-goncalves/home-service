@@ -28,8 +28,28 @@ const TOAST_ICONS = {
 };
 
 function ToastViewport({ items, onDismiss }) {
+    const viewportRef = useRef(null);
+
+    useEffect(() => {
+        const viewport = viewportRef.current;
+        if (!viewport) return;
+
+        const isOpen = viewport.matches?.(":popover-open") || false;
+        if (items.length > 0 && typeof viewport.showPopover === "function" && !isOpen) {
+            viewport.showPopover();
+        } else if (items.length === 0 && isOpen && typeof viewport.hidePopover === "function") {
+            viewport.hidePopover();
+        }
+    }, [items.length]);
+
     return (
-        <div className="app-toast-viewport" aria-label="Notificações">
+        <div
+            ref={viewportRef}
+            popover="manual"
+            hidden={items.length === 0}
+            className="app-toast-viewport"
+            aria-label="Notificações"
+        >
             {items.map((item) => {
                 const Icon = TOAST_ICONS[item.type] || Info;
                 const isLoading = item.type === "loading";
