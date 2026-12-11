@@ -78,6 +78,7 @@ class FakeRange {
     }
 
     getValues() {
+        if (typeof this.sheet.onRead === "function") this.sheet.onRead();
         return Array.from({ length: this.rows }, (_, rowOffset) =>
             Array.from({ length: this.columns }, (_, columnOffset) =>
                 this.sheet.readCell(this.row + rowOffset, this.column + columnOffset),
@@ -155,6 +156,7 @@ function createHarness(options = {}) {
     ]);
 
     const sessionCreatedAt = new Date(NOW - 60_000).toISOString();
+    const sessionLastActivityAt = new Date(NOW - Number(options.sessionLastActivityOffsetMs ?? 60_000)).toISOString();
     const sessionExpiresAt = new Date(NOW + 60 * 60 * 1000).toISOString();
 
     const seed = {
@@ -218,7 +220,7 @@ function createHarness(options = {}) {
                 id_usuario: USER_A,
                 token_hash: TOKEN_HASH_A,
                 criado_em: sessionCreatedAt,
-                ultima_atividade_em: sessionCreatedAt,
+                ultima_atividade_em: sessionLastActivityAt,
                 expira_em: sessionExpiresAt,
                 revogada_em: "",
             },
@@ -227,7 +229,7 @@ function createHarness(options = {}) {
                 id_usuario: USER_B,
                 token_hash: TOKEN_HASH_B,
                 criado_em: sessionCreatedAt,
-                ultima_atividade_em: sessionCreatedAt,
+                ultima_atividade_em: sessionLastActivityAt,
                 expira_em: sessionExpiresAt,
                 revogada_em: "",
             },
@@ -311,11 +313,13 @@ function createHarness(options = {}) {
         },
     };
 
+    let scriptPropertyScans = 0;
     const propertyStore = {
         getProperty(key) {
             return properties.has(key) ? properties.get(key) : null;
         },
         getProperties() {
+            scriptPropertyScans += 1;
             return Object.fromEntries(properties.entries());
         },
         setProperty(key, value) {
@@ -342,6 +346,14 @@ function createHarness(options = {}) {
             lockHeld = false;
         },
     };
+
+    const lockReadAudit = { readsWhileLocked: 0, readsOutsideLock: 0 };
+    Object.values(sheets).forEach((sheet) => {
+        sheet.onRead = () => {
+            if (lockHeld) lockReadAudit.readsWhileLocked += 1;
+            else lockReadAudit.readsOutsideLock += 1;
+        };
+    });
 
     class FixedDate extends Date {
         constructor(...args) {
@@ -551,11 +563,11 @@ function createHarness(options = {}) {
 
     runInNewContext(SOURCE, context, { filename: "conecta-local/Code.gs" });
 
-    function call(action, payload) {
-        const requestId = "authz-request-" + String(requestCounter).padStart(4, "0");
+    function call(action, payload, callOptions = {}) {
+        const requestId = callOptions.requestId || ("authz-request-" + String(requestCounter).padStart(4, "0"));
         requestCounter += 1;
-        const timestamp = String(NOW);
-        const nonce = String(nonceCounter).padStart(64, "0");
+        const timestamp = String(callOptions.timestamp ?? NOW);
+        const nonce = callOptions.nonce || String(nonceCounter).padStart(64, "0");
         nonceCounter += 1;
         const payloadText = JSON.stringify(payload);
         const payloadHash = createHash("sha256").update(payloadText, "utf8").digest("hex");
@@ -615,6 +627,8 @@ function createHarness(options = {}) {
         driveCalls,
         ibgeCalls,
         properties,
+        lockReadAudit,
+        propertyScanCount() { return scriptPropertyScans; },
         omitNextChunkRange() { omitNextChunkRange = true; },
     };
 }
@@ -633,6 +647,95 @@ function ibgeMunicipality(id, nome, uf = "MG") {
         },
     };
 }
+
+
+test("session.me mantém autenticação sob lock e hidrata perfil e serviços após liberar o lock", () => {
+    const harness = createHarness();
+    const result = harness.call("session.me", { tokenHash: TOKEN_HASH_A });
+
+    assert.equal(result.ok, true, "A sessão válida deve continuar retornando o painel.");
+    assert.equal(result.data.authenticated, true);
+    assert.equal(result.data.user.idUsuario, USER_A);
+    assert.ok(Array.isArray(result.data.services));
+    assert.ok(harness.lockReadAudit.readsWhileLocked <= 6);
+    assert.ok(
+        harness.lockReadAudit.readsOutsideLock > harness.lockReadAudit.readsWhileLocked,
+        "Leituras de perfil, cidade, categorias, serviços e imagens devem ocorrer fora do lock global",
+    );
+});
+
+test("service.listMine e profile.publicSettings.get liberam o lock antes da montagem das respostas", () => {
+    const servicesHarness = createHarness();
+    const services = servicesHarness.call("service.listMine", { tokenHash: TOKEN_HASH_A });
+    assert.equal(services.ok, true);
+    assert.ok(Array.isArray(services.data.services));
+    assert.ok(servicesHarness.lockReadAudit.readsOutsideLock > servicesHarness.lockReadAudit.readsWhileLocked);
+
+    const settingsHarness = createHarness({ profileAMode: "featured" });
+    const settings = settingsHarness.call("profile.publicSettings.get", { tokenHash: TOKEN_HASH_A });
+    assert.equal(settings.ok, true);
+    assert.equal(settings.data.mode, "featured");
+    assert.ok(Array.isArray(settings.data.featuredServiceIds));
+    assert.ok(settingsHarness.lockReadAudit.readsOutsideLock > settingsHarness.lockReadAudit.readsWhileLocked);
+});
+
+test("atividade de sessão é persistida no máximo a cada 60 segundos sem alterar o timeout ocioso", () => {
+    const recentHarness = createHarness({ sessionLastActivityOffsetMs: 30_000 });
+    const previousActivity = recentHarness.records("SESSOES")
+        .find((session) => session.token_hash === TOKEN_HASH_A).ultima_atividade_em;
+    const recent = recentHarness.call("session.me", { tokenHash: TOKEN_HASH_A });
+
+    assert.equal(recent.ok, true);
+    assert.equal(
+        recentHarness.records("SESSOES").find((session) => session.token_hash === TOKEN_HASH_A).ultima_atividade_em,
+        previousActivity,
+        "Uma chamada dentro do intervalo não deve gravar atividade novamente",
+    );
+
+    const dueHarness = createHarness({ sessionLastActivityOffsetMs: 60_000 });
+    const due = dueHarness.call("session.me", { tokenHash: TOKEN_HASH_A });
+    assert.equal(due.ok, true);
+    assert.equal(
+        dueHarness.records("SESSOES").find((session) => session.token_hash === TOKEN_HASH_A).ultima_atividade_em,
+        new Date(NOW).toISOString(),
+        "Depois de 60 segundos, a atividade deve ser persistida",
+    );
+});
+
+test("reserva de nonce migra chaves antigas e evita varredura completa em toda requisição", () => {
+    const harness = createHarness();
+    const prefix = "CONECTA_LOCAL_APP_NONCE_V1_";
+    const expiredKey = prefix + "e".repeat(64);
+    const activeKey = prefix + "d".repeat(64);
+    harness.properties.set(expiredKey, String(NOW - 1));
+    harness.properties.set(activeKey, String(NOW + 60_000));
+
+    const first = harness.call("public.catalog", {});
+    assert.equal(first.ok, true);
+    assert.equal(harness.properties.has(expiredKey), false);
+    assert.equal(harness.properties.get(prefix + "META_ACTIVE_COUNT"), "2");
+    assert.equal(harness.properties.get(prefix + "META_LAST_SWEEP_MS"), String(NOW));
+    const scansAfterFirstRequest = harness.propertyScanCount();
+    assert.equal(scansAfterFirstRequest, 1);
+
+    const second = harness.call("public.catalog", {});
+    assert.equal(second.ok, true);
+    assert.equal(harness.properties.get(prefix + "META_ACTIVE_COUNT"), "3");
+    assert.equal(harness.propertyScanCount(), scansAfterFirstRequest);
+});
+
+test("replay continua bloqueado com o contador incremental de nonces", () => {
+    const harness = createHarness();
+    const nonce = "c".repeat(64);
+    const options = { nonce };
+    const first = harness.call("public.catalog", {}, options);
+    const replay = harness.call("public.catalog", {}, options);
+
+    assert.equal(first.ok, true);
+    assert.equal(replay.ok, false);
+    assert.equal(replay.error.code, "REPLAY_DETECTED");
+    assert.equal(harness.properties.get("CONECTA_LOCAL_APP_NONCE_V1_META_ACTIVE_COUNT"), "1");
+});
 
 test("normalização IBGE aceita a hierarquia municipal e extrai código, nome e UF", () => {
     const harness = createHarness();
