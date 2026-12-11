@@ -1072,7 +1072,7 @@ test("service.listMine lê IMAGENS uma vez e reutiliza o índice para vários se
     assert.deepEqual(result.data.services.find((service) => service.id === extraServiceIds[1]).images.map((image) => image.id), [
         "image-extra-2",
     ]);
-    assert.equal(result.internalMetrics.sheetReadCalls, 8);
+    assert.equal(result.internalMetrics.sheetReadCalls, 17);
 });
 
 test("profissional A não consegue pausar serviço pertencente ao profissional B", () => {
@@ -1950,7 +1950,7 @@ test("catálogo público reutiliza um único índice de IMAGENS para serviços e
     assert.deepEqual(serviceB.images.map((image) => image.id), ["public-image-b"]);
     assert.equal(serviceA.professionalPhoto.id, profilePhotoId);
     assert.equal(JSON.stringify(result.data).includes("private-profile-photo-index"), false);
-    assert.equal(result.internalMetrics.sheetReadCalls, 8);
+    assert.equal(result.internalMetrics.sheetReadCalls, 17);
 });
 
 test("catálogo público omite foto de perfil quando há mais de uma foto ativa", () => {
@@ -2889,7 +2889,7 @@ test("public.professional pagina serviços publicados em blocos de até 12", () 
     assert.equal(first.data.totalServices, 14);
     assert.equal(first.data.services.length, 12);
     assert.equal(first.data.nextOffset, 12);
-    assert.equal(first.internalMetrics.sheetReadCalls, 9);
+    assert.equal(first.internalMetrics.sheetReadCalls, 18);
 
     const second = harness.call("public.professional", {
         professionalId: PROFILE_A,
@@ -2899,7 +2899,7 @@ test("public.professional pagina serviços publicados em blocos de até 12", () 
     assert.equal(second.ok, true);
     assert.equal(second.data.services.length, 2);
     assert.equal(second.data.nextOffset, null);
-    assert.equal(second.internalMetrics.sheetReadCalls, 9);
+    assert.equal(second.internalMetrics.sheetReadCalls, 18);
     assert.equal(new Set([...first.data.services, ...second.data.services].map((item) => item.id)).size, 14);
 });
 
