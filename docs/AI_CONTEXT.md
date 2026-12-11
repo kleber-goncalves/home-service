@@ -685,9 +685,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 8a84e76e74aaf2067344ef91348ad702995947e7
-- **Data do commit:** 2026-12-11T14:18:27-03:00
-- **Mensagem do commit:** test(observability): validar correlacao e sanitizacao das metricas
+- **Commit de referência:** 92cec9be60cff50619b014ea45aff59b4502ff0c
+- **Data do commit:** 2026-12-11T14:18:32-03:00
+- **Mensagem do commit:** docs(observability): documentar transporte unificado das metricas
 - **Branch desta execução:** feat/correlacao-metricas-apps-script
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 18
@@ -868,13 +868,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| 92cec9b | 2026-12-11 | docs(observability): documentar transporte unificado das metricas |
+| e28215a | 2026-12-11 | docs(observability): documentar transporte unificado das metricas |
 | 8a84e76 | 2026-12-11 | test(observability): validar correlacao e sanitizacao das metricas |
 | 71fbd5a | 2026-12-11 | test(observability): validar correlacao e sanitizacao das metricas |
 | 9b1551a | 2026-12-11 | feat(observability): correlacionar metricas do Apps Script |
 | 3d2097e | 2026-12-11 | feat(observability): retornar metricas internas ao gateway |
 | a9cd9e3 | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
 | 6afa59d | 2026-12-10 | feat: adicionar observabilidade operacional |
-| 7b53f1f | 2026-12-10 | docs(ai-context): atualizar snapshot automaticamente |
-| f03c5b5 | 2026-12-10 | refactor(city-picker): simplificar a renderização de botões e melhorar a legibilidade do código |
 
 <!-- END AUTO-GENERATED SECTION -->
