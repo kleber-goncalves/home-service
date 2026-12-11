@@ -8,6 +8,7 @@ import ServiceImageCard from "./service-image-card.jsx";
 import ServiceImagePicker from "./service-image-picker.jsx";
 import ServiceImageQueue from "./service-image-queue.jsx";
 import { formatImageSize, MAX_IMAGE_BYTES, validateServiceImage } from "./image-utils.js";
+import { useToast } from "@/hooks/use-toast";
 
 const MAX_ACTIVE_IMAGES = 5;
 
@@ -16,12 +17,12 @@ function createPendingFile(file) {
 }
 
 export default function ServiceImageManager({ service, csrfToken, onServicesChange }) {
+    const toast = useToast();
     const [pendingFiles, setPendingFiles] = useState([]);
     const [uploading, setUploading] = useState(false);
     const [progress, setProgress] = useState(0);
     const [busyImageId, setBusyImageId] = useState(null);
     const [loadingImageId, setLoadingImageId] = useState(null);
-    const [message, setMessage] = useState("");
     const [editor, setEditor] = useState(null);
     const [savingEdit, setSavingEdit] = useState(false);
     const abortControllerRef = useRef(null);
@@ -65,7 +66,7 @@ export default function ServiceImageManager({ service, csrfToken, onServicesChan
 
         setPendingFiles((current) => [...current, ...limited.map(createPendingFile)]);
         setProgress(0);
-        setMessage(errors.join(" "));
+        if (errors.length) toast.warning("Algumas imagens não foram selecionadas", errors.join(" "));
     }
 
     function removePendingFile(item) {
@@ -76,19 +77,19 @@ export default function ServiceImageManager({ service, csrfToken, onServicesChan
 
     function openPendingEditor(item) {
         setEditor({ kind: "pending", pendingId: item.id, file: item.file, title: "Editar imagem antes do envio" });
-        setMessage("");
+
     }
 
     async function openSavedEditor(image) {
         if (busy) return;
         const controller = new AbortController();
         setLoadingImageId(image.id);
-        setMessage("");
+
         try {
             const file = await getServiceImageFile(image.id, csrfToken, controller.signal);
             setEditor({ kind: "saved", image, file, title: "Editar imagem " + image.order });
         } catch (error) {
-            setMessage(error.message || "Não foi possível carregar a imagem para edição.");
+            toast.error("Não foi possível abrir a imagem para edição", error.message || "Tente novamente.");
         } finally {
             setLoadingImageId(null);
         }
@@ -102,7 +103,7 @@ export default function ServiceImageManager({ service, csrfToken, onServicesChan
                 URL.revokeObjectURL(item.previewUrl);
                 return { ...item, file, previewUrl: URL.createObjectURL(file) };
             }));
-            setMessage("A edição foi aplicada. A imagem ainda não foi enviada.");
+            toast.info("Edição aplicada à imagem", "A alteração está na fila e será salva quando você enviar as imagens.");
             return;
         }
 
@@ -111,7 +112,7 @@ export default function ServiceImageManager({ service, csrfToken, onServicesChan
         setSavingEdit(true);
         setBusyImageId(editor.image.id);
         setProgress(0);
-        setMessage("");
+
         try {
             await uploadServiceImage({
                 serviceId: service.id,
@@ -122,11 +123,13 @@ export default function ServiceImageManager({ service, csrfToken, onServicesChan
                 onProgress: setProgress,
             });
             await refreshImages();
-            setMessage("Imagem atualizada. A imagem anterior foi substituída com segurança.");
+            toast.success("Imagem editada com sucesso", "A versão anterior foi substituída após a confirmação do envio.");
         } catch (error) {
-            setMessage(error.name === "AbortError"
-                ? "A substituição foi cancelada. A imagem anterior foi preservada."
-                : error.message || "Não foi possível substituir a imagem.");
+            if (error.name === "AbortError") {
+                toast.info("Edição cancelada", "A imagem anterior foi preservada.");
+            } else {
+                toast.error("Não foi possível editar a imagem", error.message || "Tente novamente.");
+            }
             try { await refreshImages(); } catch { /* keep the original error */ }
             throw error;
         } finally {
@@ -140,7 +143,7 @@ export default function ServiceImageManager({ service, csrfToken, onServicesChan
     async function uploadSelectedFiles() {
         if (!pendingFiles.length || busy) return;
         if (pendingFiles.length > remainingSlots) {
-            setMessage("Este serviço ainda comporta " + remainingSlots + " imagem(ns).");
+            toast.warning("Limite de imagens atingido", "Este serviço ainda comporta " + remainingSlots + " imagem(ns).");
             return;
         }
 
@@ -149,7 +152,7 @@ export default function ServiceImageManager({ service, csrfToken, onServicesChan
         const snapshot = [...pendingFiles];
         const completedIds = [];
         setUploading(true);
-        setMessage("");
+
         setProgress(0);
 
         try {
@@ -174,18 +177,40 @@ export default function ServiceImageManager({ service, csrfToken, onServicesChan
                 return false;
             }));
             await refreshImages();
-            setMessage(controller.signal.aborted
-                ? "Envio interrompido. As imagens concluídas foram salvas."
-                : "As imagens foram enviadas e os registros foram confirmados.");
+            if (controller.signal.aborted) {
+                toast.warning(
+                    "Envio interrompido",
+                    completedIds.length
+                        ? completedIds.length + " imagem(ns) concluída(s) foram salvas. Os arquivos restantes continuam na fila."
+                        : "Nenhuma imagem foi concluída. Os arquivos continuam na fila.",
+                );
+            } else {
+                toast.success(
+                    completedIds.length === 1 ? "Imagem adicionada com sucesso" : "Imagens adicionadas com sucesso",
+                    completedIds.length + " imagem(ns) foram enviadas e confirmadas para este serviço.",
+                );
+            }
         } catch (error) {
             setPendingFiles((current) => current.filter((item) => {
                 if (!completedIds.includes(item.id)) return true;
                 URL.revokeObjectURL(item.previewUrl);
                 return false;
             }));
-            setMessage(error.name === "AbortError"
-                ? "Envio cancelado. Os arquivos concluídos foram salvos."
-                : error.message || "Não foi possível concluir o envio das imagens.");
+            if (error.name === "AbortError") {
+                toast.info(
+                    "Envio cancelado",
+                    completedIds.length
+                        ? completedIds.length + " imagem(ns) concluída(s) foram salvas. Os arquivos restantes continuam na fila."
+                        : "Os arquivos não concluídos continuam na fila.",
+                );
+            } else if (completedIds.length) {
+                toast.warning(
+                    "Envio parcial",
+                    completedIds.length + " imagem(ns) foram salvas. Revise os arquivos restantes e tente novamente.",
+                );
+            } else {
+                toast.error("Não foi possível enviar as imagens", error.message || "Tente novamente.");
+            }
             try { await refreshImages(); } catch { /* keep the original error */ }
         } finally {
             abortControllerRef.current = null;
@@ -199,13 +224,13 @@ export default function ServiceImageManager({ service, csrfToken, onServicesChan
         if (!confirmed || busy) return;
 
         setBusyImageId(image.id);
-        setMessage("");
+
         try {
             await removeServiceImage(image.id, csrfToken);
             await refreshImages();
-            setMessage("Imagem removida e acesso restringido.");
+            toast.success("Imagem removida com sucesso", "O acesso ao arquivo anterior foi restringido.");
         } catch (error) {
-            setMessage(error.message || "Não foi possível remover a imagem.");
+            toast.error("Não foi possível remover a imagem", error.message || "Tente novamente.");
         } finally {
             setBusyImageId(null);
         }
@@ -270,7 +295,6 @@ export default function ServiceImageManager({ service, csrfToken, onServicesChan
                         </>
                     )}
 
-                    {message && <p className="demo-service-images-message" role="status">{message}</p>}
                     {savingEdit && (
                         <p className="demo-service-images-message" role="status">
                             Atualizando imagem ({progress}%). A versão anterior permanece disponível até a confirmação.
