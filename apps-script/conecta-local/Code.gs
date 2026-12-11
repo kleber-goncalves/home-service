@@ -384,9 +384,11 @@ function appFindByEmail_(email) {
     return null;
 }
 
-function appSafeUser_(user, profile) {
+function appSafeUser_(user, profile, imageIndexes) {
     var profilePhoto = profile && String(user.status) === "active"
-        ? appGetProfilePhoto_(String(profile.id_profissional))
+        ? imageIndexes && imageIndexes.profilePhotoById
+            ? imageIndexes.profilePhotoById[String(profile.id_profissional)] || null
+            : appGetProfilePhoto_(String(profile.id_profissional))
         : null;
     var primaryCity = profile
         ? appFind_("CIDADES", "id_cidade", String(profile.id_cidade_principal))
@@ -1468,7 +1470,8 @@ function appCreateSession_(payload, nowMs) {
         throw appFault_("INVALID_SESSION_TOKEN", "O token de sessão é inválido.");
     }
 
-    return appWithLock_(function () {
+    // A validação e as gravações que estabelecem a sessão permanecem atômicas entre si.
+    var sessionState = appWithLock_(function () {
         var user = appFind_("USUARIOS", "id_usuario", payload.idUsuario);
         if (!user || String(user.status) !== "active") {
             throw appFault_("ACCOUNT_UNAVAILABLE", "A conta não está disponível.");
@@ -1494,11 +1497,19 @@ function appCreateSession_(payload, nowMs) {
         });
         appAudit_(String(user.id_usuario), "user", "auth.login", "SESSOES", "", "success", "Sessão iniciada.");
         return {
-            authenticated: true,
-            user: appSafeUser_(user, profile),
+            user: user,
+            profile: profile,
             expiresAt: expiresAt
         };
     });
+
+    // Cidade e foto são dados de apresentação: carregá-los após liberar o lock global.
+    var imageIndexes = appBuildImageIndexes_();
+    return {
+        authenticated: true,
+        user: appSafeUser_(sessionState.user, sessionState.profile, imageIndexes),
+        expiresAt: sessionState.expiresAt
+    };
 }
 
 

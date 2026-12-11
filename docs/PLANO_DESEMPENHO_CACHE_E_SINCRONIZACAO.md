@@ -271,7 +271,11 @@ Reutilizar leituras dentro da mesma execução, evitar remontar a lista inteira 
 
 ### Etapa 3 — Revisar bloqueios e nonce
 
-A primeira redução de contenção foi implementada diretamente na `dev`: hidratação de consultas autenticadas somente leitura fora do lock, gravação de atividade limitada a uma vez por minuto e limpeza periódica das Script Properties de nonce com contador conservador. O lock ainda é global e compartilhado por reserva de nonce e operações de negócio; ele não foi removido nem substituído por armazenamento volátil.
+A primeira redução de contenção foi implementada diretamente na `dev` e publicada no Web App Apps Script existente: `session.me`, `service.listMine` e `profile.publicSettings.get` autenticam/atualizam atividade sob lock, mas hidratam os dados de resposta depois de liberar a região crítica. A atividade da sessão é gravada no máximo a cada 60 segundos e a reserva de nonce usa contador conservador com limpeza periódica em Script Properties. O lock global continua compartilhado; não foi removido nem substituído por armazenamento volátil.
+
+**Medição real após essa publicação (11/12/2026):** em uma amostra funcional pequena de 10 requisições concentradas em aproximadamente dois minutos, `session.me` concluiu com `businessLockHoldMs=943`; `service.listMine` ficou em 1.928 ms, ante a referência anterior de 5.610 ms; `profile.publicSettings.get` ficou em 1.512 ms. A mesma amostra ainda registrou espera de nonce de até 4.797 ms e uma resposta `auth.me` com `UPSTREAM_TIMEOUT` aos 15 s. `auth.login` continuou sendo um gargalo: `session.create` reteve o lock por 6.204 ms.
+
+**Ajuste seguinte nesta revisão:** `appCreateSession_` mantém sob lock a validação de usuário/perfil, inclusão em `SESSOES`, atualização de `USUARIOS` e auditoria. A leitura de `IMAGENS` e `CIDADES`, usada apenas para compor foto/cidade da resposta de login, passa a ocorrer depois da liberação do lock. A resposta e suas regras de visibilidade são preservadas; a mudança não introduz cache nem altera a persistência da sessão. Aguarda CI e publicação manual do novo `Code.gs` para nova coleta.
 
 **Saída obrigatória:** CI aprovada; testes de replay, duplicidade, expiração, falha fechada do limite, sessão, autorização e propriedade aprovados; nova coleta de métricas reais para confirmar redução de espera/hold e ausência de novos `NONCE_STORE_UNAVAILABLE`.
 
@@ -350,8 +354,9 @@ Os alvos numéricos de latência serão definidos após medir a linha de base; n
 
 - A instrumentação e a correlação Apps Script → Vercel estão integradas à `dev` pelas PRs #83 e #84; eventos reais da Preview já confirmaram `appsScriptCalls`.
 - O índice de imagens por execução foi integrado pela PR #85. A amostra observada reduziu `public.services` de 28 para 18 leituras e `service.listMine` de 22 para 18.
-- A redução de contenção em `session.me`, `service.listMine`, `profile.publicSettings.get` e a reserva de nonce foi implementada diretamente na `dev`, com testes de regressão adicionados. Aguarda validação da CI e nova publicação manual do `Code.gs` no Web App existente.
-- O lock global ainda permanece. A mudança reduz o tempo de retenção em caminhos de leitura; não afirma eliminar contenção nem resolve, por si só, os timeouts upstream observados.
+- A primeira redução de contenção em `session.me`, `service.listMine`, `profile.publicSettings.get` e a reserva de nonce foi publicada no Web App Apps Script existente. Na amostra real de 11/12/2026, os holds observados foram 943 ms, 1.928 ms e 1.512 ms, respectivamente; a espera de nonce ainda chegou a 4.797 ms em uma chamada.
+- Esta revisão mantém as validações e gravações críticas de `session.create` sob lock e transfere apenas a hidratação de cidade/foto para depois da liberação. O teste de regressão verifica sessão persistida, atualização do último login, auditoria, foto/cidade e a distribuição das leituras entre dentro/fora do lock. **Aguardando CI e publicação manual do novo `Code.gs`.**
+- O lock global ainda permanece. Essas mudanças reduzem a retenção em caminhos específicos; não afirmam eliminar contenção nem resolver, por si sós, timeouts upstream observados.
 - Nenhuma aba `CACHE` foi criada; sessão, autorização, status e nonce continuam usando a fonte persistente, sem dependência de cache volátil.
 
 A branch `main`/Production permanece fora do escopo. A validação funcional e a nova medição devem ocorrer na Preview da `dev`.

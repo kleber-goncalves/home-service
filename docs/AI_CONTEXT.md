@@ -1,17 +1,18 @@
 # Conecta Local — Contexto técnico para IAs
 
-## Frente proposta — desempenho, cache, concorrência e sincronização (2026-12-10)
+## Frente — desempenho, cache, concorrência e sincronização (2026-12-11)
 
-**Status: Etapa 0 parcialmente implementada na branch `feat/observabilidade-operacional`; ainda não integrada à `dev`.** A investigação do fluxo `service.setStatus` encontrou chamadas redundantes no frontend, bloqueios globais, atualizações de atividade da sessão em Sheets, leituras completas de abas e sincronização de permissões no Drive durante a região crítica. Esses pontos são candidatos a gargalos, mas não há evidência suficiente para atribuir um 502 específico a uma causa única.
+**Status:** instrumentação, correlação Apps Script → Vercel, índice de imagens por execução e primeira redução de contenção/nonce já estão integrados à `dev`. A nova revisão otimiza o caminho `auth.login`/ `session.create`: mantém a validação e as gravações de sessão sob o lock e move somente a hidratação da cidade/foto para depois de liberá-lo. A CI ainda precisa validar esta revisão; depois, o responsável deve publicar manualmente o novo `Code.gs` na implantação Web App existente e medir novamente no Preview.
 
 - O plano detalhado está em [PLANO_DESEMPENHO_CACHE_E_SINCRONIZACAO.md](./PLANO_DESEMPENHO_CACHE_E_SINCRONIZACAO.md).
-- A instrumentação da Vercel registra duração total, duração das chamadas Apps Script, ação, requestId, resultado e código HTTP/lógico. O Apps Script registra tempos dos locks de nonce/negócio, leituras/gravações e chamadas de permissão no Drive.
-- Os eventos são JSON e correlacionados pelo `requestId`. Não registram payload, cookie, token, hash de token, CSRF, nonce, assinatura HMAC, senha, e-mail, nome ou ID de serviço.
-- Testes de gateway e Apps Script cobrem métricas e sanitização. GitHub Actions **Validate Home Service #1698** e **AI Context — Synchronize #1085** concluíram SUCCESS, incluindo autorização, testes das métricas, ESLint e build. O check automático Vercel do Preview da branch sinalizou `build-rate-limit`; ainda não há deployment Preview confirmado desta revisão. O Apps Script precisa ser sincronizado/publicado e os cenários reais precisam ser executados antes de considerar a linha de base coletada.
-- Não criar uma aba `CACHE` para imitar Redis. Avaliar `CacheService` apenas para dados de leitura reconstruíveis, com TTL e invalidação; cache miss/eviction deve recorrer à fonte oficial.
-- `SERVICOS`, `SESSOES` e a proteção anti-replay HMAC continuam exigindo validação e persistência confiáveis. Não adiar a persistência do status, sessão ou revogação e não substituir nonce por cache volátil.
+- A instrumentação correlaciona `requestId`, duração do gateway/Apps Script, espera/retenção dos locks, leituras/gravações de Sheets e operações de permissão no Drive. O gateway mantém apenas campos permitidos e remove `internalMetrics` antes de responder ao navegador.
+- Os logs não devem conter payload, cookie, token, hash de token, CSRF, nonce, assinatura HMAC, senha, e-mail, nome ou identificadores privados.
+- A PR #85 integrou `appBuildImageIndexes_()`. A amostra real após sua publicação reduziu `public.services` de 28 para 18 leituras e `service.listMine` de 22 para 18.
+- A primeira redução de lock/nonce já publicada baixou os holds observados em `session.me`, `service.listMine` e `profile.publicSettings.get` para 943 ms, 1.928 ms e 1.512 ms, respectivamente, em amostra pequena de 11/12/2026. A espera de nonce ainda chegou a 4.797 ms e houve um `UPSTREAM_TIMEOUT` isolado em `auth.me`; não declarar a latência resolvida.
+- No mesmo ensaio, `session.create` ainda reteve o lock por 6.204 ms. A revisão atual desloca a montagem dos campos de cidade/foto para fora da região crítica, preservando a persistência e auditoria da sessão sob lock. Testes automatizados cobrem esse contrato.
+- Não criar uma aba `CACHE` para imitar Redis. Avaliar `CacheService` somente para leituras reconstruíveis com TTL/invalidação. Sessão, autorização, status e nonce continuam na fonte persistente; nonce segue sob reserva atômica.
 - A resposta de `service.setStatus` já devolve o serviço atualizado; o frontend deve usá-la e evitar uma segunda `service.listMine` redundante. Em timeout/502, reconciliar o estado real uma única vez, sem repetir automaticamente a mutação.
-- Polling global a cada segundo não foi aprovado. Medir a linha de base e avaliar atualização por resposta, foco/visibilidade e polling adaptativo somente se houver necessidade.
+- Polling global a cada segundo não foi aprovado. Priorizar atualização por resposta, foco/visibilidade e polling adaptativo somente se houver necessidade medida.
 
 ## Frente concluída — catálogo nacional de municípios e consulta por CEP (2026-12-10)
 

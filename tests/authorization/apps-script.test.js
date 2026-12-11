@@ -649,6 +649,63 @@ function ibgeMunicipality(id, nome, uf = "MG") {
 }
 
 
+test("session.create mantém gravações críticas sob lock e hidrata cidade/foto depois de liberá-lo", () => {
+    const photoId = "00000000-0000-4000-8000-0000000000d1";
+    const harness = createHarness({
+        imageRecords: [{
+            id_imagem: photoId,
+            id_profissional: PROFILE_A,
+            id_servico: "",
+            id_arquivo_drive: "synthetic-profile-photo-file",
+            tipo_mime: "image/png",
+            tamanho_bytes: 1200,
+            ordem_exibicao: 2,
+            status: "active",
+            criado_em: "2026-11-20T11:00:00.000Z",
+            atualizado_em: "2026-11-20T11:00:00.000Z",
+        }],
+    });
+
+    const result = harness.call("session.create", {
+        idUsuario: USER_A,
+        tokenHash: "3".repeat(64),
+    });
+
+    assert.equal(result.ok, true);
+    assert.equal(result.data.authenticated, true);
+    assert.equal(result.data.user.idUsuario, USER_A);
+    assert.equal(result.data.user.idProfissional, PROFILE_A);
+    assert.equal(result.data.user.city.id, CITY_ID);
+    assert.equal(result.data.user.city.name, "Cidade Fictícia");
+    assert.equal(result.data.user.photoId, photoId);
+    assert.equal(result.data.user.photoUrl, "/api/public-images?id=" + photoId);
+    assert.ok(result.data.expiresAt);
+
+    const session = harness.records("SESSOES").find((row) => row.token_hash === "3".repeat(64));
+    assert.ok(session, "A sessão deve ser persistida antes da resposta");
+    assert.equal(session.id_usuario, USER_A);
+    assert.equal(session.revogada_em, "");
+
+    const user = harness.records("USUARIOS").find((row) => row.id_usuario === USER_A);
+    assert.equal(user.ultimo_login_em, new Date(NOW).toISOString());
+
+    const audit = harness.records("AUDITORIA").find((row) => row.acao === "auth.login");
+    assert.ok(audit, "O login deve continuar auditado");
+    assert.equal(audit.id_usuario_ator, USER_A);
+    assert.equal(audit.resultado, "success");
+
+    assert.equal(
+        harness.lockReadAudit.readsWhileLocked,
+        8,
+        "A região crítica deve conter somente as leituras necessárias para validar usuário/perfil e gravar sessão/usuário/auditoria",
+    );
+    assert.equal(
+        harness.lockReadAudit.readsOutsideLock,
+        4,
+        "As leituras de IMAGENS e CIDADES usadas somente para montar a resposta devem ocorrer após liberar o lock",
+    );
+});
+
 test("session.me mantém autenticação sob lock e hidrata perfil e serviços após liberar o lock", () => {
     const harness = createHarness();
     const result = harness.call("session.me", { tokenHash: TOKEN_HASH_A });
