@@ -73,13 +73,15 @@ Não alterar permissões do Drive, não tornar a pasta pública e não introduzi
 
 ## 3. Estrutura pública integrada e decisões mantidas
 
-A navegação pública atual possui cinco destinos principais:
+A navegação pública atual possui seis destinos principais:
 
 | Rota | Finalidade |
 |---|---|
 | `/` | Homepage compacta de apresentação e destaque |
 | `/servicos` | Catálogo completo com pesquisa e filtros |
 | `/categorias` | Relação de todas as categorias ativas |
+| `/profissionais` | Diretório dos perfis com serviços publicados |
+| `/profissionais/:professionalId` | Perfil público individual e serviços publicados |
 | `/servicos/:serviceId` | Detalhes do serviço e galeria de imagens |
 
 A implementação atual usa navegação SPA com suporte a URL direta, voltar/avançar do navegador e atualização da página. A navegação programática publica um evento tratado pelo `SmoothScrollProvider`, que usa Lenis para o movimento suave ao topo; âncoras e preferência por movimento reduzido permanecem respeitadas. Os acessos `?auth=demo` e `?poc=01` continuam reservados às experiências demonstrativas.
