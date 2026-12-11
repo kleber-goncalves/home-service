@@ -690,9 +690,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 0132176b3b95afc99890b87c16f51a1debb14954
-- **Data do commit:** 2026-12-11T16:33:26-03:00
-- **Mensagem do commit:** fix(apps-script): corrigir escape do TextFinder
+- **Commit de referência:** b5c5207a806eead47268d8facf1fde06468f2cd6
+- **Data do commit:** 2026-12-11T16:35:24-03:00
+- **Mensagem do commit:** test(apps-script): ajustar expectativa de pesquisas na hidratação
 - **Branch desta execução:** dev
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 18
@@ -873,13 +873,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| b5c5207 | 2026-12-11 | test(apps-script): ajustar expectativa de pesquisas na hidratação |
+| 41c1170 | 2026-12-11 | docs(ai-context): atualizar snapshot automaticamente |
 | 0132176 | 2026-12-11 | fix(apps-script): corrigir escape do TextFinder |
 | 42fc7d5 | 2026-12-11 | docs(ai-context): atualizar snapshot automaticamente |
 | f6119d7 | 2026-12-11 | perf(apps-script): hidratar somente o serviço alterado |
 | 6ad6ed2 | 2026-12-11 | docs(ai-context): registrar validacao CI e Preview |
 | 92a03cf | 2026-12-11 | docs(ai-context): atualizar snapshot automaticamente |
 | 9e71d8e | 2026-12-11 | perf: eliminar listagem redundante e limitar atividade da sessão profissional |
-| d48e73f | 2026-12-11 | docs(ai-context): atualizar snapshot automaticamente |
-| 7330374 | 2026-12-11 | docs(performance): registrar otimizacao do status de servico |
 
 <!-- END AUTO-GENERATED SECTION -->
