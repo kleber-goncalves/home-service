@@ -326,6 +326,7 @@ export default function SiteHeader({ active = "" }) {
                     <button
                         ref={mobileMenuTriggerRef}
                         type="button"
+                        title={menuOpen ? "Fechar menu" : "Abrir menu"}
                         className="mobile-menu-toggle"
                         aria-label={menuOpen ? "Fechar menu" : "Abrir menu"}
                         aria-expanded={menuOpen}

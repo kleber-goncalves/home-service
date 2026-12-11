@@ -69,7 +69,7 @@ export default function ImageEditorDialog({
                         <DialogTitle id={titleId}>{title}</DialogTitle>
                         <DialogDescription>Ajuste o enquadramento sem alterar a imagem original até confirmar.</DialogDescription>
                     </div>
-                    <Button type="button" variant="ghost" size="sm" aria-label="Fechar editor" onClick={() => onOpenChange(false)} disabled={saving}>
+                    <Button type="button" variant="ghost" size="sm"  title="Fechar editor" aria-label="Fechar editor" onClick={() => onOpenChange(false)} disabled={saving}>
                         <X size={18} aria-hidden="true" />
                     </Button>
                 </DialogHeader>

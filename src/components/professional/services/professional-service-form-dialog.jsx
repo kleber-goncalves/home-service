@@ -104,24 +104,10 @@ export default function ProfessionalServiceFormDialog({
             <DialogContent className="service-form-dialog__content">
                 <DialogHeader className="service-form-dialog__header">
                     <div>
-                        <DialogTitle id={titleId}>
-                            {isEditing ? "Editar serviço" : "Novo serviço"}
-                        </DialogTitle>
-                        <DialogDescription id={descriptionId}>
-                            {isEditing
-                                ? "Atualize o que os clientes veem na sua vitrine."
-                                : "Apresente seu serviço para clientes da sua região."}
-                        </DialogDescription>
+                        <DialogTitle id={titleId}>{isEditing ? "Editar serviço" : "Novo serviço"}</DialogTitle>
+                        <DialogDescription id={descriptionId}>{isEditing ? "Atualize o que os clientes veem na sua vitrine." : "Apresente seu serviço para clientes da sua região."}</DialogDescription>
                     </div>
-                    <Button
-                        type="button"
-                        className="service-form-dialog__close"
-                        variant="ghost"
-                        size="sm"
-                        aria-label="Fechar formulário"
-                        onClick={requestClose}
-                        disabled={busy}
-                    >
+                    <Button type="button" className="service-form-dialog__close" variant="ghost" size="sm" title="Fechar formulário" aria-label="Fechar formulário" onClick={requestClose} disabled={busy}>
                         <X size={18} aria-hidden="true" />
                     </Button>
                 </DialogHeader>
@@ -143,11 +129,7 @@ export default function ProfessionalServiceFormDialog({
                         </div>
                     </div>
                 ) : (
-                    <form
-                        className="demo-new-service-form service-form-dialog__form"
-                        onSubmit={onSubmit}
-                        aria-describedby={descriptionId}
-                    >
+                    <form className="demo-new-service-form service-form-dialog__form" onSubmit={onSubmit} aria-describedby={descriptionId}>
                         <div className="service-form-dialog__body" data-lenis-prevent>
                             <section className="service-form-dialog__section" aria-labelledby={basicsId}>
                                 <div className="service-form-dialog__section-heading">
@@ -160,17 +142,7 @@ export default function ProfessionalServiceFormDialog({
                                 <div className="demo-new-service-fields service-form-dialog__basic-fields">
                                     <label className="service-form-dialog__field" htmlFor="service-form-title">
                                         Nome do serviço
-                                        <Input
-                                            id="service-form-title"
-                                            autoFocus
-                                            value={serviceForm.title}
-                                            onChange={(event) => onServiceFormChange("title", event.target.value)}
-                                            placeholder="Ex.: Instalação de chuveiro"
-                                            maxLength={100}
-                                            minLength={5}
-                                            required
-                                            disabled={busy}
-                                        />
+                                        <Input id="service-form-title" autoFocus value={serviceForm.title} onChange={(event) => onServiceFormChange("title", event.target.value)} placeholder="Ex.: Instalação de chuveiro" maxLength={100} minLength={5} required disabled={busy} />
                                     </label>
                                     <label className="service-form-dialog__field" htmlFor="service-form-category">
                                         Categoria
@@ -179,11 +151,11 @@ export default function ProfessionalServiceFormDialog({
                                                 <SelectValue placeholder="Selecione uma categoria" />
                                             </SelectTrigger>
                                             <SelectContent>
-                                                {editingService && !categories.some((category) => category.id === editingService.categoryId) && (
-                                                    <SelectItem value={editingService.categoryId}>{editingService.category} (inativa)</SelectItem>
-                                                )}
+                                                {editingService && !categories.some((category) => category.id === editingService.categoryId) && <SelectItem value={editingService.categoryId}>{editingService.category} (inativa)</SelectItem>}
                                                 {categories.map((category) => (
-                                                    <SelectItem key={category.id} value={category.id}>{category.name}</SelectItem>
+                                                    <SelectItem key={category.id} value={category.id}>
+                                                        {category.name}
+                                                    </SelectItem>
                                                 ))}
                                             </SelectContent>
                                         </Select>
@@ -197,17 +169,7 @@ export default function ProfessionalServiceFormDialog({
 
                                 <label className="service-form-dialog__field service-form-dialog__field--description" htmlFor="service-form-description">
                                     Descrição
-                                    <textarea
-                                        id="service-form-description"
-                                        value={serviceForm.description}
-                                        onChange={(event) => onServiceFormChange("description", event.target.value)}
-                                        placeholder="Explique o que está incluído no serviço e o que o cliente pode esperar."
-                                        maxLength={1000}
-                                        minLength={10}
-                                        rows={4}
-                                        required
-                                        disabled={busy}
-                                    />
+                                    <textarea id="service-form-description" value={serviceForm.description} onChange={(event) => onServiceFormChange("description", event.target.value)} placeholder="Explique o que está incluído no serviço e o que o cliente pode esperar." maxLength={1000} minLength={10} rows={4} required disabled={busy} />
                                 </label>
                             </section>
 
@@ -228,7 +190,9 @@ export default function ProfessionalServiceFormDialog({
                                             </SelectTrigger>
                                             <SelectContent>
                                                 {SERVICE_PRICE_MODE_OPTIONS.map((option) => (
-                                                    <SelectItem key={option.value} value={option.value}>{option.label}</SelectItem>
+                                                    <SelectItem key={option.value} value={option.value}>
+                                                        {option.label}
+                                                    </SelectItem>
                                                 ))}
                                             </SelectContent>
                                         </Select>
@@ -237,27 +201,13 @@ export default function ProfessionalServiceFormDialog({
                                     {isServicePriceModeWithValue(serviceForm.priceMode) && (
                                         <label className="service-form-dialog__field" htmlFor="service-form-price-value">
                                             {serviceForm.priceMode === "starting_at" ? "Valor inicial (R$)" : "Preço (R$)"}
-                                            <Input
-                                                id="service-form-price-value"
-                                                type="text"
-                                                inputMode="decimal"
-                                                autoComplete="off"
-                                                value={serviceForm.priceValue || ""}
-                                                onChange={(event) => onServiceFormChange("priceValue", event.target.value)}
-                                                placeholder="Ex.: 150,00"
-                                                maxLength={11}
-                                                disabled={busy}
-                                            />
+                                            <Input id="service-form-price-value" type="text" inputMode="decimal" autoComplete="off" value={serviceForm.priceValue || ""} onChange={(event) => onServiceFormChange("priceValue", event.target.value)} placeholder="Ex.: 150,00" maxLength={11} disabled={busy} />
                                         </label>
                                     )}
 
                                     {!isServicePriceModeWithValue(serviceForm.priceMode) && (
                                         <p className="service-form-dialog__price-hint" role="status">
-                                            {serviceForm.priceMode === "negotiable"
-                                                ? "O cliente verá: Preço a combinar."
-                                                : serviceForm.priceMode === "consultation"
-                                                    ? "O cliente verá: Sob consulta."
-                                                    : "O preço não será exibido na vitrine pública."}
+                                            {serviceForm.priceMode === "negotiable" ? "O cliente verá: Preço a combinar." : serviceForm.priceMode === "consultation" ? "O cliente verá: Sob consulta." : "O preço não será exibido na vitrine pública."}
                                         </p>
                                     )}
                                 </div>
@@ -269,22 +219,11 @@ export default function ProfessionalServiceFormDialog({
                                         <h3 id={coverageId}>Área de atendimento</h3>
                                         <p>Marque os municípios onde você oferece este serviço.</p>
                                     </div>
-
                                 </div>
 
                                 <fieldset className="demo-service-cities service-form-dialog__cities">
                                     <legend className="sr-only">Municípios atendidos</legend>
-                                    {open && (
-                                        <CityPicker
-                                            mode="multiple"
-                                            initialSelectedCities={initialSelectedCities}
-                                            onChange={handleCityChange}
-                                            allowCep
-                                            disabled={busy}
-                                            ariaLabel="Pesquisar municípios atendidos"
-                                            placeholder="Pesquise por município ou UF"
-                                        />
-                                    )}
+                                    {open && <CityPicker mode="multiple" initialSelectedCities={initialSelectedCities} onChange={handleCityChange} allowCep disabled={busy} ariaLabel="Pesquisar municípios atendidos" placeholder="Pesquise por município ou UF" />}
                                     {selectedCityCount === 0 && (
                                         <p className="service-form-dialog__city-help" role="status">
                                             Selecione pelo menos um município para continuar.
@@ -307,11 +246,7 @@ export default function ProfessionalServiceFormDialog({
                             </Button>
                             <Button type="submit" disabled={busy}>
                                 <Check size={16} aria-hidden="true" />
-                                {busy
-                                    ? "Salvando..."
-                                    : isEditing
-                                        ? "Salvar alterações"
-                                        : "Cadastrar serviço"}
+                                {busy ? "Salvando..." : isEditing ? "Salvar alterações" : "Cadastrar serviço"}
                             </Button>
                         </DialogFooter>
                     </form>

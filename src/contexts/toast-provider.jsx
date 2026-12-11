@@ -72,6 +72,7 @@ function ToastViewport({ items, onDismiss }) {
                         <button
                             type="button"
                             className="app-toast__close"
+                            title="Fechar notificação"
                             aria-label="Fechar notificação"
                             onClick={() => onDismiss(item.id)}
                         >

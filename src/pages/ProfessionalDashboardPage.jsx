@@ -245,7 +245,7 @@ export default function ProfessionalDashboardPage({ currentUser, csrfToken, serv
                 Pular para o conteúdo
             </a>
 
-            {mobileMenuOpen && <button className="professional-dashboard-overlay" type="button" aria-label="Fechar menu de navegação" onClick={() => { setMobileMenuOpen(false); mobileMenuToggleRef.current?.focus(); }} />}
+            {mobileMenuOpen && <button className="professional-dashboard-overlay" type="button" title="Fechar menu de navegação" aria-label="Fechar menu de navegação" onClick={() => { setMobileMenuOpen(false); mobileMenuToggleRef.current?.focus(); }} />}
 
             <aside
                 ref={mobileMenuRef}
@@ -307,6 +307,7 @@ export default function ProfessionalDashboardPage({ currentUser, csrfToken, serv
                                 ref={mobileMenuToggleRef}
                                 className="professional-dashboard-menu-toggle"
                                 type="button"
+                                title={mobileMenuOpen ? "Fechar menu de navegação" : "Abrir menu de navegação"}
                                 aria-label={mobileMenuOpen ? "Fechar menu de navegação" : "Abrir menu de navegação"}
                                 aria-controls="professional-dashboard-navigation"
                                 aria-expanded={mobileMenuOpen}

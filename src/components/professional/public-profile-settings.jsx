@@ -240,13 +240,13 @@ export default function PublicProfileSettings({ currentUser, csrfToken, services
                                             <span>{service ? (isPublished ? "Publicado" : serviceStatusLabel(service.status) + " — oculto até ser publicado") : "Este serviço não está mais disponível na sua lista"}</span>
                                         </span>
                                         <div className="public-profile-selected-actions">
-                                            <button type="button" aria-label={"Mover " + serviceName + " para cima"} onClick={() => moveFeaturedService(id, -1)} disabled={saving || index === 0}>
+                                            <button type="button" title={"Mover " + serviceName + " para cima"} aria-label={"Mover " + serviceName + " para cima"} onClick={() => moveFeaturedService(id, -1)} disabled={saving || index === 0}>
                                                 <ArrowUp size={16} aria-hidden="true" />
                                             </button>
-                                            <button type="button" aria-label={"Mover " + serviceName + " para baixo"} onClick={() => moveFeaturedService(id, 1)} disabled={saving || index === selectedServices.length - 1}>
+                                            <button type="button" title={"Mover " + serviceName + " para baixo"} aria-label={"Mover " + serviceName + " para baixo"} onClick={() => moveFeaturedService(id, 1)} disabled={saving || index === selectedServices.length - 1}>
                                                 <ArrowDown size={16} aria-hidden="true" />
                                             </button>
-                                            <button type="button" aria-label={"Remover " + serviceName + " dos destaques"} onClick={() => removeFeaturedService(id)} disabled={saving}>
+                                            <button type="button" title={"Remover " + serviceName + " dos destaques"} aria-label={"Remover " + serviceName + " dos destaques"} onClick={() => removeFeaturedService(id)} disabled={saving}>
                                                 <X size={16} aria-hidden="true" />
                                             </button>
                                         </div>

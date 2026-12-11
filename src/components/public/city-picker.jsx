@@ -156,7 +156,7 @@ export default function CityPicker({
                     {selectedCities.map((city) => (
                         <li className="city-picker__chip" key={city.id}>
                             <span>{formatCity(city)}</span>
-                            <button type="button" onClick={() => removeCity(city.id)} disabled={disabled} aria-label={"Remover " + formatCity(city)}>
+                            <button type="button" onClick={() => removeCity(city.id)} disabled={disabled} title={"Remover " + formatCity(city)} aria-label={"Remover " + formatCity(city)}>
                                 <X size={13} aria-hidden="true" />
                             </button>
                         </li>

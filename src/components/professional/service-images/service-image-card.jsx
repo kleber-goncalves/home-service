@@ -15,15 +15,7 @@ export default function ServiceImageCard({ image, serviceTitle, busy = false, on
             {image.url && !imageFailed ? (
                 <div className="demo-service-image-thumbnail" aria-busy={!imageLoaded}>
                     {!imageLoaded && <Skeleton className="demo-service-image-thumbnail-skeleton" />}
-                    <img
-                        className={imageLoaded ? "is-loaded" : ""}
-                        src={image.url}
-                        alt={"Imagem " + image.order + " do serviço " + serviceTitle}
-                        loading="lazy"
-                        decoding="async"
-                        onLoad={() => setLoadedUrl(image.url)}
-                        onError={() => setFailedUrl(image.url)}
-                    />
+                    <img className={imageLoaded ? "is-loaded" : ""} src={image.url} alt={"Imagem " + image.order + " do serviço " + serviceTitle} loading="lazy" decoding="async" onLoad={() => setLoadedUrl(image.url)} onError={() => setFailedUrl(image.url)} />
                 </div>
             ) : (
                 <div className="demo-service-image-private">
@@ -37,11 +29,11 @@ export default function ServiceImageCard({ image, serviceTitle, busy = false, on
                 {!image.url && <small>Visível publicamente quando o serviço for publicado.</small>}
             </div>
             <div className="demo-service-image-actions">
-                <Button type="button"  size="sm" disabled={busy} onClick={onEdit} aria-label={"Editar imagem " + image.order}>
+                <Button type="button" size="sm" disabled={busy} onClick={onEdit} aria-label={"Editar imagem " + image.order}>
                     {busy ? <LoaderCircle size={15} className="animate-spin" aria-hidden="true" /> : <Pencil size={15} aria-hidden="true" />}
                     Editar
                 </Button>
-                <Button type="button" variant="ghost" size="sm" disabled={busy} onClick={onRemove} aria-label={"Remover imagem " + image.order}>
+                <Button type="button" variant="ghost" size="sm" disabled={busy} onClick={onRemove} title={"Remover imagem " + image.order} aria-label={"Remover imagem " + image.order}>
                     <Trash2 size={15} aria-hidden="true" />
                 </Button>
             </div>

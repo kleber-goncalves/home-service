@@ -155,6 +155,7 @@ export default function ServiceQuoteDialog({ service, priceLabel = "" }) {
                             type="button"
                             variant="ghost"
                             size="sm"
+                            title="Fechar solicitação de orçamento"
                             aria-label="Fechar solicitação de orçamento"
                             onClick={closeDialog}
                         >

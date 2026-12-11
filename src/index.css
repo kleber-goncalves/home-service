@@ -7780,6 +7780,7 @@ summary:focus-visible {
 }
 .professional-dashboard-section .demo-new-service-form {
     background: #fafbfc;
+    border-radius: 26px;
 }
 .professional-dashboard-section .demo-service-item:first-child {
     border-top: 0;
@@ -8939,6 +8940,7 @@ summary:focus-visible {
 .professional-service-card.ui-card {
     display: flex;
     min-width: 0;
+    height: fit-content;
     flex-direction: column;
     overflow: hidden;
     padding: 0;
@@ -9189,7 +9191,7 @@ summary:focus-visible {
     max-width: calc(100vw - 32px);
     max-height: min(88dvh, 820px);
     overflow: hidden;
-    border-radius: 19px;
+    border-radius: 26px;
 }
 .service-form-dialog .service-form-dialog__content {
     display: grid;
@@ -9203,6 +9205,7 @@ summary:focus-visible {
     padding: 23px 26px 20px;
     background: #fff;
     border-bottom: 1px solid #e8edf4;
+    border-radius: 26px;
 }
 .service-form-dialog__header > div {
     display: grid;
@@ -9347,6 +9350,8 @@ summary:focus-visible {
     padding: 15px 26px 20px;
     background: #fff;
     border-top: 1px solid #e8edf4;
+            border-radius: 26px;
+
 }
 .service-form-dialog__footer .ui-button {
     min-height: 42px;
@@ -9394,7 +9399,8 @@ summary:focus-visible {
         width: calc(100vw - 16px);
         max-width: calc(100vw - 16px);
         max-height: calc(100dvh - 16px);
-        border-radius: 16px;
+            border-radius: 26px;
+
     }
     .service-form-dialog__header {
         padding: 17px 18px 15px;
@@ -12059,7 +12065,8 @@ button.ui-button.ui-button--primary.ui-button--default.sair_minha_conta {
     max-height: min(90dvh, 820px);
     overflow: visible;
     border-color: #dfe7f1;
-    border-radius: 18px;
+        border-radius: 26px;
+
 }
 
 .service-form-dialog .service-form-dialog__content {
@@ -12074,6 +12081,8 @@ button.ui-button.ui-button--primary.ui-button--default.sair_minha_conta {
     padding: 22px 28px 20px;
     background: #fff;
     border-bottom: 1px solid #e8edf4;
+    border-radius: 26px;
+
 }
 
 .service-form-dialog__heading-copy {
@@ -12418,6 +12427,8 @@ button.ui-button.ui-button--primary.ui-button--default.sair_minha_conta {
     padding: 14px 28px 19px;
     background: #fff;
     border-top: 1px solid #e8edf4;
+            border-radius: 26px;
+
 }
 
 .service-form-dialog__footer .ui-button {
@@ -12451,7 +12462,8 @@ button.ui-button.ui-button--primary.ui-button--default.sair_minha_conta {
         width: calc(100vw - 16px);
         max-width: calc(100vw - 16px);
         max-height: calc(100dvh - 16px);
-        border-radius: 16px;
+            border-radius: 26px;
+
     }
 
     .service-form-dialog__header {
