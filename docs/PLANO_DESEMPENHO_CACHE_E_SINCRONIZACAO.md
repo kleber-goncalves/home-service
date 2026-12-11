@@ -280,7 +280,15 @@ Reutilizar leituras dentro da mesma execução, evitar remontar a lista inteira 
 - Os testes mantêm a resposta com o serviço atualizado, confirmam a gravação/auditoria e verificam que as leituras de hidratação ocorreram fora do lock.
 - A sincronização Drive continua sob lock porque mover o efeito externo sem versionamento/reconciliação permitiria que uma pausa antiga terminasse depois de uma publicação mais recente e revertesse indevidamente a permissão. Não alterar essa ordem sem uma solução para concorrência e falha parcial.
 
-**Próximos itens desta etapa:** publicar manualmente a nova versão do `Code.gs` e medir novamente pausa/despausa na Preview; analisar as métricas granulares antes de otimizar leituras ou separar Drive; remover a consulta frontend redundante apenas quando seu estado React estiver atualizado pela resposta confirmada.
+**Subetapa atual — hidratação direcionada da resposta:** substituir a reconstrução de toda a lista por `appGetServiceForProfessional_()`, acionada depois do lock. A função localiza somente o serviço, a categoria, as relações de cidade daquele serviço, os registros das cidades referenciadas e as imagens ativas daquele serviço. Para isso, usa `Range.createTextFinder()` com correspondência da célula inteira e lê a linha completa apenas dos resultados encontrados. `appGetServicesForUser_()` permanece inalterada para a listagem normal do painel.
+
+A busca usa métricas próprias `sheetFindCalls`, `sheetFindDurationMs` e `sheetFindMatches`; linhas recuperadas continuam contabilizadas em `sheetRowsRead`. O tempo total `serviceStatusResponseHydrationMs` é dividido em busca do serviço, categoria, relações, cidades e imagens. O uso de TextFinder evita transferir e transformar todos os registros dessas abas para a resposta unitária, mas o custo de pesquisa interna do Google deve ser confirmado na Preview após publicar o Apps Script.
+
+**Regras de equivalência:** preservar a ordem das cidades associadas, remover IDs de cidade duplicados da mesma forma que o caminho completo, usar a cidade principal somente quando não houver relação explícita, descartar cidade inexistente, manter cidades inativas identificadas pelo status, expor somente imagens ativas e manter a ordenação de imagens. O helper foi testado por comparação profunda com o serviço extraído de `appGetServicesForUser_()`, usando vários municípios e imagens ativas/inativas.
+
+A autorização, propriedade, gravação do status, sincronização de permissões no Drive e auditoria não foram movidas. O novo helper revalida o proprietário ao ler a linha do serviço fora do lock; se o registro não estiver mais ligado ao perfil esperado, a resposta não devolve o serviço.
+
+**Próximos itens desta etapa:** sincronizar/publicar manualmente a nova versão de `Code.gs` e medir pausa/despausa na Preview; comparar a hidratação direcionada com a versão anterior em tempo, leituras, linhas e chamadas TextFinder. Não separar as permissões Drive sem desenho explícito de versão e reconciliação.
 
 **Saída obrigatória:** testes de autorização, sessão, integridade e concorrência aprovados; comparação de duração e quantidade de operações com a linha de base.
 

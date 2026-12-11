@@ -86,6 +86,53 @@ class FakeRange {
         );
     }
 
+    getRow() {
+        return this.row;
+    }
+
+    createTextFinder(findText) {
+        const range = this;
+        let caseSensitive = false;
+        let entireCell = false;
+        let regularExpression = false;
+        const finder = {
+            matchCase(value) {
+                caseSensitive = Boolean(value);
+                return finder;
+            },
+            matchEntireCell(value) {
+                entireCell = Boolean(value);
+                return finder;
+            },
+            useRegularExpression(value) {
+                regularExpression = Boolean(value);
+                return finder;
+            },
+            findAll() {
+                const matches = [];
+                const expected = String(findText);
+                const expression = regularExpression
+                    ? new RegExp(expected, caseSensitive ? "" : "i")
+                    : null;
+                for (let rowOffset = 0; rowOffset < range.rows; rowOffset += 1) {
+                    for (let columnOffset = 0; columnOffset < range.columns; columnOffset += 1) {
+                        const row = range.row + rowOffset;
+                        const column = range.column + columnOffset;
+                        const actual = String(range.sheet.readCell(row, column) ?? "");
+                        const left = caseSensitive ? actual : actual.toLowerCase();
+                        const right = caseSensitive ? expected : expected.toLowerCase();
+                        const matched = expression
+                            ? expression.test(actual)
+                            : entireCell ? left === right : left.includes(right);
+                        if (matched) matches.push(new FakeRange(range.sheet, row, column, 1, 1));
+                    }
+                }
+                return matches;
+            },
+        };
+        return finder;
+    }
+
     setValues(values) {
         values.forEach((row, rowOffset) => {
             row.forEach((value, columnOffset) => {
@@ -609,6 +656,14 @@ function createHarness(options = {}) {
     return {
         call,
         records,
+        hydrateService(profileId, fallbackCityId, serviceId) {
+            return JSON.parse(JSON.stringify(
+                context.appGetServiceForProfessional_(profileId, fallbackCityId, serviceId),
+            ));
+        },
+        listServicesForUser(userId) {
+            return JSON.parse(JSON.stringify(context.appGetServicesForUser_(userId)));
+        },
         metricsLogs() { return metricsLogs.slice(); },
         prepareCitySync(existingCities, officialCities, nowIso = "2026-11-20T12:00:00.000Z") {
             return JSON.parse(JSON.stringify(context.appPrepareCitySync_(existingCities, officialCities, nowIso)));
@@ -1338,9 +1393,12 @@ test("service.setStatus mantém mutação e auditoria sob lock e hidrata a respo
         "A região crítica não deve ler catálogos/cidades/imagens só para montar a resposta.",
     );
     assert.ok(
-        harness.lockReadAudit.readsOutsideLock >= 10,
-        "A hidratação da resposta deve carregar categorias, cidades, serviços e imagens após liberar o lock.",
+        harness.lockReadAudit.readsOutsideLock >= 5 && harness.lockReadAudit.readsOutsideLock < 10,
+        "A hidratação direcionada deve ler somente as linhas necessárias depois de liberar o lock.",
     );
+    assert.ok(result.internalMetrics.sheetFindCalls >= 5);
+    assert.ok(result.internalMetrics.sheetFindMatches >= 3);
+    assert.ok(result.internalMetrics.sheetRowsRead < 20);
 
     const metricFields = [
         "serviceStatusSessionAuthorizationMs",
@@ -1350,11 +1408,95 @@ test("service.setStatus mantém mutação e auditoria sob lock e hidrata a respo
         "serviceStatusRecordUpdateMs",
         "serviceStatusAuditMs",
         "serviceStatusResponseHydrationMs",
+        "serviceStatusResponseServiceLookupMs",
+        "serviceStatusResponseCategoryLookupMs",
+        "serviceStatusResponseCityRelationsMs",
+        "serviceStatusResponseCityLookupMs",
+        "serviceStatusResponseImageLookupMs",
     ];
     for (const field of metricFields) {
         assert.equal(typeof result.internalMetrics[field], "number", field + " deve ser numérico");
         assert.ok(result.internalMetrics[field] >= 0, field + " não pode ser negativo");
     }
+});
+
+test("hidratação direcionada retorna os mesmos campos da lista completa para cidades, preços e imagens", () => {
+    const harness = createHarness({
+        serviceCityRecords: [
+            {
+                id_servico_cidade: "relation-service-a-1",
+                id_servico: SERVICE_A,
+                id_cidade: CITY_ID_B,
+                criado_em: "2026-11-20T11:00:00.000Z",
+            },
+            {
+                id_servico_cidade: "relation-service-a-2",
+                id_servico: SERVICE_A,
+                id_cidade: CITY_ID,
+                criado_em: "2026-11-20T11:00:00.000Z",
+            },
+            {
+                id_servico_cidade: "relation-service-a-3",
+                id_servico: SERVICE_A,
+                id_cidade: CITY_ID_B,
+                criado_em: "2026-11-20T11:00:00.000Z",
+            },
+        ],
+        imageRecords: [
+            {
+                id_imagem: "image-service-a-order-2",
+                id_profissional: PROFILE_A,
+                id_servico: SERVICE_A,
+                id_arquivo_drive: "synthetic-image-a-2",
+                tipo_mime: "image/jpeg",
+                tamanho_bytes: 2048,
+                ordem_exibicao: 2,
+                status: "active",
+                criado_em: "2026-11-20T11:00:00.000Z",
+                atualizado_em: "2026-11-20T11:00:00.000Z",
+            },
+            {
+                id_imagem: "image-service-a-order-1",
+                id_profissional: PROFILE_A,
+                id_servico: SERVICE_A,
+                id_arquivo_drive: "synthetic-image-a-1",
+                tipo_mime: "image/png",
+                tamanho_bytes: 1024,
+                ordem_exibicao: 1,
+                status: "active",
+                criado_em: "2026-11-20T11:00:00.000Z",
+                atualizado_em: "2026-11-20T11:00:00.000Z",
+            },
+            {
+                id_imagem: "image-service-a-inactive",
+                id_profissional: PROFILE_A,
+                id_servico: SERVICE_A,
+                id_arquivo_drive: "synthetic-image-a-inactive",
+                tipo_mime: "image/png",
+                tamanho_bytes: 512,
+                ordem_exibicao: 3,
+                status: "inactive",
+                criado_em: "2026-11-20T11:00:00.000Z",
+                atualizado_em: "2026-11-20T11:00:00.000Z",
+            },
+        ],
+    });
+
+    const fullListService = harness.listServicesForUser(USER_A)
+        .find((service) => service.id === SERVICE_A);
+    const targetedService = harness.hydrateService(PROFILE_A, CITY_ID, SERVICE_A);
+
+    assert.ok(fullListService);
+    assert.deepEqual(targetedService, fullListService);
+    assert.deepEqual(targetedService.cityIds, [CITY_ID_B, CITY_ID]);
+    assert.deepEqual(targetedService.images.map((image) => image.id), [
+        "image-service-a-order-1",
+        "image-service-a-order-2",
+    ]);
+    assert.deepEqual(targetedService.images.map((image) => image.url), [
+        "/api/public-images?id=image-service-a-order-1",
+        "/api/public-images?id=image-service-a-order-2",
+    ]);
 });
 
 test("profissional A pode alterar o próprio serviço, mas não altera o proprietário enviado pelo cliente", () => {

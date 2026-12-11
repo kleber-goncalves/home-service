@@ -375,6 +375,81 @@ function appFind_(sheetName, field, value) {
     return null;
 }
 
+function appFindRowsByExactValues_(sheetName, field, values) {
+    var exactValues = [];
+    (Array.isArray(values) ? values : []).forEach(function (value) {
+        if (value === null || typeof value === "undefined" || String(value) === "") return;
+        var normalized = String(value);
+        if (exactValues.indexOf(normalized) === -1) exactValues.push(normalized);
+    });
+    if (!exactValues.length) return [];
+
+    var sheet = appSheet_(sheetName);
+    var headers = appHeaders_(sheet);
+    var fieldIndex = headers.indexOf(String(field));
+    if (fieldIndex < 0) {
+        throw appFault_("STORE_SCHEMA_INVALID", "A coluna de pesquisa não existe na aba " + sheetName + ".");
+    }
+
+    var lastRow = sheet.getLastRow();
+    if (lastRow < 2) return [];
+
+    var expression = "^(?:" + exactValues.map(function (value) {
+        return value.replace(/[.*+?^$\{\}()|[\]\\]/g, "\\function appFind_(sheetName, field, value) {
+    var records = appRecords_(sheetName);
+    for (var i = 0; i < records.length; i += 1) {
+        if (String(records[i][field]) === String(value)) return records[i];
+    }
+    return null;
+}
+");
+    }).join("|") + ")$";
+    var matches;
+    var searchStartedAt = Date.now();
+    appMetricAdd_("sheetFindCalls", 1);
+    try {
+        matches = sheet.getRange(2, fieldIndex + 1, lastRow - 1, 1)
+            .createTextFinder(expression)
+            .matchCase(true)
+            .matchEntireCell(true)
+            .useRegularExpression(true)
+            .findAll();
+    } finally {
+        appMetricAdd_("sheetFindDurationMs", Date.now() - searchStartedAt);
+    }
+
+    matches = matches || [];
+    appMetricAdd_("sheetFindMatches", matches.length);
+
+    return matches.map(function (match) {
+        var rowNumber = match.getRow();
+        var valuesInRow;
+        var readStartedAt = Date.now();
+        appMetricAdd_("sheetReadCalls", 1);
+        appMetricAdd_("sheetRowsRead", 1);
+        try {
+            valuesInRow = sheet.getRange(rowNumber, 1, 1, headers.length).getValues()[0];
+        } finally {
+            appMetricAdd_("sheetReadDurationMs", Date.now() - readStartedAt);
+        }
+
+        var record = { _row: rowNumber };
+        headers.forEach(function (header, column) {
+            record[header] = valuesInRow[column] === null ? "" : valuesInRow[column];
+        });
+        return record;
+    });
+}
+
+function appFindRowsByExactValue_(sheetName, field, value) {
+    return appFindRowsByExactValues_(sheetName, field, [value]);
+}
+
+function appFindByExactValue_(sheetName, field, value) {
+    var matches = appFindRowsByExactValue_(sheetName, field, value);
+    return matches.length ? matches[0] : null;
+}
+
 function appFindByEmail_(email) {
     var normalized = appNormalizeEmail_(email);
     var records = appRecords_("USUARIOS");
@@ -1909,6 +1984,72 @@ function appGetServicesForUser_(userId) {
     });
 }
 
+function appGetServiceForProfessional_(profileId, fallbackCityId, serviceId) {
+    var item = appMeasureRequestMetric_("serviceStatusResponseServiceLookupMs", function () {
+        return appFindByExactValue_("SERVICOS", "id_servico", String(serviceId));
+    });
+    if (!item || String(item.id_profissional) !== String(profileId)) return null;
+
+    var category = appMeasureRequestMetric_("serviceStatusResponseCategoryLookupMs", function () {
+        return appFindByExactValue_("CATEGORIAS", "id_categoria", String(item.id_categoria));
+    });
+
+    var cityLinks = appMeasureRequestMetric_("serviceStatusResponseCityRelationsMs", function () {
+        return appFindRowsByExactValue_("SERVICO_CIDADES", "id_servico", String(item.id_servico));
+    });
+    var cityIds = [];
+    cityLinks.forEach(function (link) {
+        var cityId = String(link.id_cidade || "");
+        if (cityId && cityIds.indexOf(cityId) === -1) cityIds.push(cityId);
+    });
+    if (!cityIds.length && fallbackCityId) cityIds.push(String(fallbackCityId));
+
+    var cities = appMeasureRequestMetric_("serviceStatusResponseCityLookupMs", function () {
+        var cityRows = appFindRowsByExactValues_("CIDADES", "id_cidade", cityIds);
+        var citiesById = {};
+        cityRows.forEach(function (city) {
+            citiesById[String(city.id_cidade)] = {
+                id: String(city.id_cidade),
+                name: String(city.nome),
+                state: String(city.uf),
+                status: String(city.status)
+            };
+        });
+        return cityIds.map(function (cityId) {
+            return citiesById[String(cityId)] || null;
+        }).filter(function (city) { return Boolean(city); });
+    });
+
+    var serviceImagesByService = {};
+    serviceImagesByService[String(item.id_servico)] = appMeasureRequestMetric_(
+        "serviceStatusResponseImageLookupMs",
+        function () {
+            return appFindRowsByExactValue_("IMAGENS", "id_servico", String(item.id_servico))
+                .filter(function (image) { return String(image.status) === "active"; });
+        }
+    );
+
+    var servicePrice = appReadServicePrice_(item);
+    return {
+        id: String(item.id_servico),
+        categoryId: String(item.id_categoria),
+        category: category ? String(category.nome) : "Outros",
+        title: String(item.nome_servico),
+        description: String(item.descricao),
+        status: String(item.status),
+        priceMode: servicePrice.priceMode,
+        priceCents: servicePrice.priceCents,
+        cityIds: cityIds,
+        cities: cities,
+        city: appServiceCityLabel_(cities),
+        images: appGetServiceImages_(
+            String(item.id_servico),
+            String(item.status) === "published",
+            serviceImagesByService
+        )
+    };
+}
+
 
 function appListMyServices_(payload, nowMs) {
     if (!appHasKeys_(payload, ["tokenHash"])) throw appFault_("SESSION_INVALID", "Entre novamente para continuar.");
@@ -2124,14 +2265,18 @@ function appSetServiceStatus_(payload, nowMs) {
             appAudit_(String(state.user.id_usuario), "user", "service.status", "SERVICOS", String(service.id_servico), "success", "Estado do serviço atualizado.");
         });
         return {
-            userId: String(state.user.id_usuario),
+            profileId: String(profile.id_profissional),
+            fallbackCityId: String(profile.id_cidade_principal || ""),
             serviceId: String(service.id_servico)
         };
     });
 
     var updatedService = appMeasureRequestMetric_("serviceStatusResponseHydrationMs", function () {
-        return appGetServicesForUser_(transition.userId)
-            .filter(function (item) { return item.id === transition.serviceId; })[0];
+        return appGetServiceForProfessional_(
+            transition.profileId,
+            transition.fallbackCityId,
+            transition.serviceId
+        );
     });
     return { updated: true, service: updatedService };
 }
@@ -3825,6 +3970,9 @@ function appCreateRequestMetrics_(action, requestId, startedAt) {
         sheetReadCalls: 0,
         sheetReadDurationMs: 0,
         sheetRowsRead: 0,
+        sheetFindCalls: 0,
+        sheetFindDurationMs: 0,
+        sheetFindMatches: 0,
         sheetWriteCalls: 0,
         sheetWriteDurationMs: 0,
         sheetRowsWritten: 0,
@@ -3843,7 +3991,12 @@ function appCreateRequestMetrics_(action, requestId, startedAt) {
         serviceStatusImageVisibilityMs: 0,
         serviceStatusRecordUpdateMs: 0,
         serviceStatusAuditMs: 0,
-        serviceStatusResponseHydrationMs: 0
+        serviceStatusResponseHydrationMs: 0,
+        serviceStatusResponseServiceLookupMs: 0,
+        serviceStatusResponseCategoryLookupMs: 0,
+        serviceStatusResponseCityRelationsMs: 0,
+        serviceStatusResponseCityLookupMs: 0,
+        serviceStatusResponseImageLookupMs: 0
     };
 }
 
@@ -3883,6 +4036,9 @@ function appBuildRequestMetrics_(metrics, success, errorCode) {
         sheetReadCalls: Number(metrics.sheetReadCalls || 0),
         sheetReadDurationMs: Number(metrics.sheetReadDurationMs || 0),
         sheetRowsRead: Number(metrics.sheetRowsRead || 0),
+        sheetFindCalls: Number(metrics.sheetFindCalls || 0),
+        sheetFindDurationMs: Number(metrics.sheetFindDurationMs || 0),
+        sheetFindMatches: Number(metrics.sheetFindMatches || 0),
         sheetWriteCalls: Number(metrics.sheetWriteCalls || 0),
         sheetWriteDurationMs: Number(metrics.sheetWriteDurationMs || 0),
         sheetRowsWritten: Number(metrics.sheetRowsWritten || 0),
@@ -3901,7 +4057,12 @@ function appBuildRequestMetrics_(metrics, success, errorCode) {
         serviceStatusImageVisibilityMs: Number(metrics.serviceStatusImageVisibilityMs || 0),
         serviceStatusRecordUpdateMs: Number(metrics.serviceStatusRecordUpdateMs || 0),
         serviceStatusAuditMs: Number(metrics.serviceStatusAuditMs || 0),
-        serviceStatusResponseHydrationMs: Number(metrics.serviceStatusResponseHydrationMs || 0)
+        serviceStatusResponseHydrationMs: Number(metrics.serviceStatusResponseHydrationMs || 0),
+        serviceStatusResponseServiceLookupMs: Number(metrics.serviceStatusResponseServiceLookupMs || 0),
+        serviceStatusResponseCategoryLookupMs: Number(metrics.serviceStatusResponseCategoryLookupMs || 0),
+        serviceStatusResponseCityRelationsMs: Number(metrics.serviceStatusResponseCityRelationsMs || 0),
+        serviceStatusResponseCityLookupMs: Number(metrics.serviceStatusResponseCityLookupMs || 0),
+        serviceStatusResponseImageLookupMs: Number(metrics.serviceStatusResponseImageLookupMs || 0)
     };
 }
 

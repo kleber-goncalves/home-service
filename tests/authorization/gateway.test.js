@@ -96,6 +96,9 @@ function appsScriptMetricsFor(form, overrides = {}) {
         sheetReadCalls: 2,
         sheetReadDurationMs: 7,
         sheetRowsRead: 14,
+        sheetFindCalls: 0,
+        sheetFindDurationMs: 0,
+        sheetFindMatches: 0,
         sheetWriteCalls: 1,
         sheetWriteDurationMs: 4,
         sheetRowsWritten: 1,
@@ -115,6 +118,11 @@ function appsScriptMetricsFor(form, overrides = {}) {
         serviceStatusRecordUpdateMs: 0,
         serviceStatusAuditMs: 0,
         serviceStatusResponseHydrationMs: 0,
+        serviceStatusResponseServiceLookupMs: 0,
+        serviceStatusResponseCategoryLookupMs: 0,
+        serviceStatusResponseCityRelationsMs: 0,
+        serviceStatusResponseCityLookupMs: 0,
+        serviceStatusResponseImageLookupMs: 0,
         ...overrides,
     };
 }
@@ -824,6 +832,14 @@ test("gateway registra durações por requisição sem expor dados da sessão ou
                 serviceStatusRecordUpdateMs: 11,
                 serviceStatusAuditMs: 13,
                 serviceStatusResponseHydrationMs: 17,
+                sheetFindCalls: 5,
+                sheetFindDurationMs: 23,
+                sheetFindMatches: 7,
+                serviceStatusResponseServiceLookupMs: 1,
+                serviceStatusResponseCategoryLookupMs: 2,
+                serviceStatusResponseCityRelationsMs: 3,
+                serviceStatusResponseCityLookupMs: 4,
+                serviceStatusResponseImageLookupMs: 5,
             }),
         });
     }, {
@@ -868,6 +884,9 @@ test("gateway registra durações por requisição sem expor dados da sessão ou
             sheetReadCalls: 2,
             sheetReadDurationMs: 7,
             sheetRowsRead: 14,
+            sheetFindCalls: 5,
+            sheetFindDurationMs: 23,
+            sheetFindMatches: 7,
             sheetWriteCalls: 1,
             sheetWriteDurationMs: 4,
             sheetRowsWritten: 1,
@@ -887,6 +906,11 @@ test("gateway registra durações por requisição sem expor dados da sessão ou
             serviceStatusRecordUpdateMs: 11,
             serviceStatusAuditMs: 13,
             serviceStatusResponseHydrationMs: 17,
+            serviceStatusResponseServiceLookupMs: 1,
+            serviceStatusResponseCategoryLookupMs: 2,
+            serviceStatusResponseCityRelationsMs: 3,
+            serviceStatusResponseCityLookupMs: 4,
+            serviceStatusResponseImageLookupMs: 5,
         }],
     });
 

@@ -36,6 +36,9 @@ const APPS_SCRIPT_METRIC_FIELDS = [
     "sheetReadCalls",
     "sheetReadDurationMs",
     "sheetRowsRead",
+    "sheetFindCalls",
+    "sheetFindDurationMs",
+    "sheetFindMatches",
     "sheetWriteCalls",
     "sheetWriteDurationMs",
     "sheetRowsWritten",
@@ -55,6 +58,11 @@ const APPS_SCRIPT_METRIC_FIELDS = [
     "serviceStatusRecordUpdateMs",
     "serviceStatusAuditMs",
     "serviceStatusResponseHydrationMs",
+    "serviceStatusResponseServiceLookupMs",
+    "serviceStatusResponseCategoryLookupMs",
+    "serviceStatusResponseCityRelationsMs",
+    "serviceStatusResponseCityLookupMs",
+    "serviceStatusResponseImageLookupMs",
 ];
 
 function normalizeAppsScriptMetrics(value, expected, operationSucceeded) {
