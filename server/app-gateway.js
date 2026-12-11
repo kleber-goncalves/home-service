@@ -23,6 +23,56 @@ const REQUEST_TIMEOUT_MS = 15_000;
 const SIGNATURE_VERSION = "v1";
 const CANONICAL_DOMAIN = "CONECTA_LOCAL_APP_GATEWAY";
 const PASSWORD_ALGORITHM = "argon2id$v=19$m=19456,t=2,p=1";
+const APPS_SCRIPT_METRIC_FIELDS = [
+    "durationMs",
+    "dispatchDurationMs",
+    "nonceLockWaitMs",
+    "nonceLockHoldMs",
+    "nonceLockTimeouts",
+    "businessLockAcquisitions",
+    "businessLockTimeouts",
+    "businessLockWaitMs",
+    "businessLockHoldMs",
+    "sheetReadCalls",
+    "sheetReadDurationMs",
+    "sheetRowsRead",
+    "sheetWriteCalls",
+    "sheetWriteDurationMs",
+    "sheetRowsWritten",
+    "drivePermissionCalls",
+    "drivePermissionDurationMs",
+];
+
+function normalizeAppsScriptMetrics(value, expected, operationSucceeded) {
+    if (
+        !isPlainObject(value)
+        || value.event !== "conecta_request_metrics"
+        || value.layer !== "apps_script"
+        || value.requestId !== expected.requestId
+        || value.action !== expected.action
+        || value.outcome !== (operationSucceeded ? "success" : "error")
+    ) return null;
+
+    const errorCode = value.errorCode === null
+        ? null
+        : typeof value.errorCode === "string" && /^[A-Z0-9_]{1,80}$/.test(value.errorCode)
+            ? value.errorCode
+            : null;
+
+    const metrics = {};
+    for (const field of APPS_SCRIPT_METRIC_FIELDS) {
+        const metric = value[field];
+        if (typeof metric !== "number" || !Number.isFinite(metric) || metric < 0) return null;
+        metrics[field] = Math.round(metric);
+    }
+
+    return {
+        action: expected.action,
+        outcome: value.outcome,
+        errorCode,
+        ...metrics,
+    };
+}
 
 const BROWSER_ACTIONS = new Set([
     "public.catalog",
@@ -411,6 +461,7 @@ export function createAppHandler({
         const requestMetrics = {
             upstreamCalls: 0,
             upstreamDurationMs: 0,
+            appsScriptCalls: [],
         };
 
         function recordRequestMetrics(response, errorCode = null) {
@@ -428,6 +479,7 @@ export function createAppHandler({
                         gatewayDurationMs: durationMs,
                         upstreamCalls: requestMetrics.upstreamCalls,
                         upstreamDurationMs: Math.max(0, Math.round(requestMetrics.upstreamDurationMs)),
+                        appsScriptCalls: requestMetrics.appsScriptCalls,
                     }));
                 } catch {
                     // Telemetry must never change the result of a business operation.
@@ -440,7 +492,17 @@ export function createAppHandler({
             const startedAt = monotonicNow();
             requestMetrics.upstreamCalls += 1;
             try {
-                return await callAppsScript(options);
+                const output = await callAppsScript(options);
+                const appsScriptMetrics = normalizeAppsScriptMetrics(
+                    output.internalMetrics,
+                    { requestId: options.requestId, action: options.action },
+                    output.ok,
+                );
+                if (appsScriptMetrics) requestMetrics.appsScriptCalls.push(appsScriptMetrics);
+
+                // Internal timing data is consumed by the gateway and never reaches the browser.
+                if (Object.hasOwn(output, "internalMetrics")) delete output.internalMetrics;
+                return output;
             } finally {
                 requestMetrics.upstreamDurationMs += Math.max(0, monotonicNow() - startedAt);
             }
