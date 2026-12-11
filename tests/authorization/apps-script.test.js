@@ -1396,8 +1396,12 @@ test("service.setStatus mantém mutação e auditoria sob lock e hidrata a respo
         harness.lockReadAudit.readsOutsideLock >= 5 && harness.lockReadAudit.readsOutsideLock < 10,
         "A hidratação direcionada deve ler somente as linhas necessárias depois de liberar o lock.",
     );
-    assert.ok(result.internalMetrics.sheetFindCalls >= 5);
-    assert.ok(result.internalMetrics.sheetFindMatches >= 3);
+    assert.equal(
+        result.internalMetrics.sheetFindCalls,
+        4,
+        "A fixture sem relações nem imagens deve pesquisar somente serviço, categoria, cidade principal e imagens (cabeçalho/abas vazias não executam TextFinder).",
+    );
+    assert.equal(result.internalMetrics.sheetFindMatches, 3);
     assert.ok(result.internalMetrics.sheetRowsRead < 20);
 
     const metricFields = [
