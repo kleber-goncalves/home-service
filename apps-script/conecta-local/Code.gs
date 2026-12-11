@@ -1472,30 +1472,40 @@ function appCreateSession_(payload, nowMs) {
 
     // A validação e as gravações que estabelecem a sessão permanecem atômicas entre si.
     var sessionState = appWithLock_(function () {
-        var user = appFind_("USUARIOS", "id_usuario", payload.idUsuario);
+        var user = appMeasureRequestMetric_("sessionCreateUserLookupMs", function () {
+            return appFind_("USUARIOS", "id_usuario", payload.idUsuario);
+        });
         if (!user || String(user.status) !== "active") {
             throw appFault_("ACCOUNT_UNAVAILABLE", "A conta não está disponível.");
         }
 
-        var profile = appGetProfile_(String(user.id_usuario));
+        var profile = appMeasureRequestMetric_("sessionCreateProfileLookupMs", function () {
+            return appGetProfile_(String(user.id_usuario));
+        });
         if (!profile) throw appFault_("PROFILE_UNAVAILABLE", "O perfil profissional não está disponível.");
 
         var nowIso = new Date(nowMs).toISOString();
         var expiresAt = new Date(nowMs + APP_SESSION_ABSOLUTE_MS).toISOString();
-        appAppend_("SESSOES", {
-            id_sessao: Utilities.getUuid(),
-            id_usuario: String(user.id_usuario),
-            token_hash: String(payload.tokenHash),
-            criado_em: nowIso,
-            ultima_atividade_em: nowIso,
-            expira_em: expiresAt,
-            revogada_em: ""
+        appMeasureRequestMetric_("sessionCreateSessionAppendMs", function () {
+            appAppend_("SESSOES", {
+                id_sessao: Utilities.getUuid(),
+                id_usuario: String(user.id_usuario),
+                token_hash: String(payload.tokenHash),
+                criado_em: nowIso,
+                ultima_atividade_em: nowIso,
+                expira_em: expiresAt,
+                revogada_em: ""
+            });
         });
-        appUpdate_("USUARIOS", user._row, {
-            ultimo_login_em: nowIso,
-            atualizado_em: nowIso
+        appMeasureRequestMetric_("sessionCreateUserUpdateMs", function () {
+            appUpdate_("USUARIOS", user._row, {
+                ultimo_login_em: nowIso,
+                atualizado_em: nowIso
+            });
         });
-        appAudit_(String(user.id_usuario), "user", "auth.login", "SESSOES", "", "success", "Sessão iniciada.");
+        appMeasureRequestMetric_("sessionCreateAuditMs", function () {
+            appAudit_(String(user.id_usuario), "user", "auth.login", "SESSOES", "", "success", "Sessão iniciada.");
+        });
         return {
             user: user,
             profile: profile,
@@ -1504,10 +1514,15 @@ function appCreateSession_(payload, nowMs) {
     });
 
     // Cidade e foto são dados de apresentação: carregá-los após liberar o lock global.
-    var imageIndexes = appBuildImageIndexes_();
+    var imageIndexes = appMeasureRequestMetric_("sessionCreateImageIndexMs", function () {
+        return appBuildImageIndexes_();
+    });
+    var safeUser = appMeasureRequestMetric_("sessionCreateUserResponseMs", function () {
+        return appSafeUser_(sessionState.user, sessionState.profile, imageIndexes);
+    });
     return {
         authenticated: true,
-        user: appSafeUser_(sessionState.user, sessionState.profile, imageIndexes),
+        user: safeUser,
         expiresAt: sessionState.expiresAt
     };
 }
@@ -3779,7 +3794,14 @@ function appCreateRequestMetrics_(action, requestId, startedAt) {
         sheetWriteDurationMs: 0,
         sheetRowsWritten: 0,
         drivePermissionCalls: 0,
-        drivePermissionDurationMs: 0
+        drivePermissionDurationMs: 0,
+        sessionCreateUserLookupMs: 0,
+        sessionCreateProfileLookupMs: 0,
+        sessionCreateSessionAppendMs: 0,
+        sessionCreateUserUpdateMs: 0,
+        sessionCreateAuditMs: 0,
+        sessionCreateImageIndexMs: 0,
+        sessionCreateUserResponseMs: 0
     };
 }
 
@@ -3787,6 +3809,15 @@ function appMetricAdd_(name, amount) {
     if (!APP_ACTIVE_REQUEST_METRICS_) return;
     var current = Number(APP_ACTIVE_REQUEST_METRICS_[name] || 0);
     APP_ACTIVE_REQUEST_METRICS_[name] = current + Number(amount || 0);
+}
+
+function appMeasureRequestMetric_(name, callback) {
+    var startedAt = Date.now();
+    try {
+        return callback();
+    } finally {
+        appMetricAdd_(name, Date.now() - startedAt);
+    }
 }
 
 function appBuildRequestMetrics_(metrics, success, errorCode) {
@@ -3814,7 +3845,14 @@ function appBuildRequestMetrics_(metrics, success, errorCode) {
         sheetWriteDurationMs: Number(metrics.sheetWriteDurationMs || 0),
         sheetRowsWritten: Number(metrics.sheetRowsWritten || 0),
         drivePermissionCalls: Number(metrics.drivePermissionCalls || 0),
-        drivePermissionDurationMs: Number(metrics.drivePermissionDurationMs || 0)
+        drivePermissionDurationMs: Number(metrics.drivePermissionDurationMs || 0),
+        sessionCreateUserLookupMs: Number(metrics.sessionCreateUserLookupMs || 0),
+        sessionCreateProfileLookupMs: Number(metrics.sessionCreateProfileLookupMs || 0),
+        sessionCreateSessionAppendMs: Number(metrics.sessionCreateSessionAppendMs || 0),
+        sessionCreateUserUpdateMs: Number(metrics.sessionCreateUserUpdateMs || 0),
+        sessionCreateAuditMs: Number(metrics.sessionCreateAuditMs || 0),
+        sessionCreateImageIndexMs: Number(metrics.sessionCreateImageIndexMs || 0),
+        sessionCreateUserResponseMs: Number(metrics.sessionCreateUserResponseMs || 0)
     };
 }
 

@@ -101,6 +101,13 @@ function appsScriptMetricsFor(form, overrides = {}) {
         sheetRowsWritten: 1,
         drivePermissionCalls: 0,
         drivePermissionDurationMs: 0,
+        sessionCreateUserLookupMs: 0,
+        sessionCreateProfileLookupMs: 0,
+        sessionCreateSessionAppendMs: 0,
+        sessionCreateUserUpdateMs: 0,
+        sessionCreateAuditMs: 0,
+        sessionCreateImageIndexMs: 0,
+        sessionCreateUserResponseMs: 0,
         ...overrides,
     };
 }
@@ -851,6 +858,13 @@ test("gateway registra durações por requisição sem expor dados da sessão ou
             sheetRowsWritten: 1,
             drivePermissionCalls: 0,
             drivePermissionDurationMs: 0,
+        sessionCreateUserLookupMs: 0,
+        sessionCreateProfileLookupMs: 0,
+        sessionCreateSessionAppendMs: 0,
+        sessionCreateUserUpdateMs: 0,
+        sessionCreateAuditMs: 0,
+        sessionCreateImageIndexMs: 0,
+        sessionCreateUserResponseMs: 0,
         }],
     });
 
@@ -890,7 +904,16 @@ test("gateway agrega métricas de cada chamada Apps Script em operações compos
         }
         return upstreamResponse(form, {
             data: { created: true },
-            internalMetrics: appsScriptMetricsFor(form, { durationMs: 19 }),
+            internalMetrics: appsScriptMetricsFor(form, {
+                durationMs: 19,
+                sessionCreateUserLookupMs: 3,
+                sessionCreateProfileLookupMs: 7,
+                sessionCreateSessionAppendMs: 11,
+                sessionCreateUserUpdateMs: 13,
+                sessionCreateAuditMs: 17,
+                sessionCreateImageIndexMs: 19,
+                sessionCreateUserResponseMs: 23,
+            }),
         });
     }, {
         derivePasswordHashImpl: async () => Buffer.from("m".repeat(32), "utf8"),
@@ -909,9 +932,36 @@ test("gateway agrega métricas de cada chamada Apps Script em operações compos
     assert.deepEqual(records[0].appsScriptCalls.map((call) => ({
         action: call.action,
         durationMs: call.durationMs,
+        sessionCreateUserLookupMs: call.sessionCreateUserLookupMs,
+        sessionCreateProfileLookupMs: call.sessionCreateProfileLookupMs,
+        sessionCreateSessionAppendMs: call.sessionCreateSessionAppendMs,
+        sessionCreateUserUpdateMs: call.sessionCreateUserUpdateMs,
+        sessionCreateAuditMs: call.sessionCreateAuditMs,
+        sessionCreateImageIndexMs: call.sessionCreateImageIndexMs,
+        sessionCreateUserResponseMs: call.sessionCreateUserResponseMs,
     })), [
-        { action: "auth.lookup", durationMs: 31 },
-        { action: "session.create", durationMs: 19 },
+        {
+            action: "auth.lookup",
+            durationMs: 31,
+            sessionCreateUserLookupMs: 0,
+            sessionCreateProfileLookupMs: 0,
+            sessionCreateSessionAppendMs: 0,
+            sessionCreateUserUpdateMs: 0,
+            sessionCreateAuditMs: 0,
+            sessionCreateImageIndexMs: 0,
+            sessionCreateUserResponseMs: 0,
+        },
+        {
+            action: "session.create",
+            durationMs: 19,
+            sessionCreateUserLookupMs: 3,
+            sessionCreateProfileLookupMs: 7,
+            sessionCreateSessionAppendMs: 11,
+            sessionCreateUserUpdateMs: 13,
+            sessionCreateAuditMs: 17,
+            sessionCreateImageIndexMs: 19,
+            sessionCreateUserResponseMs: 23,
+        },
     ]);
 });
 

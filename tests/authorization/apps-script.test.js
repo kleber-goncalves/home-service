@@ -681,6 +681,20 @@ test("session.create mantém gravações críticas sob lock e hidrata cidade/fot
     assert.equal(result.data.user.photoUrl, "/api/public-images?id=" + photoId);
     assert.ok(result.data.expiresAt);
 
+    const sessionStageMetrics = [
+        "sessionCreateUserLookupMs",
+        "sessionCreateProfileLookupMs",
+        "sessionCreateSessionAppendMs",
+        "sessionCreateUserUpdateMs",
+        "sessionCreateAuditMs",
+        "sessionCreateImageIndexMs",
+        "sessionCreateUserResponseMs",
+    ];
+    for (const field of sessionStageMetrics) {
+        assert.equal(typeof result.internalMetrics[field], "number", field + " deve ser registrado numericamente");
+        assert.ok(result.internalMetrics[field] >= 0, field + " não pode ser negativo");
+    }
+
     const session = harness.records("SESSOES").find((row) => row.token_hash === "3".repeat(64));
     assert.ok(session, "A sessão deve ser persistida antes da resposta");
     assert.equal(session.id_usuario, USER_A);

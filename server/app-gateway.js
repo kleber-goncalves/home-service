@@ -41,6 +41,13 @@ const APPS_SCRIPT_METRIC_FIELDS = [
     "sheetRowsWritten",
     "drivePermissionCalls",
     "drivePermissionDurationMs",
+    "sessionCreateUserLookupMs",
+    "sessionCreateProfileLookupMs",
+    "sessionCreateSessionAppendMs",
+    "sessionCreateUserUpdateMs",
+    "sessionCreateAuditMs",
+    "sessionCreateImageIndexMs",
+    "sessionCreateUserResponseMs",
 ];
 
 function normalizeAppsScriptMetrics(value, expected, operationSucceeded) {

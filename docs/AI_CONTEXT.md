@@ -2,16 +2,17 @@
 
 ## Frente — desempenho, cache, concorrência e sincronização (2026-12-11)
 
-**Status:** instrumentação, correlação Apps Script → Vercel, índice de imagens por execução e primeira redução de contenção/nonce já estão integrados à `dev`. A nova revisão otimiza o caminho `auth.login`/ `session.create`: mantém a validação e as gravações de sessão sob o lock e move somente a hidratação da cidade/foto para depois de liberá-lo. A CI GitHub Actions **Validate Home Service #1728** passou (incluindo 113 testes de autorização, ESLint e build), e a Preview da Vercel foi gerada em estado `READY`. O responsável agora deve publicar manualmente o novo `Code.gs` na implantação Web App existente e medir novamente no Preview.
+**Status:** a instrumentação geral, correlação Apps Script → Vercel, índice de imagens por execução e primeira redução de contenção/nonce estão integrados à `dev`. A otimização recente de `session.create` transferiu somente as leituras de apresentação para fora do lock. Na medição real de 11/12/2026, uma execução de login reduziu o hold de 6.204 ms para 5.732 ms (-7,6%), mas o tempo de `session.create` aumentou para 9.140 ms; é uma observação isolada, não uma tendência.
 
 - O plano detalhado está em [PLANO_DESEMPENHO_CACHE_E_SINCRONIZACAO.md](./PLANO_DESEMPENHO_CACHE_E_SINCRONIZACAO.md).
-- A instrumentação correlaciona `requestId`, duração do gateway/Apps Script, espera/retenção dos locks, leituras/gravações de Sheets e operações de permissão no Drive. O gateway mantém apenas campos permitidos e remove `internalMetrics` antes de responder ao navegador.
-- Os logs não devem conter payload, cookie, token, hash de token, CSRF, nonce, assinatura HMAC, senha, e-mail, nome ou identificadores privados.
+- A instrumentação correlaciona `requestId`, duração do gateway/Apps Script, locks, leituras/gravações do Sheets e operações de permissão no Drive. `internalMetrics` é validado por allowlist e removido antes da resposta ao navegador.
+- Os logs nunca devem registrar payload, cookie, token, hash de token, CSRF, nonce, assinatura HMAC, senha, e-mail, nome ou identificadores privados.
 - A PR #85 integrou `appBuildImageIndexes_()`. A amostra real após sua publicação reduziu `public.services` de 28 para 18 leituras e `service.listMine` de 22 para 18.
-- A primeira redução de lock/nonce já publicada baixou os holds observados em `session.me`, `service.listMine` e `profile.publicSettings.get` para 943 ms, 1.928 ms e 1.512 ms, respectivamente, em amostra pequena de 11/12/2026. A espera de nonce ainda chegou a 4.797 ms e houve um `UPSTREAM_TIMEOUT` isolado em `auth.me`; não declarar a latência resolvida.
-- No mesmo ensaio, `session.create` ainda reteve o lock por 6.204 ms. A revisão atual desloca a montagem dos campos de cidade/foto para fora da região crítica, preservando a persistência e auditoria da sessão sob lock. Testes automatizados cobrem esse contrato.
+- A primeira redução de lock/nonce baixou holds observados em `session.me`, `service.listMine` e `profile.publicSettings.get` para 943 ms, 1.928 ms e 1.512 ms em amostra pequena. Ainda foram observados espera de nonce de até 4.797 ms e timeout isolado de 15 s em `auth.me`.
+- O primeiro login medido após a otimização de `session.create` levou 13.560 ms no gateway; `session.create` levou 9.140 ms e reteve o lock por 5.732 ms (antes: 6.204 ms). O resultado indica pequena redução de lock, mas não redução do tempo total.
+- A revisão atual adiciona sete tempos internos: busca de usuário, busca de perfil, gravação de sessão, atualização do usuário, auditoria, índice de imagens e montagem da resposta do usuário. Gateway aceita somente campos numéricos definidos e continua removendo o metadado da resposta ao cliente. CI e publicação manual do novo `Code.gs` ainda são necessárias.
 - Não criar uma aba `CACHE` para imitar Redis. Avaliar `CacheService` somente para leituras reconstruíveis com TTL/invalidação. Sessão, autorização, status e nonce continuam na fonte persistente; nonce segue sob reserva atômica.
-- A resposta de `service.setStatus` já devolve o serviço atualizado; o frontend deve usá-la e evitar uma segunda `service.listMine` redundante. Em timeout/502, reconciliar o estado real uma única vez, sem repetir automaticamente a mutação.
+- A resposta de `service.setStatus` deve ser usada para evitar segunda leitura redundante. Em timeout/502, reconciliar estado real uma única vez, sem repetir automaticamente a mutação.
 - Polling global a cada segundo não foi aprovado. Priorizar atualização por resposta, foco/visibilidade e polling adaptativo somente se houver necessidade medida.
 
 ## Frente concluída — catálogo nacional de municípios e consulta por CEP (2026-12-10)
