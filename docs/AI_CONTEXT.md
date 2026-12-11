@@ -690,10 +690,10 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** c43a3994391ec610edb42b774eea8cf6ed5a9e63
-- **Data do commit:** 2026-12-11T18:16:17-03:00
-- **Mensagem do commit:** feat: adicionar títulos descritivos a botões e melhorar acessibilidade
-- **Branch desta execução:** dev
+- **Commit de referência:** 4d8f4db64b43c28eb9047a6de50cc3578b19ff4a
+- **Data do commit:** 2026-12-11T18:31:00-03:00
+- **Mensagem do commit:** docs(sync): registrar polling adaptativo seguro
+- **Branch desta execução:** feat/atualizacao-adaptativa-catalogo
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 18
 - **Dependências de runtime:** 9
@@ -876,13 +876,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| 4d8f4db | 2026-12-11 | docs(sync): registrar polling adaptativo seguro |
+| 379ea83 | 2026-12-11 | test(sync): cobrir polling adaptativo do catálogo |
+| a23cd92 | 2026-12-11 | feat(sync): revalidar catálogo a cada 15 segundos |
+| 83be481 | 2026-12-11 | docs(ai-context): atualizar snapshot automaticamente |
 | c43a399 | 2026-12-11 | feat: adicionar títulos descritivos a botões e melhorar acessibilidade |
 | 30c9b62 | 2026-12-11 | docs(ai-context): atualizar snapshot automaticamente |
 | ed2a1da | 2026-12-11 | feat(feedback): centralizar notificações globais (#86) |
 | eac95a7 | 2026-12-11 | docs(ai-context): atualizar snapshot automaticamente |
-| d12ffb9 | 2026-12-11 | fix(services): reduzir timeout ao editar serviço |
-| d6956a8 | 2026-12-11 | docs(ai-context): registrar hidratação direcionada validada |
-| 41543e8 | 2026-12-11 | docs(ai-context): atualizar snapshot automaticamente |
-| 2447733 | 2026-12-11 | test(apps-script): alinhar contagem com abas sintéticas vazias |
 
 <!-- END AUTO-GENERATED SECTION -->
