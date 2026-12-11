@@ -2054,12 +2054,20 @@ function appSetServiceStatus_(payload, nowMs) {
         throw appFault_("INVALID_STATUS", "Estado de serviço inválido.");
     }
 
-    return appWithLock_(function () {
-        var state = appRequireProfessionalSession_(String(payload.tokenHash), nowMs, true);
-        var profile = appGetProfile_(String(state.user.id_usuario));
+    // Authorization, ownership, business writes, Drive visibility and audit remain serialized.
+    // Only read-only response hydration runs after releasing the global lock.
+    var transition = appWithLock_(function () {
+        var state = appMeasureRequestMetric_("serviceStatusSessionAuthorizationMs", function () {
+            return appRequireProfessionalSession_(String(payload.tokenHash), nowMs, true);
+        });
+        var profile = appMeasureRequestMetric_("serviceStatusProfileLookupMs", function () {
+            return appGetProfile_(String(state.user.id_usuario));
+        });
         if (!profile) throw appFault_("PROFILE_UNAVAILABLE", "O perfil profissional não está disponível.");
 
-        var service = appFind_("SERVICOS", "id_servico", String(payload.serviceId));
+        var service = appMeasureRequestMetric_("serviceStatusServiceLookupMs", function () {
+            return appFind_("SERVICOS", "id_servico", String(payload.serviceId));
+        });
         if (!service || String(service.id_profissional) !== String(profile.id_profissional)) {
             throw appFault_("SERVICE_NOT_FOUND", "Serviço não encontrado.");
         }
@@ -2069,37 +2077,58 @@ function appSetServiceStatus_(payload, nowMs) {
 
         var nowIso = new Date(nowMs).toISOString();
         if (nextStatus === "paused") {
-            appSetServiceImagesVisibility_(String(service.id_servico), false);
-            appUpdate_("SERVICOS", service._row, {
-                status: nextStatus,
-                atualizado_em: nowIso,
-                publicado_em: service.publicado_em
+            appMeasureRequestMetric_("serviceStatusImageVisibilityMs", function () {
+                appSetServiceImagesVisibility_(String(service.id_servico), false);
+            });
+            appMeasureRequestMetric_("serviceStatusRecordUpdateMs", function () {
+                appUpdate_("SERVICOS", service._row, {
+                    status: nextStatus,
+                    atualizado_em: nowIso,
+                    publicado_em: service.publicado_em
+                });
             });
         } else {
-            appUpdate_("SERVICOS", service._row, {
-                status: nextStatus,
-                atualizado_em: nowIso,
-                publicado_em: service.publicado_em || nowIso
+            appMeasureRequestMetric_("serviceStatusRecordUpdateMs", function () {
+                appUpdate_("SERVICOS", service._row, {
+                    status: nextStatus,
+                    atualizado_em: nowIso,
+                    publicado_em: service.publicado_em || nowIso
+                });
             });
             try {
-                appSetServiceImagesVisibility_(String(service.id_servico), true);
+                appMeasureRequestMetric_("serviceStatusImageVisibilityMs", function () {
+                    appSetServiceImagesVisibility_(String(service.id_servico), true);
+                });
             } catch (visibilityError) {
-                try { appSetServiceImagesVisibility_(String(service.id_servico), false); } catch (ignored) {}
-                appUpdate_("SERVICOS", service._row, {
-                    status: "paused",
-                    atualizado_em: new Date().toISOString()
+                try {
+                    appMeasureRequestMetric_("serviceStatusImageVisibilityMs", function () {
+                        appSetServiceImagesVisibility_(String(service.id_servico), false);
+                    });
+                } catch (ignored) {}
+                appMeasureRequestMetric_("serviceStatusRecordUpdateMs", function () {
+                    appUpdate_("SERVICOS", service._row, {
+                        status: "paused",
+                        atualizado_em: new Date().toISOString()
+                    });
                 });
                 throw appFault_("IMAGE_PERMISSION_SYNC_FAILED", "Não foi possível liberar todas as imagens. O serviço voltou para pausa.");
             }
         }
-        appAudit_(String(state.user.id_usuario), "user", "service.status", "SERVICOS", String(service.id_servico), "success", "Estado do serviço atualizado.");
+        appMeasureRequestMetric_("serviceStatusAuditMs", function () {
+            appAudit_(String(state.user.id_usuario), "user", "service.status", "SERVICOS", String(service.id_servico), "success", "Estado do serviço atualizado.");
+        });
         return {
-            updated: true,
-            service: appGetServicesForUser_(String(state.user.id_usuario)).filter(function (item) { return item.id === String(service.id_servico); })[0]
+            userId: String(state.user.id_usuario),
+            serviceId: String(service.id_servico)
         };
     });
-}
 
+    var updatedService = appMeasureRequestMetric_("serviceStatusResponseHydrationMs", function () {
+        return appGetServicesForUser_(transition.userId)
+            .filter(function (item) { return item.id === transition.serviceId; })[0];
+    });
+    return { updated: true, service: updatedService };
+}
 function appGetPublicServices_() {
     appEnsureSeedData_();
     var users = appRecords_("USUARIOS");
@@ -3801,7 +3830,14 @@ function appCreateRequestMetrics_(action, requestId, startedAt) {
         sessionCreateUserUpdateMs: 0,
         sessionCreateAuditMs: 0,
         sessionCreateImageIndexMs: 0,
-        sessionCreateUserResponseMs: 0
+        sessionCreateUserResponseMs: 0,
+        serviceStatusSessionAuthorizationMs: 0,
+        serviceStatusProfileLookupMs: 0,
+        serviceStatusServiceLookupMs: 0,
+        serviceStatusImageVisibilityMs: 0,
+        serviceStatusRecordUpdateMs: 0,
+        serviceStatusAuditMs: 0,
+        serviceStatusResponseHydrationMs: 0
     };
 }
 
@@ -3852,7 +3888,14 @@ function appBuildRequestMetrics_(metrics, success, errorCode) {
         sessionCreateUserUpdateMs: Number(metrics.sessionCreateUserUpdateMs || 0),
         sessionCreateAuditMs: Number(metrics.sessionCreateAuditMs || 0),
         sessionCreateImageIndexMs: Number(metrics.sessionCreateImageIndexMs || 0),
-        sessionCreateUserResponseMs: Number(metrics.sessionCreateUserResponseMs || 0)
+        sessionCreateUserResponseMs: Number(metrics.sessionCreateUserResponseMs || 0),
+        serviceStatusSessionAuthorizationMs: Number(metrics.serviceStatusSessionAuthorizationMs || 0),
+        serviceStatusProfileLookupMs: Number(metrics.serviceStatusProfileLookupMs || 0),
+        serviceStatusServiceLookupMs: Number(metrics.serviceStatusServiceLookupMs || 0),
+        serviceStatusImageVisibilityMs: Number(metrics.serviceStatusImageVisibilityMs || 0),
+        serviceStatusRecordUpdateMs: Number(metrics.serviceStatusRecordUpdateMs || 0),
+        serviceStatusAuditMs: Number(metrics.serviceStatusAuditMs || 0),
+        serviceStatusResponseHydrationMs: Number(metrics.serviceStatusResponseHydrationMs || 0)
     };
 }
 

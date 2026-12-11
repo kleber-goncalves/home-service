@@ -108,6 +108,13 @@ function appsScriptMetricsFor(form, overrides = {}) {
         sessionCreateAuditMs: 0,
         sessionCreateImageIndexMs: 0,
         sessionCreateUserResponseMs: 0,
+        serviceStatusSessionAuthorizationMs: 0,
+        serviceStatusProfileLookupMs: 0,
+        serviceStatusServiceLookupMs: 0,
+        serviceStatusImageVisibilityMs: 0,
+        serviceStatusRecordUpdateMs: 0,
+        serviceStatusAuditMs: 0,
+        serviceStatusResponseHydrationMs: 0,
         ...overrides,
     };
 }
@@ -809,7 +816,15 @@ test("gateway registra durações por requisição sem expor dados da sessão ou
     const handler = createHarness(async (_url, options) => {
         const form = new URLSearchParams(options.body);
         return upstreamResponse(form, {
-            internalMetrics: appsScriptMetricsFor(form),
+            internalMetrics: appsScriptMetricsFor(form, {
+                serviceStatusSessionAuthorizationMs: 2,
+                serviceStatusProfileLookupMs: 3,
+                serviceStatusServiceLookupMs: 5,
+                serviceStatusImageVisibilityMs: 7,
+                serviceStatusRecordUpdateMs: 11,
+                serviceStatusAuditMs: 13,
+                serviceStatusResponseHydrationMs: 17,
+            }),
         });
     }, {
         logger: { info: (line) => metrics.push(JSON.parse(line)) },
@@ -858,13 +873,20 @@ test("gateway registra durações por requisição sem expor dados da sessão ou
             sheetRowsWritten: 1,
             drivePermissionCalls: 0,
             drivePermissionDurationMs: 0,
-        sessionCreateUserLookupMs: 0,
-        sessionCreateProfileLookupMs: 0,
-        sessionCreateSessionAppendMs: 0,
-        sessionCreateUserUpdateMs: 0,
-        sessionCreateAuditMs: 0,
-        sessionCreateImageIndexMs: 0,
-        sessionCreateUserResponseMs: 0,
+            sessionCreateUserLookupMs: 0,
+            sessionCreateProfileLookupMs: 0,
+            sessionCreateSessionAppendMs: 0,
+            sessionCreateUserUpdateMs: 0,
+            sessionCreateAuditMs: 0,
+            sessionCreateImageIndexMs: 0,
+            sessionCreateUserResponseMs: 0,
+            serviceStatusSessionAuthorizationMs: 2,
+            serviceStatusProfileLookupMs: 3,
+            serviceStatusServiceLookupMs: 5,
+            serviceStatusImageVisibilityMs: 7,
+            serviceStatusRecordUpdateMs: 11,
+            serviceStatusAuditMs: 13,
+            serviceStatusResponseHydrationMs: 17,
         }],
     });
 

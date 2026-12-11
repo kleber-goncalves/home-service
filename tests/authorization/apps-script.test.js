@@ -1277,6 +1277,52 @@ test("profissional A não consegue pausar serviço pertencente ao profissional B
     );
 });
 
+test("service.setStatus mantém mutação e auditoria sob lock e hidrata a resposta depois da liberação", () => {
+    const harness = createHarness();
+    const result = harness.call("service.setStatus", {
+        tokenHash: TOKEN_HASH_A,
+        serviceId: SERVICE_A,
+        status: "paused",
+    });
+
+    assert.equal(result.ok, true);
+    assert.equal(result.data.updated, true);
+    assert.equal(result.data.service.id, SERVICE_A);
+    assert.equal(result.data.service.status, "paused");
+    assert.equal(
+        harness.records("SERVICOS").find((service) => service.id_servico === SERVICE_A).status,
+        "paused",
+    );
+    const audit = harness.records("AUDITORIA").find((event) =>
+        event.acao === "service.status" && event.id_registro_afetado === SERVICE_A,
+    );
+    assert.ok(audit);
+    assert.equal(audit.resultado, "success");
+
+    assert.ok(
+        harness.lockReadAudit.readsWhileLocked < 20,
+        "A região crítica não deve ler catálogos/cidades/imagens só para montar a resposta.",
+    );
+    assert.ok(
+        harness.lockReadAudit.readsOutsideLock >= 10,
+        "A hidratação da resposta deve carregar categorias, cidades, serviços e imagens após liberar o lock.",
+    );
+
+    const metricFields = [
+        "serviceStatusSessionAuthorizationMs",
+        "serviceStatusProfileLookupMs",
+        "serviceStatusServiceLookupMs",
+        "serviceStatusImageVisibilityMs",
+        "serviceStatusRecordUpdateMs",
+        "serviceStatusAuditMs",
+        "serviceStatusResponseHydrationMs",
+    ];
+    for (const field of metricFields) {
+        assert.equal(typeof result.internalMetrics[field], "number", field + " deve ser numérico");
+        assert.ok(result.internalMetrics[field] >= 0, field + " não pode ser negativo");
+    }
+});
+
 test("profissional A pode alterar o próprio serviço, mas não altera o proprietário enviado pelo cliente", () => {
     const harness = createHarness();
     const result = harness.call("service.setStatus", {

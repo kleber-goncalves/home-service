@@ -48,6 +48,13 @@ const APPS_SCRIPT_METRIC_FIELDS = [
     "sessionCreateAuditMs",
     "sessionCreateImageIndexMs",
     "sessionCreateUserResponseMs",
+    "serviceStatusSessionAuthorizationMs",
+    "serviceStatusProfileLookupMs",
+    "serviceStatusServiceLookupMs",
+    "serviceStatusImageVisibilityMs",
+    "serviceStatusRecordUpdateMs",
+    "serviceStatusAuditMs",
+    "serviceStatusResponseHydrationMs",
 ];
 
 function normalizeAppsScriptMetrics(value, expected, operationSucceeded) {
