@@ -690,9 +690,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 7e2370e4cc0754af1220dd3b99efb26fbb99a0b8
-- **Data do commit:** 2026-12-11T18:34:43-03:00
-- **Mensagem do commit:** feat(sync): atualizar catálogo público automaticamente (#88)
+- **Commit de referência:** 75ab008c9128e79bb3f7dd8d27b8188a77da0e31
+- **Data do commit:** 2026-12-11T18:44:24-03:00
+- **Mensagem do commit:** feat(professionals): adicionar recomendações e diretório público
 - **Branch desta execução:** dev
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 18
@@ -718,7 +718,7 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 | npm run test:poc04 | node --test tests/poc04/gateway.test.js tests/poc04/apps-script.test.js |
 | npm run test:authorization | node --test tests/authorization/apps-script.test.js tests/authorization/gateway.test.js |
 | npm run test:images | node --test tests/images/upload-gateway.test.js tests/images/image-api.test.js tests/images/public-image-gateway.test.js tests/images/managed-image-gateway.test.js |
-| npm run test:public-catalog | node --test tests/public-catalog/public-catalog.test.js tests/public-catalog/public-catalog-cache.test.js |
+| npm run test:public-catalog | node --test tests/public-catalog/public-catalog.test.js tests/public-catalog/public-catalog-cache.test.js tests/public-catalog/public-professionals.test.js |
 | npm run test:professional-services | node --test tests/professional-services/professional-service-utils.test.js tests/professional-services/service-pricing.test.js |
 | npm run test:ui-effects | node --test tests/ui/interactive-fill.test.js tests/ui/navigation-scroll.test.js tests/ui/auth-login-progress.test.js |
 | npm run test:service-quote | node --test tests/service-quote/service-quote.test.js |
@@ -809,6 +809,8 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 - src/components/public/catalog-skeletons.jsx
 - src/components/public/catalog-state.jsx
 - src/components/public/city-picker.jsx
+- src/components/public/professional-directory-card.jsx
+- src/components/public/professional-recommendations.jsx
 - src/components/public/service-card.jsx
 - src/components/public/service-image.jsx
 - src/components/public/service-quote-dialog.jsx
@@ -843,6 +845,7 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 - src/lib/interactive-fill.js
 - src/lib/navigation.js
 - src/lib/public-catalog.js
+- src/lib/public-professionals.js
 - src/lib/service-pricing.js
 - src/lib/service-quote.js
 - src/lib/utils.js
@@ -853,6 +856,7 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 - src/pages/NotFoundPage.jsx
 - src/pages/Poc01Page.jsx
 - src/pages/ProfessionalDashboardPage.jsx
+- src/pages/ProfessionalsPage.jsx
 - src/pages/PublicProfessionalPage.jsx
 - src/pages/ServiceDetailPage.jsx
 - src/pages/ServicesPage.jsx
@@ -876,13 +880,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| 75ab008 | 2026-12-11 | feat(professionals): adicionar recomendações e diretório público |
+| 9312c32 | 2026-12-11 | docs(ai-context): atualizar snapshot automaticamente |
 | 7e2370e | 2026-12-11 | feat(sync): atualizar catálogo público automaticamente (#88) |
 | 83be481 | 2026-12-11 | docs(ai-context): atualizar snapshot automaticamente |
 | c43a399 | 2026-12-11 | feat: adicionar títulos descritivos a botões e melhorar acessibilidade |
 | 30c9b62 | 2026-12-11 | docs(ai-context): atualizar snapshot automaticamente |
 | ed2a1da | 2026-12-11 | feat(feedback): centralizar notificações globais (#86) |
 | eac95a7 | 2026-12-11 | docs(ai-context): atualizar snapshot automaticamente |
-| d12ffb9 | 2026-12-11 | fix(services): reduzir timeout ao editar serviço |
-| d6956a8 | 2026-12-11 | docs(ai-context): registrar hidratação direcionada validada |
 
 <!-- END AUTO-GENERATED SECTION -->
