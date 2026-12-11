@@ -2,7 +2,7 @@
 
 ## Frente — desempenho, cache, concorrência e sincronização (2026-12-11)
 
-**Status:** instrumentação, correlação Apps Script → Vercel, índice de imagens por execução e primeira redução de contenção/nonce já estão integrados à `dev`. A nova revisão otimiza o caminho `auth.login`/ `session.create`: mantém a validação e as gravações de sessão sob o lock e move somente a hidratação da cidade/foto para depois de liberá-lo. A CI ainda precisa validar esta revisão; depois, o responsável deve publicar manualmente o novo `Code.gs` na implantação Web App existente e medir novamente no Preview.
+**Status:** instrumentação, correlação Apps Script → Vercel, índice de imagens por execução e primeira redução de contenção/nonce já estão integrados à `dev`. A nova revisão otimiza o caminho `auth.login`/ `session.create`: mantém a validação e as gravações de sessão sob o lock e move somente a hidratação da cidade/foto para depois de liberá-lo. A CI GitHub Actions **Validate Home Service #1728** passou (incluindo 113 testes de autorização, ESLint e build), e a Preview da Vercel foi gerada em estado `READY`. O responsável agora deve publicar manualmente o novo `Code.gs` na implantação Web App existente e medir novamente no Preview.
 
 - O plano detalhado está em [PLANO_DESEMPENHO_CACHE_E_SINCRONIZACAO.md](./PLANO_DESEMPENHO_CACHE_E_SINCRONIZACAO.md).
 - A instrumentação correlaciona `requestId`, duração do gateway/Apps Script, espera/retenção dos locks, leituras/gravações de Sheets e operações de permissão no Drive. O gateway mantém apenas campos permitidos e remove `internalMetrics` antes de responder ao navegador.
@@ -686,9 +686,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 6242a1c023cf83ece97f84699d3920c19df3fbf2
-- **Data do commit:** 2026-12-11T15:04:04-03:00
-- **Mensagem do commit:** test(apps-script): ajustar critério de leitura fora do lock
+- **Commit de referência:** e726a2a7d803e8f450d8e178478f37c76b933d8d
+- **Data do commit:** 2026-12-11T15:25:01-03:00
+- **Mensagem do commit:** perf(apps-script): reduzir lock durante criação de sessão
 - **Branch desta execução:** dev
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 18
@@ -869,13 +869,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| e726a2a | 2026-12-11 | perf(apps-script): reduzir lock durante criação de sessão |
+| b4fcf2e | 2026-12-11 | docs(ai-context): atualizar snapshot automaticamente |
 | 6242a1c | 2026-12-11 | test(apps-script): ajustar critério de leitura fora do lock |
 | d358542 | 2026-12-11 | docs(ai-context): atualizar snapshot automaticamente |
 | d69888d | 2026-12-11 | docs(architecture): atualizar política de lock e nonce |
 | ca0b371 | 2026-12-11 | docs(performance): registrar otimização de lock e nonce |
 | 6b5d6dd | 2026-12-11 | test(apps-script): cobrir locks de leitura e reserva incremental de nonce |
 | 7959681 | 2026-12-11 | perf(apps-script): reduzir contenção de nonce e consultas autenticadas |
-| daf0069 | 2026-12-11 | docs(ai-context): atualizar snapshot automaticamente |
-| c60c978 | 2026-12-11 | perf(apps-script): reutilizar índice de imagens por execução |
 
 <!-- END AUTO-GENERATED SECTION -->
