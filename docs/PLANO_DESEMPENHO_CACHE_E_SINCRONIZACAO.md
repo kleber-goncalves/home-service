@@ -222,21 +222,23 @@ Regras:
 
 ### Etapa 0 — Observabilidade e linha de base
 
-**Instrumentação implementada na branch `feat/observabilidade-operacional`; validação automatizada e medição integrada ainda pendentes.** A implementação atual registra métricas somente depois da validação do envelope no gateway e da autenticação HMAC no Apps Script.
+A instrumentação inicial da Etapa 0 foi integrada à `dev` pela PR #83. A melhoria de transporte e correlação está em implementação na branch `feat/correlacao-metricas-apps-script` e ainda não foi integrada nem publicada no Apps Script.
 
-- `api/app.js` injeta o logger do runtime Vercel. O gateway emite um registro JSON `conecta_request_metrics` por operação válida, com `requestId`, `action`, `outcome`, `statusCode`, `errorCode`, `gatewayDurationMs`, `upstreamCalls` e `upstreamDurationMs`.
-- `apps-script/conecta-local/Code.gs` emite o mesmo evento lógico na camada Apps Script, incluindo `durationMs`, `dispatchDurationMs`, tempos de espera/permanência nos locks de nonce e de negócio, quantidade/duração de leituras e gravações no Sheets, linhas lidas/escritas e quantidade/duração das chamadas de permissão no Drive.
-- O gateway mede a duração do processamento desde o recebimento da requisição; o Apps Script mede a execução após a validação da assinatura HMAC. As duas camadas compartilham `requestId` para correlação.
-- Os registros não incluem corpo/payload, cookie, token, hash de token, CSRF, assinatura HMAC, nonce, senha, e-mail, nome, ID de serviço ou conteúdo de planilha. Os logs de autenticação inválida anteriores à verificação HMAC não são registrados para evitar transformar telemetria em vetor de abuso.
-- Testes foram adicionados a `tests/authorization/gateway.test.js` e `tests/authorization/apps-script.test.js` para verificar sucesso, timeout, métricas e ausência de dados sensíveis.
-- A instrumentação é observabilidade, não otimização. Ainda não houve medição real do Preview, teste de carga, sincronização do Apps Script nem baseline de latência.
+- `api/app.js` injeta o logger do runtime Vercel. O gateway emite um evento JSON `conecta_request_metrics` por requisição válida, com `requestId`, ação do navegador, resultado HTTP, duração total, quantidade/duração das chamadas upstream e a lista `appsScriptCalls`.
+- O Apps Script calcula duração/dispatch, espera e retenção dos locks de nonce e de negócio, quantidade/duração das leituras e gravações do Sheets, linhas processadas e chamadas/duração das permissões do Drive.
+- Nesta melhoria, o Apps Script inclui essas métricas em um campo interno `internalMetrics` da resposta autenticada. O gateway valida `event`, camada, `requestId`, ação, resultado e uma allowlist fixa de campos numéricos; incorpora somente os campos permitidos ao log Vercel e remove `internalMetrics` antes de montar a resposta ao navegador.
+- O transporte usa a própria resposta do Apps Script; não cria gravações no Sheets, não exige projeto GCP Standard e não depende da visualização detalhada do painel de Execuções. A instrumentação não registra o payload, cookie, token, hash de token, CSRF, assinatura HMAC, nonce, senha, e-mail, nome, IDs privados ou conteúdo da planilha.
+- O gateway aceita ausência de `internalMetrics` para manter compatibilidade durante a atualização de versão do Apps Script. Nessa situação, o evento Vercel registra `appsScriptCalls: []`, permitindo identificar que a métrica upstream não foi recebida.
+- Testes cobrem resposta com métricas, ausência do metadado na resposta pública, múltiplas chamadas Apps Script em uma única operação, erro lógico e ausência de logs de console do Apps Script.
+- A instrumentação é observabilidade, não otimização. A Preview `a9cd9e3` já comprovou a emissão dos logs do gateway original; a correlação unificada ainda precisa de CI, integração, nova versão do Apps Script e novos ensaios controlados.
 
 **Próximos passos para concluir esta etapa:**
-1. **Concluído:** GitHub Actions Validate Home Service #1698 e AI Context — Synchronize #1085 passaram; o diff da branch foi revisado.
-2. Integrar a branch à `dev` somente depois da validação automatizada.
-3. Sincronizar `apps-script/conecta-local/Code.gs` com o projeto Apps Script existente e publicar uma nova versão da implantação Web App existente.
-4. Validar o Preview de `dev` com um serviço sem imagens, outro com imagem e um com até cinco imagens; executar ações isoladas e sequenciais, sem carga agressiva.
-5. Correlacionar os logs Vercel/Apps Script pelo `requestId`, registrar p50/p95, tempos de lock, Sheets, Drive, quantidade de chamadas e códigos de falha.
+1. Validar os testes de autorização/gateway e a build na branch `feat/correlacao-metricas-apps-script`.
+2. Revisar e integrar a melhoria à `dev` após a CI.
+3. Copiar o novo `apps-script/conecta-local/Code.gs` para o projeto Apps Script existente e publicar uma nova versão da implantação Web App existente.
+4. Gerar uma Preview do novo commit e confirmar que cada evento Vercel contém `appsScriptCalls` preenchido.
+5. Executar os cenários controlados (serviço sem imagens, com uma imagem e com até cinco imagens) somente após confirmar que a planilha/pasta usadas são de teste.
+6. Calcular p50/p95 e identificar o maior componente de latência antes de qualquer otimização.
 
 **Saída obrigatória:** relatório baseado em métricas reais que identifica o maior componente de latência antes de otimizar.
 
@@ -333,10 +335,10 @@ Os alvos numéricos de latência serão definidos após medir a linha de base; n
 
 ## 13. Estado de implementação
 
-- Instrumentação inicial implementada na branch `feat/observabilidade-operacional`, ainda não integrada à `dev`; PR #83 está aberta.
-- A camada Vercel registra duração da operação e tempo total das chamadas ao Apps Script; a camada Apps Script registra locks, leituras/gravações do Sheets e permissões de imagens no Drive.
-- Testes unitários de sanitização e estrutura das métricas foram adicionados. GitHub Actions **Validate Home Service #1698** e **AI Context — Synchronize #1085** concluíram SUCCESS, incluindo autorização, testes das métricas, ESLint e build.
-- **Baseline real ainda não coletada:** o código Apps Script da PR precisa ser integrado à `dev`, sincronizado com o projeto existente e publicado na implantação Web App. Em seguida, os cenários manuais controlados precisam ser executados no Preview. O check automático da Vercel retornou `build-rate-limit`; nenhum Preview desta revisão foi confirmado. Isso não altera o resultado PASS do workflow de qualidade.
+- A instrumentação inicial está integrada à `dev` pela PR #83 e foi implantada na Preview `a9cd9e3`; os primeiros logs do gateway foram observados em 11/12/2026.
+- A correlação das métricas Apps Script → Vercel está em implementação na branch `feat/correlacao-metricas-apps-script`; ainda depende de CI, integração, sincronização do `Code.gs` e publicação de uma nova versão do Web App.
+- A instrumentação do Apps Script calcula métricas de locks, Sheets e permissões Drive. Nesta melhoria elas serão retornadas como metadado interno e registradas junto ao evento Vercel, sem gravação adicional no Sheets e sem exposição ao navegador.
+- **Baseline completa ainda não coletada:** os tempos atuais do gateway são observações parciais; falta obter os componentes internos do Apps Script e executar cenários controlados com dados sintéticos.
 - Nenhuma aba `CACHE` foi criada e nenhuma otimização de cache, persistência, lock ou polling foi implementada nesta etapa.
 
 A branch `main`/Production permanece fora do escopo. Trabalhar cada etapa em branch derivada de `dev`, validar no Preview e integrar somente após os testes e a aprovação funcional correspondentes.
