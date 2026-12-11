@@ -13461,7 +13461,10 @@ button.ui-button.ui-button--primary.ui-button--default.sair_minha_conta {
 /* Manual popover keeps global notices visible above native dialog top layers. */
 .app-toast-viewport[popover] {
     position: fixed;
-    inset: auto;
+    top: max(18px, env(safe-area-inset-top));
+    right: max(18px, env(safe-area-inset-right));
+    bottom: auto;
+    left: auto;
     margin: 0;
     padding: 0;
     overflow: visible;
@@ -13469,4 +13472,14 @@ button.ui-button.ui-button--primary.ui-button--default.sair_minha_conta {
     background: transparent;
     border: 0;
     max-height: none;
+}
+
+@media (max-width: 600px) {
+    .app-toast-viewport[popover] {
+        top: auto;
+        right: max(12px, env(safe-area-inset-right));
+        bottom: max(14px, env(safe-area-inset-bottom));
+        left: max(12px, env(safe-area-inset-left));
+        width: auto;
+    }
 }
