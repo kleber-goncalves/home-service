@@ -690,9 +690,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 072a4098a44df777c9c438687bec60a48b805042
-- **Data do commit:** 2026-12-11T17:29:02-03:00
-- **Mensagem do commit:** docs: registrar upload de imagens por arraste
+- **Commit de referência:** 800df376508d86c985c59dfd66c581c01bc0b870
+- **Data do commit:** 2026-12-11T17:29:32-03:00
+- **Mensagem do commit:** style(images): preservar folha completa e estilizar dropzone
 - **Branch desta execução:** feat/drag-drop-service-images
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 18
@@ -876,13 +876,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| 800df37 | 2026-12-11 | style(images): preservar folha completa e estilizar dropzone |
+| 6c77aac | 2026-12-11 | docs(ai-context): atualizar snapshot automaticamente |
 | 072a409 | 2026-12-11 | docs: registrar upload de imagens por arraste |
 | cd5acb0 | 2026-12-11 | style(images): destacar área de arraste do upload |
 | ed9f65b | 2026-12-11 | feat(images): reutilizar validação na seleção e no drop |
 | d83e82a | 2026-12-11 | feat(images): adicionar arraste e solte no seletor |
 | 30c9b62 | 2026-12-11 | docs(ai-context): atualizar snapshot automaticamente |
 | ed2a1da | 2026-12-11 | feat(feedback): centralizar notificações globais (#86) |
-| eac95a7 | 2026-12-11 | docs(ai-context): atualizar snapshot automaticamente |
-| d12ffb9 | 2026-12-11 | fix(services): reduzir timeout ao editar serviço |
 
 <!-- END AUTO-GENERATED SECTION -->
