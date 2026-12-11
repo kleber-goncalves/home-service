@@ -261,7 +261,7 @@ Reutilizar leituras dentro da mesma execução, evitar remontar a lista inteira 
 - As regras de visibilidade são preservadas: somente imagens ativas entram nas listas; a foto de perfil do catálogo público continua exigindo uma única foto ativa na ordem 1; o perfil público mantém a regra anterior de exatamente uma foto ativa, independentemente da ordem.
 - O índice existe somente na execução atual. Não é `CacheService`, não persiste entre requisições e não altera Sheets como fonte da verdade.
 - O escopo do `ScriptLock`, a validação de sessão e as operações de escrita não são modificados nesta subetapa.
-- Testes de regressão com vários serviços e imagens sintéticas fixam `sheetReadCalls` em 8 para `service.listMine`, 8 para `public.services` e 9 para a consulta paginada de perfil público. São contagens do harness determinístico, não uma promessa de latência no ambiente Google real.
+- Testes de regressão com vários serviços e imagens sintéticas fixam `sheetReadCalls` em 17 para `service.listMine`, 17 para `public.services` e 18 para a consulta paginada de perfil público, incluindo as leituras de cabeçalho medidas pelo harness. São contagens do harness determinístico, não uma promessa de latência no ambiente Google real.
 - A redução de latência real ainda precisa ser medida na Preview após integrar a branch, sincronizar o Apps Script e publicar nova versão do Web App.
 
 **Próximos itens desta etapa:** evitar remontar a lista inteira para devolver um único serviço após mutações; avaliar a atualização de atividade de sessão com intervalo mínimo; agrupar operações elegíveis, sempre preservando autorização, integridade e concorrência.
