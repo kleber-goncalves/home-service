@@ -1034,6 +1034,47 @@ test("service.listMine retorna somente os serviços do profissional da sessão",
     assert.equal(resultB.data.services.some((service) => service.id === SERVICE_A), false);
 });
 
+test("service.listMine lê IMAGENS uma vez e reutiliza o índice para vários serviços", () => {
+    const extraServiceIds = ["service-a-extra-1", "service-a-extra-2"];
+    const additionalServiceRecords = extraServiceIds.map((id, index) => ({
+        id_servico: id,
+        id_profissional: PROFILE_A,
+        id_categoria: CATEGORY_ID,
+        nome_servico: "Serviço adicional " + index,
+        descricao: "Serviço adicional para testar o índice local de imagens.",
+        modalidade_preco: "not_informed",
+        valor_preco: "",
+        status: "published",
+        criado_em: new Date(NOW - 60_000).toISOString(),
+        atualizado_em: new Date(NOW - 60_000).toISOString(),
+        publicado_em: new Date(NOW - 60_000).toISOString(),
+    }));
+    const imageRecords = [
+        { id_imagem: "image-a-2", id_profissional: PROFILE_A, id_servico: SERVICE_A, ordem_exibicao: 2, tipo_mime: "image/png", tamanho_bytes: 200, status: "active" },
+        { id_imagem: "image-a-1", id_profissional: PROFILE_A, id_servico: SERVICE_A, ordem_exibicao: 1, tipo_mime: "image/png", tamanho_bytes: 100, status: "active" },
+        { id_imagem: "image-a-inactive", id_profissional: PROFILE_A, id_servico: SERVICE_A, ordem_exibicao: 3, tipo_mime: "image/png", tamanho_bytes: 300, status: "removed" },
+        { id_imagem: "image-extra-1", id_profissional: PROFILE_A, id_servico: extraServiceIds[0], ordem_exibicao: 1, tipo_mime: "image/jpeg", tamanho_bytes: 150, status: "active" },
+        { id_imagem: "image-extra-2", id_profissional: PROFILE_A, id_servico: extraServiceIds[1], ordem_exibicao: 1, tipo_mime: "image/jpeg", tamanho_bytes: 160, status: "active" },
+    ];
+    const harness = createHarness({ additionalServiceRecords, imageRecords });
+
+    const result = harness.call("service.listMine", { tokenHash: TOKEN_HASH_A });
+
+    assert.equal(result.ok, true);
+    assert.equal(result.data.services.length, 3);
+    assert.deepEqual(result.data.services.find((service) => service.id === SERVICE_A).images.map((image) => image.id), [
+        "image-a-1",
+        "image-a-2",
+    ]);
+    assert.deepEqual(result.data.services.find((service) => service.id === extraServiceIds[0]).images.map((image) => image.id), [
+        "image-extra-1",
+    ]);
+    assert.deepEqual(result.data.services.find((service) => service.id === extraServiceIds[1]).images.map((image) => image.id), [
+        "image-extra-2",
+    ]);
+    assert.equal(result.internalMetrics.sheetReadCalls, 8);
+});
+
 test("profissional A não consegue pausar serviço pertencente ao profissional B", () => {
     const harness = createHarness();
     const result = harness.call("service.setStatus", {
@@ -1863,6 +1904,53 @@ test("catálogo público inclui metadados da foto de perfil sem expor o arquivo 
     assert.equal(serviceB.professionalPhoto, null);
     assert.equal(JSON.stringify(serviceA).includes(privateDriveFileId), false);
     assert.equal(JSON.stringify(serviceA).includes("drive.google.com"), false);
+});
+
+test("catálogo público reutiliza um único índice de IMAGENS para serviços e fotos", () => {
+    const extraServiceIds = ["public-service-extra-1", "public-service-extra-2", "public-service-extra-3"];
+    const additionalServiceRecords = extraServiceIds.map((id, index) => ({
+        id_servico: id,
+        id_profissional: PROFILE_A,
+        id_categoria: CATEGORY_ID,
+        nome_servico: "Serviço público adicional " + index,
+        descricao: "Serviço público adicional para testar leitura agrupada de imagens.",
+        modalidade_preco: "not_informed",
+        valor_preco: "",
+        status: "published",
+        criado_em: new Date(NOW - 60_000).toISOString(),
+        atualizado_em: new Date(NOW - 60_000).toISOString(),
+        publicado_em: new Date(NOW - 60_000).toISOString(),
+    }));
+    const profilePhotoId = "profile-photo-a-index";
+    const imageRecords = [
+        {
+            id_imagem: profilePhotoId,
+            id_profissional: PROFILE_A,
+            id_servico: "",
+            id_arquivo_drive: "private-profile-photo-index",
+            tipo_mime: "image/jpeg",
+            tamanho_bytes: 2048,
+            ordem_exibicao: 1,
+            status: "active",
+        },
+        { id_imagem: "public-image-a-2", id_profissional: PROFILE_A, id_servico: SERVICE_A, ordem_exibicao: 2, tipo_mime: "image/png", tamanho_bytes: 200, status: "active" },
+        { id_imagem: "public-image-a-1", id_profissional: PROFILE_A, id_servico: SERVICE_A, ordem_exibicao: 1, tipo_mime: "image/png", tamanho_bytes: 100, status: "active" },
+        { id_imagem: "public-image-a-removed", id_profissional: PROFILE_A, id_servico: SERVICE_A, ordem_exibicao: 3, tipo_mime: "image/png", tamanho_bytes: 300, status: "removed" },
+        { id_imagem: "public-image-b", id_profissional: PROFILE_B, id_servico: SERVICE_B, ordem_exibicao: 1, tipo_mime: "image/jpeg", tamanho_bytes: 120, status: "active" },
+    ];
+    const harness = createHarness({ additionalServiceRecords, imageRecords });
+
+    const result = harness.call("public.services", {});
+
+    assert.equal(result.ok, true);
+    assert.equal(result.data.length, 5);
+    const serviceA = result.data.find((service) => service.id === SERVICE_A);
+    const serviceB = result.data.find((service) => service.id === SERVICE_B);
+    assert.deepEqual(serviceA.images.map((image) => image.id), ["public-image-a-1", "public-image-a-2"]);
+    assert.deepEqual(serviceB.images.map((image) => image.id), ["public-image-b"]);
+    assert.equal(serviceA.professionalPhoto.id, profilePhotoId);
+    assert.equal(JSON.stringify(result.data).includes("private-profile-photo-index"), false);
+    assert.equal(result.internalMetrics.sheetReadCalls, 8);
 });
 
 test("catálogo público omite foto de perfil quando há mais de uma foto ativa", () => {
@@ -2801,6 +2889,7 @@ test("public.professional pagina serviços publicados em blocos de até 12", () 
     assert.equal(first.data.totalServices, 14);
     assert.equal(first.data.services.length, 12);
     assert.equal(first.data.nextOffset, 12);
+    assert.equal(first.internalMetrics.sheetReadCalls, 9);
 
     const second = harness.call("public.professional", {
         professionalId: PROFILE_A,
@@ -2810,6 +2899,7 @@ test("public.professional pagina serviços publicados em blocos de até 12", () 
     assert.equal(second.ok, true);
     assert.equal(second.data.services.length, 2);
     assert.equal(second.data.nextOffset, null);
+    assert.equal(second.internalMetrics.sheetReadCalls, 9);
     assert.equal(new Set([...first.data.services, ...second.data.services].map((item) => item.id)).size, 14);
 });
 
