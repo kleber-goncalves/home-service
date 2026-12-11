@@ -685,9 +685,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** d69888d8b1ef5cad1f088cd643759e43aecacf1d
-- **Data do commit:** 2026-12-11T15:02:40-03:00
-- **Mensagem do commit:** docs(architecture): atualizar política de lock e nonce
+- **Commit de referência:** 6242a1c023cf83ece97f84699d3920c19df3fbf2
+- **Data do commit:** 2026-12-11T15:04:04-03:00
+- **Mensagem do commit:** test(apps-script): ajustar critério de leitura fora do lock
 - **Branch desta execução:** dev
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 18
@@ -868,13 +868,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| 6242a1c | 2026-12-11 | test(apps-script): ajustar critério de leitura fora do lock |
+| d358542 | 2026-12-11 | docs(ai-context): atualizar snapshot automaticamente |
 | d69888d | 2026-12-11 | docs(architecture): atualizar política de lock e nonce |
 | ca0b371 | 2026-12-11 | docs(performance): registrar otimização de lock e nonce |
 | 6b5d6dd | 2026-12-11 | test(apps-script): cobrir locks de leitura e reserva incremental de nonce |
 | 7959681 | 2026-12-11 | perf(apps-script): reduzir contenção de nonce e consultas autenticadas |
 | daf0069 | 2026-12-11 | docs(ai-context): atualizar snapshot automaticamente |
 | c60c978 | 2026-12-11 | perf(apps-script): reutilizar índice de imagens por execução |
-| 0662bb8 | 2026-12-11 | docs(ai-context): atualizar snapshot automaticamente |
-| 33a3d1a | 2026-12-11 | feat(observability): correlacionar métricas Apps Script e Vercel |
 
 <!-- END AUTO-GENERATED SECTION -->
