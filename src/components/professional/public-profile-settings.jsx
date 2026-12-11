@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { ArrowDown, ArrowUp, ArrowUpRight, Check, Eye, Globe2, Info, RefreshCw, Star, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { appRequest } from "@/services/app-api";
+import { useToast } from "@/hooks/use-toast";
 
 const MAX_FEATURED_SERVICES = 3;
 
@@ -11,6 +12,7 @@ function serviceStatusLabel(status) {
 }
 
 export default function PublicProfileSettings({ currentUser, csrfToken, services }) {
+    const toast = useToast();
     const [loadState, setLoadState] = useState("loading");
     const [mode, setMode] = useState("all");
     const [featuredServiceIds, setFeaturedServiceIds] = useState([]);
@@ -29,13 +31,15 @@ export default function PublicProfileSettings({ currentUser, csrfToken, services
             })
             .catch((error) => {
                 if (!active) return;
-                setFeedback({ tone: "warning", message: error.message || "Não foi possível carregar as configurações." });
+                const message = error.message || "Não foi possível carregar as configurações.";
+                setFeedback({ tone: "warning", message });
+                toast.error("Não foi possível carregar as configurações", message);
                 setLoadState("error");
             });
         return () => {
             active = false;
         };
-    }, [csrfToken, reloadKey]);
+    }, [csrfToken, reloadKey, toast]);
 
     const serviceList = Array.isArray(services) ? services : [];
     const serviceById = useMemo(() => new Map(serviceList.map((service) => [String(service.id), service])), [serviceList]);
@@ -45,16 +49,14 @@ export default function PublicProfileSettings({ currentUser, csrfToken, services
     const publicProfileUrl = currentUser?.idProfissional ? "/profissionais/" + encodeURIComponent(currentUser.idProfissional) : null;
 
     function toggleFeaturedService(serviceId, checked) {
-        setFeedback(null);
         if (checked && !featuredServiceIds.includes(serviceId) && featuredServiceIds.length >= MAX_FEATURED_SERVICES) {
-            setFeedback({ tone: "warning", message: "Você pode selecionar no máximo três serviços em destaque." });
+            toast.warning("Limite de destaques atingido", "Você pode selecionar no máximo três serviços em destaque.");
             return;
         }
         setFeaturedServiceIds((current) => (checked ? (current.includes(serviceId) ? current : [...current, serviceId]) : current.filter((id) => id !== serviceId)));
     }
 
     function moveFeaturedService(serviceId, direction) {
-        setFeedback(null);
         setFeaturedServiceIds((current) => {
             const index = current.indexOf(serviceId);
             const nextIndex = index + direction;
@@ -67,25 +69,23 @@ export default function PublicProfileSettings({ currentUser, csrfToken, services
 
     function removeFeaturedService(serviceId) {
         setFeaturedServiceIds((current) => current.filter((id) => id !== serviceId));
-        setFeedback(null);
     }
 
     async function saveSettings() {
         if (mode === "featured" && publishedSelectedCount === 0) {
-            setFeedback({ tone: "warning", message: "Selecione ao menos um serviço publicado para ativar os destaques." });
+            toast.warning("Selecione um serviço publicado", "É necessário ter ao menos um serviço publicado para ativar os destaques.");
             return;
         }
         setSaving(true);
-        setFeedback(null);
         try {
             const result = await appRequest("profile.publicSettings.update", { mode, featuredServiceIds }, csrfToken);
             if (!result?.updated || result.mode !== mode) {
                 throw new Error("O servidor não confirmou a gravação das configurações.");
             }
             setFeaturedServiceIds(Array.isArray(result.featuredServiceIds) ? result.featuredServiceIds : featuredServiceIds);
-            setFeedback({ tone: "success", message: "As configurações do seu perfil público foram salvas." });
+            toast.success("Perfil público atualizado com sucesso", "Suas preferências de exibição foram salvas.");
         } catch (error) {
-            setFeedback({ tone: "warning", message: error.message || "Não foi possível salvar as configurações." });
+            toast.error("Não foi possível salvar o perfil público", error.message || "Tente novamente.");
         } finally {
             setSaving(false);
         }
@@ -118,7 +118,6 @@ export default function PublicProfileSettings({ currentUser, csrfToken, services
                     variant="outline"
                     onClick={() => {
                         setLoadState("loading");
-                        setFeedback(null);
                         setReloadKey((value) => value + 1);
                     }}
                 >
@@ -150,7 +149,6 @@ export default function PublicProfileSettings({ currentUser, csrfToken, services
                     aria-pressed={mode === "all"}
                     onClick={() => {
                         setMode("all");
-                        setFeedback(null);
                     }}
                     disabled={saving}
                 >
@@ -171,7 +169,6 @@ export default function PublicProfileSettings({ currentUser, csrfToken, services
                     aria-pressed={mode === "featured"}
                     onClick={() => {
                         setMode("featured");
-                        setFeedback(null);
                     }}
                     disabled={saving}
                 >
@@ -267,12 +264,6 @@ export default function PublicProfileSettings({ currentUser, csrfToken, services
                         </p>
                     )}
                 </div>
-            )}
-
-            {feedback && (
-                <p className={"public-profile-settings-feedback is-" + feedback.tone} role={feedback.tone === "warning" ? "alert" : "status"}>
-                    {feedback.message}
-                </p>
             )}
 
             <div className="public-profile-settings-footer">
