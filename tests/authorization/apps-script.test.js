@@ -1398,8 +1398,8 @@ test("service.setStatus mantém mutação e auditoria sob lock e hidrata a respo
     );
     assert.equal(
         result.internalMetrics.sheetFindCalls,
-        4,
-        "A fixture sem relações nem imagens deve pesquisar somente serviço, categoria, cidade principal e imagens (cabeçalho/abas vazias não executam TextFinder).",
+        3,
+        "A fixture sem relações nem imagens deve pesquisar serviço, categoria e cidade principal; abas vazias retornam antes de executar TextFinder.",
     );
     assert.equal(result.internalMetrics.sheetFindMatches, 3);
     assert.ok(result.internalMetrics.sheetRowsRead < 20);
