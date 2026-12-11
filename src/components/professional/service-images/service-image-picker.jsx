@@ -1,5 +1,5 @@
 import { useId, useState } from "react";
-import { ImagePlus, UploadCloud } from "lucide-react";
+import { UploadCloud } from "lucide-react";
 
 export default function ServiceImagePicker({ disabled = false, remainingSlots, onSelect }) {
     const inputId = useId();
