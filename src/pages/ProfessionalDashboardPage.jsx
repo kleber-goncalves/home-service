@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
-import { ArrowUpRight, BriefcaseBusiness, Check, ChevronRight, Globe2, Info, LayoutDashboard, LogOut, Mail, Menu, Pencil, Plus, RefreshCw, ShieldCheck, UserRound, Wrench, X } from "lucide-react";
+import { ArrowUpRight, BriefcaseBusiness, Check, ChevronRight, Globe2, LayoutDashboard, LogOut, Mail, Menu, Pencil, Plus, RefreshCw, ShieldCheck, UserRound, Wrench, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { DonutChart, HorizontalBarChart } from "@/components/ui/chart";
@@ -91,7 +91,7 @@ function buildProfessionalAnalytics(serviceList, statusItems) {
     };
 }
 
-export default function ProfessionalDashboardPage({ currentUser, csrfToken, services, setServices, activeServices, pausedServices, removedServices, notice, busy, isEditingProfile, cancelProfileEditing, startEditingProfile, updateProfilePhoto, saveProfile, profileForm, updateProfileField, catalog, isEmailChangeOpen, openEmailChange, closeEmailChange, requestEmailChange, pendingEmailChange, emailChangeForm, updateEmailChangeField, confirmEmailChange, emailChangeCodeInput, setEmailChangeCodeInput, requestAnotherEmailCode, toggleServiceForm, showServiceForm, cancelServiceForm, saveService, serviceFormError, initialServiceForm, editingServiceId, newService, editingService, updateServiceFormField, toggleServiceCity, startEditingService, toggleService, removeService, refreshServices, logout }) {
+export default function ProfessionalDashboardPage({ currentUser, csrfToken, services, setServices, activeServices, pausedServices, removedServices, busy, isEditingProfile, cancelProfileEditing, startEditingProfile, updateProfilePhoto, saveProfile, profileForm, updateProfileField, catalog, isEmailChangeOpen, openEmailChange, closeEmailChange, requestEmailChange, pendingEmailChange, emailChangeForm, updateEmailChangeField, confirmEmailChange, emailChangeCodeInput, setEmailChangeCodeInput, requestAnotherEmailCode, toggleServiceForm, showServiceForm, cancelServiceForm, saveService, serviceFormError, initialServiceForm, editingServiceId, newService, editingService, updateServiceFormField, toggleServiceCity, startEditingService, toggleService, removeService, refreshServices, logout }) {
     const [activeSection, setActiveSection] = useState("overview");
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
     const mobileMenuToggleRef = useRef(null);
@@ -342,14 +342,6 @@ export default function ProfessionalDashboardPage({ currentUser, csrfToken, serv
                         )}
                     </div>
 
-                    {notice && (
-                        <div className={"demo-dashboard-notice is-" + (notice.tone || "info")} role="status" aria-live="polite">
-                            <Info size={18} aria-hidden="true" />
-                            <p>
-                                <strong>{notice.title}:</strong> {notice.message}
-                            </p>
-                        </div>
-                    )}
 
                     {activeSection === "overview" && (
                         <section className="professional-dashboard-overview" aria-label="Resumo da atividade profissional">
