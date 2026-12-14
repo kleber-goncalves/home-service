@@ -2100,18 +2100,108 @@ summary:focus-visible {
 }
 .auth-demo-password-toggle {
     display: grid;
-    width: 36px;
-    height: 36px;
-    flex: 0 0 auto;
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
     place-items: center;
     color: #6c7d92;
     background: transparent;
     border: 0;
     border-radius: 10px;
+    cursor: pointer;
+    transition: color 160ms ease, background-color 160ms ease;
 }
 .auth-demo-password-toggle:hover {
     color: var(--brand);
     background: #edf4ff;
+}
+.auth-demo-password-toggle:focus-visible {
+    outline: 2px solid #3979c9;
+    outline-offset: 2px;
+}
+.auth-demo-password-toggle:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+}
+.auth-demo-password-strength {
+    display: grid;
+    gap: 7px;
+    margin-top: 1px;
+}
+.auth-demo-password-strength-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+.auth-demo-password-strength-heading span,
+.auth-demo-password-strength-heading strong {
+    font-size: 0.68rem;
+    font-weight: 700;
+    line-height: 1.35;
+}
+.auth-demo-password-strength-heading span {
+    color: #718198;
+}
+.auth-demo-password-strength-heading strong {
+    color: #718198;
+}
+.auth-demo-password-strength-bars {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 5px;
+}
+.auth-demo-password-strength-bar {
+    display: block;
+    height: 5px;
+    border-radius: 999px;
+    background: #e4eaf0;
+    transition: background-color 180ms ease;
+}
+.auth-demo-password-strength-note {
+    margin: 0;
+    color: #8794a4;
+    font-size: 0.62rem;
+    line-height: 1.4;
+}
+.auth-demo-password-strength[data-strength="1"] .auth-demo-password-strength-bar:nth-child(-n+1) {
+    background: #d9534f;
+}
+.auth-demo-password-strength[data-strength="2"] .auth-demo-password-strength-bar:nth-child(-n+2) {
+    background: #e69a3a;
+}
+.auth-demo-password-strength[data-strength="3"] .auth-demo-password-strength-bar:nth-child(-n+3) {
+    background: #c69b2f;
+}
+.auth-demo-password-strength[data-strength="4"] .auth-demo-password-strength-bar:nth-child(-n+4) {
+    background: #20a464;
+}
+.auth-demo-password-strength[data-strength="1"] .auth-demo-password-strength-heading strong {
+    color: #c74742;
+}
+.auth-demo-password-strength[data-strength="2"] .auth-demo-password-strength-heading strong {
+    color: #b9781e;
+}
+.auth-demo-password-strength[data-strength="3"] .auth-demo-password-strength-heading strong {
+    color: #9b7419;
+}
+.auth-demo-password-strength[data-strength="4"] .auth-demo-password-strength-heading strong {
+    color: #16834f;
+}
+.auth-demo-password-match {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    font-size: 0.68rem;
+    font-weight: 650;
+    line-height: 1.4;
+}
+.auth-demo-password-match.is-match {
+    color: #16834f;
+}
+.auth-demo-password-match.is-mismatch {
+    color: #c74742;
 }
 .auth-demo-label-row {
     display: flex;
@@ -13454,6 +13544,11 @@ button.ui-button.ui-button--primary.ui-button--default.sair_minha_conta {
 }
 
 @media (prefers-reduced-motion: reduce) {
+    .auth-demo-password-toggle,
+    .auth-demo-password-strength-bar {
+        transition: none;
+    }
+
     .app-toast {
         animation: none;
         will-change: auto;
