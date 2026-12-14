@@ -1,5 +1,29 @@
 # Conecta Local — Contexto técnico para IAs
 
+## Estado consolidado do projeto — 14/12/2026
+
+**Referência atual:** branch `dev`, HEAD `ceab0420e9d2d6e46135962226bf94b33040c8eb`. O commit de código mais recente é `03acb17e215807fc8d1063d3c91196dfe44090de`; `ceab042` atualiza automaticamente o snapshot deste documento. A branch `main` permanece no commit `49354a46863d5a5eb36ce32e450b975d4087fe3b`, sem alterações nesta rodada.
+
+**Preview atual:** deployment `dpl_8HVFKuyWQ8zFD43qFDUjRktmyEd2`, `READY`, branch `dev`, commit `ceab042`: https://home-service-64091fhrv-kleber-goncalves-s-projects.vercel.app/.
+
+### Funcionalidades públicas presentes em dev
+
+- Rotas: `/`, `/servicos`, `/categorias`, `/servicos/:serviceId`, `/profissionais` e `/profissionais/:professionalId`.
+- O perfil público individual usa `public.professional`, retorna uma projeção sanitizada do perfil e pagina os serviços publicados em lotes de até 12 por chamada.
+- O diretório `/profissionais` agrupa e deduplica perfis a partir dos serviços reais de `usePublicCatalog().realServices`. A operação `public.services` retorna no máximo 100 serviços; portanto, o diretório não é uma consulta completa à aba `PROFISSIONAIS` e não inclui perfis sem serviço publicado identificado nessa amostra.
+- O perfil individual exibe a seção **Outros profissionais** depois dos serviços e antes do FAQ, limitada a três recomendações. O diretório e as recomendações reutilizam a agregação de `src/lib/public-professionals.js`.
+- Os cartões compartilhados podem exibir o avatar público elegível do profissional via `professionalPhoto`; a entrega continua usando `/api/public-images`, sem expor URL ou ID de arquivo do Drive.
+- Não existem avaliações/notas/reviews no modelo atual. Não adicionar estrelas ou contagens de avaliação fictícias.
+- O catálogo usa revalidação adaptativa integrada pela PR #88 (commit `7e2370e`): polling compartilhado de 15 s enquanto há assinantes e a aba está visível, suspensão em segundo plano, revalidação em foco/visibilidade, single-flight e retry de 30 s. A planilha permanece como fonte oficial.
+
+### Estado de CI e itens não integrados
+
+- GitHub Actions **Validate Home Service #1782** e **AI Context — Synchronize #1152** passaram no commit de código `03acb17`.
+- O status Vercel do HEAD `ceab042` é `success`; o Preview acima está `READY`.
+- A PR [#87 — arrastar imagens no painel](https://github.com/kleber-goncalves/home-service/pull/87) continua aberta e não está incorporada à `dev`. O seletor atual em `src/components/professional/service-images/service-image-picker.jsx` ainda usa o input tradicional. O branch da PR e seu Preview não devem ser descritos como comportamento disponível no Preview integrado de `dev`; a validação visual manual de drag-and-drop ainda está pendente.
+- O projeto permanece uma demonstração acadêmica com dados fictícios. Não há aprovação para produção, teste de carga ou auditoria independente.
+
+
 ## Frente — desempenho, cache, concorrência e sincronização (2026-12-11)
 
 **Status:** a instrumentação geral, a correlação Apps Script → Vercel, o índice de imagens por execução e as otimizações de sessão/nonce estão integrados à `dev`. `session.create` hidrata dados de apresentação após liberar o lock. Em `service.setStatus`, autorização, atualização do status, auditoria e sincronização de permissões do Drive permanecem protegidas; somente a hidratação da resposta ocorre fora do lock. Duas medições na Preview após essa mudança reduziram o hold observado de 10.862/10.555 ms para 5.698/6.191 ms (redução observada de aproximadamente 44,5% entre as médias de duas amostras, sem significância estatística). A nova subetapa usa o objeto retornado por `service.setStatus` para atualizar o React sem chamar `service.listMine` no caminho normal e limita a atualização de atividade da sessão profissional a uma gravação por intervalo de 60 segundos. GitHub Actions **Validate Home Service #1732** (run 48855116992) e **AI Context — Synchronize #1112** passaram; a Preview da branch `dev` está `READY`. A regra de atividade profissional a cada 60 segundos foi publicada pelo responsável no Apps Script e os logs subsequentes confirmaram duas gravações em operações próximas, em vez de três. A hidratação direcionada de `service.setStatus` usa `appGetServiceForProfessional_()` e `Range.createTextFinder()` para localizar apenas o serviço, sua categoria, relações/cidades e imagens ativas, sem reconstruir a lista inteira do profissional. Métricas novas medem as pesquisas e cada etapa da hidratação. O teste de regressão compara profundamente o objeto direcionado com o item equivalente da listagem completa, incluindo duas cidades, relação duplicada e imagens ativas/inativas. GitHub Actions **Validate Home Service #1736** (run 48859942567) passou, assim como **AI Context — Synchronize #1116** (run 48859942510); a Preview está `READY` no deployment `dpl_EqMZ4WmefAcTfxFpkdEnkk4R2twz`. A sincronização/publicação manual do novo `Code.gs` e a medição real após publicação ainda estão pendentes; portanto, não há resultado de latência runtime para esta subetapa.
@@ -16,7 +40,7 @@
 - Não criar uma aba `CACHE` para imitar Redis. Avaliar `CacheService` somente para leituras reconstruíveis com TTL/invalidação. Sessão, autorização, status e nonce continuam na fonte persistente; nonce segue sob reserva atômica.
 - `toggleService()` agora aplica diretamente o serviço validado retornado por `service.setStatus`; `service.listMine` só é chamado como fallback se a resposta não satisfizer o contrato esperado. Em timeout/502, reconciliar o estado oficial uma única vez, sem repetir automaticamente a mutação.
 - `appRequireProfessionalSession_()` mantém a checagem de papel antes da atualização de atividade e grava `ultima_atividade_em` somente quando decorrerem pelo menos 60 segundos desde a última gravação. Os testes cobrem atividade aos 30 segundos, no limite de 60 segundos e recusa de papel diferente de professional. A alteração do Apps Script ainda depende de sincronização/publicação manual no Web App de Preview.
-- Polling global a cada segundo não foi aprovado: o catálogo atual dispara duas ações Apps Script por ciclo (`public.services` e `public.catalog`), até 120 chamadas/minuto por aba. Para atender a necessidade de refletir alterações feitas por outra sessão, a branch `feat/atualizacao-adaptativa-catalogo` implementa polling compartilhado do catálogo a cada 15 segundos enquanto a aba estiver visível, com single-flight, suspensão em segundo plano, revalidação por foco/visibilidade e retry de 30 segundos. A planilha continua sendo a fonte oficial; não foi criado gatilho de execução a cada segundo. CI/Preview e homologação manual desta subetapa ainda estão pendentes.
+- Polling global a cada segundo continua rejeitado: o catálogo consome as ações Apps Script `public.services` e `public.catalog`, portanto um ciclo por segundo multiplicaria chamadas sem benefício proporcional. A implementação adaptativa foi integrada à `dev` pela PR #88 (commit `7e2370e`): polling compartilhado a cada 15 segundos enquanto a aba está visível, timer único, single-flight, suspensão em segundo plano, revalidação ao recuperar foco/visibilidade e retry de 30 segundos. O store preserva o último snapshot válido em caso de falha. A CI da implementação passou e o Preview de `dev` está `READY`; isso não equivale a atualização em tempo real nem substitui a homologação manual contínua.
 
 ## Frente concluída — catálogo nacional de municípios e consulta por CEP (2026-12-10)
 
@@ -110,13 +134,13 @@ A busca remota de Capelinha/MG também foi confirmada após a atualização do W
 - Não houve mudança de contrato HTTP, planilha, Apps Script, schema ou permissões. A disponibilidade depende das configurações próprias de cada ambiente Preview da Vercel e do acesso ao Web App Apps Script.
 
 
-## Atualização — avatar público do profissional nos cards (branch feat/avatar-publico-profissional, 2026-12-04)
+## Atualização — avatar público do profissional nos cards (implementação presente em dev; origem em 2026-12-04)
 
-- A implementação está isolada na branch `feat/avatar-publico-profissional`, baseada no head atual da `dev` (`dc9d9cb`). A `main` não foi alterada.
+- A implementação inicialmente desenvolvida na branch `feat/avatar-publico-profissional` já está presente no código atual de `dev`. A `main` permanece inalterada.
 - O catálogo público passa a receber `professionalPhoto` junto de cada serviço, com metadados da única foto de perfil ativa do profissional. O Apps Script constrói o índice de fotos uma vez por resposta, sem consultar a aba `IMAGENS` novamente para cada serviço.
 - A resposta não inclui ID do arquivo do Drive nem URL externa. O frontend reutiliza `mapPublicImage()` e a entrega same-origin existente em `/api/public-images`, que mantém a validação server-side.
 - `HomeFeaturedServiceCard` reutiliza as classes de avatar do cabeçalho, apresenta `UserRound` quando não há foto ou quando a imagem falha e mantém o link para o perfil público. Na Home, a foto vem de `public.services`; no perfil público, ela é reaproveitada de `professional.photo` já retornada por `public.professional` e distribuída aos cards por `mapPublicProfessionalServices()`, sem nova requisição.
-- Não são criados endpoints, abas, colunas, permissões adicionais do Drive ou alterações no Gateway. Após integração, será necessário sincronizar o `Code.gs` e publicar nova versão do Web App existente antes da homologação integrada.
+- Não são criados endpoints, abas, colunas, permissões adicionais do Drive ou alterações no Gateway. O código atual de `dev` já usa `professionalPhoto` nos cartões; não há evidência nesta atualização de uma nova homologação visual dos cenários de foto ausente, removida/ambígua e falha HTTP.
 
 ## Atualização — solicitação de orçamento pelo WhatsApp (PR #76, 2026-12-04)
 
@@ -400,7 +424,7 @@ O levantamento funcional está consolidado em `docs/ESPECIFICACAO_MVP.md` v0.4, 
 
 ## 4. Estado atual do repositório
 
-**Estado atualizado em 21/11/2026 — `dev` contém a Etapa 5 (PR #28) e as correções da PR #29; a validação manual do gateway de imagens com Apps Script/Sheets/Drive reais de teste passou. `main` continua no release público `49354a46863d5a5eb36ce32e450b975d4087fe3b`. O snapshot automatizado ao final registra o head corrente.
+**Registro histórico — estado em 21/11/2026:** esta seção documenta o estágio em que as PRs #28 e #29 haviam integrado a Etapa 5. Não representa o estado atual; use a seção 'Estado consolidado do projeto — 14/12/2026' no início deste arquivo como referência vigente. A `main` permanece no release público `49354a46863d5a5eb36ce32e450b975d4087fe3b`.
 
 ### Implementado e integrado
 

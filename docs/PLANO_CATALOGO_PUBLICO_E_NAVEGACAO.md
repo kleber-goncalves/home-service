@@ -1,22 +1,20 @@
 # Plano — catálogo público, navegação e apresentação de imagens
 
-> **Atualizado em:** 04/12/2026  
-> **Status:** rotas públicas, preço, perfil público e personalização da vitrine estão integrados à `dev` pelas PRs #72, #74 e #75; a PR #76 também foi integrada. O avatar público do profissional nos cards está em implementação na branch `feat/avatar-publico-profissional`. A homologação visual ampla continua no plano `docs/PLANO_REDESIGN_INTERFACE.md`.
-> **Branch de referência:** `dev`, commit `dc9d9cb19857a9c6da184763fd3a27a5d8f2fd59`.
-> **Preview integrado da planilha:** https://home-service-git-dev-kleber-goncalves-s-projects.vercel.app — deployment de referência `dpl_E88qGotTVjpT1Kdd6w6TL2GuCiXR` (`READY`, commit `2e15e17`).
+> **Atualizado em:** 14/12/2026  
+> **Status:** catálogo, preço, WhatsApp, perfil público individual, avatar, diretório e recomendações de profissionais estão presentes no código integrado à `dev`. A revalidação adaptativa do catálogo foi integrada pela PR #88. A homologação visual completa de todas as rotas e viewports continua pendente.  
+> **Branch de referência:** `dev`, HEAD `ceab0420e9d2d6e46135962226bf94b33040c8eb` (último commit de código: `03acb17`).  
+> **Preview atual:** https://home-service-64091fhrv-kleber-goncalves-s-projects.vercel.app — deployment `dpl_8HVFKuyWQ8zFD43qFDUjRktmyEd2` (`READY`).  
 > **Segurança:** dados fictícios; não duplicar nem ampliar escopo de segredos Vercel. Production permanece fora deste trabalho.
 
-## Atualização — avatar público do profissional nos cards (2026-12-04)
+## Atualização — avatar público do profissional nos cards (presente em dev; origem em 2026-12-04)
 
-- Branch de implementação: `feat/avatar-publico-profissional`, baseada na `dev` atual.
-- A operação `public.services` passa a incluir metadados da fotografia ativa do perfil associado a cada serviço. O Apps Script monta um índice único das imagens de perfil por resposta; somente uma foto ativa, de ordem 1, é considerada elegível.
-- A resposta pública inclui somente ID da imagem, ordem, MIME, tamanho e estado. Nunca expõe o ID do arquivo ou uma URL do Google Drive. A camada React valida os metadados com `mapPublicImage()` e usa a rota same-origin `/api/public-images`.
-- `HomeFeaturedServiceCard` mostra avatar circular de 32 px ao lado do nome do profissional. Sem foto ou em erro de carregamento, apresenta o ícone `UserRound`. O link continua levando a `/profissionais/:professionalId`.
-- O card é compartilhado pela Home e pelo perfil público do profissional. Na Home, a foto vem de `public.services`; no perfil público, é reaproveitada de `professional.photo` já carregada e distribuída aos cards por `mapPublicProfessionalServices()`. Não há endpoint, coluna, aba, permissão de Drive ou alteração no Gateway.
-- Após a integração à `dev`, sincronizar o `Code.gs` com o projeto Apps Script existente, publicar nova versão da implantação Web App e validar foto ativa, ausência de foto, foto removida/ambígua e erro HTTP no Preview integrado.
+- A implementação originalmente explorada na branch `feat/avatar-publico-profissional` está presente no código atual de `dev`.
+- A operação `public.services` fornece `professionalPhoto` com metadados da foto ativa do perfil associado ao serviço; o frontend valida a imagem com `mapPublicImage()` e usa a rota same-origin `/api/public-images`.
+- `HomeFeaturedServiceCard` apresenta o avatar junto ao nome público do profissional e usa `UserRound` quando não há foto ou quando o carregamento falha. O card é compartilhado pela Home e por outros contextos públicos.
+- O fluxo não expõe ID do arquivo nem URL externa do Google Drive e não introduz endpoint, coluna, aba ou permissão adicional.
+- O código está integrado em `dev`; a validação visual específica de todos os casos-limite (foto ausente, removida/ambígua e falha HTTP) não foi confirmada nesta revisão.
 
-
-## Atualização — recomendações e diretório público de profissionais (2026-12-11)
+## Atualização — recomendações e diretório público de profissionais (implementado em dev; origem em 2026-12-11)
 
 - A página de perfil público `/profissionais/:professionalId` ganhou a seção **Outros profissionais**, posicionada depois dos serviços do perfil e antes do FAQ. Ela mostra até três perfis diferentes do profissional atual.
 - Cada card usa somente dados públicos disponíveis no catálogo: foto de perfil elegível, nome público, cidades atendidas, categorias associadas e quantidade de serviços publicados. A ação individual abre `/profissionais/:professionalId`; o CTA da seção abre `/profissionais`.
@@ -24,6 +22,12 @@
 - Fonte: `usePublicCatalog().realServices`, alimentada pela operação pública existente `public.services`. A consulta atual retorna no máximo 100 serviços; portanto, o diretório representa os profissionais identificados nesses registros, e não perfis sem serviços publicados nem uma consulta ilimitada a toda a aba `PROFISSIONAIS`.
 - O sistema ainda não possui avaliações/notas/reviews de clientes. Nenhuma estrela ou contagem de avaliações é simulada; o card apresenta a quantidade real de serviços publicados.
 - Não houve alteração no schema da planilha, na operação Apps Script, no Gateway, nas permissões do Drive ou em dados privados. A implementação reutiliza o contrato público vigente.
+
+## Refinamento das seções de perfil e recomendações (14/12/2026)
+
+- O commit `03acb17` ajustou os títulos das seções de perfil/recomendações e removeu rótulos auxiliares e um fundo visual redundante na seção de recomendações.
+- A alteração é exclusivamente de apresentação: não modifica rotas, consultas, agregação, contratos do Apps Script, dados persistidos ou autorização.
+- A branch `dev` atual foi validada pelo workflow `Validate Home Service #1782` e o Preview associado está `READY`. A validação visual em navegador real continua sendo uma etapa manual.
 
 ## 1. Objetivo
 
@@ -33,13 +37,13 @@ O foco desta frente é a experiência pública: organização da homepage, catá
 
 Este documento registra o escopo e o estado de implementação. As rotas públicas foram integradas em `dev` pela PR #28 e corrigidas pela PR #29. A validação integrada com Apps Script/Sheets/Drive foi executada no Preview fixo da branch `dev`; os Preview de outras branches não recebem as variáveis restritas a `gitBranch: dev`.
 
-### Estado consolidado em 03/12/2026
+### Estado consolidado em 14/12/2026
 
 As rotas `/`, `/servicos`, `/categorias` e `/servicos/:serviceId` estão integradas em `dev`. O catálogo usa a operação pública atual, com até 100 serviços por resposta, e filtra os dados carregados no frontend. As PRs #62–#64 adicionaram skeletons e cache compartilhado em memória; a PR #69 integrou rolagem suave entre rotas; a PR #70 melhorou a busca lexical por relevância e sinônimos.
 
 A integração de imagens do Drive pelo gateway same-origin foi validada manualmente em 21/11/2026 com arquivos de teste, incluindo bloqueio durante pausa, recuperação após republicação e remoção individual. Essa evidência é específica aos cenários executados; não representa homologação visual completa de todos os filtros, dispositivos e fluxos.
 
-**Estado atual:** preços e perfil público do profissional já foram integrados pelas PRs #72 e #74; a seleção de serviços em destaque do perfil público foi integrada pela PR #75. Permanecem fora do escopo geolocalização e pesquisa textual na lista profissional. A evolução atual nesta frente é transportar a foto do perfil junto ao serviço e apresentá-la como avatar no card compartilhado.
+**Estado atual:** preços, perfil público individual, seleção de serviços em destaque, solicitação de orçamento por WhatsApp, avatar, diretório e recomendações de profissionais estão presentes em `dev`. Permanecem fora do escopo geolocalização, paginação de backend para o diretório geral, busca textual na lista de profissionais e avaliações de clientes.
 
 ## 2. Diagnóstico do comportamento atual
 
@@ -51,9 +55,9 @@ A análise do código atual de `dev` confirma:
 - O vocabulário controlado relaciona termos a Limpeza, Elétrica, Hidráulica, Pintura, Jardinagem e Reformas. Há correspondência exata, prefixos a partir de três caracteres e tolerância limitada a um erro de edição em palavras com pelo menos quatro caracteres. A busca é lexical e não usa IA semântica.
 - Os filtros de categoria e cidade continuam independentes e são combinados com a pesquisa textual. A cobertura por cidade considera as cidades associadas ao serviço; exemplos demonstrativos não recebem uma cidade real.
 - A operação `public.services` devolve no máximo 100 registros; o filtro ocorre localmente sobre essa coleção. Não há paginação de backend, geolocalização, cálculo de distância nem mecanismo externo de busca.
-- Os cartões apresentam imagem principal, indicador de fotos adicionais, categoria, nome/descrição do serviço, localidade e profissional. A página de detalhes possui galeria, descrição, cidades, nome do profissional e WhatsApp. A branch `feat/avatar-publico-profissional` adiciona a fotografia do perfil nos cards compartilhados de destaque.
-- O contrato integrado em `dev` já fornece `priceMode`/`priceCents` e os cards/detalhes apresentam os preços públicos. A branch atual estende o payload com `professionalPhoto`, sem expor URLs ou IDs privados do Drive.
-- A rota pública dedicada `/profissionais/:professionalId` já apresenta os dados públicos e a foto do profissional; a branch atual reaproveita a mesma infraestrutura de entrega para mostrar o avatar nos cards de serviço.
+- Os cartões apresentam imagem principal, indicador de fotos adicionais, categoria, nome/descrição do serviço, localidade e profissional. A página de detalhes possui galeria, descrição, cidades, nome do profissional, preço e WhatsApp. O card compartilhado também exibe o avatar público elegível do profissional, quando disponível.
+- O contrato integrado em `dev` fornece `priceMode`/`priceCents` e `professionalPhoto`; os cards/detalhes apresentam preços públicos e o avatar usa metadados sanitizados, sem expor URLs ou IDs privados do Drive.
+- A rota pública dedicada `/profissionais/:professionalId` apresenta dados sanitizados, foto opcional e serviços publicados em páginas de até 12 itens. A rota `/profissionais` reúne perfis encontrados na amostra de até 100 serviços retornada por `public.services`; por isso não equivale a uma consulta ilimitada de todos os registros de `PROFISSIONAIS`.
 - O cache do catálogo compartilhado entre rotas é em memória, com validade de dois minutos; os skeletons são apresentados durante carregamentos iniciais. A rolagem suave entre rotas usa Lenis e respeita `prefers-reduced-motion`.
 - O gateway same-origin `/api/public-images` entrega imagens elegíveis do Drive após validação server-side. Pausa, suspensão, remoção ou inelegibilidade bloqueiam a imagem.
 

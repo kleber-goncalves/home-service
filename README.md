@@ -16,52 +16,46 @@ A seção de serviços da Home exibe no máximo três cartões e escolhe uma ún
 A decisão usa o sucesso das consultas públicas ao catálogo pelo gateway, não o nome da branch. Portanto, a `dev` e qualquer outra branch Preview com as configurações de integração necessárias usam dados reais; branches sem acesso ao Apps Script/planilha permanecem com os exemplos fictícios. A grade não mistura serviços reais e fictícios para completar três posições.
 
 
-## Estado atual — 10/12/2026
+## Estado atual — 14/12/2026
 
-A branch `dev` contém a demonstração acadêmica funcional do Conecta Local. As principais entregas integradas incluem:
+A branch `dev` contém a demonstração acadêmica funcional do Conecta Local. O resumo abaixo descreve o código que está integrado; não representa homologação para produção.
 
-- **PR #22 — autorização e integridade:** identidade, papel e propriedade de serviços são validados no Apps Script; testes automatizados e ensaios manuais foram aprovados.
-- **PR #23 — ciclo de vida dos serviços:** edição dos próprios serviços e remoção lógica, com histórico em `SERVICOS` e eventos em `AUDITORIA`.
-- **PR #25 — cobertura por cidades:** um serviço pode atender vários municípios por meio de `SERVICO_CIDADES`; a persistência e a pesquisa pública foram validadas no Preview.
-- **PR #26 — imagens de serviços:** upload retomável, até cinco imagens por serviço, remoção lógica e permissões por estado integrados e validados com Apps Script, Sheets e Drive de teste.
-- **PRs #28 e #29 — catálogo público:** homepage, catálogo `/servicos`, categorias `/categorias`, detalhes `/servicos/:serviceId`, galeria e entrega segura de imagens pela rota same-origin.
-- **PR #32 — edição do perfil:** alteração dos dados permitidos do profissional, com autorização no backend.
-- **PR #33 — foto de perfil:** upload, substituição, remoção e entrega por gateway, com arquivo privado no Drive.
-- **PR #34 — alteração de e-mail:** reautenticação, confirmação demonstrativa e revogação das sessões antigas. O fluxo não envia e-mail real.
-- **PRs #38–#48 — evolução da interface pública:** exemplos identificados, resumo do catálogo, cards, FAQ, rodapé, header/navegação, autenticação, categorias e catálogo.
-- **PRs #49–#52 — área profissional:** dashboard, indicadores e gráficos interativos baseados nos dados reais dos serviços.
-- **PRs #53–#57 — gestão profissional:** editor de imagens, cartões de serviços, correções do gateway de imagens e formulário de criação/edição em modal. O responsável confirmou manualmente que criação e edição pela modal passaram.
-- **PRs #62–#64 — experiência de carregamento:** skeletons contextuais no catálogo e painel profissional, além de cache em memória compartilhado do catálogo entre rotas.
-- **PRs #65–#68 — interações visuais:** preenchimento radial animado com Motion em botões e links `AppLink`, preservando a estrutura dos filhos e o layout.
-- **PR #69 — navegação:** rolagem suave ao topo entre rotas, usando o Lenis já existente e preservando âncoras e navegação do histórico.
-- **PR #70 — busca inteligente:** sinônimos por categoria, pontuação por relevância e tolerância a pequenos erros de digitação na busca pública.
-- **PR #72 — preços:** cinco modalidades de preço com persistência nas colunas existentes e exibição nos cartões/detalhes; Apps Script sincronizado e validado no Preview.
-- **PR #73 — busca profissional:** pesquisa local em Meus serviços, combinada com filtros e sem requisições por tecla.
-- **Atualização de 03/12 — detalhes do serviço:** o commit `e6a32b9` integrou a seção de FAQ compartilhada à página de detalhes.
+**Entregas funcionais integradas:**
+- **PRs #22–#26 — base operacional:** autorização por papel/propriedade, ciclo de vida de serviços, cobertura por municípios e gerenciamento de imagens no Drive.
+- **PRs #28–#29 — catálogo público:** homepage, catálogo `/servicos`, categorias `/categorias`, detalhe `/servicos/:serviceId`, galeria e entrega segura de imagens por gateway same-origin.
+- **PRs #32–#34 — conta profissional:** edição do perfil, foto de perfil e alteração demonstrativa de e-mail com reautenticação e revogação de sessões antigas. Não há envio real de e-mail.
+- **PRs #49–#57 — área profissional:** dashboard, indicadores de gestão, edição de serviços e gerenciamento de imagens.
+- **PRs #62–#64 — carregamento do catálogo:** skeletons contextuais e cache em memória compartilhado.
+- **PRs #69–#70 — navegação e busca:** rolagem suave entre rotas e busca lexical por relevância, sinônimos, prefixos e tolerância limitada a erros de digitação.
+- **PRs #72–#76 — evolução funcional:** modalidades de preço, pesquisa local em Meus serviços, perfil público individual, personalização da vitrine e solicitação de orçamento encaminhada ao WhatsApp.
+- **Perfil público individual:** rota `/profissionais/:professionalId`, projeção pública sanitizada e serviços publicados paginados em lotes de até 12 por solicitação.
+- **Diretório público de profissionais:** rota `/profissionais`, com perfis deduplicados a partir dos serviços reais carregados pelo catálogo. O perfil individual também exibe até três recomendações de outros profissionais antes do FAQ.
+- **Avatares nos cartões:** os cartões compartilhados podem exibir a foto pública elegível do profissional, com fallback quando não existe foto ou o carregamento falha.
+- **PR #88 — atualização adaptativa do catálogo:** revalidação compartilhada a cada 15 segundos com a aba visível, suspensão em segundo plano, reconciliação ao retornar foco/visibilidade, deduplicação de chamadas em andamento e retry de 30 segundos.
+- **Commit de código `03acb17` (14/12):** refinamento dos títulos das seções de perfil/recomendações e remoção de elementos visuais redundantes; não altera contratos de API nem persistência.
 
-**Estado operacional verificado em 10/12/2026:**
-
-- Branch de integração: `dev`; o código homologado no Preview corresponde ao commit `4333b5eeeae2d02e93de84a4349f037e0314e388`.
-- Preview: [abrir demonstração da branch dev](https://home-service-git-dev-kleber-goncalves-s-projects.vercel.app/).
-- Deployment Vercel: `dpl_z25r1DAyaDQs1wAMuy2TiWDrK5Eo`, estado `READY`, criado a partir do commit de código acima.
-- O Apps Script Web App foi atualizado/publicado pelo responsável; busca remota e fluxos de municípios/CEP foram confirmados no Preview.
+**Estado operacional verificado em 14/12/2026:**
+- Branch de integração: `dev`, HEAD `ceab0420e9d2d6e46135962226bf94b33040c8eb`. O commit de código mais recente é `03acb17e215807fc8d1063d3c91196dfe44090de`; o HEAD atual inclui a atualização automática do contexto.
+- Preview: [abrir demonstração atual da branch dev](https://home-service-64091fhrv-kleber-goncalves-s-projects.vercel.app/).
+- Deployment Vercel: `dpl_8HVFKuyWQ8zFD43qFDUjRktmyEd2`, estado `READY`, no commit `ceab042`.
+- GitHub Actions **Validate Home Service #1782** e **AI Context — Synchronize #1152** concluíram com sucesso para o commit de código `03acb17`; o status Vercel do HEAD `ceab042` também está `success`.
 - Production (`main`) permanece no commit `49354a46863d5a5eb36ce32e450b975d4087fe3b`; não foi alterada.
 
-**Frente funcional em andamento:** perfil público do profissional na branch `feat/public-professional-profile`, com rota própria, dados públicos sanitizados e listagem paginada dos serviços publicados. Preços (PR #72) e busca local em Meus serviços (PR #73) já foram integrados e validados no Preview de `dev`.
+**Frente ainda em revisão:** a PR [#87 — arrastar imagens no painel](https://github.com/kleber-goncalves/home-service/pull/87) continua aberta e isolada da `dev`. O seletor atual em `dev` ainda usa seleção tradicional de arquivos. A PR relata CI e Preview aprovados, mas a validação visual manual do arraste/soltura continua pendente.
 
-**Frente visual em andamento:** a auditoria técnica inicial identificou oportunidades de code splitting, otimização de imagens decorativas e consolidação de tokens. Code splitting, carregamento sob demanda do dashboard, tokens semânticos, skeletons, cache do catálogo e interações de navegação/microinteração foram evoluídos desde então. As medições Lighthouse/Core Web Vitals e a homologação visual por viewport ainda precisam ser executadas em navegador real.
+**Limitações conhecidas da demonstração:** não há envio real de e-mail, recuperação de senha, painel administrativo funcional, fluxo de denúncias/moderação, gestão administrativa de categorias/cidades ou métricas reais de visualizações/cliques. A busca pública é lexical, não semântica por IA. O diretório `/profissionais` usa a amostra de até 100 serviços devolvida por `public.services`; não inclui perfis sem serviços publicados nem garante representar profissionais que não estejam nesses registros. O sistema não possui avaliações/notas de clientes e não deve simular estrelas ou contagens. Agendamento, chat interno, pagamentos e contratação continuam fora do MVP. A pesquisa com a comunidade permanece pendente de orientação acadêmica. A `main`/Production segue sem backend de negócio habilitado.
 
-O projeto é acadêmico, usa somente dados fictícios e não deve receber credenciais ou dados pessoais reais. Não é serviço comercial, marketplace transacional ou aplicação aprovada para produção.
+O projeto é acadêmico, usa dados fictícios e não deve receber credenciais ou dados pessoais reais. Não é serviço comercial ou marketplace transacional.
 
 - **Repositório:** https://github.com/kleber-goncalves/home-service
 - **Frontend:** React, JavaScript/JSX, Vite 8 e Tailwind CSS 4.
-- **Gateway HTTP:** Vercel Function em `api/app.js`, com regras em `server/app-gateway.js`.
+- **Gateway HTTP:** Vercel Functions em `api/`, com regras em `server/app-gateway.js`.
 - **Backend de negócio:** Google Apps Script em `apps-script/conecta-local/Code.gs`.
-- **Persistência operacional atual:** Google Sheets nas abas `USUARIOS`, `PROFISSIONAIS`, `SESSOES`, `CODIGOS_VERIFICACAO`, `CATEGORIAS`, `CIDADES`, `SERVICOS`, `SERVICO_CIDADES`, `IMAGENS` e `AUDITORIA`.
+- **Persistência operacional:** Google Sheets nas abas `USUARIOS`, `PROFISSIONAIS`, `SESSOES`, `CODIGOS_VERIFICACAO`, `CATEGORIAS`, `CIDADES`, `SERVICOS`, `SERVICO_CIDADES`, `IMAGENS` e `AUDITORIA`.
 - **Orientação a objetos:** classes `Usuario`, `Profissional` e `Servico` em `server/domain-entities.js`.
-- **POC-04:** integrada à `dev` pela PR #14 como experimento independente de sessão sintética. Permanece desabilitada e não integra a autenticação principal; seus limites estão documentados em `docs/POC_04_SESSOES.md`.
+- **POC-04:** experimento independente de sessão sintética, integrado ao repositório, mas desabilitado e fora da autenticação principal; consulte `docs/POC_04_SESSOES.md`.
 
-**Limitações conhecidas da demonstração:** não há envio real de e-mail, recuperação de senha, painel administrativo funcional, fluxo de denúncias/moderação ou gestão administrativa de categorias e cidades. O fluxo de alteração de e-mail é demonstrativo e não envia mensagens. A busca pública é lexical, controlada por sinônimos e executada no frontend; não é busca semântica por IA. Os preços foram integrados pela PR #72 e validados no Preview de `dev` após sincronização do Apps Script. A busca local em Meus serviços foi integrada pela PR #73 e validada manualmente. O perfil público do profissional está em desenvolvimento na branch `feat/public-professional-profile`; até o merge e a validação integrada, não considerá-lo disponível em `dev`. Métricas reais de visualizações/cliques ainda não existem. Agendamento, chat e pagamentos permanecem fora do MVP. A pesquisa com moradores e profissionais continua pendente de orientação do professor/orientador. Production permanece sem backend habilitado.
+**Qualidade e desempenho:** as verificações automatizadas do commit de código atual passaram. Ainda não há, nesta atualização, uma nova auditoria visual completa em navegador, Lighthouse/Core Web Vitals para todas as rotas e viewports ou teste de carga. Não inferir métricas de desempenho apenas pelo sucesso do build.
 
 ## Municípios e consulta por CEP — sincronizado e homologado em dev
 

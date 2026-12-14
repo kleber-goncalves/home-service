@@ -16,32 +16,32 @@ O projeto é uma demonstração acadêmica. O sistema deverá simular fluxos coe
 
 O MVP não será um marketplace transacional: não intermediará pagamentos, contratos, agendamentos ou conversas internas. O contato ocorrerá diretamente entre visitante e profissional, principalmente pelo WhatsApp público informado no perfil.
 
-## 2. Estado atual do projeto — 03/12/2026
+## 2. Estado atual do projeto — 14/12/2026
 
-A branch `dev` contém uma demonstração acadêmica funcional, com dados fictícios, frontend React/Vite, gateway Vercel Functions, Google Apps Script, Google Sheets e Google Drive. A referência consultada nesta revisão é o commit `2e15e1780545bfeb7178539e63c05ebbc62b44e4`; o Preview associado estava `READY` no deployment `dpl_E88qGotTVjpT1Kdd6w6TL2GuCiXR`. A branch `main` permanece no commit `49354a46863d5a5eb36ce32e450b975d4087fe3b`, sem backend de negócio habilitado.
+A branch `dev` contém a demonstração acadêmica funcional, com dados fictícios, frontend React/Vite, gateway Vercel Functions, Google Apps Script, Google Sheets e Google Drive. O HEAD é `ceab0420e9d2d6e46135962226bf94b33040c8eb`; o último commit de código é `03acb17e215807fc8d1063d3c91196dfe44090de`. O Preview correspondente está `READY` no deployment `dpl_8HVFKuyWQ8zFD43qFDUjRktmyEd2`: https://home-service-64091fhrv-kleber-goncalves-s-projects.vercel.app/. A branch `main` permanece no commit `49354a46863d5a5eb36ce32e450b975d4087fe3b`, sem backend de negócio habilitado.
 
 **Área pública implementada:**
-- Homepage, catálogo `/servicos`, categorias `/categorias` e detalhes `/servicos/:serviceId`.
-- Busca textual local nos campos título, categoria, descrição, nome público do profissional e localidade; filtros por categoria e cidade.
-- PR #70 adicionou pontuação por relevância, vocabulário controlado de sinônimos para seis categorias, correspondência por prefixo e tolerância limitada a erros de digitação. A busca é lexical, não semântica por IA.
-- Catálogo usa os dados de `public.services` já carregados no frontend (até 100 registros retornados pela operação atual); não há mecanismo de busca externo, geolocalização ou paginação de backend.
-- Página de detalhes com categoria, título, descrição, nome público do profissional, municípios atendidos, galeria de até cinco imagens, preço, contato por WhatsApp e seção de FAQ compartilhada.
-- Perfil público em `/profissionais/:professionalId`, com nome público, apresentação, foto opcional, cidade principal, regiões atendidas, WhatsApp e serviços publicados do profissional. O nome nos cards e detalhes direciona para esse perfil. A implementação está em andamento na branch `feat/public-professional-profile`.
-- PR #69 integrou rolagem suave ao topo entre rotas com Lenis; âncoras, movimento reduzido e navegação do histórico têm tratamento próprio.
-- PRs #62–#64 integraram skeletons contextuais e cache em memória compartilhado do catálogo entre rotas.
+- Homepage, catálogo `/servicos`, categorias `/categorias`, detalhe `/servicos/:serviceId`, diretório `/profissionais` e perfil individual `/profissionais/:professionalId`.
+- Busca lexical local nos campos de título, categoria, descrição, nome público do profissional e localidade; filtros por categoria e cidade. A busca não é semântica por IA.
+- O catálogo geral usa a resposta `public.services`, limitada atualmente a até 100 serviços. Busca/filtros são aplicados no frontend; não há paginação de backend para esse catálogo nem geolocalização.
+- O perfil público individual usa `public.professional`, devolve somente dados públicos sanitizados e pagina serviços em lotes de até 12 por chamada.
+- O diretório `/profissionais` deduplica profissionais identificados nos até 100 serviços do catálogo. Não equivale a listar toda a aba `PROFISSIONAIS` e não inclui perfis sem serviços publicados.
+- A página de perfil apresenta até três recomendações de outros profissionais depois dos serviços e antes do FAQ. O modelo atual não possui avaliações/notas/reviews; não são exibidas estrelas ou contagens simuladas.
+- Cartões públicos podem apresentar avatar do profissional usando metadados elegíveis e a entrega same-origin de imagens; URLs/IDs privados do Drive não são expostos.
+- PR #88 integrou polling compartilhado de 15 segundos em aba visível, suspensão em segundo plano, revalidação ao recuperar foco/visibilidade, single-flight e retry de 30 segundos. Não é atualização em tempo real.
 
 **Área profissional implementada:**
 - Cadastro e confirmação demonstrativa, login/logout e sessão por cookie HttpOnly; alteração de e-mail com reautenticação e código demonstrativo.
 - Edição do perfil, foto de perfil e gerenciamento dos próprios serviços e imagens.
-- Criação e edição de serviço com nome, categoria, descrição e cidades atendidas; a criação atual publica o serviço após a validação. Não há formulário/ação para salvar rascunho.
-- Pausar, republicar e remover logicamente os próprios serviços; filtros por situação e pesquisa textual local em Meus serviços, sem requisição por tecla.
+- Criação/edição de serviços, modalidades de preço, cidades atendidas, pausa/publicação e remoção lógica.
+- Filtros e pesquisa textual local em Meus serviços, sem requisição ao Apps Script por tecla.
 - Dashboard com indicadores de gestão do catálogo, distribuição por categoria/cidade, situação e cobertura de imagens. Não representa audiência ou desempenho comercial.
 
-**Lacunas funcionais verificadas no código em 04/12/2026:**
-- Preço e busca local em Meus serviços estão integrados e validados no Preview de `dev` (PRs #72 e #73).
-- O perfil público do profissional está em implementação na branch `feat/public-professional-profile`; ainda depende de CI, merge, sincronização/publicação do Apps Script existente e validação manual no Preview.
-- Visualizações, cliques no WhatsApp e conversões não são coletados; os gráficos atuais não devem ser interpretados como métricas de audiência.
+**Limitações e trabalho não integrado:**
+- Visualizações, cliques no WhatsApp e conversões não são coletados.
 - Envio real de e-mail, recuperação de senha, painel administrativo funcional, denúncias/moderação e gestão administrativa de categorias/cidades continuam pendentes.
+- A PR [#87 — arrastar imagens no painel](https://github.com/kleber-goncalves/home-service/pull/87) segue aberta e fora da `dev`. O seletor atual ainda usa seleção tradicional; a validação visual manual da área de arraste permanece pendente.
+- Agendamento, calendário, chat interno, pagamentos, contratação e avaliações continuam fora do MVP.
 
 **Persistência e limites:** o backend utiliza dez abas operacionais: `USUARIOS`, `PROFISSIONAIS`, `SESSOES`, `CODIGOS_VERIFICACAO`, `CATEGORIAS`, `CIDADES`, `SERVICOS`, `SERVICO_CIDADES`, `IMAGENS` e `AUDITORIA`. A modelagem de referência prevê 12 abas; `CONTROLE_AUTENTICACAO` e `DENUNCIAS` ainda não possuem fluxos operacionais integrados.
 
