@@ -714,9 +714,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 262b50d4f109771d5e103f985df90803fb842037
-- **Data do commit:** 2026-12-14T15:10:33-03:00
-- **Mensagem do commit:** fix(responsive): improve ultracompact mobile layouts
+- **Commit de referência:** a93eafec9c59ef7432e02b68a1e0eef003f82dd3
+- **Data do commit:** 2026-12-14T15:11:37-03:00
+- **Mensagem do commit:** docs(responsive): record ultracompact main updates
 - **Branch desta execução:** main
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 18
@@ -904,13 +904,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| a93eafe | 2026-12-14 | docs(responsive): record ultracompact main updates |
+| 003e460 | 2026-12-14 | docs(ai-context): atualizar snapshot automaticamente |
 | 262b50d | 2026-12-14 | fix(responsive): improve ultracompact mobile layouts |
 | 74feab9 | 2026-12-14 | docs(ai-context): atualizar snapshot automaticamente |
 | ef4143d | 2026-12-14 | docs(ai-context): atualizar snapshot automaticamente |
 | b9ed92e | 2026-12-14 | docs: align runtime architecture with shared backend decision |
 | 908fe98 | 2026-12-14 | docs: document shared Apps Script for dev and main |
 | 105d9c8 | 2026-12-14 | docs(ai-context): atualizar snapshot automaticamente |
-| 47bb36a | 2026-12-14 | docs(ai-context): atualizar snapshot automaticamente |
-| 34785bd | 2026-12-14 | docs(architecture): registrar gate e isolamento de Production |
 
 <!-- END AUTO-GENERATED SECTION -->
