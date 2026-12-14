@@ -7,6 +7,7 @@ import {
 import { Buffer } from "node:buffer";
 import process from "node:process";
 import { callAppsScript } from "./app-gateway.js";
+import { isApplicationRuntimeEnabled } from "./app-runtime-access.js";
 
 const COOKIE_NAME = "__Host-conecta_local_session";
 const COOKIE_IDLE_SECONDS = 30 * 60;
@@ -181,8 +182,8 @@ export function createManagedImageHandler({
         if (request.method !== "GET") {
             return responseError(405, "METHOD_NOT_ALLOWED", "Esta rota aceita somente GET.");
         }
-        if (env.VERCEL_ENV !== "preview") {
-            return responseError(404, "APP_DEMO_DISABLED", "A edição de imagens está habilitada somente em Preview.");
+        if (!isApplicationRuntimeEnabled(env)) {
+            return responseError(404, "APP_DEMO_DISABLED", "A edição de imagens não está habilitada neste ambiente.");
         }
 
         const allowedOrigin = parseAllowedOrigin(env.CONECTA_LOCAL_ALLOWED_ORIGIN);
