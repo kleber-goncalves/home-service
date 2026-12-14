@@ -3,6 +3,8 @@ import ScrollReveal from "@/components/ui/scroll-reveal";
 import { ArrowLeft, ArrowRight, Check, Info, LockKeyhole, Mail, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import PasswordInput from "@/components/ui/password-input";
+import { getPasswordStrength } from "@/lib/password-strength";
 import CityPicker from "@/components/public/city-picker";
 import ProfessionalDashboardSkeleton from "@/components/professional/professional-dashboard-skeleton";
 import MorphLoading from "@/components/ui/morph-loading";
@@ -99,6 +101,8 @@ export default function AuthDemoPage({ initialMode = "login" }) {
     const activeServices = useMemo(() => services.filter((service) => service.status === "published").length, [services]);
     const pausedServices = useMemo(() => services.filter((service) => service.status === "paused").length, [services]);
     const removedServices = useMemo(() => services.filter((service) => service.status === "removed").length, [services]);
+    const passwordStrength = getPasswordStrength(registerForm.password);
+    const passwordConfirmationMatches = registerForm.password === registerForm.passwordConfirmation;
     const editingService = services.find((service) => service.id === editingServiceId) || null;
     const loadingPhase = showReadyTransition
         ? "ready"
@@ -1020,11 +1024,38 @@ export default function AuthDemoPage({ initialMode = "login" }) {
                                         </div>
                                         <div className="auth-demo-field">
                                             <label htmlFor="register-password">Senha</label>
-                                            <Input id="register-password" name="password" type="password" autoComplete="new-password" placeholder="Crie uma senha fictícia" value={registerForm.password} onChange={updateRegisterField} required />
+                                            <PasswordInput id="register-password" name="password" autoComplete="new-password" placeholder="Crie uma senha fictícia" value={registerForm.password} onChange={updateRegisterField} required />
+                                            <div className="auth-demo-password-strength" data-strength={passwordStrength.level}>
+                                                <div className="auth-demo-password-strength-heading">
+                                                    <span id="register-password-strength-label">Força da senha</span>
+                                                    <strong>{passwordStrength.label}</strong>
+                                                </div>
+                                                <div
+                                                    className="auth-demo-password-strength-bars"
+                                                    role="meter"
+                                                    aria-labelledby="register-password-strength-label"
+                                                    aria-valuemin={0}
+                                                    aria-valuemax={4}
+                                                    aria-valuenow={passwordStrength.level}
+                                                    aria-valuetext={passwordStrength.label}
+                                                >
+                                                    {Array.from({ length: 4 }, (_, index) => (
+                                                        <span key={index} className="auth-demo-password-strength-bar" aria-hidden="true" />
+                                                    ))}
+                                                </div>
+                                                <p className="auth-demo-password-strength-note">Estimativa local baseada no comprimento e na variedade de caracteres.</p>
+                                            </div>
                                         </div>
                                         <div className="auth-demo-field">
                                             <label htmlFor="passwordConfirmation">Confirmar senha</label>
-                                            <Input id="passwordConfirmation" name="passwordConfirmation" type="password" autoComplete="new-password" placeholder="Repita a senha" value={registerForm.passwordConfirmation} onChange={updateRegisterField} required />
+                                            <PasswordInput id="passwordConfirmation" name="passwordConfirmation" autoComplete="new-password" placeholder="Repita a senha" value={registerForm.passwordConfirmation} onChange={updateRegisterField} required />
+                                            {registerForm.passwordConfirmation && (
+                                                <p className={"auth-demo-password-match " + (passwordConfirmationMatches ? "is-match" : "is-mismatch")} role="status" aria-live="polite">
+                                                    {passwordConfirmationMatches
+                                                        ? <><Check size={14} aria-hidden="true" /> As senhas coincidem.</>
+                                                        : "As senhas não coincidem."}
+                                                </p>
+                                            )}
                                         </div>
                                         <p className="auth-demo-hint">Use pelo menos 15 caracteres. A senha é processada com Argon2id no servidor. Nunca use sua senha pessoal neste protótipo.</p>
                                     </ScrollReveal>
@@ -1059,7 +1090,7 @@ export default function AuthDemoPage({ initialMode = "login" }) {
                                 </div>
                                 <div className="auth-demo-field">
                                     <label htmlFor="login-password">Senha</label>
-                                    <Input id="login-password" name="password" type="password" autoComplete="current-password" placeholder="Digite sua senha fictícia" value={loginForm.password} onChange={updateLoginField} required />
+                                    <PasswordInput id="login-password" name="password" autoComplete="current-password" placeholder="Digite sua senha fictícia" value={loginForm.password} onChange={updateLoginField} required />
                                 </div>
                                 <Button type="submit" className="auth-demo-submit" disabled={busy}>
                                     <span aria-live="polite" aria-atomic="true">{getLoginSubmitLabel(loginProgress)}</span>
