@@ -61,12 +61,6 @@ function getSchemaFieldErrors(result) {
     }, {});
 }
 
-function clearFieldErrors(current, fields) {
-    const next = { ...current };
-    fields.forEach((field) => delete next[field]);
-    return next;
-}
-
 function hasField(current, field) {
     return Object.prototype.hasOwnProperty.call(current, field);
 }
