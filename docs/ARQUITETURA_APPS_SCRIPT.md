@@ -2,7 +2,7 @@
 
 > **Versão:** 0.5  
 > **Data da atualização:** 2026-12-14  
-> **Snapshot de referência — 14/12/2026:** a branch `dev` contém o catálogo público, preços, perfil público individual, configuração de exibição do perfil, avatar nos cartões, diretório/recomendações de profissionais e atualização adaptativa do catálogo (PR #88). As rotas públicas incluem `/`, `/servicos`, `/categorias`, `/servicos/:serviceId`, `/profissionais` e `/profissionais/:professionalId`. A operação `public.services` fornece até 100 serviços para o catálogo e o diretório; `public.professional` pagina serviços do perfil individual em lotes de até 12. O backend continua usando Vercel Functions como gateway, Apps Script como autoridade de negócio, Google Sheets com dez abas operacionais e Google Drive para imagens. O catálogo nacional de municípios e a consulta de CEP permanecem integrados. `main`/Production continua sendo vitrine pública, sem backend habilitado. A POC-04 permanece independente e desabilitada; a integração não equivale a auditoria independente, certificação ou aprovação para produção.
+> **Snapshot de referência — 14/12/2026:** a branch `dev` contém o catálogo público, preços, perfil público individual, configuração de exibição do perfil, avatar nos cartões, diretório/recomendações de profissionais e atualização adaptativa do catálogo (PR #88). As rotas públicas incluem `/`, `/servicos`, `/categorias`, `/servicos/:serviceId`, `/profissionais` e `/profissionais/:professionalId`. A operação `public.services` fornece até 100 serviços para o catálogo e o diretório; `public.professional` pagina serviços do perfil individual em lotes de até 12. O backend continua usando Vercel Functions como gateway, Apps Script como autoridade de negócio, Google Sheets com dez abas operacionais e Google Drive para imagens. O catálogo nacional de municípios e a consulta de CEP permanecem integrados. `main`/Production possui um gate opt-in; a decisão vigente é conectá-la ao mesmo projeto Apps Script, à mesma planilha, à mesma pasta do Drive e à mesma chave HMAC de `dev`, mantendo os dados compartilhados. A ativação depende das variáveis Production corretas na Vercel. A POC-04 permanece independente e desabilitada; a integração não equivale a auditoria independente, certificação ou aprovação para produção.
 > **Escopo:** integração React/Vite, Google Apps Script, Google Sheets e Google Drive para a demonstração acadêmica.  
 > **Premissa:** manter Apps Script como autoridade de domínio e sessão; Vercel Functions atua apenas como gateway HTTP. Os fluxos principais de autenticação e sessão já estão integrados e foram validados no Preview com dados fictícios; mudanças futuras exigem testes proporcionais e revisão dos limites de segurança.
 
@@ -594,7 +594,7 @@ Nenhuma implementação de autenticação, publicação anônima ou escrita oper
 
 **Próxima prioridade do produto:** redesign visual/UX, sem mudança da arquitetura de backend. Ver `docs/PLANO_REDESIGN_INTERFACE.md`. O redesign deverá preservar rotas, contratos, autenticação, autorização, sessões, serviços e uploads.
 
-A POC-04 permanece desabilitada. Não ativar credenciais reais, não habilitar backend em Production e não interpretar estas integrações como auditoria independente ou aprovação para uso comercial.
+A POC-04 permanece desabilitada. O backend de Production pode ser habilitado para a demonstração acadêmica somente com dados sintéticos, variáveis completas e o gate opt-in; isso não representa aprovação para dados reais, operação comercial ou uso em escala. As integrações não equivalem a auditoria independente.
 
 ## 16. Limites e decisões futuras
 
@@ -605,7 +605,7 @@ As decisões estruturais principais do protótipo foram implementadas no ambient
 - **Abas ainda sem fluxo:** `CONTROLE_AUTENTICACAO` e `DENUNCIAS` existem no modelo de referência, mas não possuem fluxos operacionais integrados.
 - **Autenticação futura:** recuperação de senha e envio real de e-mail continuam fora do escopo. A alteração de e-mail existente é demonstrativa e não envia mensagens.
 - **POC-04:** permanece independente, desabilitada e sem segredos; seus bloqueios de leitura limitada por stream e rate limiting impedem reativação.
-- **Publicação:** Production/`main` continua sem backend. Qualquer mudança futura exige revisão e decisão explícitas; não copiar os segredos de Preview para outros ambientes.
+- **Publicação:** Production/`main` continua bloqueada por padrão pelo gate `CONECTA_LOCAL_PRODUCTION_ENABLED`. A decisão aprovada para a demonstração acadêmica é compartilhar o Apps Script, a planilha, a pasta do Drive e a chave HMAC já utilizados por Preview/`dev`; a `main` usa variáveis próprias no alvo Production, com origem `https://agiperto.vercel.app`. A ativação ocorre somente depois de configurar as quatro variáveis e fazer redeploy.
 - **Sincronização do Apps Script:** alterações em `apps-script/conecta-local/Code.gs` no GitHub não atualizam automaticamente o Web App. Após alterações necessárias, sincronizar o projeto Apps Script existente e publicar nova versão da implantação Web App existente, sem criar endpoint novo.
 - **Design da interface:** o próximo trabalho é o redesign visual/UX, documentado em `docs/PLANO_REDESIGN_INTERFACE.md`. Ele deve preservar arquitetura, contratos, autenticação, autorização e persistência existentes; não exige mudanças no modelo de dados.
 
@@ -633,10 +633,18 @@ As provas de conceito anteriores e seus resultados estão registrados nos docume
 **Conclusão:** esta arquitetura organiza a implementação futura, mas não certifica Apps Script como backend seguro para produção. A primeira entrega técnica deve ser uma prova de conceito de transporte; senha e sessão permanecem bloqueadas até demonstração verificável.
 
 
-## Gate de Production e isolamento de credenciais
+## Gate de Production e compartilhamento de infraestrutura
 
 A integração da `main` com o Apps Script é opt-in e permanece desativada enquanto `CONECTA_LOCAL_PRODUCTION_ENABLED` não estiver definido como `true` no ambiente Production da Vercel. Os gateways server-side usam `isApplicationRuntimeEnabled()` para manter Preview habilitado e bloquear Production por padrão.
 
-Production deve utilizar um projeto Apps Script independente do Preview. As propriedades de um projeto Apps Script são compartilhadas pelas implantações daquele projeto; por isso, projetos separados permitem manter `CONECTA_LOCAL_HMAC_SECRET` exclusivo em cada ambiente. O endpoint Production e a chave HMAC devem existir apenas como variáveis Production da Vercel, juntamente com a origem exata `https://agiperto.vercel.app`.
+**Decisão vigente para o protótipo acadêmico:** Preview/`dev` e Production/`main` utilizam o mesmo projeto Apps Script e a mesma implantação Web App. Como `apps-script/conecta-local/Code.gs` possui o mesmo SHA nas duas branches, não é necessário criar outro projeto, outra implantação ou sincronizar um segundo código Apps Script para conectar a `main`.
 
-É possível apontar os dois projetos Apps Script para o mesmo `CONECTA_LOCAL_SPREADSHEET_ID`, mas isso compartilha usuários, profissionais, serviços, sessões, imagens e auditoria entre Preview e Production. Para isolamento real dos dados, deve-se usar uma cópia distinta da planilha. Consulte `ATIVAR-PROTOTIPO-GOOGLE-SHEETS.md` para o procedimento e a validação.
+A Vercel mantém variáveis por ambiente:
+- Preview/`dev`: URL do Web App e chave HMAC existentes, com a origem correspondente ao Preview.
+- Production/`main`: a mesma URL `/exec` e a mesma chave HMAC, com `CONECTA_LOCAL_ALLOWED_ORIGIN=https://agiperto.vercel.app` e `CONECTA_LOCAL_PRODUCTION_ENABLED=true`.
+
+O Apps Script permanece com uma única configuração de `CONECTA_LOCAL_HMAC_SECRET`, `CONECTA_LOCAL_SPREADSHEET_ID` e `CONECTA_LOCAL_DRIVE_FOLDER_ID`. Não altere essas propriedades para adicionar a `main`. O gateway verifica a origem do navegador na camada Vercel; o Apps Script continua validando a assinatura HMAC da chamada server-to-server.
+
+**Efeito do compartilhamento:** usuários, profissionais, serviços, sessões, códigos demonstrativos, imagens e auditoria são os mesmos nos dois ambientes. Ações em um ambiente alteram a mesma base vista pelo outro. A planilha e a pasta do Drive permanecem privadas.
+
+As variáveis sensíveis de Preview não podem ser recuperadas pela integração Vercel disponível. Portanto, a URL e a chave devem ser replicadas no alvo Production diretamente pelo painel da Vercel, sem enviá-las pelo chat. A configuração das quatro variáveis, o redeploy e a validação estão descritos em `ATIVAR-PROTOTIPO-GOOGLE-SHEETS.md`.
