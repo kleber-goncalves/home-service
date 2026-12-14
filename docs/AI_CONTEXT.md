@@ -714,9 +714,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** abca7a321265be36971bc21e835f0ab5de5dc50a
-- **Data do commit:** 2026-12-14T13:54:48-03:00
-- **Mensagem do commit:** Merge pull request #89 from kleber-goncalves/dev
+- **Commit de referência:** 9229aa4db90b409be122bbba95672b2a6d19d6fd
+- **Data do commit:** 2026-12-14T14:08:17-03:00
+- **Mensagem do commit:** docs(readme): documentar projeto AgiPerto
 - **Branch desta execução:** main
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 18
@@ -904,13 +904,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| 9229aa4 | 2026-12-14 | docs(readme): documentar projeto AgiPerto |
+| e095898 | 2026-12-14 | docs(ai-context): atualizar snapshot automaticamente |
 | abca7a3 | 2026-12-14 | Merge pull request #89 from kleber-goncalves/dev |
 | 754a464 | 2026-12-14 | docs(ai-context): atualizar snapshot automaticamente |
 | 4f48e6f | 2026-12-14 | docs(project): sincronizar documentação com estado atual |
 | ceab042 | 2026-12-14 | docs(ai-context): atualizar snapshot automaticamente |
 | 03acb17 | 2026-12-14 | refactor(professionals): atualizar títulos e remover elementos desnecessários nas seções de perfil e recomendações |
 | 104fdb8 | 2026-12-11 | docs(ai-context): atualizar snapshot automaticamente |
-| f6f55ea | 2026-12-11 | fix(professionals): corrigir normalização e documentar rotas |
-| be4a293 | 2026-12-11 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
