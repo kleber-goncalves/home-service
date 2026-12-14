@@ -7,8 +7,11 @@ export default function PasswordInput({
     name,
     value,
     onChange,
+    onBlur,
     autoComplete,
     placeholder,
+    ariaInvalid = false,
+    ariaDescribedBy,
     required = false,
     disabled = false,
 }) {
@@ -24,6 +27,9 @@ export default function PasswordInput({
                 placeholder={placeholder}
                 value={value}
                 onChange={onChange}
+                onBlur={onBlur}
+                aria-invalid={ariaInvalid}
+                aria-describedby={ariaDescribedBy}
                 required={required}
                 disabled={disabled}
             />

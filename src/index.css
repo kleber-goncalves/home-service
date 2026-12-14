@@ -14189,3 +14189,17 @@ button.ui-button.ui-button--primary.ui-button--default.sair_minha_conta {
     }
 }
 
+
+
+/* Zod field validation feedback for login and account creation. */
+.auth-demo-field-error {
+    margin: -2px 0 0;
+    color: #c74742;
+    font-size: 0.72rem;
+    line-height: 1.45;
+}
+
+.auth-demo-field .ui-input[aria-invalid="true"],
+.auth-demo-field .demo-auth-textarea[aria-invalid="true"] {
+    border-color: #c74742;
+}

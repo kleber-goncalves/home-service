@@ -5,6 +5,13 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import PasswordInput from "@/components/ui/password-input";
 import { getPasswordStrength } from "@/lib/password-strength";
+import {
+    loginFieldSchemas,
+    loginSchema,
+    registerFieldSchemas,
+    registerSchema,
+    registerStepSchemas,
+} from "@/schemas/auth-schema";
 import CityPicker from "@/components/public/city-picker";
 import ProfessionalDashboardSkeleton from "@/components/professional/professional-dashboard-skeleton";
 import MorphLoading from "@/components/ui/morph-loading";
@@ -35,22 +42,20 @@ const EMPTY_SERVICE = {
     cityIds: [],
 };
 
-function getPasswordValidation(password) {
-    if (typeof password !== "string") return "Informe uma senha.";
-    const normalized = password.normalize("NFC");
-    const codePoints = [...normalized].length;
-    const byteLength = new TextEncoder().encode(normalized).byteLength;
+function getSchemaFieldErrors(result) {
+    if (result.success) return {};
 
-    if (codePoints < 15) return "Use pelo menos 15 caracteres.";
-    if (codePoints > 128) return "Use no máximo 128 caracteres.";
-    if (byteLength > 512) return "A senha excede o limite de 512 bytes UTF-8.";
+    return result.error.issues.reduce((errors, issue) => {
+        const field = issue.path[0];
+        if (typeof field === "string" && !errors[field]) errors[field] = issue.message;
+        return errors;
+    }, {});
+}
 
-    const hasControlCharacter = [...normalized].some((character) => {
-        const point = character.codePointAt(0);
-        return point <= 0x1f || (point >= 0x7f && point <= 0x9f);
-    });
-
-    return hasControlCharacter ? "A senha não pode conter caracteres de controle." : "";
+function clearFieldErrors(current, fields) {
+    const next = { ...current };
+    fields.forEach((field) => delete next[field]);
+    return next;
 }
 
 export default function AuthDemoPage({ initialMode = "login" }) {
@@ -71,8 +76,10 @@ export default function AuthDemoPage({ initialMode = "login" }) {
     const [registerStep, setRegisterStep] = useState(1);
     const [catalog, setCatalog] = useState({ categories: [] });
     const [registerForm, setRegisterForm] = useState(EMPTY_REGISTER);
+    const [registerErrors, setRegisterErrors] = useState({});
     const [registerCity, setRegisterCity] = useState(null);
     const [loginForm, setLoginForm] = useState({ email: "", password: "" });
+    const [loginErrors, setLoginErrors] = useState({});
     const [verificationCode, setVerificationCode] = useState("");
     const [verificationCodeInput, setVerificationCodeInput] = useState("");
     const [pendingEmail, setPendingEmail] = useState("");
@@ -102,7 +109,7 @@ export default function AuthDemoPage({ initialMode = "login" }) {
     const pausedServices = useMemo(() => services.filter((service) => service.status === "paused").length, [services]);
     const removedServices = useMemo(() => services.filter((service) => service.status === "removed").length, [services]);
     const passwordStrength = getPasswordStrength(registerForm.password);
-    const passwordConfirmationMatches = registerForm.password === registerForm.passwordConfirmation;
+    const passwordConfirmationMatches = registerForm.password.normalize("NFC") === registerForm.passwordConfirmation.normalize("NFC");
     const editingService = services.find((service) => service.id === editingServiceId) || null;
     const loadingPhase = showReadyTransition
         ? "ready"
@@ -182,13 +189,46 @@ export default function AuthDemoPage({ initialMode = "login" }) {
     function updateRegisterField(event) {
         const { name, value } = event.target;
         setRegisterForm((current) => ({ ...current, [name]: value }));
+        setRegisterErrors((current) => clearFieldErrors(current, name === "password" ? [name, "passwordConfirmation"] : [name]));
         setNotice(null);
+    }
+
+    function validateRegisterField(event) {
+        const { name, value } = event.target;
+        const fieldSchema = registerFieldSchemas[name];
+        if (!fieldSchema) return;
+
+        const result = fieldSchema.safeParse(value);
+        let message = result.success ? "" : result.error.issues[0]?.message || "Confira este campo.";
+
+        if (!message && name === "passwordConfirmation"
+            && registerForm.password.normalize("NFC") !== value.normalize("NFC")) {
+            message = "As senhas não coincidem.";
+        }
+
+        setRegisterErrors((current) => ({
+            ...current,
+            [name]: message || undefined,
+        }));
     }
 
     function updateLoginField(event) {
         const { name, value } = event.target;
         setLoginForm((current) => ({ ...current, [name]: value }));
+        setLoginErrors((current) => clearFieldErrors(current, [name]));
         setNotice(null);
+    }
+
+    function validateLoginField(event) {
+        const { name, value } = event.target;
+        const fieldSchema = loginFieldSchemas[name];
+        if (!fieldSchema) return;
+
+        const result = fieldSchema.safeParse(value);
+        setLoginErrors((current) => ({
+            ...current,
+            [name]: result.success ? undefined : result.error.issues[0]?.message || "Confira este campo.",
+        }));
     }
 
     function updateProfileField(eventOrValue) {
@@ -199,6 +239,8 @@ export default function AuthDemoPage({ initialMode = "login" }) {
 
     function switchMode(nextMode) {
         setMode(nextMode);
+        setRegisterErrors({});
+        setLoginErrors({});
         setNotice(null);
         setVerificationCode("");
         if (nextMode === "register") {
@@ -212,14 +254,11 @@ export default function AuthDemoPage({ initialMode = "login" }) {
     function handleRegistrationStepSubmit(event) {
         event.preventDefault();
 
-        if (registerStep === 2 && !registerForm.cityId) {
-            setNotice({
-                title: "Selecione sua cidade",
-                message: "Pesquise pelo nome do município ou informe seu CEP para localizar a cidade principal.",
-                tone: "warning",
-            });
-            return;
-        }
+        const stepSchema = registerStepSchemas[registerStep];
+        const validation = stepSchema.safeParse(registerForm);
+        setRegisterErrors(getSchemaFieldErrors(validation));
+
+        if (!validation.success) return;
 
         if (registerStep < 3) {
             setRegisterStep((current) => Math.min(current + 1, 3));
@@ -232,38 +271,51 @@ export default function AuthDemoPage({ initialMode = "login" }) {
 
     function goToPreviousRegistrationStep() {
         setRegisterStep((current) => Math.max(current - 1, 1));
+        setRegisterErrors({});
         setNotice(null);
     }
 
     async function submitRegistration(event) {
         event.preventDefault();
-        const passwordError = getPasswordValidation(registerForm.password);
-        if (passwordError) {
-            setNotice({ title: "Revise a senha", message: passwordError, tone: "warning" });
-            return;
-        }
-        if (registerForm.password !== registerForm.passwordConfirmation) {
-            setNotice({ title: "As senhas não coincidem", message: "Confira os dois campos e tente novamente.", tone: "warning" });
-            return;
-        }
-        if (!registerForm.cityId) {
-            setNotice({ title: "Cidade não selecionada", message: "Pesquise e selecione seu município antes de concluir o cadastro.", tone: "warning" });
+
+        const validation = registerSchema.safeParse(registerForm);
+        if (!validation.success) {
+            const fieldErrors = getSchemaFieldErrors(validation);
+            setRegisterErrors(fieldErrors);
+
+            const fieldSteps = {
+                fullName: 1,
+                publicName: 1,
+                email: 2,
+                whatsapp: 2,
+                presentation: 2,
+                cityId: 2,
+                password: 3,
+                passwordConfirmation: 3,
+            };
+            const firstInvalidStep = Object.keys(fieldErrors)
+                .map((field) => fieldSteps[field] || 1)
+                .sort((first, second) => first - second)[0];
+
+            if (firstInvalidStep) setRegisterStep(firstInvalidStep);
             return;
         }
 
+        const validated = validation.data;
+        setRegisterErrors({});
         setBusy(true);
         setNotice(null);
         try {
             const result = await appRequest("auth.register", {
-                fullName: registerForm.fullName,
-                publicName: registerForm.publicName,
-                email: registerForm.email,
-                whatsapp: registerForm.whatsapp,
-                presentation: registerForm.presentation,
-                cityId: registerForm.cityId,
-                password: registerForm.password,
+                fullName: validated.fullName,
+                publicName: validated.publicName,
+                email: validated.email,
+                whatsapp: validated.whatsapp,
+                presentation: validated.presentation,
+                cityId: validated.cityId,
+                password: validated.password,
             });
-            setPendingEmail(registerForm.email.trim());
+            setPendingEmail(validated.email);
             setVerificationCode(String(result.verificationCode || ""));
             setVerificationCodeInput("");
             setRegisterForm((current) => ({ ...current, password: "", passwordConfirmation: "" }));
@@ -309,13 +361,22 @@ export default function AuthDemoPage({ initialMode = "login" }) {
 
     async function submitLogin(event) {
         event.preventDefault();
+
+        const validation = loginSchema.safeParse(loginForm);
+        if (!validation.success) {
+            setLoginErrors(getSchemaFieldErrors(validation));
+            return;
+        }
+
+        const validated = validation.data;
+        setLoginErrors({});
         setBusy(true);
         setLoginProgress(LOGIN_PROGRESS.ENTERING);
         setNotice(null);
         try {
             const result = await appRequest("auth.login", {
-                email: loginForm.email,
-                password: loginForm.password,
+                email: validated.email,
+                password: validated.password,
             });
 
             setLoginProgress(LOGIN_PROGRESS.ALMOST);
@@ -958,7 +1019,7 @@ export default function AuthDemoPage({ initialMode = "login" }) {
                                 </button>
                             </form>
                         ) : isRegister ? (
-                            <form className="auth-demo-form auth-register-form" onSubmit={handleRegistrationStepSubmit}>
+                            <form className="auth-demo-form auth-register-form" onSubmit={handleRegistrationStepSubmit} noValidate>
                                 {registerStep === 1 && (
                                     <ScrollReveal as="div" className="auth-register-step" aria-labelledby="auth-register-step-one" start="top bottom">
                                         <div className="auth-register-step-heading">
@@ -968,11 +1029,13 @@ export default function AuthDemoPage({ initialMode = "login" }) {
                                         </div>
                                         <div className="auth-demo-field">
                                             <label htmlFor="fullName">Nome completo</label>
-                                            <Input id="fullName" name="fullName" autoComplete="name" placeholder="Ex.: Alex Silva" value={registerForm.fullName} onChange={updateRegisterField} minLength={2} maxLength={120} required />
+                                            <Input id="fullName" name="fullName" autoComplete="name" placeholder="Ex.: Alex Silva" value={registerForm.fullName} onChange={updateRegisterField} onBlur={validateRegisterField} aria-invalid={Boolean(registerErrors.fullName)} aria-describedby={registerErrors.fullName ? "fullName-error" : undefined} minLength={2} maxLength={120} required />
+                                            {registerErrors.fullName && <p id="fullName-error" className="auth-demo-field-error" role="alert">{registerErrors.fullName}</p>}
                                         </div>
                                         <div className="auth-demo-field">
                                             <label htmlFor="publicName">Nome público</label>
-                                            <Input id="publicName" name="publicName" autoComplete="nickname" placeholder="Ex.: Alex Reformas" value={registerForm.publicName} onChange={updateRegisterField} minLength={2} maxLength={80} required />
+                                            <Input id="publicName" name="publicName" autoComplete="nickname" placeholder="Ex.: Alex Reformas" value={registerForm.publicName} onChange={updateRegisterField} onBlur={validateRegisterField} aria-invalid={Boolean(registerErrors.publicName)} aria-describedby={registerErrors.publicName ? "publicName-error" : undefined} minLength={2} maxLength={80} required />
+                                            {registerErrors.publicName && <p id="publicName-error" className="auth-demo-field-error" role="alert">{registerErrors.publicName}</p>}
                                         </div>
                                     </ScrollReveal>
                                 )}
@@ -988,16 +1051,19 @@ export default function AuthDemoPage({ initialMode = "login" }) {
                                             <label htmlFor="register-email">E-mail</label>
                                             <div className="auth-demo-input-wrap">
                                                 <Mail size={17} aria-hidden="true" />
-                                                <Input id="register-email" name="email" type="email" autoComplete="email" placeholder="voce@exemplo.invalid" value={registerForm.email} onChange={updateRegisterField} maxLength={254} required />
+                                                <Input id="register-email" name="email" type="email" autoComplete="email" placeholder="voce@exemplo.invalid" value={registerForm.email} onChange={updateRegisterField} onBlur={validateRegisterField} aria-invalid={Boolean(registerErrors.email)} aria-describedby={registerErrors.email ? "register-email-error" : undefined} maxLength={254} required />
                                             </div>
+                                            {registerErrors.email && <p id="register-email-error" className="auth-demo-field-error" role="alert">{registerErrors.email}</p>}
                                         </div>
                                         <div className="auth-demo-field">
                                             <label htmlFor="register-whatsapp">WhatsApp com DDD</label>
-                                            <Input id="register-whatsapp" name="whatsapp" type="tel" autoComplete="tel" placeholder="Ex.: (33) 99999-9999" value={registerForm.whatsapp} onChange={updateRegisterField} maxLength={20} required />
+                                            <Input id="register-whatsapp" name="whatsapp" type="tel" autoComplete="tel" placeholder="Ex.: (33) 99999-9999" value={registerForm.whatsapp} onChange={updateRegisterField} onBlur={validateRegisterField} aria-invalid={Boolean(registerErrors.whatsapp)} aria-describedby={registerErrors.whatsapp ? "register-whatsapp-error" : undefined} maxLength={20} required />
+                                            {registerErrors.whatsapp && <p id="register-whatsapp-error" className="auth-demo-field-error" role="alert">{registerErrors.whatsapp}</p>}
                                         </div>
                                         <div className="auth-demo-field">
                                             <label htmlFor="register-presentation">Apresentação profissional</label>
-                                            <textarea id="register-presentation" name="presentation" className="demo-auth-textarea" rows={3} minLength={10} maxLength={500} placeholder="Conte um pouco sobre os serviços que você oferece." value={registerForm.presentation} onChange={updateRegisterField} required />
+                                            <textarea id="register-presentation" name="presentation" className="demo-auth-textarea" rows={3} minLength={10} maxLength={500} placeholder="Conte um pouco sobre os serviços que você oferece." value={registerForm.presentation} onChange={updateRegisterField} onBlur={validateRegisterField} aria-invalid={Boolean(registerErrors.presentation)} aria-describedby={registerErrors.presentation ? "register-presentation-error" : undefined} required />
+                                            {registerErrors.presentation && <p id="register-presentation-error" className="auth-demo-field-error" role="alert">{registerErrors.presentation}</p>}
                                         </div>
                                         <div className="auth-demo-field">
                                             <label htmlFor="register-city">Cidade principal</label>
@@ -1006,11 +1072,13 @@ export default function AuthDemoPage({ initialMode = "login" }) {
                                                 onSelect={(city) => {
                                                     setRegisterCity(city);
                                                     setRegisterForm((current) => ({ ...current, cityId: city?.id || "" }));
+                                                    setRegisterErrors((current) => clearFieldErrors(current, ["cityId"]));
                                                 }}
                                                 allowCep
                                                 disabled={busy}
                                                 ariaLabel="Pesquisar cidade principal"
                                             />
+                                            {registerErrors.cityId && <p id="register-city-error" className="auth-demo-field-error" role="alert">{registerErrors.cityId}</p>}
                                         </div>
                                     </ScrollReveal>
                                 )}
@@ -1024,7 +1092,8 @@ export default function AuthDemoPage({ initialMode = "login" }) {
                                         </div>
                                         <div className="auth-demo-field">
                                             <label htmlFor="register-password">Senha</label>
-                                            <PasswordInput id="register-password" name="password" autoComplete="new-password" placeholder="Crie uma senha fictícia" value={registerForm.password} onChange={updateRegisterField} required />
+                                            <PasswordInput id="register-password" name="password" autoComplete="new-password" placeholder="Crie uma senha fictícia" value={registerForm.password} onChange={updateRegisterField} onBlur={validateRegisterField} ariaInvalid={Boolean(registerErrors.password)} ariaDescribedBy={registerErrors.password ? "register-password-error" : undefined} required />
+                                            {registerErrors.password && <p id="register-password-error" className="auth-demo-field-error" role="alert">{registerErrors.password}</p>}
                                             <div className="auth-demo-password-strength" data-strength={passwordStrength.level}>
                                                 <div className="auth-demo-password-strength-heading">
                                                     <span id="register-password-strength-label">Força da senha</span>
@@ -1048,7 +1117,8 @@ export default function AuthDemoPage({ initialMode = "login" }) {
                                         </div>
                                         <div className="auth-demo-field">
                                             <label htmlFor="passwordConfirmation">Confirmar senha</label>
-                                            <PasswordInput id="passwordConfirmation" name="passwordConfirmation" autoComplete="new-password" placeholder="Repita a senha" value={registerForm.passwordConfirmation} onChange={updateRegisterField} required />
+                                            <PasswordInput id="passwordConfirmation" name="passwordConfirmation" autoComplete="new-password" placeholder="Repita a senha" value={registerForm.passwordConfirmation} onChange={updateRegisterField} onBlur={validateRegisterField} ariaInvalid={Boolean(registerErrors.passwordConfirmation)} ariaDescribedBy={registerErrors.passwordConfirmation ? "passwordConfirmation-error" : undefined} required />
+                                            {registerErrors.passwordConfirmation && <p id="passwordConfirmation-error" className="auth-demo-field-error" role="alert">{registerErrors.passwordConfirmation}</p>}
                                             {registerForm.passwordConfirmation && (
                                                 <p className={"auth-demo-password-match " + (passwordConfirmationMatches ? "is-match" : "is-mismatch")} role="status" aria-live="polite">
                                                     {passwordConfirmationMatches
@@ -1080,17 +1150,19 @@ export default function AuthDemoPage({ initialMode = "login" }) {
                                 </p>
                             </form>
                         ) : (
-                            <form className="auth-demo-form" onSubmit={submitLogin}>
+                            <form className="auth-demo-form" onSubmit={submitLogin} noValidate>
                                 <div className="auth-demo-field">
                                     <label htmlFor="login-email">E-mail</label>
                                     <div className="auth-demo-input-wrap">
                                         <Mail size={17} aria-hidden="true" />
-                                        <Input id="login-email" name="email" type="email" autoComplete="username" placeholder="voce@exemplo.invalid" value={loginForm.email} onChange={updateLoginField} maxLength={254} required />
+                                        <Input id="login-email" name="email" type="email" autoComplete="username" placeholder="voce@exemplo.invalid" value={loginForm.email} onChange={updateLoginField} onBlur={validateLoginField} aria-invalid={Boolean(loginErrors.email)} aria-describedby={loginErrors.email ? "login-email-error" : undefined} maxLength={254} required />
                                     </div>
+                                    {loginErrors.email && <p id="login-email-error" className="auth-demo-field-error" role="alert">{loginErrors.email}</p>}
                                 </div>
                                 <div className="auth-demo-field">
                                     <label htmlFor="login-password">Senha</label>
-                                    <PasswordInput id="login-password" name="password" autoComplete="current-password" placeholder="Digite sua senha fictícia" value={loginForm.password} onChange={updateLoginField} required />
+                                    <PasswordInput id="login-password" name="password" autoComplete="current-password" placeholder="Digite sua senha fictícia" value={loginForm.password} onChange={updateLoginField} onBlur={validateLoginField} ariaInvalid={Boolean(loginErrors.password)} ariaDescribedBy={loginErrors.password ? "login-password-error" : undefined} required />
+                                    {loginErrors.password && <p id="login-password-error" className="auth-demo-field-error" role="alert">{loginErrors.password}</p>}
                                 </div>
                                 <Button type="submit" className="auth-demo-submit" disabled={busy}>
                                     <span aria-live="polite" aria-atomic="true">{getLoginSubmitLabel(loginProgress)}</span>

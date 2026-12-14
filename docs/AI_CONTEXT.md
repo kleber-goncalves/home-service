@@ -663,6 +663,8 @@ Em falhas: informar estado de carregamento/sucesso/erro; não declarar sucesso a
 - Separe interface, acesso a dados, validação e regras de negócio.
 - Centralize chamadas ao Apps Script em uma camada de serviços.
 - Não duplicar regras de validação entre telas; valide também no backend.
+- Login e cadastro usam schemas Zod em `src/schemas/auth-schema.js`, compartilhados pelas etapas do formulário e pelos testes de unidade. A validação no navegador melhora a experiência, mas não substitui as validações autoritativas do gateway/Apps Script.
+- Preservar a política de senha do servidor (NFC, 15–128 pontos de código, limite UTF-8 e rejeição de caracteres de controle), o hash Argon2id, os payloads de `auth.register`/`auth.login`, a sessão e o CSRF.
 - Use estados claros para carregamento, sucesso, vazio e erro.
 - Trate falhas de rede e respostas inválidas sem expor detalhes internos.
 - Não adicionar dependências sem necessidade.
