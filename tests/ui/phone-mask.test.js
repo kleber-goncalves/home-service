@@ -24,7 +24,7 @@ test("preserva a posição do cursor pela quantidade de dígitos antes dele", ()
     const result = formatBrazilianPhoneInput("33999999999", 4);
 
     assert.equal(result.value, "(33) 99999-9999");
-    assert.equal(result.selectionStart, 8);
+    assert.equal(result.selectionStart, 7);
 });
 
 test("aceita valor vazio e telefone parcial sem produzir texto extra", () => {
