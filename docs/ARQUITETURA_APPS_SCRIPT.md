@@ -631,3 +631,12 @@ As provas de conceito anteriores e seus resultados estão registrados nos docume
 ---
 
 **Conclusão:** esta arquitetura organiza a implementação futura, mas não certifica Apps Script como backend seguro para produção. A primeira entrega técnica deve ser uma prova de conceito de transporte; senha e sessão permanecem bloqueadas até demonstração verificável.
+
+
+## Gate de Production e isolamento de credenciais
+
+A integração da `main` com o Apps Script é opt-in e permanece desativada enquanto `CONECTA_LOCAL_PRODUCTION_ENABLED` não estiver definido como `true` no ambiente Production da Vercel. Os gateways server-side usam `isApplicationRuntimeEnabled()` para manter Preview habilitado e bloquear Production por padrão.
+
+Production deve utilizar um projeto Apps Script independente do Preview. As propriedades de um projeto Apps Script são compartilhadas pelas implantações daquele projeto; por isso, projetos separados permitem manter `CONECTA_LOCAL_HMAC_SECRET` exclusivo em cada ambiente. O endpoint Production e a chave HMAC devem existir apenas como variáveis Production da Vercel, juntamente com a origem exata `https://agiperto.vercel.app`.
+
+É possível apontar os dois projetos Apps Script para o mesmo `CONECTA_LOCAL_SPREADSHEET_ID`, mas isso compartilha usuários, profissionais, serviços, sessões, imagens e auditoria entre Preview e Production. Para isolamento real dos dados, deve-se usar uma cópia distinta da planilha. Consulte `ATIVAR-PROTOTIPO-GOOGLE-SHEETS.md` para o procedimento e a validação.
