@@ -717,9 +717,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 9911726c99cffeaeb80d7b916985d61af193f680
-- **Data do commit:** 2026-12-14T17:08:03-03:00
-- **Mensagem do commit:** test(auth): align phone mask caret assertion
+- **Commit de referência:** c22bda5c5d20a5adf591f214e5486cc18e26a976
+- **Data do commit:** 2026-12-14T17:08:49-03:00
+- **Mensagem do commit:** chore(auth): remove obsolete validation helper
 - **Branch desta execução:** main
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 18
@@ -913,13 +913,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| c22bda5 | 2026-12-14 | chore(auth): remove obsolete validation helper |
+| 4a73d4e | 2026-12-14 | docs(ai-context): atualizar snapshot automaticamente |
 | 9911726 | 2026-12-14 | test(auth): align phone mask caret assertion |
 | fdb1c4d | 2026-12-14 | docs(ai-context): atualizar snapshot automaticamente |
 | 31015ca | 2026-12-14 | test(auth): correct phone mask cursor fixture |
 | 4d4ae56 | 2026-12-14 | docs(ai-context): atualizar snapshot automaticamente |
 | bd7a1dc | 2026-12-14 | feat(auth): mask phone and block invalid form actions |
 | efa4147 | 2026-12-14 | docs(ai-context): atualizar snapshot automaticamente |
-| c758ef9 | 2026-12-14 | feat(auth): add Zod validation to login and registration |
-| 6a8761c | 2026-12-14 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
