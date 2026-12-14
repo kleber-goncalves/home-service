@@ -714,9 +714,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 03acb17e215807fc8d1063d3c91196dfe44090de
-- **Data do commit:** 2026-12-14T13:46:18-03:00
-- **Mensagem do commit:** refactor(professionals): atualizar títulos e remover elementos desnecessários nas seções de perfil e recomendações
+- **Commit de referência:** 4f48e6f55fb85b8150a548b1efbfa68291dcf87a
+- **Data do commit:** 2026-12-14T13:51:55-03:00
+- **Mensagem do commit:** docs(project): sincronizar documentação com estado atual
 - **Branch desta execução:** dev
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 18
@@ -904,13 +904,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| 4f48e6f | 2026-12-14 | docs(project): sincronizar documentação com estado atual |
+| ceab042 | 2026-12-14 | docs(ai-context): atualizar snapshot automaticamente |
 | 03acb17 | 2026-12-14 | refactor(professionals): atualizar títulos e remover elementos desnecessários nas seções de perfil e recomendações |
 | 104fdb8 | 2026-12-11 | docs(ai-context): atualizar snapshot automaticamente |
 | f6f55ea | 2026-12-11 | fix(professionals): corrigir normalização e documentar rotas |
 | be4a293 | 2026-12-11 | docs(ai-context): atualizar snapshot automaticamente |
 | 75ab008 | 2026-12-11 | feat(professionals): adicionar recomendações e diretório público |
 | 9312c32 | 2026-12-11 | docs(ai-context): atualizar snapshot automaticamente |
-| 7e2370e | 2026-12-11 | feat(sync): atualizar catálogo público automaticamente (#88) |
-| 83be481 | 2026-12-11 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
