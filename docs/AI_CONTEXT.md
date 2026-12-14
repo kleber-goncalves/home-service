@@ -714,9 +714,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 0601d45e4629d14558cd242c39e96f480a599f85
-- **Data do commit:** 2026-12-14T15:12:00-03:00
-- **Mensagem do commit:** docs(responsive): clarify historical audit scope
+- **Commit de referência:** 007ebc853467f48187d87d70f83b136f2369dc72
+- **Data do commit:** 2026-12-14T15:41:48-03:00
+- **Mensagem do commit:** fix(home): separate overview heading and description
 - **Branch desta execução:** main
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 18
@@ -904,13 +904,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| 007ebc8 | 2026-12-14 | fix(home): separate overview heading and description |
+| eece603 | 2026-12-14 | docs(ai-context): atualizar snapshot automaticamente |
 | 0601d45 | 2026-12-14 | docs(responsive): clarify historical audit scope |
 | cecec32 | 2026-12-14 | docs(ai-context): atualizar snapshot automaticamente |
 | a93eafe | 2026-12-14 | docs(responsive): record ultracompact main updates |
 | 003e460 | 2026-12-14 | docs(ai-context): atualizar snapshot automaticamente |
 | 262b50d | 2026-12-14 | fix(responsive): improve ultracompact mobile layouts |
 | 74feab9 | 2026-12-14 | docs(ai-context): atualizar snapshot automaticamente |
-| ef4143d | 2026-12-14 | docs(ai-context): atualizar snapshot automaticamente |
-| b9ed92e | 2026-12-14 | docs: align runtime architecture with shared backend decision |
 
 <!-- END AUTO-GENERATED SECTION -->
