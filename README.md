@@ -3,7 +3,9 @@
 </p>
 
 <h1 align="center">AgiPerto — Conecta Local</h1>
-<p align="center"><img src="https://readme-typing-svg.demolab.com?font=Plus+Jakarta+Sans&weight=700&size=23&pause=1000&color=2563EB&center=true&vCenter=true&width=850&lines=DESCOBRIR+%E2%86%92+CONHECER+%E2%86%92+CONTATAR;Servi%C3%A7os+locais+mais+perto+de+voc%C3%AA" alt="Descobrir, conhecer e entrar em contato" /></p>
+<p align="center">
+  <img src="https://readme-typing-svg.demolab.com?font=Plus+Jakarta+Sans&weight=700&size=23&pause=1000&color=2563EB&center=true&vCenter=true&width=850&lines=DESCOBRIR+%E2%86%92+CONHECER+%E2%86%92+CONTATAR;Servi%C3%A7os+locais+mais+perto+de+voc%C3%AA" alt="Descobrir, conhecer e entrar em contato" />
+</p>
 <p align="center"><strong>Uma plataforma regional proposta para aproximar pessoas que procuram serviços de profissionais autônomos e pequenos empreendedores.</strong></p>
 <p align="center"><strong>🎓 Projeto desenvolvido para fins acadêmicos. Não é um marketplace comercial nem um serviço homologado para receber dados reais.</strong></p>
 
@@ -30,17 +32,19 @@
 - [Como funciona](#como-funciona)
 - [Funcionalidades](#funcionalidades)
 - [Rotas](#rotas)
-- [Arquitetura e segurança](#arquitetura-e-segurança)
+- [Arquitetura](#arquitetura)
+- [Segurança e dados](#segurança-e-dados)
 - [Tecnologias](#tecnologias)
-- [Executar e testar](#executar-e-testar)
+- [Executar localmente](#executar-localmente)
+- [Testes](#testes)
 - [Documentação](#documentação)
-- [Limitações acadêmicas](#limitações-acadêmicas)
+- [Limitações e contexto acadêmico](#limitações-e-contexto-acadêmico)
 
 ## Visão geral
 
-**AgiPerto** é a identidade atual da aplicação construída a partir da proposta acadêmica **Conecta Local**. É uma plataforma web regional que organiza a descoberta de serviços e apresenta informações publicas de profissionais autônomos e pequenos empreendedores.
+**AgiPerto** é a identidade atual da aplicação construída a partir da proposta acadêmica **Conecta Local**. É uma plataforma web regional que organiza a descoberta de serviços e apresenta informações públicas de profissionais autônomos e pequenos empreendedores.
 
-A aplicação funciona como uma **vitrine e diretório de serviços**: o visitante pesquisa, conhece o serviço e o profissional e pode iniciar ocontato pelo WhatsApp público informado pelo profissional. O AgiPerto não intermedia contratação.
+A aplicação funciona como uma **vitrine e diretório de serviços**: o visitante pesquisa, conhece o serviço e o profissional e pode iniciar o contato pelo WhatsApp público informado pelo profissional. O AgiPerto não intermedeia contratação.
 
 O desenvolvimento foi realizado para **fins acadêmicos**, demonstrando programação web, modelagem de dados, integração, orientação a objetos, segurança e testes. Os cadastros e cenários de demonstração devem ser fictícios.
 
@@ -106,24 +110,24 @@ O visitante informa município, região, prazo e descrição. A aplicação prep
 
 | Rota | Conteúdo |
 |---|---|
-| `/` | Homepage |
-| `/servicos` | Catálogo e filtros |
-| `/categorias` | Categorias ativas |
-| `/servicos/:serviceId` | Detalhes do serviço |
-| `/profissionais` | Diretório publico |
-| `/profissionais/:professionalId` | Perfil publico |
+| <code>/</code> | Homepage |
+| <code>/servicos</code> | Catálogo e filtros |
+| <code>/categorias</code> | Categorias ativas |
+| <code>/servicos/:serviceId</code> | Detalhes do serviço |
+| <code>/profissionais</code> | Diretório público |
+| <code>/profissionais/:professionalId</code> | Perfil público |
 
 A área profissional é acessada pelo fluxo de conta; o dashboard é destinado ao próprio profissional, não é um painel administrativo global.
 
-## Arquitetura e segurança
+## Arquitetura
 
 ~~~mermaid
 flowchart TB
   U[Visitante ou profissional] --> FE[React + Vite]
-  FE --> VG[Vercel Functions<br>+Gateway HTTP]
+  FE --> VG[Vercel Functions<br/>Gateway HTTP]
   VG -->|Chamada assinada| AS[Google Apps Script]
-  AS --> SH((Google Sheets))
-  AS --> GD((Google Drive))
+  AS --> SH[(Google Sheets)]
+  AS --> GD[(Google Drive)]
   VG --> GD
 ~~~
 
@@ -135,9 +139,89 @@ flowchart TB
 | Google Sheets | Persistência operacional e auditoria |
 | Google Drive | Armazenamento de imagens |
 
-Controles implementados incluem Argon2id para hash de senhas, sessões com cookie <code>HttpOnly</code>, CSRF, assinatura HMAC, timestamp/nonce contra replay, validação de origem e entradas, verificação de papel/propriedade e entrega controlada de imagens.
+## Segurança e dados
 
-Oo repositório documenta quatro POCs: comunicação, HMAC
-replay, armazenamento de senhas e sessão sintética. A POC-04 permanece desabilitada e isolada do login principal.
+O protótipo aplica hash de senhas com Argon2id, sessões com cookie <code>HttpOnly</code>, proteção CSRF, assinatura HMAC entre gateway e Apps Script, timestamp e nonce contra replay, validação de origem e entradas, verificação de papel/propriedade e entrega controlada de imagens.
 
-Shorted
+O repositório documenta quatro POCs: comunicação (POC-01), HMAC/replay (POC-02), armazenamento de senhas (POC-03) e sessão sintética (POC-04). A POC-04 permanece desabilitada e isolada do login principal.
+
+As dez abas operacionais são: <code>USUARIOS</code>, <code>PROFISSIONAIS</code>, <code>SESSOES</code>, <code>CODIGOS_VERIFICACAO</code>, <code>CATEGORIAS</code>, <code>CIDADES</code>, <code>SERVICOS</code>, <code>SERVICO_CIDADES</code>, <code>IMAGENS</code> e <code>AUDITORIA</code>. Google Sheets atende ao escopo didático; não é banco relacional transacional para alta concorrência. Esses controles não equivalem a auditoria independente ou certificação de segurança.
+
+## Tecnologias
+
+| Área | Tecnologias |
+|---|---|
+| Frontend | React 19, JavaScript/JSX, Vite 8, Tailwind CSS 4 |
+| Interface | GSAP, Framer Motion, Lenis, Lucide React, Radix UI |
+| Gráficos | Recharts |
+| Gateway e backend | Node.js, Vercel Functions, Google Apps Script |
+| Dados | Google Sheets e Google Drive |
+| Segurança | hash-wasm/Argon2id, HMAC e CSRF |
+| Localidades | IBGE e ViaCEP |
+| CI/CD | GitHub Actions e Vercel |
+
+## Executar localmente
+
+**Pré-requisitos:** Node.js 24 recomendado, npm e Git.
+
+~~~bash
+git clone https://github.com/kleber-goncalves/home-service.git
+cd home-service
+npm ci
+npm run dev
+~~~
+
+O comando inicia o frontend Vite. A integração completa com Vercel Functions e Apps Script depende de infraestrutura e variáveis server-side configuradas. Consulte os documentos de ativação e use apenas o ambiente de demonstração.
+
+Segredos não devem utilizar o prefixo <code>VITE_</code> nem ser enviados ao navegador.
+
+## Testes
+
+~~~bash
+npm run lint
+npm run check:occurrences
+npm run test:authorization
+npm run test:images
+npm run test:public-catalog
+npm run test:professional-services
+npm run test:service-quote
+npm run test:cities
+npm run test:loo
+npm run test:ui-effects
+npm run build
+npm audit --audit-level=high
+~~~
+
+Também existem os scripts de teste das POCs 01 a 04. O GitHub Actions executa validações em pushes e Pull Requests; testes aprovados não substituem auditoria ou homologação de produção.
+
+## Documentação
+
+- [Contexto técnico](docs/AI_CONTEXT.md)
+- [Especificação do MVP](docs/ESPECIFICACAO_MVP.md)
+- [Arquitetura Apps Script](docs/ARQUITETURA_APPS_SCRIPT.md)
+- [Modelagem de dados](docs/MODELAGEM_DADOS.md)
+- [Protótipo funcional](docs/PROTOTIPO_DEMO_LOCAL.md)
+- [POC-01 — Comunicação](docs/POC_01_COMUNICACAO.md)
+- [POC-02 — HMAC](docs/POC_02_ASSINATURA_GATEWAY.md)
+- [POC-03 — Senhas](docs/POC_03_ARMAZENAMENTO_SENHAS.md)
+- [POC-04 — Sessões](docs/POC_04_SESSOES.md)
+- [Plano do catálogo](docs/PLANO_CATALOGO_PUBLICO_E_NAVEGACAO.md)
+- [Plano de municípios e CEP](docs/PLANO_CIDADES_E_CONSULTA_CEP.md)
+- [Plano de desempenho](docs/PLANO_DESEMPENHO_CACHE_E_SINCRONIZACAO.md)
+- [Registro de ocorrências](docs/REGISTRO_DE_OCORRENCIAS.md)
+
+## Limitações e contexto acadêmico
+
+O **AgiPerto / Conecta Local foi desenvolvido para fins acadêmicos**. Seu tema é utilizar uma plataforma web regional para aproximar pessoas que procuram serviços de profissionais autônomos e pequenos empreendedores, organizar informações públicas e facilitar o contato direto.
+
+Não fazem parte do escopo atual: pagamentos, agendamento, contratação dentro da plataforma, chat interno, envio real de e-mails, recuperação de senha por e-mail, painel administrativo funcional, gestão administrativa de categorias/cidades, denúncias/moderação, avaliações de clientes, métricas de audiência e busca semântica por IA.
+
+Utilize somente dados fictícios. Não insira senhas pessoais, documentos, telefones privados ou dados reais de clientes. O deploy público não significa homologação para receber dados pessoais ou operar comercialmente. Apps Script e Sheets possuem cotas e limites operacionais.
+
+A necessidade específica da comunidade local permanece uma hipótese a ser investigada por pesquisa de campo. O objetivo acadêmico é demonstrar análise e projeto de sistemas, modelagem, programação web, orientação a objetos, integração, segurança e testes — não afirmar a existência de um negócio validado.
+
+**Desenvolvimento:** [Kleber Gonçalves](https://github.com/kleber-goncalves)  
+**Repositório:** [kleber-goncalves/home-service](https://github.com/kleber-goncalves/home-service)  
+**Demonstração:** [agiperto.vercel.app](https://agiperto.vercel.app/)
+
+**Licença:** o repositório não declara atualmente uma licença open source.
