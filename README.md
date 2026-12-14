@@ -1,142 +1,143 @@
-# Home Service — Conecta Local
+<p align="center">
+  <img src="./public/Logo%20AgiPerto%20com%20%C3%8Dcone%20de%20Localiza%C3%A7%C3%A3o-sm-fund-soz.png" alt="Logo AgiPerto" width="180" />
+</p>
 
-Plataforma regional para aproximar pessoas que procuram serviços de profissionais autônomos e pequenos empreendedores.
+<h1 align="center">AgiPerto — Conecta Local</h1>
+<p align="center"><img src="https://readme-typing-svg.demolab.com?font=Plus+Jakarta+Sans&weight=700&size=23&pause=1000&color=2563EB&center=true&vCenter=true&width=850&lines=DESCOBRIR+%E2%86%92+CONHECER+%E2%86%92+CONTATAR;Servi%C3%A7os+locais+mais+perto+de+voc%C3%AA" alt="Descobrir, conhecer e entrar em contato" /></p>
+<p align="center"><strong>Uma plataforma regional proposta para aproximar pessoas que procuram serviços de profissionais autônomos e pequenos empreendedores.</strong></p>
+<p align="center"><strong>🎓 Projeto desenvolvido para fins acadêmicos. Não é um marketplace comercial nem um serviço homologado para receber dados reais.</strong></p>
 
-O projeto tem finalidade acadêmica e busca demonstrar investigação de problemas, levantamento de requisitos, desenvolvimento web, modelagem, segurança e testes.
+<p align="center">
+  <a href="https://agiperto.vercel.app/">🌐 Demonstração</a> •
+  <a href="https://agiperto.vercel.app/servicos">🔎 Catálogo</a> •
+  <a href="https://agiperto.vercel.app/categorias">🗂️ Categorias</a> •
+  <a href="https://agiperto.vercel.app/profissionais">👥 Profissionais</a> •
+  <a href="https://github.com/kleber-goncalves/home-service">💻 Repositório</a>
+</p>
+<p align="center">
+  <a href="https://github.com/kleber-goncalves/home-service/actions/workflows/validate.yml"><img src="https://github.com/kleber-goncalves/home-service/actions/workflows/validate.yml/badge.svg?branch=main" alt="GitHub Actions" /></a>
+  <img src="https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=111827" alt="React 19" />
+  <img src="https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white" alt="Vite 8" />
+  <img src="https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white" alt="Tailwind CSS 4" />
+  <img src="https://img.shields.io/badge/Deploy-Vercel-000000?logo=vercel&logoColor=white" alt="Vercel" />
+</p>
 
-**Contexto acadêmico:** o Conecta Local está sendo desenvolvido no âmbito de um curso Técnico em Informática. Ele não é o Projeto Integrador do curso de Análise e Desenvolvimento de Sistemas da Uniube.
+---
 
-## Vitrine de serviços em destaque
+## Navegação
+- [Visão geral](#visão-geral)
+- [Tema e objetivos](#tema-e-objetivos)
+- [Como funciona](#como-funciona)
+- [Funcionalidades](#funcionalidades)
+- [Rotas](#rotas)
+- [Arquitetura e segurança](#arquitetura-e-segurança)
+- [Tecnologias](#tecnologias)
+- [Executar e testar](#executar-e-testar)
+- [Documentação](#documentação)
+- [Limitações acadêmicas](#limitações-acadêmicas)
 
-A seção de serviços da Home exibe no máximo três cartões e escolhe uma única origem por ambiente:
+## Visão geral
 
-- **Planilha acessível:** exibe até três serviços reais retornados pelo catálogo público.
-- **Planilha indisponível:** exibe até três serviços fictícios locais de demonstração.
+**AgiPerto** é a identidade atual da aplicação construída a partir da proposta acadêmica **Conecta Local**. É uma plataforma web regional que organiza a descoberta de serviços e apresenta informações publicas de profissionais autônomos e pequenos empreendedores.
 
-A decisão usa o sucesso das consultas públicas ao catálogo pelo gateway, não o nome da branch. Portanto, a `dev` e qualquer outra branch Preview com as configurações de integração necessárias usam dados reais; branches sem acesso ao Apps Script/planilha permanecem com os exemplos fictícios. A grade não mistura serviços reais e fictícios para completar três posições.
+A aplicação funciona como uma **vitrine e diretório de serviços**: o visitante pesquisa, conhece o serviço e o profissional e pode iniciar ocontato pelo WhatsApp público informado pelo profissional. O AgiPerto não intermedia contratação.
 
+O desenvolvimento foi realizado para **fins acadêmicos**, demonstrando programação web, modelagem de dados, integração, orientação a objetos, segurança e testes. Os cadastros e cenários de demonstração devem ser fictícios.
 
-## Estado atual — 14/12/2026
+## Tema e objetivos
 
-A branch `dev` contém a demonstração acadêmica funcional do Conecta Local. O resumo abaixo descreve o código que está integrado; não representa homologação para produção.
+O tema é a **aproximação entre pessoas que procuram serviços locais e profissionais autônomos ou pequenos empreendedores**, por meio de uma plataforma organizada por serviços, categorias e municípios.
 
-**Entregas funcionais integradas:**
-- **PRs #22–#26 — base operacional:** autorização por papel/propriedade, ciclo de vida de serviços, cobertura por municípios e gerenciamento de imagens no Drive.
-- **PRs #28–#29 — catálogo público:** homepage, catálogo `/servicos`, categorias `/categorias`, detalhe `/servicos/:serviceId`, galeria e entrega segura de imagens por gateway same-origin.
-- **PRs #32–#34 — conta profissional:** edição do perfil, foto de perfil e alteração demonstrativa de e-mail com reautenticação e revogação de sessões antigas. Não há envio real de e-mail.
-- **PRs #49–#57 — área profissional:** dashboard, indicadores de gestão, edição de serviços e gerenciamento de imagens.
-- **PRs #62–#64 — carregamento do catálogo:** skeletons contextuais e cache em memória compartilhado.
-- **PRs #69–#70 — navegação e busca:** rolagem suave entre rotas e busca lexical por relevância, sinônimos, prefixos e tolerância limitada a erros de digitação.
-- **PRs #72–#76 — evolução funcional:** modalidades de preço, pesquisa local em Meus serviços, perfil público individual, personalização da vitrine e solicitação de orçamento encaminhada ao WhatsApp.
-- **Perfil público individual:** rota `/profissionais/:professionalId`, projeção pública sanitizada e serviços publicados paginados em lotes de até 12 por solicitação.
-- **Diretório público de profissionais:** rota `/profissionais`, com perfis deduplicados a partir dos serviços reais carregados pelo catálogo. O perfil individual também exibe até três recomendações de outros profissionais antes do FAQ.
-- **Avatares nos cartões:** os cartões compartilhados podem exibir a foto pública elegível do profissional, com fallback quando não existe foto ou o carregamento falha.
-- **PR #88 — atualização adaptativa do catálogo:** revalidação compartilhada a cada 15 segundos com a aba visível, suspensão em segundo plano, reconciliação ao retornar foco/visibilidade, deduplicação de chamadas em andamento e retry de 30 segundos.
-- **Commit de código `03acb17` (14/12):** refinamento dos títulos das seções de perfil/recomendações e remoção de elementos visuais redundantes; não altera contratos de API nem persistência.
+A proposta parte da hipótese de que a divulgação de serviços pode estar dispersa em indicações pessoais, grupos de mensagens, redes sociais e anúncios individuais. O projeto utiliza Capelinha/MG como referência territorial, mas essa hipótese ainda precisa ser validada por pesquisa de campo com moradores e profissionais. O protótipo não comprova, por si só, demanda real da população.
 
-**Estado operacional verificado em 14/12/2026:**
-- Branch de integração: `dev`, HEAD `ceab0420e9d2d6e46135962226bf94b33040c8eb`. O commit de código mais recente é `03acb17e215807fc8d1063d3c91196dfe44090de`; o HEAD atual inclui a atualização automática do contexto.
-- Preview: [abrir demonstração atual da branch dev](https://home-service-64091fhrv-kleber-goncalves-s-projects.vercel.app/).
-- Deployment Vercel: `dpl_8HVFKuyWQ8zFD43qFDUjRktmyEd2`, estado `READY`, no commit `ceab042`.
-- GitHub Actions **Validate Home Service #1782** e **AI Context — Synchronize #1152** concluíram com sucesso para o commit de código `03acb17`; o status Vercel do HEAD `ceab042` também está `success`.
-- Production (`main`) permanece no commit `49354a46863d5a5eb36ce32e450b975d4087fe3b`; não foi alterada.
+**Objetivos:** reunir serviços em uma interface de consulta; apoiar a divulgação de profissionais; organizar a descoberta por categoria e município; facilitar o contato direto; e praticar desenvolvimento fullstack e fundamentos de engenharia de software.
 
-**Frente ainda em revisão:** a PR [#87 — arrastar imagens no painel](https://github.com/kleber-goncalves/home-service/pull/87) continua aberta e isolada da `dev`. O seletor atual em `dev` ainda usa seleção tradicional de arquivos. A PR relata CI e Preview aprovados, mas a validação visual manual do arraste/soltura continua pendente.
+## Como funciona
 
-**Limitações conhecidas da demonstração:** não há envio real de e-mail, recuperação de senha, painel administrativo funcional, fluxo de denúncias/moderação, gestão administrativa de categorias/cidades ou métricas reais de visualizações/cliques. A busca pública é lexical, não semântica por IA. O diretório `/profissionais` usa a amostra de até 100 serviços devolvida por `public.services`; não inclui perfis sem serviços publicados nem garante representar profissionais que não estejam nesses registros. O sistema não possui avaliações/notas de clientes e não deve simular estrelas ou contagens. Agendamento, chat interno, pagamentos e contratação continuam fora do MVP. A pesquisa com a comunidade permanece pendente de orientação acadêmica. A `main`/Production segue sem backend de negócio habilitado.
+- **Visitante:** pesquisa um serviço, filtra por município, consulta detalhes e perfil e pode preencher uma solicitação de orçamento que abre o WhatsApp do profissional.
+- **Profissional:** realiza cadastro/login demonstrativos, atualiza o perfil, cria e edita serviços, define preço e cidades atendidas, gerencia imagens e acompanha indicadores do próprio catálogo.
 
-O projeto é acadêmico, usa dados fictícios e não deve receber credenciais ou dados pessoais reais. Não é serviço comercial ou marketplace transacional.
+~~~mermaid
+flowchart TD
+  A[Visitante] --> B[Pesquisa e catálogo]
+  B --> C[Detalhe ou perfil]
+  C --> D[Orçamento pelo WhatsApp]
+  E[Profissional] --> F[Cadastro e login]
+  F --> G[Área profissional]
+  G --> H[Perfil e serviços]
+  G --> I[Imagens, cidades e dashboard]
+~~~
 
-- **Repositório:** https://github.com/kleber-goncalves/home-service
-- **Frontend:** React, JavaScript/JSX, Vite 8 e Tailwind CSS 4.
-- **Gateway HTTP:** Vercel Functions em `api/`, com regras em `server/app-gateway.js`.
-- **Backend de negócio:** Google Apps Script em `apps-script/conecta-local/Code.gs`.
-- **Persistência operacional:** Google Sheets nas abas `USUARIOS`, `PROFISSIONAIS`, `SESSOES`, `CODIGOS_VERIFICACAO`, `CATEGORIAS`, `CIDADES`, `SERVICOS`, `SERVICO_CIDADES`, `IMAGENS` e `AUDITORIA`.
-- **Orientação a objetos:** classes `Usuario`, `Profissional` e `Servico` em `server/domain-entities.js`.
-- **POC-04:** experimento independente de sessão sintética, integrado ao repositório, mas desabilitado e fora da autenticação principal; consulte `docs/POC_04_SESSOES.md`.
+## Funcionalidades
 
-**Qualidade e desempenho:** as verificações automatizadas do commit de código atual passaram. Ainda não há, nesta atualização, uma nova auditoria visual completa em navegador, Lighthouse/Core Web Vitals para todas as rotas e viewports ou teste de carga. Não inferir métricas de desempenho apenas pelo sucesso do build.
+### 🔎 Catálogo, busca e categorias
+- Homepage, catálogo público e página de categorias.
+- Busca lexical por informações do serviço e do profissional, com pontuação, sinônimos, prefixos e tolerância limitada a erros de digitação.
+- Filtros por categoria e município; parâmetros de pesquisa preservados na URL.
+- Estados de carregamento, erro e resultados vazios, skeletons e cache compartilhado.
+- Atualização adaptativa do catálogo a cada 15 segundos enquanto a página está visível; suspensão em segundo plano e reconciliação ao retornar o foco.
 
-## Municípios e consulta por CEP — sincronizado e homologado em dev
+A busca atual é lexical, não semântica por inteligência artificial.
 
-**Status em 10/12/2026: concluído no Preview da branch `dev`.** O código foi implementado, o Apps Script Web App conectado foi atualizado/publicado e a planilha foi sincronizada com o catálogo oficial do IBGE.
+### 🧰 Serviços e profissionais
+- Página de detalhes com descrição, categoria, profissional, localidade, preço e galeria de até cinco imagens.
+- Cinco modalidades de preço: fixo, a partir de, a combinar, sob consulta ou não informar.
+- Diretório de profissionais e perfil público individual com apresentação, foto opcional, WhatsApp e serviços publicados.
+- Perfil individual com carregamento de até 12 serviços por solicitação e recomendações de até três profissionais.
 
-- A função manual `adminSyncCitiesFromIbge()` está em `apps-script/conecta-local/Code.gs`. Consulta o IBGE, valida a lista, preserva UUIDs/status/datas/vínculos e grava a reconciliação em lote. Não é uma ação pública do gateway.
-- A ação `public.cities.search` está implementada no Apps Script e no gateway, com pesquisa por nome/UF ou código IBGE, somente municípios ativos e limite de 20 resultados.
-- O catálogo público geral retorna categorias e `cities: []`; as telas pesquisam municípios sob demanda para evitar respostas acima do limite de 32 KiB.
-- A consulta ViaCEP e a resolução por código IBGE estão em `src/services/city-api.js`. O seletor reutilizável em `src/components/public/city-picker.jsx` permite seleção única/múltipla e consulta por CEP.
-- Cadastro, perfil, cobertura de serviços, homepage e filtro do catálogo usam o seletor remoto. Os relacionamentos continuam usando `CIDADES.id_cidade`; o código IBGE não substitui UUIDs.
-- **Primeira sincronização:** `sourceCount=5571`, `totalRows=5571`, `inserted=5570`, `updated=1`, `unchanged=0`, `preserved=0`.
-- **Teste de idempotência:** segunda execução com `sourceCount=5571`, `totalRows=5571`, `inserted=0`, `updated=0`, `unchanged=5571`, `preserved=0`.
-- O responsável confirmou aprovação manual da busca remota, cadastro profissional, edição de perfil, inclusão/remoção de cidades na cobertura, filtro público por município e consulta de CEP.
-- Os testes automatizados de cidades/CEP fazem parte do workflow `Validate Home Service`; o plano técnico registra a execução automatizada aprovada e os cenários manuais.
+O diretório geral deriva da amostra de até 100 serviços do catálogo; não é uma listagem ilimitada de todos os profissionais.
 
-A cobertura nacional do catálogo não significa que existam profissionais em todos os municípios. A disponibilidade pública continua dependendo dos serviços publicados e de suas associações em `SERVICO_CIDADES`. A `main` e o ambiente Production permanecem fora desta frente.
+### 📍 Municípios e CEP
+Pesquisa por nome, UF ou código IBGE, consulta de CEP pelo ViaCEP e resolução do município no catálogo interno. A sincronização registrada em 10/12/2026 identificou 5.571 municípios na fonte do IBGE.
 
-Consulte o [plano técnico — catálogo de municípios e consulta por CEP](docs/PLANO_CIDADES_E_CONSULTA_CEP.md) para decisões, contratos, contagens e registro da homologação.
+### 💬 Orçamento pelo WhatsApp
+O visitante informa município, região, prazo e descrição. A aplicação prepara uma mensagem e abre o WhatsApp do profissional. Isso não cria pedido interno, não agenda horário e não confirma contratação.
 
-## Executar localmente
+### 🧑‍🔧 Área profissional
+- Cadastro demonstrativo, login, sessão e logout.
+- Edição de dados públicos e foto de perfil.
+- Alteração demonstrativa de e-mail com reautenticação e código na interface.
+- Criação/edição de serviços, categorias, preços e municípios atendidos.
+- Publicação, pausa, remoção lógica e filtros de situação.
+- Upload, substituição e remoção de imagens.
+- Dashboard com situação dos serviços, distribuição por categoria/município e cobertura de imagens. Não mede visitas, cliques ou conversões.
 
-Recomendado: Node.js 24.
+## Rotas
 
-```bash
-npm ci
-npm run dev
-```
+| Rota | Conteúdo |
+|---|---|
+| `/` | Homepage |
+| `/servicos` | Catálogo e filtros |
+| `/categorias` | Categorias ativas |
+| `/servicos/:serviceId` | Detalhes do serviço |
+| `/profissionais` | Diretório publico |
+| `/profissionais/:professionalId` | Perfil publico |
 
-## Validações
+A área profissional é acessada pelo fluxo de conta; o dashboard é destinado ao próprio profissional, não é um painel administrativo global.
 
-```bash
-npm run test:authorization
-npm run lint
-npm run check:occurrences
-npm run build
-npm audit --audit-level=high
-```
+## Arquitetura e segurança
 
-O GitHub Actions executa essas verificações em pushes e Pull Requests direcionados às branches `main` e `dev`. O workflow de sincronização atualiza automaticamente a seção gerada de `docs/AI_CONTEXT.md`.
+~~~mermaid
+flowchart TB
+  U[Visitante ou profissional] --> FE[React + Vite]
+  FE --> VG[Vercel Functions<br>+Gateway HTTP]
+  VG -->|Chamada assinada| AS[Google Apps Script]
+  AS --> SH((Google Sheets))
+  AS --> GD((Google Drive))
+  VG --> GD
+~~~
 
-## Documentação
+| Camada | Responsabilidade |
+|---|---|
+| React + Vite | Interface, navegação e formulários |
+| Vercel Functions | Gateway HTTP e validação de entrada |
+| Google Apps Script | Regras de negócio, autenticação e autorização |
+| Google Sheets | Persistência operacional e auditoria |
+| Google Drive | Armazenamento de imagens |
 
-- [Contexto técnico para IAs e desenvolvedores](docs/AI_CONTEXT.md)
-- [Roteiro de evolução acadêmica e prioridades](docs/ROADMAP_ESTUDOS.md)
-- [Etapa 4 — arquitetura de imagens no Google Drive](docs/ETAPA_4_IMAGENS_DRIVE.md)
-- [Plano — catálogo público, navegação e apresentação de imagens](docs/PLANO_CATALOGO_PUBLICO_E_NAVEGACAO.md)
-- [Plano de redesign visual e de experiência da interface](docs/PLANO_REDESIGN_INTERFACE.md)
-- [Plano técnico — catálogo de municípios e consulta por CEP](docs/PLANO_CIDADES_E_CONSULTA_CEP.md)
-- [Questionários preliminares para moradores e profissionais](PESQUISA_COMUNIDADE.md)
-- [Guia de aplicação da pesquisa com a comunidade](docs/GUIA_APLICACAO_PESQUISA_COMUNIDADE.md)
-- [Roteiro detalhado de pesquisa exploratória](docs/ROTEIRO_PESQUISA_EXPLORATORIA.md)
-- [Ativar o protótipo funcional com Google Sheets](docs/ATIVAR-PROTOTIPO-GOOGLE-SHEETS.md)
-- [Fluxo da área do profissional](docs/PROTOTIPO_DEMO_LOCAL.md)
-- [Especificação funcional do MVP (em revisão)](docs/ESPECIFICACAO_MVP.md)
-- [Modelagem lógica e física dos dados](docs/MODELAGEM_DADOS.md)
-- [Arquitetura de integração Vercel Functions + Apps Script](docs/ARQUITETURA_APPS_SCRIPT.md)
-- [Plano de desempenho, cache, concorrência e sincronização](docs/PLANO_DESEMPENHO_CACHE_E_SINCRONIZACAO.md)
-- [POC-01 — Comunicação React, Vercel Functions e Apps Script](docs/POC_01_COMUNICACAO.md)
-- [POC-02 — HMAC e proteção contra replay](docs/POC_02_ASSINATURA_GATEWAY.md)
-- [POC-03 — Investigação de armazenamento de senhas](docs/POC_03_ARMAZENAMENTO_SENHAS.md)
-- [POC-04 — Sessão sintética via cookie](docs/POC_04_SESSOES.md)
-- [Orientação a objetos no backend](docs/LOO_ORIENTACAO_OBJETOS.md)
-- [Relatório integrador acadêmico](docs/PROJETO_INTEGRADOR_CONECTA_LOCAL.md)
-- [Registro público de ocorrências](docs/REGISTRO_DE_OCORRENCIAS.md)
+Controles implementados incluem Argon2id para hash de senhas, sessões com cookie <code>HttpOnly</code>, CSRF, assinatura HMAC, timestamp/nonce contra replay, validação de origem e entradas, verificação de papel/propriedade e entrega controlada de imagens.
 
-A POC-04 foi integrada à branch `dev` pela PR #14, mas permanece isolada e desabilitada. Não integra o fluxo de autenticação principal; consulte [POC-04 — Sessão sintética via cookie](docs/POC_04_SESSOES.md) para os limites e a decisão de não reativação.
+Oo repositório documenta quatro POCs: comunicação, HMAC
+replay, armazenamento de senhas e sessão sintética. A POC-04 permanece desabilitada e isolada do login principal.
 
-## Créditos das imagens
-
-As fotografias são gratuitas no Pexels e aparecem apenas como exemplos visuais. Não representam profissionais cadastrados no Conecta Local.
-
-- Eletricista — Pexels, imagem 27928762.
-- Encanador — [Bulat843 / Pexels](https://www.pexels.com/photo/plumber-repairing-pipe-with-wrench-indoors-32588548/).
-- Limpeza residencial — [Helena Lopes / Pexels](https://www.pexels.com/photo/woman-cleaning-a-living-room-27176671/).
-- Pintura — [Tima Miroshnichenko / Pexels](https://www.pexels.com/photo/man-painting-the-wall-6474471/).
-- Jardinagem — [Helena Lopes / Pexels](https://www.pexels.com/photo/gardener-hands-over-plants-on-ground-27176054/).
-
-## Princípios do projeto
-
-- Priorizar as necessidades reais de profissionais e clientes da região.
-- Manter o escopo proporcional ao prazo acadêmico.
-- Separar funcionalidades implementadas, decisões vigentes e ideias futuras.
-- Não publicar credenciais, dados pessoais ou evidências sensíveis.
-- Validar operações e permissões no lado confiável do sistema, não apenas na interface.
+Shorted
