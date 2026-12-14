@@ -1,14 +1,29 @@
-# Conectar o protótipo AgiPerto ao Google Sheets
+# Conectar o AgiPerto ao Google Sheets
 
-> **Finalidade:** integração da demonstração acadêmica com dados fictícios.
+> **Finalidade:** integração de uma demonstração acadêmica com dados fictícios.
 > **Frontend:** React/Vite hospedado na Vercel.
-> **Backend de negócio:** Google Apps Script.
-> **Persistência:** Google Sheets e Google Drive.
-> **Ambientes:** Preview (dev) e Production (main), com credenciais e Apps Script separados.
+> **Gateway HTTP:** Vercel Functions.
+> **Backend de negócio:** um único projeto Google Apps Script.
+> **Persistência:** uma planilha Google Sheets e uma pasta Google Drive.
+> **Ambientes Vercel:** Preview (`dev`) e Production (`main`), compartilhando o mesmo backend e os mesmos dados.
 
-Este guia descreve a configuração dos dois ambientes. O backend de Production permanece **desabilitado por padrão**. A main só passa a acessar o Apps Script quando a Vercel recebe as variáveis Production corretas e CONECTA_LOCAL_PRODUCTION_ENABLED=true.
+## 1. Modelo de integração escolhido
 
-## 1. O que a integração permite
+A branch `dev` e a branch `main` usam o mesmo projeto Apps Script, a mesma implantação Web App, a mesma chave HMAC, a mesma planilha e a mesma pasta do Drive.
+
+```text
+Vercel Preview (branch dev) ───────┐
+                                  ├── mesmo Apps Script (/exec)
+Vercel Production (branch main) ──┘       │
+                                          ├── mesma planilha Google Sheets
+                                          └── mesma pasta Google Drive
+```
+
+**Não crie outro projeto Apps Script, outra implantação ou outra planilha para conectar a `main`.** A decisão é compartilhar a infraestrutura existente enquanto o projeto permanecer uma demonstração acadêmica em desenvolvimento.
+
+O código de `apps-script/conecta-local/Code.gs` nas branches `dev` e `main` foi conferido e possui o mesmo SHA de arquivo. Portanto, a implementação de negócio presente no Apps Script atual é compatível com o código versionado nas duas branches.
+
+## 2. O que a integração permite
 
 Quando configurado, o protótipo pode:
 
@@ -17,133 +32,99 @@ Quando configurado, o protótipo pode:
 - Criar, editar, publicar, pausar e remover logicamente os próprios serviços.
 - Atualizar perfis e fotos de perfil.
 - Fazer upload, gerenciamento e entrega controlada de imagens.
-- Registrar eventos relevantes na aba AUDITORIA.
+- Registrar eventos relevantes na aba `AUDITORIA`.
 - Resolver municípios e consultar CEP.
 
 A confirmação e a alteração demonstrativa de e-mail exibem códigos na própria interface. **Não existe envio real de e-mail.** Utilize somente dados sintéticos.
 
-## 2. Escolha da planilha
+## 3. Dados e credenciais compartilhados
 
-O backend utiliza a propriedade de script CONECTA_LOCAL_SPREADSHEET_ID, que identifica a planilha.
+O projeto Apps Script atual já possui as propriedades privadas necessárias:
 
-É possível apontar Preview e Production para a mesma planilha, mas isso significa que **os dois ambientes compartilham os mesmos registros**: usuários, profissionais, serviços, sessões, códigos, imagens e auditoria. Uma conta criada em um ambiente pode existir no outro; ações de edição também afetam a mesma base.
-
-Para manter os ambientes isolados, faça uma cópia da planilha com a estrutura necessária e use IDs diferentes. Para conectar a main à planilha existente, use o mesmo ID que já foi configurado no backend do Preview.
-
-A planilha não deve ser publicada como arquivo público. O acesso aos dados é feito pelo proprietário autorizado do Apps Script.
-
-## 3. Criar um Apps Script exclusivo para Production
-
-**Não reutilize o mesmo projeto Apps Script do Preview.** As propriedades do script pertencem ao projeto Apps Script, não à implantação individual. Um projeto separado permite usar uma chave HMAC diferente em Production sem compartilhar essa credencial com o Preview.
-
-1. Acesse [Google Apps Script](https://script.google.com/).
-2. Crie um projeto novo, por exemplo AgiPerto — Production.
-3. No repositório, abra apps-script/conecta-local/Code.gs na branch main.
-4. Copie o arquivo completo e substitua o conteúdo de Code.gs no novo projeto.
-5. Salve o projeto.
-
-Não utilize os projetos das POCs-01, POC-02 ou POC-04 como backend de negócio.
-
-## 4. Configurar as propriedades do Apps Script Production
-
-No Apps Script, abra **Configurações do projeto → Propriedades do script** e configure:
-
-| Propriedade | Valor |
+| Propriedade do Apps Script | Responsabilidade |
 |---|---|
-| CONECTA_LOCAL_SPREADSHEET_ID | ID da planilha que será usada por Production |
-| CONECTA_LOCAL_HMAC_SECRET | Nova chave aleatória exclusiva de Production, com 64 caracteres hexadecimais |
-| CONECTA_LOCAL_DRIVE_FOLDER_ID | ID de uma pasta privada do Google Drive para imagens |
+| `CONECTA_LOCAL_SPREADSHEET_ID` | Identifica a planilha usada pelo protótipo |
+| `CONECTA_LOCAL_HMAC_SECRET` | Chave que autentica as chamadas server-to-server da Vercel |
+| `CONECTA_LOCAL_DRIVE_FOLDER_ID` | Identifica a pasta privada de imagens no Drive |
 
-A propriedade CONECTA_LOCAL_DRIVE_FOLDER_ID é necessária para os fluxos de upload de imagens. A pasta deve permanecer privada; não conceda acesso público aos arquivos ou à pasta.
+**Não altere essas propriedades para conectar a `main`.** A implantação atual já as utiliza. Ambas as branches chamarão o mesmo Web App, que continuará usando a mesma planilha e a mesma pasta.
 
-### Gerar a chave sem compartilhá-la no chat
+Como consequência, os dados são compartilhados: contas, profissionais, serviços, sessões, códigos demonstrativos, imagens e auditoria. Uma conta criada em `dev` também poderá existir em `main`; alterações feitas em qualquer ambiente atingirão a mesma base.
 
-No PowerShell do Windows, com Node.js instalado:
+A planilha e a pasta do Drive devem continuar privadas. Não publique a planilha nem conceda acesso público à pasta de imagens.
 
-~~~powershell
-$secret = node -e "process.stdout.write(require('node:crypto').randomBytes(32).toString('hex'))"
-$secret
-~~~
+## 4. Configurar as variáveis Production na Vercel
 
-Copie o resultado diretamente para as propriedades do Apps Script e para a variável sensível da Vercel. **Não envie a chave pelo chat, não a coloque no GitHub e não reutilize a chave do Preview ou de qualquer POC.**
+O ambiente Preview da branch `dev` já possui as variáveis da integração. A consulta ao projeto Vercel confirmou que ainda não há variáveis no alvo Production.
 
-## 5. Implantar o Web App de Production
+As variáveis sensíveis existentes no Preview são mascaradas pela Vercel e não podem ser copiadas automaticamente pela integração disponível. Para manter a mesma chave sem expô-la no chat, configure as quatro variáveis abaixo diretamente no painel da Vercel:
 
-No novo projeto Apps Script:
+1. Abra o projeto **home-service** na Vercel.
+2. Entre em **Settings → Environment Variables**.
+3. Crie cada variável com alvo **Production** — não selecione Preview.
+4. Mantenha intactas as variáveis já existentes no Preview.
 
-1. Selecione **Implantar → Nova implantação**.
-2. Tipo: **Aplicativo da Web**.
-3. Executar como: **Eu** — a conta proprietária/autorizada da planilha e da pasta de imagens.
-4. Quem pode acessar: **Qualquer pessoa**.
-5. Implante e conclua a autorização solicitada pelo Google.
-6. Copie a URL do Web App que termina em /exec.
-
-O acesso anônimo é necessário porque a chamada é feita entre servidores pela Vercel, e não diretamente pelo navegador. O Apps Script valida HMAC-SHA-256, timestamp, nonce de uso único e uma lista fechada de ações. Isso reduz a superfície de exposição, mas não transforma o protótipo em um serviço certificado para produção.
-
-Quando publicar uma nova versão do Code.gs, atualize a implantação Production para apontar para a nova versão. Mantenha o endpoint do Preview separado.
-
-## 6. Configurar as variáveis da Vercel
-
-No projeto Vercel home-service, abra **Settings → Environment Variables** e crie as seguintes variáveis com alvo **Production**. Não limite essas variáveis a uma branch Preview.
-
-| Variável | Valor | Tipo recomendado |
+| Variável | Valor para Production | Tipo recomendado |
 |---|---|---|
-| CONECTA_LOCAL_APPS_SCRIPT_URL | URL do novo Web App Production terminada em /exec | Sensitive |
-| CONECTA_LOCAL_HMAC_SECRET | A mesma chave exclusiva criada na etapa 4 | Sensitive |
-| CONECTA_LOCAL_ALLOWED_ORIGIN | https://agiperto.vercel.app | Plain |
-| CONECTA_LOCAL_PRODUCTION_ENABLED | true | Plain |
+| `CONECTA_LOCAL_APPS_SCRIPT_URL` | A mesma URL `/exec` da implantação Apps Script já utilizada pela branch `dev` | Sensitive |
+| `CONECTA_LOCAL_HMAC_SECRET` | A mesma chave HMAC configurada na propriedade `CONECTA_LOCAL_HMAC_SECRET` do projeto Apps Script atual e utilizada pela branch `dev` | Sensitive |
+| `CONECTA_LOCAL_ALLOWED_ORIGIN` | `https://agiperto.vercel.app` | Plain |
+| `CONECTA_LOCAL_PRODUCTION_ENABLED` | `true` | Plain |
 
-A origem permitida deve ser somente protocolo e domínio, sem caminho ou barra final. O domínio agiperto.vercel.app está associado ao projeto Vercel.
+A URL pode ser consultada em **Implantar → Gerenciar implantações** no projeto Apps Script já utilizado. Ela deve terminar em `/exec`.
 
-**Não altere os escopos Preview já existentes.** A chave HMAC e a URL do Apps Script Production devem permanecer restritas ao ambiente Production.
+A chave HMAC deve permanecer idêntica nos três pontos: propriedade do Apps Script, variável Preview da branch `dev` e variável Production da branch `main`. **Não envie essa chave pelo chat nem a coloque no GitHub.** Se a chave original não estiver mais disponível para cópia, gere uma nova chave localmente e atualize a propriedade do Apps Script e as variáveis sensíveis dos dois ambientes, sem compartilhar o valor.
 
-O código verifica a ativação de forma fechada:
+A origem permitida é específica da aplicação hospedada na `main`. Não reutilize para Production a origem de Preview da branch `dev`.
 
-- preview: permanece habilitado para o fluxo acadêmico existente.
-- production: só é habilitado quando CONECTA_LOCAL_PRODUCTION_ENABLED é exatamente true.
-- Outros ambientes: continuam bloqueados.
+## 5. Gate de ativação
 
-Sem a variável de ativação, a main devolve APP_DEMO_DISABLED. Com a ativação, a aplicação ainda exige origem, URL e chave HMAC válidas.
+O código da `main` possui uma proteção explícita:
 
-## 7. Redeploy e validação
+- Preview permanece habilitado para o fluxo de desenvolvimento.
+- Production só é habilitado quando `CONECTA_LOCAL_PRODUCTION_ENABLED` tem exatamente o valor `true`.
+- Outros ambientes continuam bloqueados.
 
-Depois de salvar as quatro variáveis Production:
+O gate evita que a `main` passe a acessar o backend antes da configuração deliberada. Não remova a proteção nem habilite o gateway antes de confirmar URL, chave HMAC e origem.
 
-1. Abra **Deployments** no projeto Vercel.
-2. Faça um redeploy do deployment da branch main, usando o commit que contém a proteção de ativação.
-3. Acesse https://agiperto.vercel.app/.
-4. Verifique se homepage, categorias, serviços e perfis carregam dados esperados da planilha.
-5. Consulte os logs das Functions para confirmar chamadas ao Apps Script sem registrar segredos, payloads, cookies, tokens, códigos ou dados pessoais.
-6. Com dados inteiramente fictícios, teste cadastro, confirmação demonstrativa, login, sessão, atualização de perfil, criação/edição de serviço e logout.
-7. Teste upload e entrega de imagens apenas depois de confirmar a propriedade da pasta privada do Drive.
+## 6. Redeploy e validação
 
-**Não execute cadastro de teste com dados pessoais.** Um cadastro feito em Production grava na planilha configurada. Se Preview e Production apontarem para o mesmo ID, os registros serão compartilhados entre os ambientes.
+Depois de configurar as quatro variáveis Production:
 
-## 8. Abas operacionais
+1. Faça um redeploy do deployment da branch `main` em **Deployments**.
+2. Confirme que o deployment está `READY` e associado ao domínio `https://agiperto.vercel.app`.
+3. Teste a leitura de homepage, categorias, serviços e perfis.
+4. Verifique os logs das Functions para confirmar as chamadas ao Apps Script. Os logs não devem registrar segredos, payloads, cookies, tokens, códigos ou dados pessoais.
+5. Com dados inteiramente fictícios, valide cadastro demonstrativo, login, sessão, atualização de perfil, operações de serviço e logout.
+6. Teste upload e entrega de imagens.
 
-O backend usa as seguintes abas:
+**Não utilize dados pessoais reais.** Como Preview e Production compartilham a base, os testes realizados em um ambiente afetam o outro. Evite executar fluxos destrutivos ou cadastrar muitos registros de teste.
+
+## 7. Abas operacionais
+
+O backend utiliza as seguintes abas:
 
 | Aba | Responsabilidade |
 |---|---|
-| USUARIOS | Contas, papéis e estados |
-| PROFISSIONAIS | Dados do perfil |
-| SESSOES | Sessões autenticadas |
-| CODIGOS_VERIFICACAO | Códigos demonstrativos de confirmação e alteração |
-| CATEGORIAS | Categorias de serviços |
-| CIDADES | Municípios |
-| SERVICOS | Serviços |
-| SERVICO_CIDADES | Relação entre serviços e municípios |
-| IMAGENS | Metadados e relações de imagens |
-| AUDITORIA | Eventos relevantes |
+| `USUARIOS` | Contas, papéis e estados |
+| `PROFISSIONAIS` | Dados do perfil |
+| `SESSOES` | Sessões autenticadas |
+| `CODIGOS_VERIFICACAO` | Códigos demonstrativos de confirmação e alteração |
+| `CATEGORIAS` | Categorias de serviços |
+| `CIDADES` | Municípios |
+| `SERVICOS` | Serviços |
+| `SERVICO_CIDADES` | Relação entre serviços e municípios |
+| `IMAGENS` | Metadados e relações de imagens |
+| `AUDITORIA` | Eventos relevantes |
 
 A modelagem prevê entidades adicionais que ainda não têm fluxos operacionais completos. A existência de uma aba planejada não significa que a funcionalidade administrativa correspondente esteja implementada.
 
-## 9. Limites e responsabilidade
+## 8. Limites e responsabilidade
 
 - O AgiPerto/Conecta Local é um **projeto desenvolvido para fins acadêmicos**.
-- Utilize somente dados fictícios e não insira senhas pessoais, documentos, telefones privados ou dados reais de clientes.
+- Utilize somente dados fictícios; não insira senhas pessoais, documentos, telefones privados ou dados reais de clientes.
 - Google Sheets e Apps Script têm cotas e limites de execução; não há comprovação de capacidade para alto volume ou escala comercial.
-- O uso de Argon2id, HMAC, CSRF, sessões e validações não equivale a auditoria independente ou certificação de segurança.
+- HMAC, CSRF, sessões e validações não equivalem a auditoria independente ou certificação de segurança.
 - Não existem pagamentos, agenda, contratação interna, chat, envio real de e-mail, recuperação de senha por e-mail, painel administrativo funcional, denúncias/moderação ou avaliações de clientes.
 - A POC-04 permanece isolada e desabilitada; ela não integra a autenticação principal.
-- Não habilite Production para dados reais ou uso comercial sem novo levantamento de requisitos, revisão de privacidade, auditoria de segurança e arquitetura de persistência apropriada.
+- O uso de Production no Vercel neste projeto não representa lançamento comercial. Não utilizar o ambiente com dados reais ou para operação pública sem novo levantamento de requisitos, revisão de privacidade, auditoria de segurança e arquitetura de persistência apropriada.
