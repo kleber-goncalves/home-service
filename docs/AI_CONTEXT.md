@@ -717,9 +717,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** bd7a1dc9eee6cba0f1627a488f1a720ac543dda7
-- **Data do commit:** 2026-12-14T17:06:30-03:00
-- **Mensagem do commit:** feat(auth): mask phone and block invalid form actions
+- **Commit de referência:** 31015ca903448d0dcd8a0b3266c1fb5a385aeaf3
+- **Data do commit:** 2026-12-14T17:07:14-03:00
+- **Mensagem do commit:** test(auth): correct phone mask cursor fixture
 - **Branch desta execução:** main
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 18
@@ -913,13 +913,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| 31015ca | 2026-12-14 | test(auth): correct phone mask cursor fixture |
+| 4d4ae56 | 2026-12-14 | docs(ai-context): atualizar snapshot automaticamente |
 | bd7a1dc | 2026-12-14 | feat(auth): mask phone and block invalid form actions |
 | efa4147 | 2026-12-14 | docs(ai-context): atualizar snapshot automaticamente |
 | c758ef9 | 2026-12-14 | feat(auth): add Zod validation to login and registration |
 | 6a8761c | 2026-12-14 | docs(ai-context): atualizar snapshot automaticamente |
 | 2c075fa | 2026-12-14 | docs(ai-context): atualizar snapshot automaticamente |
 | d5adaa3 | 2026-12-14 | test(ui): include password strength regression tests |
-| 98466ff | 2026-12-14 | style(auth): style password visibility and strength feedback |
-| f4a674b | 2026-12-14 | feat(auth): integrate password visibility and feedback |
 
 <!-- END AUTO-GENERATED SECTION -->
