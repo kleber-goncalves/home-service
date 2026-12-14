@@ -125,3 +125,36 @@ O CSS atual contém breakpoints por componente, entre 380 px e 1.180 px, com 21 
 - Nenhuma alteração ou promoção para `main`/Production.
 - POC-04 permanece independente, desabilitada e fora do fluxo principal.
 - O estado READY do deployment comprova build/publicação, não aprovação funcional ou visual integral.
+
+## 10. Atualização — responsividade ultracompacta na `main` (14/12/2026)
+
+**Base da implementação:** `main`, commit `262b50d4f109771d5e103f985df90803fb842037`.
+
+**Arquivo alterado:** `src/index.css`. Foi adicionada uma camada específica em `@media (max-width: 349px)`, sem substituir os breakpoints existentes nem alterar a experiência acima de 349 px.
+
+### Ajustes implementados
+
+- **Homepage / pesquisa:** abaixo de 350 px, o campo de localização e o botão de busca passam a ocupar linhas próprias e a largura disponível. O texto auxiliar deixa de ser forçado a permanecer em uma única linha.
+- **Cadastro profissional:** os três passos continuam visíveis, agora com número e rótulo empilhados dentro de cada coluna, reduzindo a compressão horizontal dos nomes.
+- **Diretório de profissionais:** avatar ligeiramente menor, identidade separada da ação e botão de perfil em largura total; tipografia e espaçamento das informações foram reduzidos com moderação.
+- **Dashboard profissional:** espaçamento lateral, cabeçalho, botão de menu, indicadores e ações receberam ajustes localizados para telas ultracompactas.
+
+### Validação automatizada e publicação
+
+- GitHub Actions — execução #1798 (`Validate Home Service`): **concluída com sucesso**.
+- Passaram: auditoria bloqueante de dependências de produção, testes das POCs 01–04, autorização, cidades/CEP, imagens, catálogo público, serviços profissionais, orçamento, efeitos de interface, registro de ocorrências, ESLint e build de produção.
+- Deployment Vercel Production: `dpl_54NjrmnBYX46V3wEak4q4EGqPopq` — **READY**, associado ao commit acima.
+- Branch `dev` não foi alterada.
+
+### Validação visual ainda pendente
+
+A alteração foi baseada na inspeção estática dos estilos e passou pelo build/testes automatizados. **Não foram produzidas capturas de tela nem executada uma homologação visual em navegador nos viewports abaixo.** Portanto, os ajustes estão implementados e publicados, mas a responsividade ainda precisa ser conferida visualmente:
+
+| Viewport | Verificações prioritárias |
+|---|---|
+| 349 × 643 | Pesquisa, três etapas de cadastro, cartão do profissional e menu |
+| 340 × 620 | Quebras de texto, campos, botões e espaçamentos |
+| 320 × 568 | Ausência de rolagem horizontal, legibilidade, alvos de toque e conteúdo dos cartões |
+
+A validação complementar deve incluir a abertura do menu, resultados do seletor de cidades, cadastro nas três etapas, diretório de profissionais, dashboard e modais com teclado virtual. O deployment `READY` comprova publicação, não aprovação visual.
+
