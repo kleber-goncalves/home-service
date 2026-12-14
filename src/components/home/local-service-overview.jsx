@@ -138,8 +138,11 @@ export default function LocalServiceOverview({ realServices = [], demoServices =
                     <div className="home-local-overview-intro">
                         <div className="home-local-overview-copy">
                             <h2 id="home-local-overview-title">
-                                <TextRevealByWord progress={scrollYProgress} reducedMotion={prefersReducedMotion} lines={["Encontre serviços para cuidar da casa e da rotina", "sem complicar o caminho.", "Explore categorias, conheça exemplos de demonstração e consulte os serviços publicados no AgiPerto."]} lineClassName="home-local-overview-line" />
+                                <TextRevealByWord progress={scrollYProgress} reducedMotion={prefersReducedMotion} lines={["Encontre serviços para cuidar da casa e da rotina", "sem complicar o caminho."]} lineClassName="home-local-overview-line" />
                             </h2>
+                            <p>
+                                Explore categorias, conheça exemplos de demonstração e consulte os serviços publicados no AgiPerto.
+                            </p>
                         </div>
 
                         <div ref={galleryRef} className="home-local-overview-gallery" role="group" aria-label="Imagens de serviços e exemplos do catálogo" aria-busy={loading}>
