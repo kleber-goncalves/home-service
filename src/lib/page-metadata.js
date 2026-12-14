@@ -46,7 +46,7 @@ export function resolvePageMetadata(route) {
         };
     }
 
-    if (/^\\/servicos\\/[^/]+$/.test(pathname)) {
+    if (pathname.startsWith("/servicos/") && pathname.split("/").length === 3) {
         return {
             title: `Detalhes do serviço | ${SITE_NAME}`,
             description: "Consulte informações, atendimento e detalhes de serviços disponíveis no AgiPerto.",
@@ -55,7 +55,7 @@ export function resolvePageMetadata(route) {
         };
     }
 
-    if (/^\\/profissionais\\/[^/]+$/.test(pathname)) {
+    if (pathname.startsWith("/profissionais/") && pathname.split("/").length === 3) {
         return {
             title: `Perfil profissional | ${SITE_NAME}`,
             description: "Conheça o perfil, a apresentação e os serviços publicados por este profissional no AgiPerto.",

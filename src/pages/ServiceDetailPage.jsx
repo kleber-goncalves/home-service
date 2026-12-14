@@ -25,14 +25,23 @@ export default function ServiceDetailPage({ serviceId }) {
         : "";
 
     useEffect(() => {
-        if (!service) return;
+        if (catalog.loading) return;
+        if (!service) {
+            applyPageMetadata({
+                title: "Serviço não encontrado | AgiPerto",
+                description: "O serviço solicitado não está disponível no catálogo público do AgiPerto.",
+                canonical: window.location.pathname,
+                robots: "noindex, nofollow",
+            });
+            return;
+        }
         applyPageMetadata({
             title: `${service.title} | AgiPerto`,
             description: service.description || `Consulte detalhes do serviço ${service.title} no AgiPerto.`,
             canonical: window.location.pathname,
             robots: service.isDemo ? "noindex, nofollow" : "index, follow",
         });
-    }, [service]);
+    }, [service, catalog.loading]);
 
     return (
         <>

@@ -70,6 +70,15 @@ export default function PublicProfessionalPage({ professionalId }) {
     }, [professionalId]);
 
     useEffect(() => {
+        if (status === "not-found") {
+            applyPageMetadata({
+                title: "Profissional não encontrado | AgiPerto",
+                description: "O perfil solicitado não está disponível no catálogo público do AgiPerto.",
+                canonical: window.location.pathname,
+                robots: "noindex, nofollow",
+            });
+            return;
+        }
         if (!professional || status !== "ready") return;
         applyPageMetadata({
             title: `${professional.name} | Profissional no AgiPerto`,
