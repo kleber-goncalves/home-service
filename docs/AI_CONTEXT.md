@@ -714,9 +714,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** fe84e6e240a8de9d7d8c71e239c9259e868de691
-- **Data do commit:** 2026-12-14T14:16:05-03:00
-- **Mensagem do commit:** feat(runtime): proteger ativação do backend em Production
+- **Commit de referência:** f0acbf80eb02abd399c2161fd51618615b5ef369
+- **Data do commit:** 2026-12-14T14:16:19-03:00
+- **Mensagem do commit:** test(runtime): cobrir opt-in seguro de Production
 - **Branch desta execução:** main
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 18
@@ -904,13 +904,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| f0acbf8 | 2026-12-14 | test(runtime): cobrir opt-in seguro de Production |
+| 83d4b33 | 2026-12-14 | docs(ai-context): atualizar snapshot automaticamente |
 | fe84e6e | 2026-12-14 | feat(runtime): proteger ativação do backend em Production |
 | b2a4602 | 2026-12-14 | feat(runtime): proteger ativação do backend em Production |
 | aebb539 | 2026-12-14 | feat(runtime): proteger ativação do backend em Production |
 | 53d7846 | 2026-12-14 | feat(runtime): proteger ativação do backend em Production |
 | 672792a | 2026-12-14 | feat(runtime): adicionar opt-in explícito para backend em production |
 | 3ea7cb0 | 2026-12-14 | docs(ai-context): atualizar snapshot automaticamente |
-| b2e4e8a | 2026-12-14 | docs(readme): documentar projeto AgiPerto |
-| 7b3d444 | 2026-12-14 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
