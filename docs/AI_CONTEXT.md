@@ -716,13 +716,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** d5adaa3d0537f1d580695934822275ad01c5c15f
-- **Data do commit:** 2026-12-14T16:35:31-03:00
-- **Mensagem do commit:** test(ui): include password strength regression tests
+- **Commit de referência:** c758ef93218bbd32113780ee689983d5f8b1d794
+- **Data do commit:** 2026-12-14T16:50:12-03:00
+- **Mensagem do commit:** feat(auth): add Zod validation to login and registration
 - **Branch desta execução:** main
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 18
-- **Dependências de runtime:** 9
+- **Dependências de runtime:** 10
 - **Dependências de desenvolvimento:** 11
 - **Workflows:** 2
 - **Scripts de automação:** 3
@@ -746,7 +746,7 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 | npm run test:images | node --test tests/images/upload-gateway.test.js tests/images/image-api.test.js tests/images/public-image-gateway.test.js tests/images/managed-image-gateway.test.js |
 | npm run test:public-catalog | node --test tests/public-catalog/public-catalog.test.js tests/public-catalog/public-catalog-cache.test.js tests/public-catalog/public-professionals.test.js |
 | npm run test:professional-services | node --test tests/professional-services/professional-service-utils.test.js tests/professional-services/service-pricing.test.js |
-| npm run test:ui-effects | node --test tests/ui/interactive-fill.test.js tests/ui/navigation-scroll.test.js tests/ui/auth-login-progress.test.js tests/ui/password-strength.test.js |
+| npm run test:ui-effects | node --test tests/ui/interactive-fill.test.js tests/ui/navigation-scroll.test.js tests/ui/auth-login-progress.test.js tests/ui/password-strength.test.js tests/ui/auth-schema.test.js |
 | npm run test:service-quote | node --test tests/service-quote/service-quote.test.js |
 | npm run test:cities | node --test tests/cities/city-api.test.js |
 
@@ -774,6 +774,7 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 | react | ^19.3.1 |
 | react-dom | ^19.3.1 |
 | recharts | ^3.11.2 |
+| zod | ^4.6.7 |
 
 ### Dependências de desenvolvimento
 
@@ -888,6 +889,7 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 - src/pages/PublicProfessionalPage.jsx
 - src/pages/ServiceDetailPage.jsx
 - src/pages/ServicesPage.jsx
+- src/schemas/auth-schema.js
 - src/services/app-api.js
 - src/services/city-api.js
 - src/services/image-api.js
@@ -902,19 +904,20 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 - src/hooks/
 - src/lib/
 - src/pages/
+- src/schemas/
 - src/services/
 
 ### Oito commits recentes até o commit de referência
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| c758ef9 | 2026-12-14 | feat(auth): add Zod validation to login and registration |
+| 6a8761c | 2026-12-14 | docs(ai-context): atualizar snapshot automaticamente |
+| 2c075fa | 2026-12-14 | docs(ai-context): atualizar snapshot automaticamente |
 | d5adaa3 | 2026-12-14 | test(ui): include password strength regression tests |
 | 98466ff | 2026-12-14 | style(auth): style password visibility and strength feedback |
 | f4a674b | 2026-12-14 | feat(auth): integrate password visibility and feedback |
 | e3372ec | 2026-12-14 | test(auth): cover password strength estimator |
 | 3e96295 | 2026-12-14 | feat(auth): add local password strength estimator |
-| ad481da | 2026-12-14 | feat(auth): add reusable password visibility control |
-| 744ca8c | 2026-12-14 | docs(ai-context): atualizar snapshot automaticamente |
-| cb45b21 | 2026-12-14 | feat(home): atualizar introdução da visão geral dos serviços e adicionar estilo para telas ultracompactas |
 
 <!-- END AUTO-GENERATED SECTION -->
