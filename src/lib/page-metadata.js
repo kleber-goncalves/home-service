@@ -87,7 +87,7 @@ export function applyPageMetadata(metadata) {
 
     const canonicalUrl = new URL(metadata.canonical || window.location.pathname, window.location.origin).href;
     const imageUrl = new URL(metadata.image || DEFAULT_IMAGE, window.location.origin).href;
-    const description = String(metadata.description || "").replace(/\\s+/g, " ").trim().slice(0, 160);
+    const description = String(metadata.description || "").trim().slice(0, 160);
     document.title = metadata.title;
 
     upsertMeta("name", "description", description);

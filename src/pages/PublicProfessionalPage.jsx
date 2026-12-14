@@ -20,8 +20,8 @@ import { applyPageMetadata } from "@/lib/page-metadata";
 const PAGE_SIZE = 12;
 
 function createWhatsappUrl(phone, professionalName) {
-    const digits = String(phone || "").replace(/\\D/g, "");
-    if (!/^55\\d{10,11}$/.test(digits)) return null;
+    const digits = Array.from(String(phone || "")).filter((character) => character >= "0" && character <= "9").join("");
+    if (!/^55[0-9]{10,11}$/.test(digits)) return null;
     const message = encodeURIComponent(`Olá! Encontrei seu perfil, ${professionalName}, no AgiPerto e gostaria de mais informações sobre seus serviços.`);
     return `https://wa.me/${digits}?text=${message}`;
 }
