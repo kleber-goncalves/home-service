@@ -9,6 +9,7 @@ import { Buffer } from "node:buffer";
 import process from "node:process";
 import { argon2id } from "hash-wasm";
 import { Profissional, Servico } from "./domain-entities.js";
+import { isApplicationRuntimeEnabled } from "./app-runtime-access.js";
 
 const COOKIE_NAME = "__Host-conecta_local_session";
 const COOKIE_IDLE_SECONDS = 30 * 60;
@@ -394,8 +395,8 @@ export function createAppHandler({
             return fail(null, "METHOD_NOT_ALLOWED", "Esta rota aceita somente POST.", 405);
         }
 
-        if (env.VERCEL_ENV !== "preview") {
-            return fail(null, "APP_DEMO_DISABLED", "O protótipo está habilitado somente em Preview.", 404);
+        if (!isApplicationRuntimeEnabled(env)) {
+            return fail(null, "APP_DEMO_DISABLED", "O protótipo não está habilitado neste ambiente.", 404);
         }
 
         const allowedOrigin = parseAllowedOrigin(env.CONECTA_LOCAL_ALLOWED_ORIGIN);
