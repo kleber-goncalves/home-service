@@ -13872,3 +13872,179 @@ button.ui-button.ui-button--primary.ui-button--default.sair_minha_conta {
         flex-direction: column;
     }
 }
+
+/* Ultracompact mobile layouts — preserve readable controls below 350px. */
+@media (max-width: 349px) {
+    /* Home search: give the location field and action their own full-width rows. */
+    .hero-search-form {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+            "service"
+            "location"
+            "submit";
+        gap: 8px;
+    }
+
+    .hero-search-form > .search-field--location {
+        min-height: 58px;
+        align-items: center;
+        gap: 9px;
+        padding: 8px 10px;
+    }
+
+    .hero-search-form > .search-field--location .search-field-copy {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .hero-search-form > .search-field--location .search-field-copy > span {
+        font-size: 0.72rem;
+        white-space: normal;
+    }
+
+    .hero-search-form > .search-field--location .city-picker__search {
+        min-height: 40px;
+        padding-right: 9px;
+        padding-left: 9px;
+    }
+
+    .hero-search-form > .search-field--location .city-picker__search input {
+        min-height: 38px;
+        font-size: 0.82rem;
+    }
+
+    .hero-search-form > .search-submit {
+        grid-area: submit;
+        width: 100%;
+        min-width: 0;
+        min-height: 48px;
+        margin-top: 0;
+    }
+
+    /* Registration progress: keep all three steps visible without narrow text columns. */
+    .auth-register-progress-list {
+        gap: 4px;
+    }
+
+    .auth-register-progress-step {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto auto;
+        justify-items: center;
+        align-content: start;
+        gap: 5px;
+        padding: 6px 3px;
+        text-align: center;
+    }
+
+    .auth-register-progress-number {
+        width: 25px;
+        height: 25px;
+    }
+
+    .auth-register-progress-label {
+        font-size: 0.61rem;
+        line-height: 1.25;
+        text-align: center;
+        overflow-wrap: anywhere;
+    }
+
+    /* Public professional cards: separate identity from the full-width action. */
+    .professional-directory-card-top {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .professional-directory-identity {
+        gap: 10px;
+    }
+
+    .professional-directory-avatar {
+        width: 58px;
+        height: 58px;
+        flex-basis: 58px;
+    }
+
+    .professional-directory-person h3 {
+        font-size: 0.9rem;
+        line-height: 1.3;
+        overflow-wrap: anywhere;
+    }
+
+    .professional-directory-person p {
+        min-width: 0;
+        line-height: 1.4;
+        overflow-wrap: anywhere;
+    }
+
+    .professional-directory-card-action {
+        width: 100%;
+        min-height: 42px;
+        margin-left: 0;
+    }
+
+    .professional-directory-card-meta {
+        gap: 9px;
+    }
+
+    .professional-directory-card-meta > div {
+        gap: 5px;
+    }
+
+    .professional-directory-card-meta > div > span {
+        font-size: 0.65rem;
+    }
+
+    .professional-directory-card-meta strong {
+        font-size: 0.7rem;
+    }
+
+    /* Keep the professional dashboard content away from the viewport edges. */
+    .professional-dashboard-content {
+        padding-right: 10px;
+        padding-left: 10px;
+    }
+
+    .professional-dashboard-page-heading {
+        padding-right: 13px;
+        padding-left: 13px;
+    }
+
+    .professional-dashboard-page-heading-top {
+        gap: 10px;
+    }
+
+    .professional-dashboard-menu-toggle {
+        width: 40px;
+        height: 40px;
+        flex-basis: 40px;
+    }
+
+    .professional-dashboard-kpis {
+        gap: 7px;
+    }
+
+    .professional-dashboard-kpi-conteudo {
+        padding-right: 10px;
+        padding-left: 10px;
+    }
+
+    .professional-dashboard-kpi-label {
+        font-size: 0.56rem;
+        line-height: 1.35;
+    }
+
+    .professional-dashboard-kpi small {
+        font-size: 0.52rem;
+        line-height: 1.35;
+    }
+
+    .professional-dashboard-heading-actions {
+        flex-direction: column;
+    }
+
+    .professional-dashboard-heading-actions .ui-button {
+        width: 100%;
+    }
+}
+
