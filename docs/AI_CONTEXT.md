@@ -714,10 +714,10 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 4f48e6f55fb85b8150a548b1efbfa68291dcf87a
-- **Data do commit:** 2026-12-14T13:51:55-03:00
-- **Mensagem do commit:** docs(project): sincronizar documentação com estado atual
-- **Branch desta execução:** dev
+- **Commit de referência:** abca7a321265be36971bc21e835f0ab5de5dc50a
+- **Data do commit:** 2026-12-14T13:54:48-03:00
+- **Mensagem do commit:** Merge pull request #89 from kleber-goncalves/dev
+- **Branch desta execução:** main
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 18
 - **Dependências de runtime:** 9
@@ -904,13 +904,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| abca7a3 | 2026-12-14 | Merge pull request #89 from kleber-goncalves/dev |
+| 754a464 | 2026-12-14 | docs(ai-context): atualizar snapshot automaticamente |
 | 4f48e6f | 2026-12-14 | docs(project): sincronizar documentação com estado atual |
 | ceab042 | 2026-12-14 | docs(ai-context): atualizar snapshot automaticamente |
 | 03acb17 | 2026-12-14 | refactor(professionals): atualizar títulos e remover elementos desnecessários nas seções de perfil e recomendações |
 | 104fdb8 | 2026-12-11 | docs(ai-context): atualizar snapshot automaticamente |
 | f6f55ea | 2026-12-11 | fix(professionals): corrigir normalização e documentar rotas |
 | be4a293 | 2026-12-11 | docs(ai-context): atualizar snapshot automaticamente |
-| 75ab008 | 2026-12-11 | feat(professionals): adicionar recomendações e diretório público |
-| 9312c32 | 2026-12-11 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
