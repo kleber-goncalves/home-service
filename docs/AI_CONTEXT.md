@@ -664,6 +664,7 @@ Em falhas: informar estado de carregamento/sucesso/erro; não declarar sucesso a
 - Centralize chamadas ao Apps Script em uma camada de serviços.
 - Não duplicar regras de validação entre telas; valide também no backend.
 - Login e cadastro usam schemas Zod em `src/schemas/auth-schema.js`, compartilhados pelas etapas do formulário e pelos testes de unidade. A validação no navegador melhora a experiência, mas não substitui as validações autoritativas do gateway/Apps Script.
+- O WhatsApp do cadastro usa a máscara em `src/lib/phone-mask.js`, aplicada durante a digitação com preservação da posição do cursor. Os botões de login e de avanço/cadastro ficam desabilitados quando há feedback de erro Zod nos campos visíveis da etapa; erros são revalidados durante a correção. A seleção de cidade participa da mesma validação.
 - Preservar a política de senha do servidor (NFC, 15–128 pontos de código, limite UTF-8 e rejeição de caracteres de controle), o hash Argon2id, os payloads de `auth.register`/`auth.login`, a sessão e o CSRF.
 - Use estados claros para carregamento, sucesso, vazio e erro.
 - Trate falhas de rede e respostas inválidas sem expor detalhes internos.

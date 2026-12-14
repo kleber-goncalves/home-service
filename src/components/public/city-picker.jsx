@@ -20,6 +20,8 @@ export default function CityPicker({
     disabled = false,
     placeholder = "Digite o nome do município ou UF",
     ariaLabel = "Pesquisar município",
+    ariaInvalid = false,
+    ariaDescribedBy,
     className = "",
 }) {
     const baseId = useId();
@@ -195,6 +197,8 @@ export default function CityPicker({
                         disabled={disabled}
                         role="combobox"
                         aria-label={ariaLabel}
+                        aria-invalid={ariaInvalid}
+                        aria-describedby={ariaDescribedBy}
                         aria-autocomplete="list"
                         aria-expanded={visibleResults.length > 0}
                         aria-controls={listId}

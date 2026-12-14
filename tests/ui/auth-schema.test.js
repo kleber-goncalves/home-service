@@ -3,6 +3,7 @@ import test from "node:test";
 import {
     loginSchema,
     registerContactSchema,
+    registerFieldSchemas,
     registerPersonalSchema,
     registerSchema,
     registerSecuritySchema,
@@ -75,6 +76,11 @@ test("telefone brasileiro com código do país também é aceito", () => {
         presentation: "Atuo com reformas residenciais.",
         cityId: "cidade-001",
     }).success, true);
+});
+
+test("o campo de cidade usa o mesmo schema de cadastro ao validar individualmente", () => {
+    assert.equal(registerFieldSchemas.cityId.safeParse("cidade-001").success, true);
+    assert.equal(registerFieldSchemas.cityId.safeParse("").success, false);
 });
 
 test("cadastro exige apresentação entre 10 e 500 caracteres", () => {

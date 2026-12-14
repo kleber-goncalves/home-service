@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import PasswordInput from "@/components/ui/password-input";
 import { getPasswordStrength } from "@/lib/password-strength";
+import { formatBrazilianPhoneInput } from "@/lib/phone-mask";
 import {
     loginFieldSchemas,
     loginSchema,
@@ -33,6 +34,14 @@ const EMPTY_REGISTER = {
     passwordConfirmation: "",
 };
 
+const REGISTER_STEP_FIELDS = Object.freeze({
+    1: Object.freeze(["fullName", "publicName"]),
+    2: Object.freeze(["email", "whatsapp", "presentation", "cityId"]),
+    3: Object.freeze(["password", "passwordConfirmation"]),
+});
+const ALL_REGISTER_FIELDS = Object.values(REGISTER_STEP_FIELDS).flat();
+const LOGIN_FIELDS = Object.freeze(["email", "password"]);
+
 const EMPTY_SERVICE = {
     title: "",
     categoryId: "",
@@ -58,6 +67,33 @@ function clearFieldErrors(current, fields) {
     return next;
 }
 
+function hasField(current, field) {
+    return Object.prototype.hasOwnProperty.call(current, field);
+}
+
+function getRegisterFieldMessage(fieldName, value, formValues) {
+    const fieldSchema = registerFieldSchemas[fieldName];
+    if (!fieldSchema) return "";
+
+    const result = fieldSchema.safeParse(value);
+    if (!result.success) return result.error.issues[0]?.message || "Confira este campo.";
+
+    if (fieldName === "passwordConfirmation"
+        && formValues.password.normalize("NFC") !== value.normalize("NFC")) {
+        return "As senhas não coincidem.";
+    }
+
+    return "";
+}
+
+function getLoginFieldMessage(fieldName, value) {
+    const fieldSchema = loginFieldSchemas[fieldName];
+    if (!fieldSchema) return "";
+
+    const result = fieldSchema.safeParse(value);
+    return result.success ? "" : result.error.issues[0]?.message || "Confira este campo.";
+}
+
 export default function AuthDemoPage({ initialMode = "login" }) {
     const { user: currentUser, csrfToken, services, setServices, updateUser, establishSession, clearSession, logout: logoutSession, isLoading: authLoading } = useAuth();
     const toast = useToast();
@@ -77,9 +113,11 @@ export default function AuthDemoPage({ initialMode = "login" }) {
     const [catalog, setCatalog] = useState({ categories: [] });
     const [registerForm, setRegisterForm] = useState(EMPTY_REGISTER);
     const [registerErrors, setRegisterErrors] = useState({});
+    const [touchedRegisterFields, setTouchedRegisterFields] = useState({});
     const [registerCity, setRegisterCity] = useState(null);
     const [loginForm, setLoginForm] = useState({ email: "", password: "" });
     const [loginErrors, setLoginErrors] = useState({});
+    const [touchedLoginFields, setTouchedLoginFields] = useState({});
     const [verificationCode, setVerificationCode] = useState("");
     const [verificationCodeInput, setVerificationCodeInput] = useState("");
     const [pendingEmail, setPendingEmail] = useState("");
@@ -110,6 +148,13 @@ export default function AuthDemoPage({ initialMode = "login" }) {
     const removedServices = useMemo(() => services.filter((service) => service.status === "removed").length, [services]);
     const passwordStrength = getPasswordStrength(registerForm.password);
     const passwordConfirmationMatches = registerForm.password.normalize("NFC") === registerForm.passwordConfirmation.normalize("NFC");
+    const hasPasswordConfirmationMismatch = registerStep === 3
+        && Boolean(registerForm.passwordConfirmation)
+        && !passwordConfirmationMatches;
+    const hasRegisterStepErrors = (REGISTER_STEP_FIELDS[registerStep] || [])
+        .some((field) => Boolean(registerErrors[field]))
+        || hasPasswordConfirmationMismatch;
+    const hasLoginErrors = LOGIN_FIELDS.some((field) => Boolean(loginErrors[field]));
     const editingService = services.find((service) => service.id === editingServiceId) || null;
     const loadingPhase = showReadyTransition
         ? "ready"
@@ -187,48 +232,96 @@ export default function AuthDemoPage({ initialMode = "login" }) {
     }, [showReadyTransition]);
 
     function updateRegisterField(event) {
-        const { name, value } = event.target;
-        setRegisterForm((current) => ({ ...current, [name]: value }));
-        setRegisterErrors((current) => clearFieldErrors(current, name === "password" ? [name, "passwordConfirmation"] : [name]));
+        const { name } = event.target;
+        const input = event.currentTarget;
+        const rawValue = event.target.value;
+        let value = rawValue;
+        let caretPosition = null;
+
+        if (name === "whatsapp") {
+            const formatted = formatBrazilianPhoneInput(rawValue, input.selectionStart ?? rawValue.length);
+            value = formatted.value;
+            caretPosition = formatted.selectionStart;
+        }
+
+        const nextForm = { ...registerForm, [name]: value };
+        setRegisterForm(nextForm);
+
+        const affectedFields = name === "password" ? [name, "passwordConfirmation"] : [name];
+        setRegisterErrors((current) => {
+            const next = { ...current };
+
+            affectedFields.forEach((field) => {
+                const shouldValidate = touchedRegisterFields[field] || hasField(current, field);
+                if (!shouldValidate) return;
+
+                const message = getRegisterFieldMessage(field, nextForm[field], nextForm);
+                if (message) next[field] = message;
+                else delete next[field];
+            });
+
+            return next;
+        });
+
+        if (name === "whatsapp" && caretPosition !== null && value !== rawValue) {
+            window.requestAnimationFrame(() => {
+                if (document.activeElement === input) {
+                    input.setSelectionRange(caretPosition, caretPosition);
+                }
+            });
+        }
+
         setNotice(null);
     }
 
     function validateRegisterField(event) {
         const { name, value } = event.target;
-        const fieldSchema = registerFieldSchemas[name];
-        if (!fieldSchema) return;
+        if (!registerFieldSchemas[name]) return;
 
-        const result = fieldSchema.safeParse(value);
-        let message = result.success ? "" : result.error.issues[0]?.message || "Confira este campo.";
+        setTouchedRegisterFields((current) => ({ ...current, [name]: true }));
+        const affectedFields = name === "password"
+            && (touchedRegisterFields.passwordConfirmation || hasField(registerErrors, "passwordConfirmation"))
+            ? [name, "passwordConfirmation"]
+            : [name];
 
-        if (!message && name === "passwordConfirmation"
-            && registerForm.password.normalize("NFC") !== value.normalize("NFC")) {
-            message = "As senhas não coincidem.";
-        }
-
-        setRegisterErrors((current) => ({
-            ...current,
-            [name]: message || undefined,
-        }));
+        setRegisterErrors((current) => {
+            const next = { ...current };
+            affectedFields.forEach((field) => {
+                const message = getRegisterFieldMessage(field, field === name ? value : registerForm[field], registerForm);
+                if (message) next[field] = message;
+                else delete next[field];
+            });
+            return next;
+        });
     }
 
     function updateLoginField(event) {
         const { name, value } = event.target;
         setLoginForm((current) => ({ ...current, [name]: value }));
-        setLoginErrors((current) => clearFieldErrors(current, [name]));
+        setLoginErrors((current) => {
+            if (!touchedLoginFields[name] && !hasField(current, name)) return current;
+
+            const next = { ...current };
+            const message = getLoginFieldMessage(name, value);
+            if (message) next[name] = message;
+            else delete next[name];
+            return next;
+        });
         setNotice(null);
     }
 
     function validateLoginField(event) {
         const { name, value } = event.target;
-        const fieldSchema = loginFieldSchemas[name];
-        if (!fieldSchema) return;
+        if (!loginFieldSchemas[name]) return;
 
-        const result = fieldSchema.safeParse(value);
-        setLoginErrors((current) => ({
-            ...current,
-            [name]: result.success ? undefined : result.error.issues[0]?.message || "Confira este campo.",
-        }));
+        setTouchedLoginFields((current) => ({ ...current, [name]: true }));
+        const message = getLoginFieldMessage(name, value);
+        setLoginErrors((current) => {
+            const next = { ...current };
+            if (message) next[name] = message;
+            else delete next[name];
+            return next;
+        });
     }
 
     function updateProfileField(eventOrValue) {
@@ -241,6 +334,8 @@ export default function AuthDemoPage({ initialMode = "login" }) {
         setMode(nextMode);
         setRegisterErrors({});
         setLoginErrors({});
+        setTouchedRegisterFields({});
+        setTouchedLoginFields({});
         setNotice(null);
         setVerificationCode("");
         if (nextMode === "register") {
@@ -255,6 +350,11 @@ export default function AuthDemoPage({ initialMode = "login" }) {
         event.preventDefault();
 
         const stepSchema = registerStepSchemas[registerStep];
+        const fieldsInStep = REGISTER_STEP_FIELDS[registerStep] || [];
+        setTouchedRegisterFields((current) => ({
+            ...current,
+            ...Object.fromEntries(fieldsInStep.map((field) => [field, true])),
+        }));
         const validation = stepSchema.safeParse(registerForm);
         setRegisterErrors(getSchemaFieldErrors(validation));
 
@@ -281,6 +381,7 @@ export default function AuthDemoPage({ initialMode = "login" }) {
         const validation = registerSchema.safeParse(registerForm);
         if (!validation.success) {
             const fieldErrors = getSchemaFieldErrors(validation);
+            setTouchedRegisterFields(Object.fromEntries(ALL_REGISTER_FIELDS.map((field) => [field, true])));
             setRegisterErrors(fieldErrors);
 
             const fieldSteps = {
@@ -362,6 +463,7 @@ export default function AuthDemoPage({ initialMode = "login" }) {
     async function submitLogin(event) {
         event.preventDefault();
 
+        setTouchedLoginFields(Object.fromEntries(LOGIN_FIELDS.map((field) => [field, true])));
         const validation = loginSchema.safeParse(loginForm);
         if (!validation.success) {
             setLoginErrors(getSchemaFieldErrors(validation));
@@ -1070,12 +1172,20 @@ export default function AuthDemoPage({ initialMode = "login" }) {
                                             <CityPicker
                                                 initialSelectedCity={registerCity}
                                                 onSelect={(city) => {
+                                                    const cityId = city?.id || "";
+                                                    const message = getRegisterFieldMessage("cityId", cityId, { ...registerForm, cityId });
                                                     setRegisterCity(city);
-                                                    setRegisterForm((current) => ({ ...current, cityId: city?.id || "" }));
-                                                    setRegisterErrors((current) => clearFieldErrors(current, ["cityId"]));
+                                                    setRegisterForm((current) => ({ ...current, cityId }));
+                                                    setTouchedRegisterFields((current) => ({ ...current, cityId: true }));
+                                                    setRegisterErrors((current) => ({
+                                                        ...current,
+                                                        cityId: message || undefined,
+                                                    }));
                                                 }}
                                                 allowCep
                                                 disabled={busy}
+                                                ariaInvalid={Boolean(registerErrors.cityId)}
+                                                ariaDescribedBy={registerErrors.cityId ? "register-city-error" : undefined}
                                                 ariaLabel="Pesquisar cidade principal"
                                             />
                                             {registerErrors.cityId && <p id="register-city-error" className="auth-demo-field-error" role="alert">{registerErrors.cityId}</p>}
@@ -1137,7 +1247,7 @@ export default function AuthDemoPage({ initialMode = "login" }) {
                                             <ArrowLeft size={16} aria-hidden="true" /> Voltar
                                         </Button>
                                     )}
-                                    <Button type="submit" className="auth-demo-submit auth-register-continue" disabled={busy}>
+                                    <Button type="submit" className="auth-demo-submit auth-register-continue" disabled={busy || hasRegisterStepErrors}>
                                         {registerStep === 3 ? (busy ? "Gravando cadastro..." : "Criar minha conta") : "Continuar"}
                                         <ArrowRight size={17} aria-hidden="true" />
                                     </Button>
@@ -1164,7 +1274,7 @@ export default function AuthDemoPage({ initialMode = "login" }) {
                                     <PasswordInput id="login-password" name="password" autoComplete="current-password" placeholder="Digite sua senha fictícia" value={loginForm.password} onChange={updateLoginField} onBlur={validateLoginField} ariaInvalid={Boolean(loginErrors.password)} ariaDescribedBy={loginErrors.password ? "login-password-error" : undefined} required />
                                     {loginErrors.password && <p id="login-password-error" className="auth-demo-field-error" role="alert">{loginErrors.password}</p>}
                                 </div>
-                                <Button type="submit" className="auth-demo-submit" disabled={busy}>
+                                <Button type="submit" className="auth-demo-submit" disabled={busy || hasLoginErrors}>
                                     <span aria-live="polite" aria-atomic="true">{getLoginSubmitLabel(loginProgress)}</span>
                                     {shouldShowLoginSubmitArrow(loginProgress) && <ArrowRight size={17} aria-hidden="true" />}
                                 </Button>

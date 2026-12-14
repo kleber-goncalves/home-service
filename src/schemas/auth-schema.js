@@ -151,6 +151,7 @@ export const registerFieldSchemas = Object.freeze({
     email: emailSchema,
     whatsapp: whatsappSchema,
     presentation: presentationSchema,
+    cityId: cityIdSchema,
     password: passwordSchema,
     passwordConfirmation: passwordConfirmationSchema,
 });
