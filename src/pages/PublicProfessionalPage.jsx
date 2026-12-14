@@ -15,12 +15,13 @@ import { FAQSection } from "@/components/home/home-sections";
 import usePublicCatalog from "@/hooks/use-public-catalog";
 import { selectPublicProfessionals } from "@/lib/public-professionals";
 import ProfessionalRecommendations from "@/components/public/professional-recommendations";
+import { applyPageMetadata } from "@/lib/page-metadata";
 
 const PAGE_SIZE = 12;
 
 function createWhatsappUrl(phone, professionalName) {
-    const digits = String(phone || "").replace(/\D/g, "");
-    if (!/^55\d{10,11}$/.test(digits)) return null;
+    const digits = String(phone || "").replace(/\\D/g, "");
+    if (!/^55\\d{10,11}$/.test(digits)) return null;
     const message = encodeURIComponent(`Olá! Encontrei seu perfil, ${professionalName}, no AgiPerto e gostaria de mais informações sobre seus serviços.`);
     return `https://wa.me/${digits}?text=${message}`;
 }
@@ -67,6 +68,16 @@ export default function PublicProfessionalPage({ professionalId }) {
             cancelled = true;
         };
     }, [professionalId]);
+
+    useEffect(() => {
+        if (!professional || status !== "ready") return;
+        applyPageMetadata({
+            title: `${professional.name} | Profissional no AgiPerto`,
+            description: professional.presentation || `Conheça os serviços publicados por ${professional.name} no AgiPerto.`,
+            canonical: window.location.pathname,
+            robots: "index, follow",
+        });
+    }, [professional, status]);
 
     async function loadMoreServices() {
         if (nextOffset === null || loadingMore) return;

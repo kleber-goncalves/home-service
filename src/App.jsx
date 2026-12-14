@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useState } from "react";
 import { getCurrentRoute } from "@/lib/navigation";
+import { applyPageMetadata, resolvePageMetadata } from "@/lib/page-metadata";
 
 const AuthDemoPage = lazy(() => import("@/pages/AuthDemoPage"));
 const CategoriesPage = lazy(() => import("@/pages/CategoriesPage"));
@@ -37,6 +38,10 @@ export default function App() {
         window.addEventListener("popstate", handlePopState);
         return () => window.removeEventListener("popstate", handlePopState);
     }, []);
+
+    useEffect(() => {
+        applyPageMetadata(resolvePageMetadata(route));
+    }, [route]);
 
     const currentUrl = new URL(route, window.location.origin);
     const params = currentUrl.searchParams;

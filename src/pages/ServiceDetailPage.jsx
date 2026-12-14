@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowLeft, BriefcaseBusiness, MapPin, ChevronLeft, ChevronRight } from "lucide-react";
 import SiteHeader from "@/components/home/site-header";
 import SiteFooter from "@/components/public/site-footer";
@@ -12,6 +12,7 @@ import { ServiceDetailSkeleton } from "@/components/public/catalog-skeletons";
 import { FAQSection } from "@/components/home/home-sections";
 import { getServicePriceLabel } from "@/lib/service-pricing";
 import ServiceQuoteDialog from "@/components/public/service-quote-dialog";
+import { applyPageMetadata } from "@/lib/page-metadata";
 
 export default function ServiceDetailPage({ serviceId }) {
     const catalog = usePublicCatalog();
@@ -22,6 +23,16 @@ export default function ServiceDetailPage({ serviceId }) {
     const priceLabel = service && !service.isDemo
         ? getServicePriceLabel(service.priceMode, service.priceCents)
         : "";
+
+    useEffect(() => {
+        if (!service) return;
+        applyPageMetadata({
+            title: `${service.title} | AgiPerto`,
+            description: service.description || `Consulte detalhes do serviço ${service.title} no AgiPerto.`,
+            canonical: window.location.pathname,
+            robots: service.isDemo ? "noindex, nofollow" : "index, follow",
+        });
+    }, [service]);
 
     return (
         <>
