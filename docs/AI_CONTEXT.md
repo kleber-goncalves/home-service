@@ -714,9 +714,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** f4a674b68fc18a220003cb98987d2ddd3ab8671e
-- **Data do commit:** 2026-12-14T16:35:25-03:00
-- **Mensagem do commit:** feat(auth): integrate password visibility and feedback
+- **Commit de referência:** d5adaa3d0537f1d580695934822275ad01c5c15f
+- **Data do commit:** 2026-12-14T16:35:31-03:00
+- **Mensagem do commit:** test(ui): include password strength regression tests
 - **Branch desta execução:** main
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 18
@@ -906,13 +906,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| d5adaa3 | 2026-12-14 | test(ui): include password strength regression tests |
+| 98466ff | 2026-12-14 | style(auth): style password visibility and strength feedback |
 | f4a674b | 2026-12-14 | feat(auth): integrate password visibility and feedback |
 | e3372ec | 2026-12-14 | test(auth): cover password strength estimator |
 | 3e96295 | 2026-12-14 | feat(auth): add local password strength estimator |
 | ad481da | 2026-12-14 | feat(auth): add reusable password visibility control |
 | 744ca8c | 2026-12-14 | docs(ai-context): atualizar snapshot automaticamente |
 | cb45b21 | 2026-12-14 | feat(home): atualizar introdução da visão geral dos serviços e adicionar estilo para telas ultracompactas |
-| 0476de7 | 2026-12-14 | docs(ai-context): atualizar snapshot automaticamente |
-| 024ee51 | 2026-12-14 | docs(responsive): record compact pinned overview fix |
 
 <!-- END AUTO-GENERATED SECTION -->
