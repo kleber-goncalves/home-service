@@ -714,9 +714,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 024ee51877e5001193983df23e18f7d4130a2cb6
-- **Data do commit:** 2026-12-14T15:42:21-03:00
-- **Mensagem do commit:** docs(responsive): record compact pinned overview fix
+- **Commit de referência:** cb45b21acc1d9ac4cfdd63220716aa02f4abc0b9
+- **Data do commit:** 2026-12-14T16:21:08-03:00
+- **Mensagem do commit:** feat(home): atualizar introdução da visão geral dos serviços e adicionar estilo para telas ultracompactas
 - **Branch desta execução:** main
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 18
@@ -904,13 +904,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| cb45b21 | 2026-12-14 | feat(home): atualizar introdução da visão geral dos serviços e adicionar estilo para telas ultracompactas |
+| 0476de7 | 2026-12-14 | docs(ai-context): atualizar snapshot automaticamente |
 | 024ee51 | 2026-12-14 | docs(responsive): record compact pinned overview fix |
 | 60136d5 | 2026-12-14 | fix(responsive): fit pinned overview on short mobile screens |
 | 42816c0 | 2026-12-14 | docs(ai-context): atualizar snapshot automaticamente |
 | 007ebc8 | 2026-12-14 | fix(home): separate overview heading and description |
 | eece603 | 2026-12-14 | docs(ai-context): atualizar snapshot automaticamente |
 | 0601d45 | 2026-12-14 | docs(responsive): clarify historical audit scope |
-| cecec32 | 2026-12-14 | docs(ai-context): atualizar snapshot automaticamente |
-| a93eafe | 2026-12-14 | docs(responsive): record ultracompact main updates |
 
 <!-- END AUTO-GENERATED SECTION -->
