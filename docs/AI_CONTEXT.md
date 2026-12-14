@@ -714,8 +714,8 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** b2a4602f81a8b216b76dc6cf27d57f8dd1697995
-- **Data do commit:** 2026-12-14T14:16:02-03:00
+- **Commit de referência:** fe84e6e240a8de9d7d8c71e239c9259e868de691
+- **Data do commit:** 2026-12-14T14:16:05-03:00
 - **Mensagem do commit:** feat(runtime): proteger ativação do backend em Production
 - **Branch desta execução:** main
 - **Projeto declarado:** home-service@0.0.0
@@ -904,6 +904,7 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| fe84e6e | 2026-12-14 | feat(runtime): proteger ativação do backend em Production |
 | b2a4602 | 2026-12-14 | feat(runtime): proteger ativação do backend em Production |
 | aebb539 | 2026-12-14 | feat(runtime): proteger ativação do backend em Production |
 | 53d7846 | 2026-12-14 | feat(runtime): proteger ativação do backend em Production |
@@ -911,6 +912,5 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 | 3ea7cb0 | 2026-12-14 | docs(ai-context): atualizar snapshot automaticamente |
 | b2e4e8a | 2026-12-14 | docs(readme): documentar projeto AgiPerto |
 | 7b3d444 | 2026-12-14 | docs(ai-context): atualizar snapshot automaticamente |
-| 9229aa4 | 2026-12-14 | docs(readme): documentar projeto AgiPerto |
 
 <!-- END AUTO-GENERATED SECTION -->
