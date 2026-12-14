@@ -160,3 +160,29 @@ A validação complementar deve incluir a abertura do menu, resultados do seleto
 
 
 **Nota de leitura histórica:** a seção 9 registra os limites e o estado da auditoria original de 30/11/2026. As referências daquela seção a alterações exclusivas em `dev`, integração apenas em Preview e ausência de mudanças em `main` não descrevem o estado posterior. Para a revisão responsiva de 14/12/2026, prevalecem o escopo e as evidências da seção 10.
+
+## 11. Correção do painel fixo `home-local-overview` em telas ultracompactas (14/12/2026)
+
+**Arquivos alterados:**
+- `src/components/home/local-service-overview.jsx`
+- `src/index.css`
+
+### Ajustes implementados
+
+- O título animado passou a conter somente a mensagem principal: “Encontre serviços para cuidar da casa e da rotina sem complicar o caminho.”
+- A frase explicativa sobre categorias, exemplos e catálogo foi movida para um parágrafo próprio. Com isso, deixa de ocupar a mesma hierarquia tipográfica e de participar da sequência de revelação do título.
+- Para viewports com largura de até 380 px e altura de até 700 px, o painel sticky recebe altura limitada a `100svh`, composição em uma coluna, espaçamento reduzido e tipografia compactada com moderação.
+- A galeria foi reduzida nessa faixa para liberar área vertical sem remover imagens ou desativar as animações.
+- A trilha de rolagem e os efeitos GSAP/Framer Motion foram preservados. Não foi alterada a configuração global de movimento reduzido.
+
+### Critério de validação
+
+A mudança precisa ser conferida visualmente em navegador nos viewports:
+- 349 × 643
+- 340 × 620
+- 320 × 568
+
+Verificar se o painel inteiro cabe na viewport durante o sticky, se o pin começa sem o texto já ter saído da tela, se a revelação do título termina corretamente e se a galeria não encosta ou sobrepõe o texto.
+
+**Estado:** implementação registrada; homologação visual manual ainda pendente. Build e CI verificam compilação, lint e testes automatizados, mas não comprovam o comportamento visual do sticky em cada viewport.
+
