@@ -2,7 +2,7 @@ const SITE_NAME = "AgiPerto";
 const DEFAULT_IMAGE = "/preview.png";
 
 function normalizePath(pathname) {
-    return pathname.replace(/\\/+$/, "") || "/";
+    return pathname.replace(/\/+$/, "") || "/";
 }
 
 export function resolvePageMetadata(route) {
@@ -87,15 +87,16 @@ export function applyPageMetadata(metadata) {
 
     const canonicalUrl = new URL(metadata.canonical || window.location.pathname, window.location.origin).href;
     const imageUrl = new URL(metadata.image || DEFAULT_IMAGE, window.location.origin).href;
+    const description = String(metadata.description || "").replace(/\\s+/g, " ").trim().slice(0, 160);
     document.title = metadata.title;
 
-    upsertMeta("name", "description", metadata.description);
+    upsertMeta("name", "description", description);
     upsertMeta("name", "robots", metadata.robots || "index, follow");
     upsertMeta("property", "og:type", "website");
     upsertMeta("property", "og:site_name", SITE_NAME);
     upsertMeta("property", "og:locale", "pt_BR");
     upsertMeta("property", "og:title", metadata.title);
-    upsertMeta("property", "og:description", metadata.description);
+    upsertMeta("property", "og:description", description);
     upsertMeta("property", "og:url", canonicalUrl);
     upsertMeta("property", "og:image", imageUrl);
     upsertMeta("property", "og:image:width", "1848");
@@ -104,7 +105,7 @@ export function applyPageMetadata(metadata) {
     upsertMeta("property", "og:image:alt", "Imagem de compartilhamento do AgiPerto");
     upsertMeta("name", "twitter:card", "summary_large_image");
     upsertMeta("name", "twitter:title", metadata.title);
-    upsertMeta("name", "twitter:description", metadata.description);
+    upsertMeta("name", "twitter:description", description);
     upsertMeta("name", "twitter:image", imageUrl);
 
     let canonical = document.head.querySelector('link[rel="canonical"]');
