@@ -714,9 +714,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 34785bd095e163073ec405079adb51f2180fefe5
-- **Data do commit:** 2026-12-14T14:17:08-03:00
-- **Mensagem do commit:** docs(architecture): registrar gate e isolamento de Production
+- **Commit de referência:** 908fe98a5e0c4fcb2028c87a6e0484b1c87b27e0
+- **Data do commit:** 2026-12-14T14:24:19-03:00
+- **Mensagem do commit:** docs: document shared Apps Script for dev and main
 - **Branch desta execução:** main
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 18
@@ -904,13 +904,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| 908fe98 | 2026-12-14 | docs: document shared Apps Script for dev and main |
+| 105d9c8 | 2026-12-14 | docs(ai-context): atualizar snapshot automaticamente |
+| 47bb36a | 2026-12-14 | docs(ai-context): atualizar snapshot automaticamente |
 | 34785bd | 2026-12-14 | docs(architecture): registrar gate e isolamento de Production |
 | 4fa3d23 | 2026-12-14 | docs(deploy): documentar conexão isolada do backend Production |
 | 53954f9 | 2026-12-14 | docs(ai-context): atualizar snapshot automaticamente |
 | ced2f15 | 2026-12-14 | docs(ai-context): atualizar snapshot automaticamente |
 | f0acbf8 | 2026-12-14 | test(runtime): cobrir opt-in seguro de Production |
-| 83d4b33 | 2026-12-14 | docs(ai-context): atualizar snapshot automaticamente |
-| fe84e6e | 2026-12-14 | feat(runtime): proteger ativação do backend em Production |
-| b2a4602 | 2026-12-14 | feat(runtime): proteger ativação do backend em Production |
 
 <!-- END AUTO-GENERATED SECTION -->
