@@ -1,11 +1,17 @@
-import { useEffect, useMemo, useState } from "react";
-import {
-    ArrowLeft, ArrowRight, Check, Info, LockKeyhole, LogOut,
-    Mail, Plus, ShieldCheck, UserRound, Wrench, X,
-} from "lucide-react";
+import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from "react";
+import ScrollReveal from "@/components/ui/scroll-reveal";
+import { ArrowLeft, ArrowRight, Check, Info, LockKeyhole, Mail, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import CityPicker from "@/components/public/city-picker";
+import ProfessionalDashboardSkeleton from "@/components/professional/professional-dashboard-skeleton";
+import MorphLoading from "@/components/ui/morph-loading";
 import { appRequest } from "@/services/app-api";
+import { useAuth } from "@/hooks/use-auth";
+import { useToast } from "@/hooks/use-toast";
+import { formatServicePriceInput, isServicePriceModeWithValue, parseServicePriceInput } from "@/lib/service-pricing";
+import { LOGIN_PROGRESS, LOGIN_READY_DISPLAY_MS, getLoginSubmitLabel, shouldShowLoginSubmitArrow } from "@/lib/auth-login-progress";
+const ProfessionalDashboardPage = lazy(() => import("@/pages/ProfessionalDashboardPage"));
 
 const EMPTY_REGISTER = {
     fullName: "",
@@ -22,6 +28,9 @@ const EMPTY_SERVICE = {
     title: "",
     categoryId: "",
     description: "",
+    priceMode: "not_informed",
+    priceValue: "",
+    cityIds: [],
 };
 
 function getPasswordValidation(password) {
@@ -42,32 +51,79 @@ function getPasswordValidation(password) {
     return hasControlCharacter ? "A senha não pode conter caracteres de controle." : "";
 }
 
-function formatStatus(status) {
-    return status === "published" ? "Publicado" : "Em pausa";
-}
-
 export default function AuthDemoPage({ initialMode = "login" }) {
+    const { user: currentUser, csrfToken, services, setServices, updateUser, establishSession, clearSession, logout: logoutSession, isLoading: authLoading } = useAuth();
+    const toast = useToast();
+    const setNotice = useCallback((nextNotice) => {
+        if (!nextNotice) return;
+        const title = nextNotice.title || "Aviso";
+        const isFailure = /^(não foi possível|falha ao|erro ao)/i.test(title);
+        const type = isFailure
+            ? "error"
+            : ["success", "error", "warning", "info"].includes(nextNotice.tone)
+                ? nextNotice.tone
+                : "info";
+        toast[type](title, nextNotice.message || "");
+    }, [toast]);
     const [mode, setMode] = useState(initialMode === "register" ? "register" : "login");
-    const [catalog, setCatalog] = useState({ categories: [], cities: [] });
+    const [registerStep, setRegisterStep] = useState(1);
+    const [catalog, setCatalog] = useState({ categories: [] });
     const [registerForm, setRegisterForm] = useState(EMPTY_REGISTER);
+    const [registerCity, setRegisterCity] = useState(null);
     const [loginForm, setLoginForm] = useState({ email: "", password: "" });
     const [verificationCode, setVerificationCode] = useState("");
     const [verificationCodeInput, setVerificationCodeInput] = useState("");
     const [pendingEmail, setPendingEmail] = useState("");
-    const [csrfToken, setCsrfToken] = useState("");
-    const [currentUser, setCurrentUser] = useState(null);
-    const [services, setServices] = useState([]);
     const [newService, setNewService] = useState(EMPTY_SERVICE);
+    const [initialServiceForm, setInitialServiceForm] = useState(null);
     const [showServiceForm, setShowServiceForm] = useState(false);
-    const [notice, setNotice] = useState(null);
+    const [editingServiceId, setEditingServiceId] = useState(null);
+    const [serviceFormError, setServiceFormError] = useState(null);
     const [pageLoading, setPageLoading] = useState(true);
+    const [showReadyTransition, setShowReadyTransition] = useState(false);
     const [busy, setBusy] = useState(false);
-    const [catalogReady, setCatalogReady] = useState(false);
+    const [loginProgress, setLoginProgress] = useState(LOGIN_PROGRESS.IDLE);
+    const [isEditingProfile, setIsEditingProfile] = useState(false);
+    const [profileForm, setProfileForm] = useState({
+        fullName: "",
+        publicName: "",
+        whatsapp: "",
+        presentation: "",
+        cityId: "",
+    });
+    const [isEmailChangeOpen, setIsEmailChangeOpen] = useState(false);
+    const [emailChangeForm, setEmailChangeForm] = useState({ currentPassword: "", newEmail: "" });
+    const [pendingEmailChange, setPendingEmailChange] = useState(null);
+    const [emailChangeCodeInput, setEmailChangeCodeInput] = useState("");
 
-    const activeServices = useMemo(
-        () => services.filter((service) => service.status === "published").length,
-        [services],
-    );
+    const activeServices = useMemo(() => services.filter((service) => service.status === "published").length, [services]);
+    const pausedServices = useMemo(() => services.filter((service) => service.status === "paused").length, [services]);
+    const removedServices = useMemo(() => services.filter((service) => service.status === "removed").length, [services]);
+    const editingService = services.find((service) => service.id === editingServiceId) || null;
+    const loadingPhase = showReadyTransition
+        ? "ready"
+        : pageLoading !== authLoading
+            ? "almost"
+            : "loading";
+    const loadingCopy = loadingPhase === "ready"
+        ? {
+            title: "Pronto!",
+            description: "Finalizamos as verificações. Vamos abrir o AgiPerto.",
+        }
+        : loadingPhase === "almost"
+            ? authLoading
+                ? {
+                    title: "Quase lá...",
+                    description: "A consulta do catálogo terminou. Estamos conferindo sua sessão.",
+                }
+                : {
+                    title: "Quase lá...",
+                    description: "Sua sessão já foi verificada. Estamos finalizando a consulta do catálogo.",
+                }
+            : {
+                title: "Carregando...",
+                description: "Estamos preparando os serviços e conferindo seu acesso.",
+            };
 
     useEffect(() => {
         let active = true;
@@ -76,14 +132,9 @@ export default function AuthDemoPage({ initialMode = "login" }) {
             try {
                 const data = await appRequest("public.catalog");
                 if (active) {
-                    setCatalog(data || { categories: [], cities: [] });
-                    setCatalogReady(true);
-                    if (data?.cities?.[0]?.id) {
-                        setRegisterForm((current) => ({
-                            ...current,
-                            cityId: current.cityId || data.cities[0].id,
-                        }));
-                    }
+                    setCatalog({
+                        categories: Array.isArray(data?.categories) ? data.categories : [],
+                    });
                     if (data?.categories?.[0]?.id) {
                         setNewService((current) => ({
                             ...current,
@@ -99,25 +150,30 @@ export default function AuthDemoPage({ initialMode = "login" }) {
                         tone: "warning",
                     });
                 }
-            }
-
-            try {
-                const session = await appRequest("auth.me");
-                if (active && session?.authenticated) {
-                    setCurrentUser(session.user);
-                    setServices(session.services || []);
-                    setCsrfToken(session.csrfToken || "");
-                }
-            } catch {
-                // Visitante sem sessão: permanece na tela de acesso.
             } finally {
                 if (active) setPageLoading(false);
             }
         }
 
         initialize();
-        return () => { active = false; };
+        return () => {
+            active = false;
+        };
     }, []);
+
+    useEffect(() => {
+        if (pageLoading || authLoading) return undefined;
+
+        const timeoutId = window.setTimeout(() => setShowReadyTransition(true), 0);
+        return () => window.clearTimeout(timeoutId);
+    }, [pageLoading, authLoading]);
+
+    useEffect(() => {
+        if (!showReadyTransition) return undefined;
+
+        const timeoutId = window.setTimeout(() => setShowReadyTransition(false), 560);
+        return () => window.clearTimeout(timeoutId);
+    }, [showReadyTransition]);
 
     function updateRegisterField(event) {
         const { name, value } = event.target;
@@ -131,15 +187,48 @@ export default function AuthDemoPage({ initialMode = "login" }) {
         setNotice(null);
     }
 
+    function updateProfileField(eventOrValue) {
+        const { name, value } = eventOrValue.target || eventOrValue;
+        setProfileForm((current) => ({ ...current, [name]: value }));
+        setNotice(null);
+    }
+
     function switchMode(nextMode) {
         setMode(nextMode);
         setNotice(null);
         setVerificationCode("");
         if (nextMode === "register") {
+            setRegisterStep(1);
             setRegisterForm((current) => ({ ...current, password: "", passwordConfirmation: "" }));
         } else {
             setLoginForm((current) => ({ ...current, password: "" }));
         }
+    }
+
+    function handleRegistrationStepSubmit(event) {
+        event.preventDefault();
+
+        if (registerStep === 2 && !registerForm.cityId) {
+            setNotice({
+                title: "Selecione sua cidade",
+                message: "Pesquise pelo nome do município ou informe seu CEP para localizar a cidade principal.",
+                tone: "warning",
+            });
+            return;
+        }
+
+        if (registerStep < 3) {
+            setRegisterStep((current) => Math.min(current + 1, 3));
+            setNotice(null);
+            return;
+        }
+
+        submitRegistration(event);
+    }
+
+    function goToPreviousRegistrationStep() {
+        setRegisterStep((current) => Math.max(current - 1, 1));
+        setNotice(null);
     }
 
     async function submitRegistration(event) {
@@ -153,8 +242,8 @@ export default function AuthDemoPage({ initialMode = "login" }) {
             setNotice({ title: "As senhas não coincidem", message: "Confira os dois campos e tente novamente.", tone: "warning" });
             return;
         }
-        if (!catalog.cities.length) {
-            setNotice({ title: "Catálogo indisponível", message: "Não foi possível carregar as cidades da planilha.", tone: "warning" });
+        if (!registerForm.cityId) {
+            setNotice({ title: "Cidade não selecionada", message: "Pesquise e selecione seu município antes de concluir o cadastro.", tone: "warning" });
             return;
         }
 
@@ -178,7 +267,7 @@ export default function AuthDemoPage({ initialMode = "login" }) {
             setNotice({
                 title: "Cadastro gravado na planilha",
                 message: "A conta e o perfil foram registrados. Use o código demonstrativo abaixo para ativar o acesso.",
-                tone: "info",
+                tone: "success",
             });
         } catch (error) {
             setNotice({ title: "Não foi possível cadastrar", message: error.message, tone: "warning" });
@@ -205,7 +294,7 @@ export default function AuthDemoPage({ initialMode = "login" }) {
             setNotice({
                 title: "Cadastro confirmado",
                 message: "Seu cadastro foi ativado na planilha. Entre com o e-mail e a senha que acabou de criar.",
-                tone: "info",
+                tone: "success",
             });
         } catch (error) {
             setNotice({ title: "Não foi possível confirmar", message: error.message, tone: "warning" });
@@ -217,22 +306,217 @@ export default function AuthDemoPage({ initialMode = "login" }) {
     async function submitLogin(event) {
         event.preventDefault();
         setBusy(true);
+        setLoginProgress(LOGIN_PROGRESS.ENTERING);
         setNotice(null);
         try {
             const result = await appRequest("auth.login", {
                 email: loginForm.email,
                 password: loginForm.password,
             });
+
+            setLoginProgress(LOGIN_PROGRESS.ALMOST);
             const mine = await appRequest("service.listMine", {}, result.csrfToken || "");
-            setCsrfToken(result.csrfToken || "");
-            setServices(mine.services || []);
-            setCurrentUser(result.user);
+
+            setLoginProgress(LOGIN_PROGRESS.READY);
+            establishSession({
+                user: result.user,
+                csrfToken: result.csrfToken || "",
+                services: mine.services || [],
+            });
             setLoginForm((current) => ({ ...current, password: "" }));
+            setNotice({ title: "Acesso realizado com sucesso", message: "Bem-vindo ao painel profissional.", tone: "success" });
+
+            await new Promise((resolve) => window.setTimeout(resolve, LOGIN_READY_DISPLAY_MS));
         } catch (error) {
             setNotice({ title: "Não foi possível entrar", message: error.message, tone: "warning" });
         } finally {
+            setLoginProgress(LOGIN_PROGRESS.IDLE);
             setBusy(false);
         }
+    }
+
+    function startEditingProfile() {
+        setProfileForm({
+            fullName: currentUser?.fullName || "",
+            publicName: currentUser?.publicName || "",
+            whatsapp: currentUser?.whatsapp || "",
+            presentation: currentUser?.presentation || "",
+            cityId: currentUser?.cityId || "",
+        });
+        setIsEditingProfile(true);
+        setNotice(null);
+    }
+
+    function cancelProfileEditing() {
+        setProfileForm({
+            fullName: currentUser?.fullName || "",
+            publicName: currentUser?.publicName || "",
+            whatsapp: currentUser?.whatsapp || "",
+            presentation: currentUser?.presentation || "",
+            cityId: currentUser?.cityId || "",
+        });
+        setIsEditingProfile(false);
+        setNotice(null);
+    }
+
+    function updateProfilePhoto(photo) {
+        updateUser({ ...currentUser, ...photo });
+    }
+
+    async function saveProfile(event) {
+        event.preventDefault();
+        setBusy(true);
+        setNotice(null);
+        try {
+            const result = await appRequest(
+                "profile.update",
+                {
+                    nome_completo: profileForm.fullName,
+                    nome_publico: profileForm.publicName,
+                    whatsapp: profileForm.whatsapp,
+                    apresentacao: profileForm.presentation,
+                    id_cidade_principal: profileForm.cityId,
+                },
+                csrfToken,
+            );
+
+            if (!result?.user || result.user.idUsuario !== currentUser?.idUsuario) {
+                throw new Error("O servidor não confirmou a atualização do seu perfil.");
+            }
+
+            updateUser(result.user);
+            setIsEditingProfile(false);
+            setNotice({
+                title: "Perfil atualizado",
+                message: "Suas informações foram validadas e salvas na planilha.",
+                tone: "success",
+            });
+        } catch (error) {
+            setNotice({
+                title: "Não foi possível atualizar o perfil",
+                message: error.message || "Revise os dados e tente novamente.",
+                tone: "warning",
+            });
+        } finally {
+            setBusy(false);
+        }
+    }
+
+    function openEmailChange() {
+        setEmailChangeForm({ currentPassword: "", newEmail: pendingEmailChange?.email || "" });
+        setEmailChangeCodeInput("");
+        setIsEmailChangeOpen(true);
+        setNotice(null);
+    }
+
+    function closeEmailChange() {
+        setIsEmailChangeOpen(false);
+        setEmailChangeForm({ currentPassword: "", newEmail: "" });
+        setEmailChangeCodeInput("");
+        setNotice(null);
+    }
+
+    function updateEmailChangeField(event) {
+        const { name, value } = event.target;
+        setEmailChangeForm((current) => ({ ...current, [name]: value }));
+        setNotice(null);
+    }
+
+    async function requestEmailChange(event) {
+        event.preventDefault();
+        setBusy(true);
+        setNotice(null);
+        try {
+            const result = await appRequest(
+                "auth.email.change.start",
+                {
+                    currentPassword: emailChangeForm.currentPassword,
+                    newEmail: emailChangeForm.newEmail,
+                },
+                csrfToken,
+            );
+
+            if (!result?.requested || !result.pendingEmail || !result.verificationCode) {
+                throw new Error("O servidor não confirmou a criação do código.");
+            }
+
+            setPendingEmailChange({
+                email: result.pendingEmail,
+                verificationCode: String(result.verificationCode),
+                expiresAt: result.expiresAt || "",
+            });
+            setEmailChangeCodeInput("");
+            setEmailChangeForm((current) => ({ ...current, currentPassword: "" }));
+            setNotice({
+                title: "Código demonstrativo gerado",
+                message: "O novo endereço ainda não foi gravado. Confirme o código abaixo para concluir a alteração. Nenhum e-mail é enviado neste protótipo.",
+                tone: "info",
+            });
+        } catch (error) {
+            setNotice({
+                title: "Não foi possível solicitar a alteração",
+                message: error.message || "Confira a senha atual e o novo endereço.",
+                tone: "warning",
+            });
+        } finally {
+            setBusy(false);
+        }
+    }
+
+    async function confirmEmailChange(event) {
+        event.preventDefault();
+        if (!/^\d{6}$/.test(emailChangeCodeInput)) {
+            setNotice({ title: "Código inválido", message: "Digite os seis números apresentados nesta demonstração.", tone: "warning" });
+            return;
+        }
+
+        setBusy(true);
+        setNotice(null);
+        try {
+            const result = await appRequest(
+                "auth.email.change.confirm",
+                {
+                    code: emailChangeCodeInput,
+                },
+                csrfToken,
+            );
+
+            if (!result?.changed || !result.requiresLogin || !result.email) {
+                throw new Error("O servidor não confirmou a alteração do e-mail.");
+            }
+
+            const confirmedEmail = result.email;
+            clearSession();
+            setLoginForm({ email: confirmedEmail, password: "" });
+            setPendingEmailChange(null);
+            setEmailChangeCodeInput("");
+            setIsEmailChangeOpen(false);
+            setMode("login");
+            setNotice({
+                title: "E-mail alterado com sucesso",
+                message: "Todas as sessões anteriores foram encerradas por segurança. Entre novamente usando o novo e-mail e sua senha atual.",
+                tone: "success",
+            });
+        } catch (error) {
+            setNotice({
+                title: "Não foi possível confirmar o novo e-mail",
+                message: error.message || "O código não foi aceito. Confira o prazo e as tentativas restantes.",
+                tone: "warning",
+            });
+        } finally {
+            setBusy(false);
+        }
+    }
+
+    function requestAnotherEmailCode() {
+        setPendingEmailChange(null);
+        setEmailChangeCodeInput("");
+        setEmailChangeForm({ currentPassword: "", newEmail: "" });
+        setNotice({
+            title: "Nova solicitação",
+            message: "Aguarde pelo menos 60 segundos desde a solicitação anterior antes de gerar outro código.",
+            tone: "info",
+        });
     }
 
     async function refreshServices() {
@@ -240,7 +524,7 @@ export default function AuthDemoPage({ initialMode = "login" }) {
         try {
             const result = await appRequest("service.listMine", {}, csrfToken);
             setServices(result.services || []);
-            setNotice({ title: "Lista atualizada", message: "Os serviços foram recarregados da planilha.", tone: "info" });
+            setNotice({ title: "Lista atualizada", message: "Os serviços foram recarregados da planilha.", tone: "success" });
         } catch (error) {
             setNotice({ title: "Não foi possível atualizar", message: error.message, tone: "warning" });
         } finally {
@@ -248,50 +532,229 @@ export default function AuthDemoPage({ initialMode = "login" }) {
         }
     }
 
-    async function createService(event) {
+    function cancelServiceForm() {
+        setShowServiceForm(false);
+        setEditingServiceId(null);
+        setInitialServiceForm(null);
+        setServiceFormError(null);
+        setNewService({
+            ...EMPTY_SERVICE,
+            categoryId: catalog.categories[0]?.id || "",
+            cityIds: currentUser?.city?.status === "active" && currentUser?.cityId ? [currentUser.cityId] : [],
+        });
+    }
+
+    function toggleServiceForm() {
+        if (showServiceForm) return;
+
+        setEditingServiceId(null);
+        const initialForm = {
+            ...EMPTY_SERVICE,
+            categoryId: catalog.categories[0]?.id || "",
+            cityIds: currentUser?.city?.status === "active" && currentUser?.cityId ? [currentUser.cityId] : [],
+        };
+        setNewService(initialForm);
+        setInitialServiceForm(initialForm);
+        setServiceFormError(null);
+        setShowServiceForm(true);
+        setNotice(null);
+    }
+
+    function startEditingService(service) {
+        const initialForm = {
+            title: service.title,
+            categoryId: service.categoryId || "",
+            description: service.description,
+            priceMode: service.priceMode || "not_informed",
+            priceValue: formatServicePriceInput(service.priceCents),
+            cityIds: Array.isArray(service.cityIds) ? service.cityIds.slice() : [],
+        };
+        setEditingServiceId(service.id);
+        setNewService(initialForm);
+        setInitialServiceForm(initialForm);
+        setServiceFormError(null);
+        setShowServiceForm(true);
+        setNotice(null);
+    }
+
+    function updateServiceFormField(field, value) {
+        setNewService((current) => {
+            if (field === "priceMode" && !isServicePriceModeWithValue(value)) {
+                return { ...current, priceMode: value, priceValue: "" };
+            }
+            return { ...current, [field]: value };
+        });
+        setServiceFormError(null);
+    }
+
+    function toggleServiceCity(cityId) {
+        setNewService((current) => ({
+            ...current,
+            cityIds: current.cityIds.includes(cityId) ? current.cityIds.filter((id) => id !== cityId) : [...current.cityIds, cityId],
+        }));
+        setServiceFormError(null);
+    }
+
+    async function saveService(event) {
         event.preventDefault();
-        if (!newService.categoryId) {
-            setNotice({ title: "Selecione uma categoria", message: "O catálogo ainda não oferece uma categoria ativa.", tone: "warning" });
+        if (!newService.cityIds.length) {
+            setServiceFormError({
+                title: "Selecione uma cidade",
+                message: "Escolha ao menos um município atendido pelo serviço.",
+            });
             return;
         }
+        if (!newService.categoryId) {
+            setServiceFormError({
+                title: "Selecione uma categoria",
+                message: "O catálogo ainda não oferece uma categoria ativa.",
+            });
+            return;
+        }
+
+        const priceMode = newService.priceMode || "not_informed";
+        const parsedPrice = parseServicePriceInput(newService.priceValue);
+        if (!parsedPrice.valid) {
+            setServiceFormError({
+                title: "Revise o preço",
+                message: parsedPrice.message || "Informe um valor válido para o serviço.",
+            });
+            return;
+        }
+        if (isServicePriceModeWithValue(priceMode) && parsedPrice.cents === null) {
+            setServiceFormError({
+                title: "Informe o valor do serviço",
+                message: "Esta modalidade precisa de um valor em reais.",
+            });
+            return;
+        }
+
+        const wasEditing = Boolean(editingServiceId);
         setBusy(true);
         setNotice(null);
+        setServiceFormError(null);
         try {
-            const result = await appRequest("service.create", {
+            const payload = {
                 categoryId: newService.categoryId,
                 title: newService.title,
                 description: newService.description,
-            }, csrfToken);
-            setServices((current) => [result.service, ...current]);
-            setNewService((current) => ({
-                ...EMPTY_SERVICE,
-                categoryId: current.categoryId || catalog.categories[0]?.id || "",
-            }));
-            setShowServiceForm(false);
+                cityIds: newService.cityIds,
+                priceMode,
+                priceCents: isServicePriceModeWithValue(priceMode) ? parsedPrice.cents : null,
+            };
+
+            if (wasEditing) {
+                const result = await appRequest(
+                    "service.update",
+                    { serviceId: editingServiceId, ...payload },
+                    csrfToken,
+                );
+                const updatedService = result?.service;
+
+                if (result?.updated === true && updatedService?.id === editingServiceId) {
+                    setServices((current) => current.map((service) => (
+                        service.id === updatedService.id ? updatedService : service
+                    )));
+                } else {
+                    // Reconcile only when the mutation response does not satisfy its contract.
+                    const latest = await appRequest("service.listMine", {}, csrfToken);
+                    setServices(latest.services || []);
+                }
+            } else {
+                await appRequest("service.create", payload, csrfToken);
+                const latest = await appRequest("service.listMine", {}, csrfToken);
+                setServices(latest.services || []);
+            }
+
+            cancelServiceForm();
+            setNotice(wasEditing
+                ? { title: "Serviço editado com sucesso", message: "As alterações foram confirmadas e salvas na planilha.", tone: "success" }
+                : { title: "Serviço criado com sucesso", message: "O serviço foi cadastrado e já pode aparecer na vitrine pública.", tone: "success" });
+        } catch (error) {
+            const timedOut = error?.code === "UPSTREAM_TIMEOUT";
+            const title = wasEditing
+                ? (timedOut ? "Não foi possível confirmar a edição" : "Não foi possível editar o serviço")
+                : (timedOut ? "Não foi possível confirmar o cadastro" : "Não foi possível criar o serviço");
+            const message = timedOut
+                ? "O servidor não respondeu a tempo. A alteração pode ter sido gravada; atualize a lista de serviços antes de tentar novamente."
+                : error.message || "Ocorreu um erro ao salvar o serviço. Tente novamente.";
+            setServiceFormError({ title, message });
+            setNotice({ title, message, tone: "error" });
+        } finally {
+            setBusy(false);
+        }
+    }
+
+    async function removeService(service) {
+        const confirmed = window.confirm("Remover logicamente o serviço “" + service.title + "”? O registro será preservado no histórico e deixará de aparecer na vitrine.");
+        if (!confirmed) return;
+
+        setBusy(true);
+        setNotice(null);
+        try {
+            await appRequest(
+                "service.remove",
+                {
+                    serviceId: service.id,
+                },
+                csrfToken,
+            );
+            const latest = await appRequest("service.listMine", {}, csrfToken);
+            setServices(latest.services || []);
             setNotice({
-                title: "Serviço salvo na planilha",
-                message: "O serviço foi cadastrado e já pode aparecer na vitrine pública.",
-                tone: "info",
+                title: "Serviço removido com sucesso",
+                message: "O anúncio foi retirado da vitrine. Seu registro e histórico foram preservados.",
+                tone: "success",
             });
         } catch (error) {
-            setNotice({ title: "Não foi possível salvar", message: error.message, tone: "warning" });
+            setNotice({ title: "Não foi possível remover", message: error.message, tone: "warning" });
         } finally {
             setBusy(false);
         }
     }
 
     async function toggleService(service) {
+        if (service.status !== "published" && service.status !== "paused") return;
         const nextStatus = service.status === "published" ? "paused" : "published";
         setBusy(true);
         setNotice(null);
         try {
-            const result = await appRequest("service.setStatus", {
-                serviceId: service.id,
-                status: nextStatus,
-            }, csrfToken);
-            setServices((current) => current.map((item) => item.id === service.id ? result.service : item));
+            const result = await appRequest(
+                "service.setStatus",
+                {
+                    serviceId: service.id,
+                    status: nextStatus,
+                },
+                csrfToken,
+            );
+            const updatedService = result?.service;
+            if (
+                result?.updated === true
+                && updatedService?.id === service.id
+                && updatedService.status === nextStatus
+            ) {
+                setServices((current) => current.map((item) => (
+                    item.id === updatedService.id ? updatedService : item
+                )));
+            } else {
+                // Reconcile only when the mutation response does not satisfy its contract.
+                const latest = await appRequest("service.listMine", {}, csrfToken);
+                const confirmedService = (latest.services || []).find((item) => item.id === service.id);
+                if (confirmedService?.status !== nextStatus) {
+                    throw new Error("A lista atualizada não confirmou a mudança de situação do serviço.");
+                }
+                setServices(latest.services || []);
+            }
+
+            setNotice({
+                title: nextStatus === "paused" ? "Serviço pausado com sucesso" : "Serviço publicado com sucesso",
+                message: nextStatus === "paused"
+                    ? "O serviço foi pausado e não será exibido na vitrine pública."
+                    : "O serviço voltou a ficar disponível na vitrine pública.",
+                tone: "success",
+            });
         } catch (error) {
-            setNotice({ title: "Não foi possível atualizar", message: error.message, tone: "warning" });
+            setNotice({ title: "Não foi possível atualizar o serviço", message: error.message, tone: "error" });
         } finally {
             setBusy(false);
         }
@@ -300,13 +763,10 @@ export default function AuthDemoPage({ initialMode = "login" }) {
     async function logout() {
         setBusy(true);
         try {
-            await appRequest("auth.logout", {}, csrfToken);
-            setCurrentUser(null);
-            setServices([]);
-            setCsrfToken("");
+            await logoutSession();
             setMode("login");
             setLoginForm({ email: "", password: "" });
-            setNotice({ title: "Sessão encerrada", message: "A sessão foi revogada no armazenamento.", tone: "info" });
+            setNotice({ title: "Sessão encerrada", message: "A sessão foi revogada no armazenamento.", tone: "success" });
         } catch (error) {
             setNotice({ title: "Falha ao encerrar sessão", message: error.message, tone: "warning" });
         } finally {
@@ -314,159 +774,99 @@ export default function AuthDemoPage({ initialMode = "login" }) {
         }
     }
 
-    if (pageLoading) {
+    if (pageLoading || authLoading || showReadyTransition) {
         return (
-            <main className="auth-demo-page">
-                <div className="auth-demo-shell">
-                    <div className="auth-demo-card">
-                        <span className="section-eyebrow">Conecta Local</span>
-                        <h2>Conectando ao cadastro...</h2>
-                        <p>Carregando a planilha e verificando sua sessão.</p>
+            <main className="auth-demo-page auth-loading-page" aria-busy={pageLoading || authLoading}>
+                <section className="auth-loading-card" role="status" aria-live="polite" aria-atomic="true">
+                    <div className="auth-loading-brand">
+                        <img
+                            className="auth-loading-brand-mark"
+                            src="/Logo AgiPerto com Ícone de Localização-sm-fund-soz.png"
+                            alt=""
+                            width="48"
+                            height="48"
+                        />
+                        <div className="auth-loading-brand-copy">
+                            <span className="auth-loading-brand-name">AgiPerto</span>
+                            <span className="auth-loading-brand-tagline">Agilidade que aproxima.</span>
+                        </div>
                     </div>
-                </div>
+
+                    <MorphLoading size="lg" className="auth-loading-morph" />
+
+                    <div className="auth-loading-copy" key={loadingPhase}>
+                        <h1>{loadingCopy.title}</h1>
+                        <p>{loadingCopy.description}</p>
+                    </div>
+
+                    <div className="auth-loading-steps" aria-hidden="true">
+                        <span className={`auth-loading-step ${authLoading ? "is-pending" : "is-complete"}`}>
+                            {authLoading
+                                ? <span className="auth-loading-step-pulse" />
+                                : <Check size={13} aria-hidden="true" />}
+                            Sessão
+                        </span>
+                        <span className={`auth-loading-step ${pageLoading ? "is-pending" : "is-complete"}`}>
+                            {pageLoading
+                                ? <span className="auth-loading-step-pulse" />
+                                : <Check size={13} aria-hidden="true" />}
+                            Catálogo
+                        </span>
+                    </div>
+                </section>
             </main>
         );
     }
 
-    if (currentUser) {
+    if (currentUser && loginProgress !== LOGIN_PROGRESS.READY) {
         return (
-            <main className="demo-dashboard-page">
-                <header className="demo-dashboard-header">
-                    <a className="brand" href="/" aria-label="Conecta Local — início">
-                        <span className="brand-mark"><UserRound size={21} aria-hidden="true" /></span>
-                        <span className="brand-name">Conecta <strong>Local</strong></span>
-                    </a>
-                    <div className="demo-dashboard-header-actions">
-                        <span className="demo-mode-pill"><span /> Dados salvos na planilha</span>
-                        <button className="demo-logout-button" type="button" onClick={logout} disabled={busy}>
-                            <LogOut size={16} aria-hidden="true" /> Sair
-                        </button>
-                    </div>
-                </header>
-
-                <div className="demo-dashboard-shell">
-                    <div className="demo-dashboard-welcome">
-                        <div>
-                            <span className="section-eyebrow">Área do profissional</span>
-                            <h1>Olá, {currentUser.publicName}!</h1>
-                            <p>Gerencie seu perfil e os serviços cadastrados no Conecta Local.</p>
-                        </div>
-                        <div className="demo-profile-avatar" aria-hidden="true"><UserRound size={30} /></div>
-                    </div>
-
-                    {notice && (
-                        <div className="demo-dashboard-notice" role="status">
-                            <Info size={18} aria-hidden="true" />
-                            <p><strong>{notice.title}:</strong> {notice.message}</p>
-                        </div>
-                    )}
-
-                    <section className="demo-dashboard-stats" aria-label="Resumo dos serviços">
-                        <article className="demo-stat-card">
-                            <span>Serviços cadastrados</span>
-                            <strong>{services.length}</strong>
-                            <small>Registros da sua conta</small>
-                        </article>
-                        <article className="demo-stat-card">
-                            <span>Publicados</span>
-                            <strong>{activeServices}</strong>
-                            <small>Visíveis na página pública</small>
-                        </article>
-                        <article className="demo-stat-card">
-                            <span>Em pausa</span>
-                            <strong>{services.length - activeServices}</strong>
-                            <small>Podem ser reativados</small>
-                        </article>
-                    </section>
-
-                    <section className="demo-panel demo-profile-panel">
-                        <div className="demo-panel-heading">
-                            <div>
-                                <span className="section-eyebrow">Seu perfil</span>
-                                <h2>Informações profissionais</h2>
-                            </div>
-                            <span className="demo-status-label">Conta ativa</span>
-                        </div>
-                        <div className="demo-profile-details">
-                            <div><span>Nome público</span><strong>{currentUser.publicName}</strong></div>
-                            <div><span>Nome completo</span><strong>{currentUser.fullName}</strong></div>
-                            <div><span>E-mail</span><strong>{currentUser.email}</strong></div>
-                            <div><span>WhatsApp</span><strong>{currentUser.whatsapp}</strong></div>
-                            <div><span>Localidade</span><strong>{catalog.cities.find((city) => city.id === currentUser.cityId)?.name || currentUser.cityId}</strong></div>
-                        </div>
-                        <p className="demo-profile-description">{currentUser.presentation}</p>
-                    </section>
-
-                    <section className="demo-panel demo-services-panel">
-                        <div className="demo-panel-heading">
-                            <div>
-                                <span className="section-eyebrow">Gestão de serviços</span>
-                                <h2>Meus serviços</h2>
-                            </div>
-                            <Button type="button" onClick={() => setShowServiceForm((value) => !value)}>
-                                {showServiceForm ? <X size={17} aria-hidden="true" /> : <Plus size={17} aria-hidden="true" />}
-                                {showServiceForm ? "Cancelar" : "Novo serviço"}
-                            </Button>
-                        </div>
-
-                        {showServiceForm && (
-                            <form className="demo-new-service-form" onSubmit={createService}>
-                                <div className="demo-new-service-fields">
-                                    <label>
-                                        Nome do serviço
-                                        <Input value={newService.title} onChange={(event) => setNewService((current) => ({ ...current, title: event.target.value }))} placeholder="Ex.: Instalação de chuveiro" maxLength={80} minLength={3} required />
-                                    </label>
-                                    <label>
-                                        Categoria
-                                        <select value={newService.categoryId} onChange={(event) => setNewService((current) => ({ ...current, categoryId: event.target.value }))} required>
-                                            {catalog.categories.map((category) => <option key={category.id} value={category.id}>{category.name}</option>)}
-                                        </select>
-                                    </label>
-                                </div>
-                                <label>
-                                    Descrição
-                                    <textarea value={newService.description} onChange={(event) => setNewService((current) => ({ ...current, description: event.target.value }))} placeholder="Descreva o serviço oferecido." maxLength={500} minLength={10} rows={3} required />
-                                </label>
-                                <Button type="submit" disabled={busy}><Check size={16} aria-hidden="true" /> {busy ? "Salvando..." : "Salvar na planilha"}</Button>
-                            </form>
-                        )}
-
-                        <div className="demo-service-list">
-                            {services.length ? services.map((service) => (
-                                <article className="demo-service-item" key={service.id}>
-                                    <div className="demo-service-icon"><Wrench size={19} aria-hidden="true" /></div>
-                                    <div className="demo-service-copy">
-                                        <div className="demo-service-title-row">
-                                            <h3>{service.title}</h3>
-                                            <span className={service.status === "published" ? "demo-service-status is-published" : "demo-service-status is-paused"}>
-                                                {formatStatus(service.status)}
-                                            </span>
-                                        </div>
-                                        <span className="demo-service-category">{service.category}</span>
-                                        <p>{service.description}</p>
-                                    </div>
-                                    <Button type="button" variant="secondary" size="sm" disabled={busy} onClick={() => toggleService(service)}>
-                                        {service.status === "published" ? "Pausar" : "Publicar"}
-                                    </Button>
-                                </article>
-                            )) : (
-                                <div className="empty-results">
-                                    <h3>Você ainda não cadastrou serviços</h3>
-                                    <p>Adicione seu primeiro serviço para começar a aparecer na vitrine pública.</p>
-                                </div>
-                            )}
-                        </div>
-                        <div className="demo-services-refresh">
-                            <button type="button" onClick={refreshServices} disabled={busy}>Atualizar lista</button>
-                        </div>
-                    </section>
-
-                    <footer className="demo-dashboard-footer">
-                        <span>Conecta Local</span>
-                        <span>Protótipo acadêmico · Dados fictícios · Google Sheets</span>
-                    </footer>
-                </div>
-            </main>
+            <Suspense fallback={<ProfessionalDashboardSkeleton />}>
+                <ProfessionalDashboardPage
+                    currentUser={currentUser}
+                    csrfToken={csrfToken}
+                    services={services}
+                    setServices={setServices}
+                    activeServices={activeServices}
+                    pausedServices={pausedServices}
+                    removedServices={removedServices}
+                    busy={busy}
+                    isEditingProfile={isEditingProfile}
+                    cancelProfileEditing={cancelProfileEditing}
+                    startEditingProfile={startEditingProfile}
+                    updateProfilePhoto={updateProfilePhoto}
+                    saveProfile={saveProfile}
+                    profileForm={profileForm}
+                    updateProfileField={updateProfileField}
+                    catalog={catalog}
+                    isEmailChangeOpen={isEmailChangeOpen}
+                    openEmailChange={openEmailChange}
+                    closeEmailChange={closeEmailChange}
+                    requestEmailChange={requestEmailChange}
+                    pendingEmailChange={pendingEmailChange}
+                    emailChangeForm={emailChangeForm}
+                    updateEmailChangeField={updateEmailChangeField}
+                    confirmEmailChange={confirmEmailChange}
+                    emailChangeCodeInput={emailChangeCodeInput}
+                    setEmailChangeCodeInput={setEmailChangeCodeInput}
+                    requestAnotherEmailCode={requestAnotherEmailCode}
+                    toggleServiceForm={toggleServiceForm}
+                    showServiceForm={showServiceForm}
+                    cancelServiceForm={cancelServiceForm}
+                    saveService={saveService}
+                    serviceFormError={serviceFormError}
+                    initialServiceForm={initialServiceForm}
+                    editingServiceId={editingServiceId}
+                    newService={newService}
+                    editingService={editingService}
+                    updateServiceFormField={updateServiceFormField}
+                    toggleServiceCity={toggleServiceCity}
+                    startEditingService={startEditingService}
+                    toggleService={toggleService}
+                    removeService={removeService}
+                    refreshServices={refreshServices}
+                    logout={logout}
+                />
+            </Suspense>
         );
     }
 
@@ -476,28 +876,23 @@ export default function AuthDemoPage({ initialMode = "login" }) {
     return (
         <main className="auth-demo-page">
             <div className="auth-demo-shell">
-                <a className="auth-back-link" href="/">
+                <ScrollReveal as="a" className="auth-back-link" href="/" y={10} duration={0.38}>
                     <ArrowLeft size={16} aria-hidden="true" />
-                    Voltar ao Conecta Local
-                </a>
+                    Voltar ao AgiPerto
+                </ScrollReveal>
 
-                <div className="auth-demo-grid">
+                <ScrollReveal as="div" className="auth-demo-grid" staggerChildren stagger={0.08}>
                     <section className="auth-demo-intro" aria-labelledby="auth-demo-heading">
-                        <a className="brand auth-demo-brand" href="/" aria-label="Conecta Local — início">
-                            <span className="brand-mark"><UserRound size={21} aria-hidden="true" /></span>
-                            <span className="brand-name">Conecta <strong>Local</strong></span>
+                        <a className="brand auth-demo-brand" href="/" aria-label="AgiPerto — início">
+                            <img className="brand-mark" src="/Logo AgiPerto com Ícone de Localização-sm-fund-soz.png" alt="" srcset="" />
+                            <div className="brande-contect-txt">
+                                <span className="brand-name">AgiPerto</span>
+                                <span className="brand-txt">Agilidade que aproxima.</span>
+                            </div>
                         </a>
                         <span className="auth-demo-eyebrow">Área do profissional</span>
-                        <h1 id="auth-demo-heading">
-                            {isVerify ? "Confirme seu cadastro." : isRegister ? "Seu próximo passo começa aqui." : "Bom ter você de volta."}
-                        </h1>
-                        <p>
-                            {isVerify
-                                ? "Ative sua conta demonstrativa para acessar a área profissional."
-                                : isRegister
-                                    ? "Cadastre seu perfil e comece a apresentar seus serviços na plataforma."
-                                    : "Entre na sua conta e gerencie o perfil e os serviços cadastrados."}
-                        </p>
+                        <h1 id="auth-demo-heading">{isVerify ? "Confirme seu cadastro." : isRegister ? "Seu próximo passo começa aqui." : "Bom ter você de volta."}</h1>
+                        <p>{isVerify ? "Ative sua conta demonstrativa para acessar a área profissional." : isRegister ? "Cadastre seu perfil e comece a apresentar seus serviços na plataforma." : "Entre na sua conta e gerencie o perfil e os serviços cadastrados."}</p>
                         <div className="auth-demo-benefit">
                             <ShieldCheck size={20} aria-hidden="true" />
                             <span>Projeto acadêmico com dados de demonstração.</span>
@@ -506,24 +901,41 @@ export default function AuthDemoPage({ initialMode = "login" }) {
 
                     <section className="auth-demo-card" aria-label={isRegister ? "Cadastro profissional" : isVerify ? "Confirmação de e-mail" : "Login profissional"}>
                         <div className="auth-demo-card-heading">
-                            <span className="auth-demo-icon"><LockKeyhole size={20} aria-hidden="true" /></span>
+                            <span className="auth-demo-icon">
+                                <LockKeyhole size={20} aria-hidden="true" />
+                            </span>
                             <div>
-                                <span className="section-eyebrow">Conecta Local</span>
                                 <h2>{isVerify ? "Confirmar cadastro" : isRegister ? "Criar conta profissional" : "Entrar na conta"}</h2>
                             </div>
                         </div>
 
+                        {isRegister && (
+                            <nav className="auth-register-progress" aria-label="Progresso do cadastro">
+                                <div className="auth-register-progress-heading">
+                                    <span>Etapa {registerStep} de 3</span>
+                                    <strong>{registerStep === 1 ? "Seus dados" : registerStep === 2 ? "Contato e perfil" : "Segurança da conta"}</strong>
+                                </div>
+                                <ol className="auth-register-progress-list">
+                                    {[
+                                        { id: 1, label: "Seus dados" },
+                                        { id: 2, label: "Contato e perfil" },
+                                        { id: 3, label: "Segurança" },
+                                    ].map((step) => (
+                                        <li key={step.id} className={["auth-register-progress-step", registerStep === step.id ? "is-current" : "", registerStep > step.id ? "is-complete" : ""].filter(Boolean).join(" ")} aria-current={registerStep === step.id ? "step" : undefined}>
+                                            <span className="auth-register-progress-number">{registerStep > step.id ? <Check size={14} aria-hidden="true" /> : step.id}</span>
+                                            <span className="auth-register-progress-label">{step.label}</span>
+                                        </li>
+                                    ))}
+                                </ol>
+                            </nav>
+                        )}
+
                         <div className="auth-demo-warning" role="note">
                             <Info size={17} aria-hidden="true" />
-                            <p><strong>Protótipo acadêmico:</strong> use dados fictícios. O cadastro, o hash de senha, a sessão e os serviços são gravados na planilha do projeto. O código de confirmação é mostrado na tela; nenhum e-mail é enviado.</p>
+                            <p>
+                                <strong>Protótipo acadêmico:</strong> use dados fictícios. O cadastro, o hash de senha, a sessão e os serviços são gravados na planilha do projeto. O código de confirmação é mostrado na tela; nenhum e-mail é enviado.
+                            </p>
                         </div>
-
-                        {notice && (
-                            <div className={"auth-demo-feedback auth-demo-feedback--" + notice.tone} role="status" aria-live="polite">
-                                <strong>{notice.title}</strong>
-                                <p>{notice.message}</p>
-                            </div>
-                        )}
 
                         {isVerify ? (
                             <form className="auth-demo-form" onSubmit={submitVerification}>
@@ -534,57 +946,107 @@ export default function AuthDemoPage({ initialMode = "login" }) {
                                 </div>
                                 <label htmlFor="verification-code">Digite os seis números</label>
                                 <Input id="verification-code" inputMode="numeric" autoComplete="one-time-code" maxLength={6} value={verificationCodeInput} onChange={(event) => setVerificationCodeInput(event.target.value.replace(/\D/g, "").slice(0, 6))} placeholder="000000" required />
-                                <Button type="submit" className="auth-demo-submit" disabled={busy}>{busy ? "Confirmando..." : "Confirmar cadastro"} <ArrowRight size={17} aria-hidden="true" /></Button>
-                                <button className="auth-demo-text-button" type="button" onClick={() => switchMode("login")}>Voltar para entrar</button>
+                                <Button type="submit" className="auth-demo-submit" disabled={busy}>
+                                    {busy ? "Confirmando..." : "Confirmar cadastro"} <ArrowRight size={17} aria-hidden="true" />
+                                </Button>
+                                <button className="auth-demo-text-button" type="button" onClick={() => switchMode("login")}>
+                                    Voltar para entrar
+                                </button>
                             </form>
                         ) : isRegister ? (
-                            <form className="auth-demo-form" onSubmit={submitRegistration}>
-                                <div className="auth-demo-fields-grid">
-                                    <div className="auth-demo-field">
-                                        <label htmlFor="fullName">Nome completo</label>
-                                        <Input id="fullName" name="fullName" autoComplete="off" placeholder="Ex.: Alex Silva" value={registerForm.fullName} onChange={updateRegisterField} minLength={2} maxLength={120} required />
-                                    </div>
-                                    <div className="auth-demo-field">
-                                        <label htmlFor="publicName">Nome público</label>
-                                        <Input id="publicName" name="publicName" autoComplete="off" placeholder="Ex.: Alex Reformas" value={registerForm.publicName} onChange={updateRegisterField} minLength={2} maxLength={80} required />
-                                    </div>
+                            <form className="auth-demo-form auth-register-form" onSubmit={handleRegistrationStepSubmit}>
+                                {registerStep === 1 && (
+                                    <ScrollReveal as="div" className="auth-register-step" aria-labelledby="auth-register-step-one" start="top bottom">
+                                        <div className="auth-register-step-heading">
+                                            <span>ETAPA 1 · SEUS DADOS</span>
+                                            <h3 id="auth-register-step-one">Como podemos chamar você?</h3>
+                                            <p>Informe seu nome e como deseja aparecer para quem procura seus serviços.</p>
+                                        </div>
+                                        <div className="auth-demo-field">
+                                            <label htmlFor="fullName">Nome completo</label>
+                                            <Input id="fullName" name="fullName" autoComplete="name" placeholder="Ex.: Alex Silva" value={registerForm.fullName} onChange={updateRegisterField} minLength={2} maxLength={120} required />
+                                        </div>
+                                        <div className="auth-demo-field">
+                                            <label htmlFor="publicName">Nome público</label>
+                                            <Input id="publicName" name="publicName" autoComplete="nickname" placeholder="Ex.: Alex Reformas" value={registerForm.publicName} onChange={updateRegisterField} minLength={2} maxLength={80} required />
+                                        </div>
+                                    </ScrollReveal>
+                                )}
+
+                                {registerStep === 2 && (
+                                    <ScrollReveal as="div" className="auth-register-step" aria-labelledby="auth-register-step-two" start="top bottom">
+                                        <div className="auth-register-step-heading">
+                                            <span>ETAPA 2 · CONTATO E PERFIL</span>
+                                            <h3 id="auth-register-step-two">Como clientes podem encontrar você?</h3>
+                                            <p>Adicione seus meios de contato e uma apresentação breve do seu trabalho.</p>
+                                        </div>
+                                        <div className="auth-demo-field">
+                                            <label htmlFor="register-email">E-mail</label>
+                                            <div className="auth-demo-input-wrap">
+                                                <Mail size={17} aria-hidden="true" />
+                                                <Input id="register-email" name="email" type="email" autoComplete="email" placeholder="voce@exemplo.invalid" value={registerForm.email} onChange={updateRegisterField} maxLength={254} required />
+                                            </div>
+                                        </div>
+                                        <div className="auth-demo-field">
+                                            <label htmlFor="register-whatsapp">WhatsApp com DDD</label>
+                                            <Input id="register-whatsapp" name="whatsapp" type="tel" autoComplete="tel" placeholder="Ex.: (33) 99999-9999" value={registerForm.whatsapp} onChange={updateRegisterField} maxLength={20} required />
+                                        </div>
+                                        <div className="auth-demo-field">
+                                            <label htmlFor="register-presentation">Apresentação profissional</label>
+                                            <textarea id="register-presentation" name="presentation" className="demo-auth-textarea" rows={3} minLength={10} maxLength={500} placeholder="Conte um pouco sobre os serviços que você oferece." value={registerForm.presentation} onChange={updateRegisterField} required />
+                                        </div>
+                                        <div className="auth-demo-field">
+                                            <label htmlFor="register-city">Cidade principal</label>
+                                            <CityPicker
+                                                initialSelectedCity={registerCity}
+                                                onSelect={(city) => {
+                                                    setRegisterCity(city);
+                                                    setRegisterForm((current) => ({ ...current, cityId: city?.id || "" }));
+                                                }}
+                                                allowCep
+                                                disabled={busy}
+                                                ariaLabel="Pesquisar cidade principal"
+                                            />
+                                        </div>
+                                    </ScrollReveal>
+                                )}
+
+                                {registerStep === 3 && (
+                                    <ScrollReveal as="div" className="auth-register-step" aria-labelledby="auth-register-step-three" start="top bottom">
+                                        <div className="auth-register-step-heading">
+                                            <span>ETAPA 3 · SEGURANÇA DA CONTA</span>
+                                            <h3 id="auth-register-step-three">Proteja seu acesso.</h3>
+                                            <p>Crie uma senha forte para acessar sua área profissional.</p>
+                                        </div>
+                                        <div className="auth-demo-field">
+                                            <label htmlFor="register-password">Senha</label>
+                                            <Input id="register-password" name="password" type="password" autoComplete="new-password" placeholder="Crie uma senha fictícia" value={registerForm.password} onChange={updateRegisterField} required />
+                                        </div>
+                                        <div className="auth-demo-field">
+                                            <label htmlFor="passwordConfirmation">Confirmar senha</label>
+                                            <Input id="passwordConfirmation" name="passwordConfirmation" type="password" autoComplete="new-password" placeholder="Repita a senha" value={registerForm.passwordConfirmation} onChange={updateRegisterField} required />
+                                        </div>
+                                        <p className="auth-demo-hint">Use pelo menos 15 caracteres. A senha é processada com Argon2id no servidor. Nunca use sua senha pessoal neste protótipo.</p>
+                                    </ScrollReveal>
+                                )}
+
+                                <div className={"auth-register-navigation" + (registerStep === 1 ? " is-first-step" : "")}>
+                                    {registerStep > 1 && (
+                                        <Button type="button" className="auth-register-back" onClick={goToPreviousRegistrationStep} disabled={busy}>
+                                            <ArrowLeft size={16} aria-hidden="true" /> Voltar
+                                        </Button>
+                                    )}
+                                    <Button type="submit" className="auth-demo-submit auth-register-continue" disabled={busy}>
+                                        {registerStep === 3 ? (busy ? "Gravando cadastro..." : "Criar minha conta") : "Continuar"}
+                                        <ArrowRight size={17} aria-hidden="true" />
+                                    </Button>
                                 </div>
-                                <div className="auth-demo-field">
-                                    <label htmlFor="register-email">E-mail fictício</label>
-                                    <div className="auth-demo-input-wrap">
-                                        <Mail size={17} aria-hidden="true" />
-                                        <Input id="register-email" name="email" type="email" autoComplete="off" placeholder="voce@exemplo.invalid" value={registerForm.email} onChange={updateRegisterField} maxLength={254} required />
-                                    </div>
-                                </div>
-                                <div className="auth-demo-field">
-                                    <label htmlFor="register-whatsapp">WhatsApp com DDD</label>
-                                    <Input id="register-whatsapp" name="whatsapp" type="tel" autoComplete="off" placeholder="Ex.: (33) 99999-9999" value={registerForm.whatsapp} onChange={updateRegisterField} maxLength={20} required />
-                                </div>
-                                <div className="auth-demo-field">
-                                    <label htmlFor="register-presentation">Apresentação profissional</label>
-                                    <textarea id="register-presentation" name="presentation" className="demo-auth-textarea" rows={3} minLength={10} maxLength={500} placeholder="Conte um pouco sobre os serviços que você oferece." value={registerForm.presentation} onChange={updateRegisterField} required />
-                                </div>
-                                <div className="auth-demo-fields-grid">
-                                    <div className="auth-demo-field">
-                                        <label htmlFor="register-city">Cidade principal</label>
-                                        <select id="register-city" name="cityId" value={registerForm.cityId} onChange={updateRegisterField} required>
-                                            {catalog.cities.map((city) => <option key={city.id} value={city.id}>{city.name} - {city.state}</option>)}
-                                        </select>
-                                    </div>
-                                    <div className="auth-demo-field">
-                                        <label htmlFor="register-password">Senha (mínimo 15 caracteres)</label>
-                                        <Input id="register-password" name="password" type="password" autoComplete="new-password" placeholder="Crie uma senha fictícia" value={registerForm.password} onChange={updateRegisterField} required />
-                                    </div>
-                                </div>
-                                <div className="auth-demo-field">
-                                    <label htmlFor="passwordConfirmation">Confirmar senha</label>
-                                    <Input id="passwordConfirmation" name="passwordConfirmation" type="password" autoComplete="new-password" placeholder="Repita a senha" value={registerForm.passwordConfirmation} onChange={updateRegisterField} required />
-                                </div>
-                                <p className="auth-demo-hint">Senha processada com Argon2id no servidor. Nunca use sua senha pessoal neste protótipo.</p>
-                                <Button type="submit" className="auth-demo-submit" disabled={busy || !catalogReady || !catalog.cities.length}>
-                                    {busy ? "Gravando cadastro..." : "Cadastrar e salvar na planilha"} <ArrowRight size={17} aria-hidden="true" />
-                                </Button>
-                                <p className="auth-demo-switch">Já tem uma conta? <button className="auth-demo-text-button" type="button" onClick={() => switchMode("login")}>Entrar</button></p>
+                                <p className="auth-demo-switch">
+                                    Já tem uma conta?{" "}
+                                    <button className="auth-demo-text-button" type="button" onClick={() => switchMode("login")}>
+                                        Entrar
+                                    </button>
+                                </p>
                             </form>
                         ) : (
                             <form className="auth-demo-form" onSubmit={submitLogin}>
@@ -600,18 +1062,24 @@ export default function AuthDemoPage({ initialMode = "login" }) {
                                     <Input id="login-password" name="password" type="password" autoComplete="current-password" placeholder="Digite sua senha fictícia" value={loginForm.password} onChange={updateLoginField} required />
                                 </div>
                                 <Button type="submit" className="auth-demo-submit" disabled={busy}>
-                                    {busy ? "Entrando..." : "Entrar na área profissional"} <ArrowRight size={17} aria-hidden="true" />
+                                    <span aria-live="polite" aria-atomic="true">{getLoginSubmitLabel(loginProgress)}</span>
+                                    {shouldShowLoginSubmitArrow(loginProgress) && <ArrowRight size={17} aria-hidden="true" />}
                                 </Button>
-                                <p className="auth-demo-switch">Ainda não tem conta? <button className="auth-demo-text-button" type="button" onClick={() => switchMode("register")}>Criar conta</button></p>
+                                <p className="auth-demo-switch">
+                                    Ainda não tem conta?{" "}
+                                    <button className="auth-demo-text-button" type="button" onClick={() => switchMode("register")}>
+                                        Criar conta
+                                    </button>
+                                </p>
                             </form>
                         )}
 
                         <div className="auth-demo-footer">
-                            <span>Conecta Local</span>
+                            <span>AgiPerto</span>
                             <span>Protótipo acadêmico · Google Sheets</span>
                         </div>
                     </section>
-                </div>
+                </ScrollReveal>
             </div>
         </main>
     );

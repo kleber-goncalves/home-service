@@ -57,6 +57,9 @@ test("Servico cria o payload esperado sem transportar campos internos", () => {
         categoryId: "categoria-ficticia-01",
         title: "Instalação de chuveiro",
         description: "Instalação demonstrativa para teste acadêmico.",
+        cityIds: ["cidade-ficticia-01", "cidade-ficticia-02"],
+        priceMode: "fixed",
+        priceCents: 15990,
         status: "draft",
     });
 
@@ -64,6 +67,33 @@ test("Servico cria o payload esperado sem transportar campos internos", () => {
         categoryId: "categoria-ficticia-01",
         title: "Instalação de chuveiro",
         description: "Instalação demonstrativa para teste acadêmico.",
+        cityIds: ["cidade-ficticia-01", "cidade-ficticia-02"],
+        priceMode: "fixed",
+        priceCents: 15990,
+    });
+});
+
+test("Servico não adiciona campos de preço a payloads legados sem valores explícitos", () => {
+    const servico = new Servico({
+        serviceId: "servico-legado",
+        categoryId: "categoria-legada",
+        title: "Serviço legado",
+        description: "Descrição de serviço anterior à inclusão do preço.",
+        cityIds: ["cidade-legada"],
+    });
+
+    assert.deepEqual(servico.toCreatePayload(), {
+        categoryId: "categoria-legada",
+        title: "Serviço legado",
+        description: "Descrição de serviço anterior à inclusão do preço.",
+        cityIds: ["cidade-legada"],
+    });
+    assert.deepEqual(servico.toUpdatePayload(), {
+        serviceId: "servico-legado",
+        categoryId: "categoria-legada",
+        title: "Serviço legado",
+        description: "Descrição de serviço anterior à inclusão do preço.",
+        cityIds: ["cidade-legada"],
     });
 });
 
@@ -92,5 +122,44 @@ test("Servico pode ser publicado por método de domínio", () => {
     assert.deepEqual(servico.toStatusPayload(), {
         serviceId: "servico-ficticio-03",
         status: "published",
+    });
+});
+
+
+test("Servico monta payload de edição sem transportar dados de proprietário ou estado", () => {
+    const servico = new Servico({
+        serviceId: "servico-ficticio-04",
+        categoryId: "categoria-ficticia-02",
+        title: "Reparo hidráulico",
+        description: "Descrição atualizada do serviço demonstrativo.",
+        cityIds: ["cidade-ficticia-02"],
+        priceMode: "starting_at",
+        priceCents: 8990,
+        status: "published",
+    });
+
+    assert.deepEqual(servico.toUpdatePayload(), {
+        serviceId: "servico-ficticio-04",
+        categoryId: "categoria-ficticia-02",
+        title: "Reparo hidráulico",
+        description: "Descrição atualizada do serviço demonstrativo.",
+        cityIds: ["cidade-ficticia-02"],
+        priceMode: "starting_at",
+        priceCents: 8990,
+    });
+});
+
+test("Servico representa remoção lógica sem transformar a operação em exclusão física", () => {
+    const servico = new Servico({
+        serviceId: "servico-ficticio-05",
+        status: "published",
+    });
+
+    const resultado = servico.remover();
+
+    assert.equal(resultado, servico);
+    assert.equal(servico.status, "removed");
+    assert.deepEqual(servico.toRemovalPayload(), {
+        serviceId: "servico-ficticio-05",
     });
 });

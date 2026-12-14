@@ -1,163 +1,82 @@
-import { useEffect, useMemo, useState } from "react";
+import { ArrowRight } from "lucide-react";
+import { useState } from "react";
 import SiteHeader from "@/components/home/site-header";
 import HeroSearch from "@/components/home/hero-search";
-import {
-    AboutSection,
-    CategorySection,
-    FAQSection,
-    HowItWorks,
-    PopularServices,
-    ProfessionalSection,
-    ProfessionalsCTA,
-    SiteFooter,
-} from "@/components/home/home-sections";
-import { professionals as exampleProfessionals } from "@/data/homepage";
-import { appRequest } from "@/services/app-api";
-
-function imageForCategory(category) {
-    const normalized = String(category || "").toLocaleLowerCase("pt-BR");
-    const match = exampleProfessionals.find((item) => {
-        const candidate = item.category.toLocaleLowerCase("pt-BR");
-        return normalized.includes(candidate) || candidate.includes(normalized);
-    });
-    if (match) return match.image;
-    if (/hidraul|encan/.test(normalized)) return exampleProfessionals[1].image;
-    if (/limpez|diar/.test(normalized)) return exampleProfessionals[2].image;
-    if (/limpez|diar/.test(normalized)) return exampleProfessionals[2].image;
-    if (/pint|reform/.test(normalized)) return exampleProfessionals[3].image;
-    if (/jardin|paisag/.test(normalized)) return exampleProfessionals[4].image;
-    return exampleProfessionals[0].image;
-}
-
-function mapPublicService(service) {
-    return {
-        id: service.id,
-        category: service.category,
-        title: service.title,
-        description: service.description,
-        image: imageForCategory(service.category),
-        imageAlt: "Imagem ilustrativa de " + service.category + ".",
-        city: service.city,
-        professionalName: service.professional,
-        whatsapp: service.whatsapp,
-        isPersisted: true,
-    };
-}
+import CategoryFeaturedServices from "@/components/home/category-featured-services";
+import LocalServiceOverview from "@/components/home/local-service-overview";
+import { FAQSection } from "@/components/home/home-sections";
+import AppLink from "@/components/public/app-link";
+import HomeFeaturedServiceCard from "@/components/home/featured-service-card";
+import SiteFooter from "@/components/public/site-footer";
+import usePublicCatalog from "@/hooks/use-public-catalog";
+import { navigateTo } from "@/lib/navigation";
+import ScrollReveal from "@/components/ui/scroll-reveal";
+import { CatalogInlineState } from "@/components/public/catalog-state";
+import { ServiceCardGridSkeleton } from "@/components/public/catalog-skeletons";
+import { selectHomeFeaturedServices } from "@/lib/home-featured-services";
 
 export default function HomePage() {
+    const catalog = usePublicCatalog();
     const [query, setQuery] = useState("");
     const [city, setCity] = useState("");
-    const [selectedCategory, setSelectedCategory] = useState("todas");
-    const [hasSearched, setHasSearched] = useState(false);
-    const [realServices, setRealServices] = useState([]);
-    const [catalogCategories, setCatalogCategories] = useState([]);
-
-    useEffect(() => {
-        let active = true;
-
-        async function loadPublicData() {
-            const [servicesResult, catalogResult] = await Promise.allSettled([
-                appRequest("public.services"),
-                appRequest("public.catalog"),
-            ]);
-
-            if (!active) return;
-
-            if (servicesResult.status === "fulfilled" && Array.isArray(servicesResult.value)) {
-                setRealServices(servicesResult.value.map(mapPublicService));
-            }
-            if (catalogResult.status === "fulfilled" && Array.isArray(catalogResult.value?.categories)) {
-                setCatalogCategories(catalogResult.value.categories);
-            }
-        }
-
-        loadPublicData();
-        return () => { active = false; };
-    }, []);
-
-    const sourceProfessionals = useMemo(
-        () => [
-            ...exampleProfessionals.map((item) => ({
-                ...item,
-                city: "Exemplo de localidade",
-                professionalName: "",
-                isPersisted: false,
-            })),
-            ...realServices,
-        ],
-        [realServices],
-    );
-
-    const visibleProfessionals = useMemo(() => {
-        const normalizedQuery = query.trim().toLocaleLowerCase("pt-BR");
-        const normalizedCity = city.trim().toLocaleLowerCase("pt-BR");
-
-        return sourceProfessionals.filter((professional) => {
-            const matchesCategory = selectedCategory === "todas" || professional.category === selectedCategory;
-            const searchText = [
-                professional.category,
-                professional.title,
-                professional.description,
-                professional.professionalName,
-                professional.city,
-            ].join(" ").toLocaleLowerCase("pt-BR");
-            const matchesQuery = !normalizedQuery || searchText.includes(normalizedQuery);
-            const matchesCity = !normalizedCity || String(professional.city || "").toLocaleLowerCase("pt-BR").includes(normalizedCity);
-            return matchesCategory && matchesQuery && matchesCity;
-        });
-    }, [sourceProfessionals, query, city, selectedCategory]);
-
-    function scrollToExamples() {
-        window.requestAnimationFrame(() => {
-            document.getElementById("profissionais")?.scrollIntoView({
-                behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
-                block: "start",
-            });
-        });
-    }
+    const featuredServices = selectHomeFeaturedServices({
+        hasSpreadsheetAccess: catalog.spreadsheetAvailable,
+        realServices: catalog.realServices,
+        demoServices: catalog.demoServices,
+    });
 
     function submitSearch(event) {
         event.preventDefault();
-        setHasSearched(true);
-        scrollToExamples();
-    }
-
-    function selectCategory(category) {
-        setSelectedCategory(category);
-        setHasSearched(true);
-        scrollToExamples();
-    }
-
-    function clearFilters() {
-        setQuery("");
-        setCity("");
-        setSelectedCategory("todas");
-        setHasSearched(false);
+        const params = new URLSearchParams();
+        if (query.trim()) params.set("q", query.trim());
+        if (city.trim()) params.set("cidade", city.trim());
+        navigateTo(params.toString() ? `/servicos?${params.toString()}` : "/servicos");
     }
 
     return (
         <>
-            <SiteHeader />
+            <SiteHeader active="inicio" />
             <main id="conteudo" tabIndex="-1">
-                <HeroSearch query={query} city={city} onQueryChange={setQuery} onCityChange={setCity} onSubmit={submitSearch} />
-                <CategorySection
-                    selectedCategory={selectedCategory}
-                    onSelect={selectCategory}
-                    catalogCategories={realServices.length ? catalogCategories : []}
-                />
-                <ProfessionalSection
-                    professionals={visibleProfessionals}
-                    hasSearched={hasSearched}
-                    query={query}
-                    city={city}
-                    selectedCategory={selectedCategory}
-                    onClearFilters={clearFilters}
-                    hasRealServices={realServices.length > 0}
-                />
-                <PopularServices />
-                <AboutSection />
-                <HowItWorks />
-                <ProfessionalsCTA />
+                <section className="hero-section" id="inicio" aria-labelledby="hero-title">
+                    <HeroSearch query={query} city={city} onQueryChange={setQuery} onCityChange={setCity} onSubmit={submitSearch} />
+                </section>
+
+                <CategoryFeaturedServices categories={catalog.categories} services={catalog.services} loading={catalog.loading} error={catalog.error} />
+
+                <LocalServiceOverview realServices={catalog.realServices} demoServices={catalog.demoServices} categories={catalog.categories} loading={catalog.loading} error={catalog.error} />
+
+                <section className="public-home-section public-home-services" id="servicos" aria-labelledby="home-services-title">
+                    <div className=" w-full px-4 sm:px-6 lg:px-29">
+                        <ScrollReveal y="24" start="top 92%" duration="0.92" as="div" className="home-featured-services-heading">
+                            <h2 id="home-services-title">Serviços para conhecer</h2>
+                            <p>Explore serviços publicados e exemplos ilustrativos do AgiPerto.</p>
+                        </ScrollReveal>
+
+                        {!catalog.loading && catalog.error && <CatalogInlineState className="catalog-inline-state--error">Não foi possível atualizar os cadastros reais agora; os exemplos fictícios continuam disponíveis.</CatalogInlineState>}
+
+                        {catalog.loading ? (
+                            <ServiceCardGridSkeleton count={3} />
+                        ) : featuredServices.length ? (
+                            <div className="home-featured-service-grid">
+                                {featuredServices.map((service) => (
+                                    <HomeFeaturedServiceCard service={service} key={service.id} />
+                                ))}
+                            </div>
+                        ) : (
+                            <div className="catalog-state">
+                                <h3>Não há serviços disponíveis para exibir.</h3>
+                                <p>{catalog.error ? "Não foi possível carregar os cadastros e os exemplos locais estão indisponíveis." : "Os serviços e exemplos aparecerão aqui quando estiverem disponíveis."}</p>
+                            </div>
+                        )}
+
+                        <div className="home-featured-services-all">
+                            <AppLink to="/servicos" className="category-featured-contact">
+                                <p>Ver todos os serviços</p> <ArrowRight size={16} aria-hidden="true" />
+                            </AppLink>
+                        </div>
+                    </div>
+                </section>
+
                 <FAQSection />
             </main>
             <SiteFooter />

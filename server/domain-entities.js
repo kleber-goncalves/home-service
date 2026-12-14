@@ -56,12 +56,18 @@ export class Servico {
         categoryId = null,
         title = null,
         description = null,
+        cityIds = [],
+        priceMode = undefined,
+        priceCents = undefined,
         status = null,
     } = {}) {
         this.serviceId = serviceId;
         this.categoryId = categoryId;
         this.title = title;
         this.description = description;
+        this.cityIds = Array.isArray(cityIds) ? cityIds.slice() : [];
+        this.priceMode = priceMode;
+        this.priceCents = priceCents;
         this.status = status;
     }
 
@@ -70,7 +76,31 @@ export class Servico {
             categoryId: this.categoryId,
             title: this.title,
             description: this.description,
+            cityIds: this.cityIds.slice(),
+            ...(this.priceMode !== undefined ? { priceMode: this.priceMode } : {}),
+            ...(this.priceCents !== undefined ? { priceCents: this.priceCents } : {}),
         };
+    }
+
+    toUpdatePayload() {
+        return {
+            serviceId: this.serviceId,
+            categoryId: this.categoryId,
+            title: this.title,
+            description: this.description,
+            cityIds: this.cityIds.slice(),
+            ...(this.priceMode !== undefined ? { priceMode: this.priceMode } : {}),
+            ...(this.priceCents !== undefined ? { priceCents: this.priceCents } : {}),
+        };
+    }
+
+    remover() {
+        this.status = "removed";
+        return this;
+    }
+
+    toRemovalPayload() {
+        return { serviceId: this.serviceId };
     }
 
     publicar() {

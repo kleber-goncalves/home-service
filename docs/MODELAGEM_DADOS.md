@@ -1,22 +1,22 @@
 # Modelagem lógica e física de dados — Conecta Local
 
 > **Versão:** 1.0  
-> **Data:** 2026-11-10  
-> **Status:** modelagem lógica e esquema físico aprovados conceitualmente; validações técnicas e implementação pendentes.  
-> **Escopo:** inventário lógico, esquema físico das 12 abas, campos, relacionamentos, integridade, estados e estratégia de persistência do MVP acadêmico.  
-> **Importante:** este documento descreve o modelo aprovado. O arquivo Google Sheets com as 12 abas e os 102 cabeçalhos foi criado e conferido pelo responsável pelo projeto; ele ainda não contém dados de negócio nem está integrado a um backend Apps Script operacional. As integrações com Drive também não estão implementadas.
+> **Data:** 2026-11-24  
+> **Status:** modelo lógico e esquema físico de 13 entidades e 109 campos como referência; implementação operacional parcial e integrada em `dev`. Estado operacional revisado em 04/12/2026 na seção 12.  
+> **Escopo:** inventário lógico, esquema físico das 13 abas, campos, relacionamentos, integridade, estados e estratégia de persistência do MVP acadêmico.  
+> **Importante:** este documento descreve o modelo lógico e o esquema físico de referência, não uma afirmação de que todas as 13 entidades já tenham fluxo operacional. O backend de demonstração em `dev` utiliza dez abas; `CONTROLE_AUTENTICACAO` e `DENUNCIAS` ainda não têm fluxos integrados. Imagens de serviços e fotos de perfil usam `IMAGENS` e Google Drive com rotas de upload/entrega já integradas. Consulte a seção 12 para separar o modelo aprovado do estado operacional.
 
 ## 1. Objetivo e limites
 
-Este documento consolida a modelagem lógica derivada da [Especificação funcional do MVP](./ESPECIFICACAO_MVP.md). O modelo contempla **12 entidades e 102 campos**, organizados em três grupos:
+Este documento consolida a modelagem lógica derivada da [Especificação funcional do MVP](./ESPECIFICACAO_MVP.md). O modelo contempla **13 entidades e 109 campos**, organizados em três grupos:
 
 - Acesso e autenticação: 5 entidades.
-- Catálogo e serviços: 5 entidades.
+- Catálogo e serviços: 6 entidades.
 - Governança: 2 entidades.
 
-A decisão aprovada é utilizar **um único arquivo Google Sheets com 12 abas**, uma para cada entidade. O Google Drive armazenará os arquivos de imagem; seus metadados e relacionamentos serão mantidos na aba `IMAGENS`.
+A modelagem aprovada prevê **um único arquivo Google Sheets com 13 abas**, uma por entidade. A demonstração operacional utiliza dez delas; `CONTROLE_AUTENTICACAO` e `DENUNCIAS` permanecem sem fluxo integrado. O Google Drive armazena imagens; metadados e relacionamentos são mantidos na aba `IMAGENS`.
 
-O projeto é uma demonstração acadêmica com dados sintéticos. Não deve receber credenciais, cadastros ou dados pessoais reais. A existência da estrutura no Google Sheets foi confirmada fora deste documento; isso não comprova integração, integridade relacional ou aplicação das regras pelo backend.
+O projeto é uma demonstração acadêmica com dados sintéticos. Não deve receber credenciais, cadastros ou dados pessoais reais. A implementação no Sheets não transforma a planilha em banco relacional: integridade, unicidade, autorização e estados dependem das validações realizadas no Apps Script.
 
 ### 1.1. Convenções de representação
 
@@ -33,7 +33,7 @@ O projeto é uma demonstração acadêmica com dados sintéticos. Não deve rece
 | Grupo | Entidade | Responsabilidade | Campos |
 |---|---|---|---:|
 | Acesso | `USUARIOS` | Conta, identidade de acesso, papel e estado | 11 |
-| Acesso | `PROFISSIONAIS` | Dados do perfil profissional | 11 |
+| Acesso | `PROFISSIONAIS` | Dados do perfil profissional e modo da vitrine | 12 |
 | Acesso | `SESSOES` | Sessões autenticadas | 7 |
 | Acesso | `CODIGOS_VERIFICACAO` | Confirmação, recuperação e mudança de e-mail | 10 |
 | Acesso | `CONTROLE_AUTENTICACAO` | Tentativas e bloqueio temporário por identificador | 6 |
@@ -41,10 +41,11 @@ O projeto é uma demonstração acadêmica com dados sintéticos. Não deve rece
 | Catálogo | `CATEGORIAS` | Categorias administráveis | 5 |
 | Catálogo | `CIDADES` | Municípios disponíveis na plataforma | 7 |
 | Catálogo | `SERVICO_CIDADES` | Associação N:N entre serviço e cidade | 4 |
+| Catálogo | `PERFIL_PUBLICO_SERVICOS` | Seleção manual e ordem de serviços em destaque por profissional | 6 |
 | Catálogo | `IMAGENS` | Metadados de imagens guardadas no Drive | 10 |
 | Governança | `DENUNCIAS` | Denúncias de perfis ou serviços | 10 |
 | Governança | `AUDITORIA` | Histórico append-only de eventos relevantes | 9 |
-| | **Total** | **12 entidades** | **102** |
+| | **Total** | **13 entidades** | **109** |
 
 ## 3. Entidades e campos
 
@@ -56,9 +57,9 @@ Responsável por autenticação, papel e estado da conta. O e-mail é privado e 
 |---|---|---|---|
 | `id_usuario` | UUID (PK) | Sim | Gerado pelo backend, único e imutável. |
 | `email` | Texto até 254 | Sim | Normalizado com trim e minúsculas; único após normalização. |
-| `senha_hash` | Texto | Sim | Nunca armazenar senha em texto puro; algoritmo depende de prova de conceito aprovada. |
-| `senha_salt` | Texto | Sim | Salt individual; formato e tamanho definidos na prova de conceito criptográfica. |
-| `senha_algoritmo` | Texto | Sim | Identificador/versionamento e parâmetros do KDF efetivamente utilizado; não presumir algoritmo antes da prova de conceito. |
+| `senha_hash` | Texto | Sim | Resultado Argon2id do protótipo, gerado no gateway Node com `hash-wasm@4.13.0`; nunca armazenar senha em texto puro. |
+| `senha_salt` | Texto | Sim | Salt individual usado no cálculo Argon2id do protótipo; não reutilizar entre contas. |
+| `senha_algoritmo` | Texto | Sim | Identificador e parâmetros/versionamento do Argon2id efetivamente utilizado pelo protótipo. |
 | `papel` | ENUM | Sim | `professional` ou `admin`; nunca escolhido livremente pelo formulário público. |
 | `status` | ENUM | Sim | `pending_activation`, `active`, `suspended`, `closed`. |
 | `email_verificado_em` | DATETIME | Não | Nulo até a confirmação válida do endereço. |
@@ -68,7 +69,7 @@ Responsável por autenticação, papel e estado da conta. O e-mail é privado e 
 
 **Regras:** e-mail único após normalização; papel administrativo concedido somente por procedimento controlado; conta profissional só pode ficar ativa com um perfil profissional válido; contas administrativas não exigem perfil. Senha, hash, salt e parâmetros nunca entram em logs ou respostas ao navegador.
 
-**Bloqueio técnico:** a implementação de senha depende de prova de conceito de um KDF apropriado, com salt individual, parâmetros versionados, comparação segura e desempenho medido. SHA-256 ou HMAC isolado não é substituto de KDF de senha.
+**Estado do protótipo:** Argon2id via `hash-wasm@4.13.0`, com perfil registrado na POC-03 (`m=19456 KiB,t=2,p=1`), está integrado ao gateway Node; a comparação usa `timingSafeEqual`. Esse resultado atende à demonstração acadêmica com credenciais fictícias, não representa auditoria independente ou aprovação para produção. SHA-256 ou HMAC isolado não substitui KDF de senha.
 
 ### 3.2. PROFISSIONAIS
 
@@ -87,10 +88,11 @@ Armazena o perfil associado a uma conta profissional. Não duplica o estado da c
 | `telefone_alternativo` | Texto normalizado | Não | Privado por padrão. |
 | `criado_em` | DATETIME | Sim | Gerado pelo backend e imutável. |
 | `atualizado_em` | DATETIME | Sim | Atualizado em mudanças efetivas. |
+| `modo_exibicao_servicos` | ENUM | Sim | `all` ou `featured`; padrão `all` para perfis existentes e novos. |
 
 **Integridade:** `PROFISSIONAIS.id_usuario` é único. Uma conta `professional` só poderá passar para `active` depois de existir exatamente um perfil válido. Uma conta `admin` não precisa de perfil. Mudanças de papel que deixem serviços ou propriedade em situação inconsistente serão bloqueadas até que exista procedimento seguro e auditado. Suspender/fechar a conta não apaga o perfil.
 
-A fotografia não é armazenada nesta entidade; será registrada em `IMAGENS`.
+A fotografia não é armazenada nesta entidade; será registrada em `IMAGENS`. A projeção pública do perfil pode retornar `nome_publico`, `apresentacao`, `bairros_regioes_atendidos`, `whatsapp` e a cidade principal. A foto ativa é localizada em `IMAGENS` por `id_profissional` com `id_servico` vazio. `nome_completo`, `telefone_alternativo` e dados de `USUARIOS` não integram a resposta pública.
 
 ### 3.3. SESSOES
 
@@ -212,7 +214,7 @@ Somente administradores podem cadastrar, editar, desativar ou reativar. Categori
 | `id_cidade` | UUID (PK) | Sim | Gerado pelo backend; único e imutável. |
 | `nome` | Texto 2–60 | Sim | Nome do município com grafia preservada; comparação normalizada. |
 | `uf` | Texto 2 | Sim | Sigla em maiúsculas, limitada às 27 UFs brasileiras. |
-| `codigo_ibge` | Texto 7 dígitos | Não | Opcional; se informado, deve corresponder ao município/UF e ser único. |
+| `codigo_ibge` | Texto de 7 dígitos | Não durante a transição | Campo de reconciliação com a fonte oficial. Após a sincronização do catálogo, todo município ativo deverá possuir código IBGE válido e único, correspondente ao nome e à UF. |
 | `status` | ENUM | Sim | `active` ou `inactive`; novo cadastro inicia `active`. |
 | `criado_em` | DATETIME | Sim | Gerado pelo backend e imutável. |
 | `atualizado_em` | DATETIME | Sim | Atualizado em mudança efetiva. |
@@ -220,6 +222,8 @@ Somente administradores podem cadastrar, editar, desativar ou reativar. Categori
 **Unicidade:** nome normalizado + UF é único; código IBGE é único quando preenchido. A normalização de comparação desconsidera caixa e acentuação, preservando o nome oficial na exibição. Quando o código IBGE estiver presente, validar os sete dígitos e sua correspondência com município e UF. A lista inicial deverá ser conferida com fonte oficial do IBGE.
 
 Cidade inativa não poderá ser usada em novas associações nem selecionada para uma nova cidade principal. Vínculos existentes são preservados e não deixam de ser públicos apenas por desativação. A exclusão física fica bloqueada enquanto houver referências.
+
+**Evolução do catálogo (implementada, sincronizada e homologada em `dev` em 10/12/2026):** a rotina manual de reconciliação com a API de Localidades do IBGE, a busca remota `public.cities.search`, o cliente ViaCEP e a migração dos consumidores do catálogo estão implementados e validados no Preview. A planilha conectada recebeu 5.571 municípios: na primeira execução foram inseridos 5.570 registros e atualizado 1 registro existente; na segunda execução, os 5.571 foram reconhecidos sem inserções ou atualizações. O `public.catalog` devolve `cities: []`; os componentes consultam municípios sob demanda e continuam usando `CIDADES.id_cidade` nas relações internas. A sincronização preserva os UUIDs internos e os vínculos existentes, enquanto o código IBGE identifica oficialmente o município. A consulta ViaCEP identifica o município pelo código IBGE ou por correspondência exata de nome + UF, devolvendo o UUID interno; não cria linhas em `CIDADES` nem armazena CEP/endereço. O responsável confirmou a busca remota e os testes manuais de cadastro, edição de perfil, cobertura de serviços, filtro público por cidade e consulta de CEP. O plano operacional, contagens e evidências estão em [PLANO_CIDADES_E_CONSULTA_CEP.md](./PLANO_CIDADES_E_CONSULTA_CEP.md).
 
 ### 3.9. SERVICO_CIDADES
 
@@ -295,7 +299,7 @@ Histórico de eventos relevantes, somente por acréscimo pela aplicação (*appe
 | `id_usuario_ator` | UUID (FK) | Condicional | FK para `USUARIOS.id_usuario`; obrigatório para ator user/admin; nulo para system/visitor. |
 | `tipo_ator` | ENUM | Sim | `user`, `admin`, `system`, `visitor`; papel registrado representa o ator no momento do evento. |
 | `acao` | Texto controlado | Sim | Código de ação de catálogo controlado pelo backend. |
-| `entidade_afetada` | Texto controlado | Sim | Uma das 12 entidades ou `SISTEMA`. |
+| `entidade_afetada` | Texto controlado | Sim | Uma das 13 entidades ou `SISTEMA`. |
 | `id_registro_afetado` | UUID | Não | ID do registro alvo; nulo quando não há registro específico. |
 | `resultado` | ENUM | Sim | `success`, `failure`, `denied`. |
 | `detalhes` | Texto JSON até 1.000 | Não | Complemento estruturado e sanitizado, com lista de propriedades permitidas. |
@@ -304,6 +308,23 @@ Histórico de eventos relevantes, somente por acréscimo pela aplicação (*appe
 **Regras:** apenas o backend grava; a interface administrativa permite consulta, não edição. Eventos não são atualizados nem apagados pela aplicação. Correções geram novo evento. A ação e a entidade afetada usam listas controladas; para `id_registro_afetado`, o backend valida o UUID segundo a entidade indicada, pois a referência polimórfica não possui uma FK relacional única.
 
 Nunca registrar senha, hash de senha, salt, código de verificação, token, hash de token, segredo criptográfico, conteúdo integral de requisição ou dado pessoal desnecessário. `detalhes` pode guardar, por exemplo, status anterior/novo, justificativa sanitizada ou os UUIDs de uma associação removida.
+
+### 3.13. PERFIL_PUBLICO_SERVICOS
+
+Associação entre um profissional e os serviços que ele escolheu manualmente para destacar no perfil público. Não representa popularidade, visualizações ou procura medida pela plataforma.
+
+| Campo | Tipo lógico | Obrigatório | Regra |
+|---|---|---|---|
+| `id_relacao` | UUID (PK) | Sim | Gerado pelo backend, único e imutável. |
+| `id_profissional` | UUID (FK) | Sim | Referencia `PROFISSIONAIS.id_profissional`; o profissional das operações privadas é obtido da sessão autenticada. |
+| `id_servico` | UUID (FK) | Sim | Referencia `SERVICOS.id_servico`; deve pertencer ao mesmo profissional. |
+| `ordem_exibicao` | INTEGER | Sim | Posição de 1 a 3 dentro do perfil; define a ordem pública. |
+| `criado_em` | DATETIME | Sim | Gerado pelo backend. |
+| `atualizado_em` | DATETIME | Sim | Atualizado ao reordenar ou gravar novamente a seleção. |
+
+**Integridade e visibilidade:** o par `id_profissional + id_servico` é único; a ordem também é única dentro de cada profissional; no máximo três relações por perfil. Somente serviços pertencentes ao profissional podem ser selecionados. Novas seleções exigem serviço `published`. Se um serviço já selecionado for pausado, suspenso ou removido, a relação é preservada, mas o serviço não aparece publicamente enquanto estiver inelegível. Ao voltar a `published`, pode reaparecer sem nova seleção. O modo `all` ignora as relações para exibição, mas não apaga a seleção salva.
+
+**Modo de exibição:** `PROFISSIONAIS.modo_exibicao_servicos` aceita `all` (padrão) ou `featured`. No modo `all`, o perfil apresenta todos os serviços publicados elegíveis. No modo `featured`, apresenta apenas os itens elegíveis da tabela de relação, respeitando `ordem_exibicao`. A escolha é manual; não há classificação automática por procura ou popularidade. O catálogo geral de serviços não é filtrado por essa preferência.
 
 ## 4. Relacionamentos e cardinalidades
 
@@ -314,6 +335,8 @@ Nunca registrar senha, hash de senha, salt, código de verificação, token, has
 | `USUARIOS` | `CODIGOS_VERIFICACAO` | 1 : N | Histórico; no máximo um ativo por finalidade. |
 | `USUARIOS` | `CONTROLE_AUTENTICACAO` | Sem FK direta | Identificação por HMAC de e-mail normalizado; evita armazenar e-mail bruto. |
 | `PROFISSIONAIS` | `SERVICOS` | 1 : N | Cada serviço tem um proprietário. |
+| `PROFISSIONAIS` | `PERFIL_PUBLICO_SERVICOS` | 1 : N | Seleções manuais pertencentes ao próprio perfil. |
+| `SERVICOS` | `PERFIL_PUBLICO_SERVICOS` | 1 : 0..1 por profissional | Relação única por serviço/profissional; propriedade validada no backend. |
 | `CATEGORIAS` | `SERVICOS` | 1 : N | Categoria pode estar ligada a muitos serviços. |
 | `CIDADES` | `PROFISSIONAIS` | 1 : N | Cidade principal. |
 | `SERVICOS` | `SERVICO_CIDADES` | 1 : N | Relação intermediária. |
@@ -338,6 +361,7 @@ Nunca registrar senha, hash de senha, salt, código de verificação, token, has
 | `CATEGORIAS` | `nome` único após normalização sem caixa/acentos. |
 | `CIDADES` | `nome normalizado + uf` único; `codigo_ibge` único quando preenchido. |
 | `SERVICO_CIDADES` | Par `id_servico + id_cidade` único. |
+| `PERFIL_PUBLICO_SERVICOS` | Par `id_profissional + id_servico` único; `ordem_exibicao` única de 1 a 3 por perfil. |
 | `IMAGENS` | `id_arquivo_drive` único; exatamente um proprietário; posições únicas entre imagens ativas do mesmo proprietário. |
 | `DENUNCIAS` | Exatamente um alvo; alvo existente; regras de motivo/descrição. |
 | `AUDITORIA` | `id_evento` único; referências polimórficas validadas pelo backend. |
@@ -390,7 +414,7 @@ A API do Drive alerta que permissões herdadas não podem ser revogadas diretame
 
 ### 7.3. Gravações de dados e auditoria no Sheets
 
-O arquivo de dados terá as 12 abas listadas na seção 2. Para operações que exigem auditoria, a alteração do registro de negócio e a inclusão do evento deverão integrar o mesmo `spreadsheets.batchUpdate`, usando requisições de células compatíveis (por exemplo, atualizações/inserções de células) no mesmo arquivo. A API valida as solicitações antes de aplicá-las e aplica o lote de forma atômica: se uma requisição for inválida, o lote inteiro falha e nenhuma das alterações daquele lote é aplicada.
+No modelo aprovado, as operações de negócio e auditoria estão descritas para uso de `spreadsheets.batchUpdate` no mesmo arquivo. A aplicação operacional existente deve ser consultada antes de afirmar que uma gravação específica usa um único lote; não presumir atomicidade das rotinas atuais. A API Sheets aplica atomicidade dentro de um único lote, mas isso não cria transação distribuída com o Drive ou outros serviços.
 
 Referência oficial: [Google Sheets API — spreadsheets.batchUpdate](https://developers.google.com/workspace/sheets/api/reference/rest/v4/spreadsheets/batchUpdate).
 
@@ -420,19 +444,19 @@ Uma operação que dependa de alteração de permissão não será apresentada c
 - `AUDITORIA` será append-only pela aplicação, mas usuários com permissões de edição do arquivo/projeto ainda podem adulterar dados. Não classificar o Sheets como log inviolável.
 - Retenção de dados é uma regra acadêmica para dados fictícios; uma versão com dados reais exigirá política própria de finalidade, retenção e direitos dos titulares.
 
-## 9. Validações técnicas obrigatórias antes de implementar
+## 9. Validações técnicas, implementação e limites
 
-1. **Senha:** KDF apropriado, salt individual, parâmetros versionados, comparação segura e desempenho.
-2. **Sessão:** transporte, persistência, expiração, revogação e resistência a XSS/CORS no fluxo real React–Apps Script.
-3. **Códigos:** HMAC, expiração, uso único, tentativas, intervalo de reenvio e concorrência.
-4. **Bloqueio de login:** resistência a abuso e negação de serviço contra contas.
-5. **Autorização:** tentativas de alterar papel, proprietário, estado e acessar recursos de outro profissional.
-6. **Google Drive:** compartilhamento individual, revogação, herança, acesso a links antigos, falhas e reconciliação.
-7. **Sheets:** lote de dados + auditoria, concorrência, unicidade, falhas de gravação e limites/cotas.
-8. **Auditoria:** tratamento de falha tanto no lote atômico quanto na gravação separada de falha; ausência de segredos.
-9. **Integração:** comunicação React–Web App, CORS/POST/JSON, redirecionamentos, latência, cotas e limites de execução.
+1. **Senha:** Argon2id via `hash-wasm@4.13.0` e comparação Node com `timingSafeEqual` estão integrados ao gateway do protótipo. O perfil e as medições estão em `docs/POC_03_ARMAZENAMENTO_SENHAS.md`. Não é certificação nem aprovação para credenciais reais.
+2. **Sessão:** o fluxo principal por cookie HttpOnly, CSRF, Origin, expiração, logout e revogação está integrado. A POC-04 é separada, desabilitada e não deve ser reativada.
+3. **Códigos:** cadastro e alteração demonstrativa de e-mail usam códigos HMAC, validade e limites de tentativas no backend. Não existe envio real de e-mail.
+4. **Bloqueio de login:** as regras implementadas e seus limites devem ser consultados no código e no documento da POC-03; ainda não há auditoria independente ou prova de resistência a abuso em escala.
+5. **Autorização:** papel e propriedade são validados no Apps Script; os testes e os ensaios manuais documentados cobrem recusa de acesso cruzado e de papel não autorizado.
+6. **Google Drive:** upload retomável, metadados em `IMAGENS`, permissões por elegibilidade e gateway same-origin estão integrados. A validação manual principal ocorreu no Preview com dados de teste; consultar `docs/ETAPA_4_IMAGENS_DRIVE.md` e `docs/PLANO_CATALOGO_PUBLICO_E_NAVEGACAO.md`.
+7. **Sheets:** o backend usa dez abas operacionais. Não assumir atomicidade entre Sheets e Drive, ou entre gravações separadas; validar a implementação específica de cada operação.
+8. **Auditoria:** eventos são gravados pelo backend, mas `AUDITORIA` não é inviolável contra editores do projeto/planilha. Falhas de gravação e consistência distribuída permanecem limites.
+9. **Integração e operação:** comunicação React–Vercel–Apps Script, assinatura, redirecionamentos e rotas same-origin estão implementados. Quotas, concorrência, testes de carga, monitoramento e recuperação de falhas não foram comprovados em nível de produção.
 
-Se uma prova de conceito não cumprir requisitos mínimos, não implementar o fluxo por improviso. Registrar a limitação e rever a alternativa antes de prosseguir.
+Antes de qualquer uso fora da demonstração, realizar revisão técnica e de segurança específica, avaliação de quotas/desempenho, proteção de dados e procedimentos operacionais. Não converter testes de protótipo em garantia de produção.
 
 ## 10. O que não faz parte deste modelo
 
@@ -442,12 +466,12 @@ Não criar novas entidades para bairros, regiões, avaliações, favoritos, conv
 
 Esta seção registra o esquema físico aprovado e utilizado como referência para a planilha estrutural já criada do Conecta Local. Ela complementa o modelo lógico anterior: define nomes e ordem das colunas, tipo de célula no Google Sheets, valores controlados, campos opcionais e restrições operacionais.
 
-**Estado:** as 12 estruturas foram aprovadas conceitualmente e a planilha com as 12 abas e 102 cabeçalhos foi criada e conferida pelo responsável. A criação não significa que existam registros de negócio ou que a API Apps Script, autenticação, uploads ou integrações operacionais estejam implementados.
+**Estado do modelo:** as 13 estruturas e os 109 campos compõem o esquema lógico/físico de referência. A implementação integrada em `dev` utiliza dez abas; a branch `feat/public-profile-settings` acrescenta a 11ª aba operacional `PERFIL_PUBLICO_SERVICOS` e uma coluna em `PROFISSIONAIS`. As abas `CONTROLE_AUTENTICACAO` e `DENUNCIAS` não possuem fluxos integrados.
 
 ### 11.1. Convenções gerais do arquivo
 
-- Será utilizado **um único arquivo Google Sheets**, com exatamente 12 abas operacionais, uma para cada entidade.
-- Os nomes das abas serão exatamente: USUARIOS, PROFISSIONAIS, SESSOES, CODIGOS_VERIFICACAO, CONTROLE_AUTENTICACAO, SERVICOS, CATEGORIAS, CIDADES, SERVICO_CIDADES, IMAGENS, DENUNCIAS e AUDITORIA.
+- O esquema físico de referência define **um único arquivo Google Sheets com 13 abas**, uma para cada entidade. O backend atual da demonstração utiliza dez abas; `CONTROLE_AUTENTICACAO` e `DENUNCIAS` permanecem sem fluxo operacional integrado.
+- Os nomes das abas serão exatamente: USUARIOS, PROFISSIONAIS, SESSOES, CODIGOS_VERIFICACAO, CONTROLE_AUTENTICACAO, SERVICOS, CATEGORIAS, CIDADES, SERVICO_CIDADES, PERFIL_PUBLICO_SERVICOS, IMAGENS, DENUNCIAS e AUDITORIA.
 - A linha 1 conterá exclusivamente os cabeçalhos. Os registros começam na linha 2.
 - Os cabeçalhos usarão os nomes de campo em snake_case, na ordem indicada nas tabelas desta seção.
 - UUIDs serão armazenados como texto. Número de linha nunca será identificador ou chave primária.
@@ -468,7 +492,7 @@ Esta seção registra o esquema físico aprovado e utilizado como referência pa
 | Ordem | Aba | Colunas | Finalidade |
 |---:|---|---:|---|
 | 1 | USUARIOS | 11 | Identidade de acesso, credenciais, papel e estado da conta |
-| 2 | PROFISSIONAIS | 11 | Perfil profissional e dados de contato |
+| 2 | PROFISSIONAIS | 12 | Perfil profissional, dados de contato e modo de exibição da vitrine |
 | 3 | SESSOES | 7 | Sessões autenticadas e revogação |
 | 4 | CODIGOS_VERIFICACAO | 10 | Códigos de confirmação, recuperação e mudança de e-mail |
 | 5 | CONTROLE_AUTENTICACAO | 6 | Contagem de falhas e bloqueio temporário |
@@ -476,10 +500,11 @@ Esta seção registra o esquema físico aprovado e utilizado como referência pa
 | 7 | CATEGORIAS | 5 | Categorias administráveis |
 | 8 | CIDADES | 7 | Municípios e UFs disponíveis |
 | 9 | SERVICO_CIDADES | 4 | Associações atuais entre serviços e municípios |
-| 10 | IMAGENS | 10 | Metadados e referência aos arquivos do Drive |
-| 11 | DENUNCIAS | 10 | Denúncias e fluxo de análise |
-| 12 | AUDITORIA | 9 | Histórico de eventos relevantes |
-| | **Total** | **102** | **12 abas** |
+| 10 | PERFIL_PUBLICO_SERVICOS | 6 | Seleção manual de serviços em destaque e sua ordem |
+| 11 | IMAGENS | 10 | Metadados e referência aos arquivos do Drive |
+| 12 | DENUNCIAS | 10 | Denúncias e fluxo de análise |
+| 13 | AUDITORIA | 9 | Histórico de eventos relevantes |
+| | **Total** | **109** | **13 abas** |
 
 ### 11.3. USUARIOS — 11 colunas
 
@@ -499,7 +524,7 @@ Esta seção registra o esquema físico aprovado e utilizado como referência pa
 
 **Privacidade:** e-mail, hash, salt e parâmetros de senha são privados. Nunca retornar esses campos em consultas públicas ou registrá-los em logs. Uma conta professional só pode ser ativada quando possuir exatamente um perfil válido; uma conta admin não exige perfil. A implementação de senha permanece bloqueada até a prova de conceito de KDF.
 
-### 11.4. PROFISSIONAIS — 11 colunas
+### 11.4. PROFISSIONAIS — 12 colunas
 
 | Coluna | Campo | Tipo físico | Obrigatoriedade e regra |
 |---|---|---|---|
@@ -514,6 +539,7 @@ Esta seção registra o esquema físico aprovado e utilizado como referência pa
 | I | telefone_alternativo | Texto | Opcional; telefone normalizado em E.164; privado por padrão. |
 | J | criado_em | Texto ISO 8601 UTC | Obrigatório; gerado pelo backend e imutável. |
 | K | atualizado_em | Texto ISO 8601 UTC | Obrigatório; atualizado em mudança efetiva. |
+| L | modo_exibicao_servicos | Lista controlada | Obrigatório; `all` (padrão) ou `featured`; controla apenas a apresentação do perfil público. |
 
 Não armazenar e-mail, senha ou status da conta nesta aba. A foto do perfil será referenciada em IMAGENS; não adicionar URL ou binário aqui.
 
@@ -650,7 +676,20 @@ O binário ficará no Google Drive; a planilha guarda metadados e o ID do arquiv
 
 A pasta raiz e subpastas permanecem privadas. Compartilhar individualmente somente arquivos elegíveis; validar permissões efetivas e herança. Imagem de perfil só é pública com conta ativa; imagem de serviço somente com serviço published e conta ativa. Estados inelegíveis implicam acesso privado. A revogação de permissão não apaga cópias já baixadas. Operações de Drive e Sheets não formam transação atômica; falhas precisam de compensação/reconciliação e não podem ser apresentadas como concluídas sem confirmação.
 
-### 11.13. DENUNCIAS — 10 colunas
+### 11.13. PERFIL_PUBLICO_SERVICOS — 6 colunas
+
+| Coluna | Campo | Tipo físico | Obrigatoriedade e regra |
+|---|---|---|---|
+| A | id_relacao | Texto | Obrigatório; UUID único, gerado pelo backend e imutável. |
+| B | id_profissional | Texto | Obrigatório; FK para PROFISSIONAIS.id_profissional; o profissional é derivado da sessão autenticada. |
+| C | id_servico | Texto | Obrigatório; FK para SERVICOS.id_servico; deve pertencer ao mesmo id_profissional. |
+| D | ordem_exibicao | Número inteiro | Obrigatório; de 1 a 3, único dentro do mesmo perfil. |
+| E | criado_em | Texto ISO 8601 UTC | Obrigatório; gerado pelo backend. |
+| F | atualizado_em | Texto ISO 8601 UTC | Obrigatório; atualizado ao alterar seleção ou ordem. |
+
+O par `id_profissional + id_servico` é único. O backend valida no máximo três linhas por profissional, a unicidade das posições e a propriedade de cada serviço. Só serviços publicados podem ser adicionados à seleção. Serviços já selecionados que forem pausados/suspensos/removidos permanecem relacionados, mas ficam ocultos no perfil público até voltarem a `published`. Remover uma relação não remove o serviço. Em `all`, a relação é mantida para uma possível alternância futura para `featured`.
+
+### 11.14. DENUNCIAS — 10 colunas
 
 | Coluna | Campo | Tipo físico | Obrigatoriedade e regra |
 |---|---|---|---|
@@ -669,7 +708,7 @@ Exatamente um entre id_profissional e id_servico deve estar preenchido e existir
 
 Qualquer visitante pode denunciar sem login. Não coletar identidade do denunciante, e-mail, telefone ou anexos. Receber denúncia não remove automaticamente o conteúdo. Alterações administrativas são auditadas.
 
-### 11.14. AUDITORIA — 9 colunas
+### 11.15. AUDITORIA — 9 colunas
 
 | Coluna | Campo | Tipo físico | Obrigatoriedade e regra |
 |---|---|---|---|
@@ -677,7 +716,7 @@ Qualquer visitante pode denunciar sem login. Não coletar identidade do denuncia
 | B | id_usuario_ator | Texto | Condicional; FK para USUARIOS.id_usuario; obrigatório para ator user/admin; vazio para system/visitor. |
 | C | tipo_ator | Lista controlada | Obrigatório; user, admin, system ou visitor. Representa o tipo no momento do evento. |
 | D | acao | Texto controlado | Obrigatório; código de ação pertencente a catálogo controlado pelo backend. |
-| E | entidade_afetada | Lista controlada | Obrigatório; uma das 12 entidades ou SISTEMA. |
+| E | entidade_afetada | Lista controlada | Obrigatório; uma das 13 entidades ou SISTEMA. |
 | F | id_registro_afetado | Texto | Opcional; UUID do registro alvo; vazio quando não houver registro específico. |
 | G | resultado | Lista controlada | Obrigatório; success, failure ou denied. |
 | H | detalhes | Texto JSON | Opcional; JSON válido, sanitizado, com propriedades permitidas e até 1.000 caracteres. |
@@ -689,7 +728,7 @@ O catálogo de ações será definido no código confiável do Apps Script, sem 
 
 Nunca registrar senha, hash de senha, salt, parâmetros secretos, código de verificação, token, hash de token, chave criptográfica, segredo, conteúdo integral de requisição ou dado pessoal desnecessário.
 
-### 11.15. Proteção, consistência e limites operacionais
+### 11.16. Proteção, consistência e limites operacionais
 
 - As validações nativas do Sheets são conveniência; o Apps Script deverá validar obrigatoriedade, tamanho, tipo, ENUM, unicidade, relacionamentos, propriedade, estados e transições em toda chamada.
 - O acesso à planilha será privado e restrito. A interface React nunca recebe a planilha inteira nem credenciais privilegiadas.
@@ -701,24 +740,23 @@ Nunca registrar senha, hash de senha, salt, parâmetros secretos, código de ver
 
 ## 12. Estado e próximos passos
 
-**Aprovado conceitualmente:**
-- inventário lógico de 12 entidades e 102 campos;
-- PKs, FKs, cardinalidades e unicidade;
-- regras de integridade, estados e visibilidade;
-- esquema físico das 12 abas, totalizando 102 colunas, com nomes, ordem, formatos, tipos de célula e validações;
-- regras de privacidade, proteção e limites da persistência em Sheets/Drive.
+**Modelo lógico e físico de referência revisado:** 13 entidades e 109 campos. O inventário inclui a relação `PERFIL_PUBLICO_SERVICOS` e o campo `PROFISSIONAIS.modo_exibicao_servicos`.
 
-**Criado e conferido na planilha Google Sheets:**
-- arquivo estrutural com as 12 abas e os 102 cabeçalhos;
-- listas suspensas auxiliares aprovadas;
-- proteções e compartilhamento restrito, conforme conferência confirmada pelo responsável.
+**Estado operacional da base `dev` antes da PR desta funcionalidade:** o backend integrado utiliza dez abas. A implementação da branch `feat/public-profile-settings` acrescenta uma 11ª aba operacional (`PERFIL_PUBLICO_SERVICOS`) e exige adicionar a coluna `modo_exibicao_servicos` à aba `PROFISSIONAIS`. As abas `CONTROLE_AUTENTICACAO` e `DENUNCIAS` continuam sem fluxos operacionais integrados.
 
-**Ainda não implementado:**
-- registros sintéticos de negócio;
-- projeto/API Apps Script operacional e integração com o frontend;
-- uploads e permissões efetivas do Drive;
-- autenticação, códigos e sessões;
-- provas de conceito técnicas.
+**Preço — integrado e validado em `dev` pela PR #72 (04/12/2026):** a estrutura existente de `SERVICOS` usa `modalidade_preco` e `valor_preco`; nenhuma coluna nova foi criada. O formulário envia cinco modalidades e valores inteiros em centavos (`priceCents`). O gateway/domain encaminha somente campos explicitamente enviados para preservar clientes antigos. O Apps Script valida o modo e a faixa, converte centavos em decimal para persistir nas colunas existentes e retorna `priceMode`/`priceCents` em listagem privada e catálogo público. A resposta pública não expõe `valor_preco` diretamente. O responsável sincronizou/publicou o `Code.gs` na implantação Web App existente e confirmou os testes práticos no Preview integrado.
 
-**Próxima etapa:** revisar a proposta em [ARQUITETURA_APPS_SCRIPT.md](./ARQUITETURA_APPS_SCRIPT.md) e executar as provas de conceito, começando por transporte/CORS entre Vercel e Apps Script. A planilha já foi criada; não é necessário repetir sua inicialização. Os fluxos de autenticação, concorrência, auditoria e permissões do Drive continuam bloqueados até validação técnica.
+**Perfil público — integrado à `dev` pela PR #74 (04/12/2026):** a rota utiliza `PROFISSIONAIS.id_profissional` como identificador público opaco. O endpoint retorna apenas nome público, apresentação, regiões, WhatsApp público, cidade, foto ativa e serviços publicados elegíveis; a resposta é paginada em até 12 serviços. A projeção não inclui dados privados de `PROFISSIONAIS` ou `USUARIOS`. O usuário confirmou os testes práticos do perfil no Preview integrado.
 
+**Configurações do perfil público — em implementação na branch `feat/public-profile-settings`:** a aba do painel permite escolher `all` ou `featured`. Em `featured`, o profissional seleciona manualmente até três serviços e define a ordem. O catálogo geral permanece intacto. A implementação acrescenta `PROFISSIONAIS.modo_exibicao_servicos` e a aba `PERFIL_PUBLICO_SERVICOS`; serviços já selecionados que sejam pausados/suspensos/removidos ficam ocultos sem perder a seleção.
+
+**Preparação operacional necessária após a integração:** adicionar o cabeçalho `modo_exibicao_servicos` (coluna L, após `atualizado_em`) em `PROFISSIONAIS`; criar a aba `PERFIL_PUBLICO_SERVICOS` com os cabeçalhos, nesta ordem: `id_relacao`, `id_profissional`, `id_servico`, `ordem_exibicao`, `criado_em`, `atualizado_em`. Depois sincronizar o `Code.gs` atualizado e publicar uma nova versão da implantação Web App existente. Até esses passos e os testes no Preview, não considerar a integração com Sheets concluída.
+
+**Validações que continuam necessárias antes de qualquer uso real:**
+- revisão independente de segurança;
+- testes de carga, quotas e desempenho;
+- avaliação de concorrência e falhas parciais entre Sheets e Drive;
+- política de privacidade, retenção, backup e resposta a incidentes;
+- avaliação de arquitetura e infraestrutura caso o projeto deixe de ser demonstração acadêmica.
+
+**Próxima etapa de produto:** concluir a revisão e a integração da configuração de exibição do perfil público pela PR #75. Após merge, preparar as novas estruturas do Sheets e executar os testes de ponta a ponta no Preview integrado de `dev`. Depois avaliar rascunhos e publicação como próxima melhoria do painel profissional. Preços, busca local e rota pública do profissional já foram integrados e validados em `dev`. O redesign visual/UX continua em paralelo, conforme `docs/PLANO_REDESIGN_INTERFACE.md`, e não exige alterar o modelo de dados. A pesquisa comunitária permanece separada e depende da orientação do professor/orientador.

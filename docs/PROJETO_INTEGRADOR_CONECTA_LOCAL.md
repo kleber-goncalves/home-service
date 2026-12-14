@@ -2,10 +2,10 @@
 
 **Projeto:** Conecta Local (repositório `home-service`)  
 **Natureza:** projeto acadêmico de desenvolvimento web  
-**Versão do documento:** 1.0  
-**Data de consolidação:** 17 de novembro de 2026  
-**Base técnica analisada:** branch `dev`, commit `90abaabcd1dfcb4f22370f3792bfba189663f035`  
-**Ambiente de demonstração:** Vercel Preview — `https://home-service-git-dev-kleber-goncalves-s-projects.vercel.app`
+**Versão do documento:** 1.3  
+**Data de consolidação:** 30 de novembro de 2026  
+**Base técnica analisada:** branch `dev` no commit `1fb6875fe18935c6def209b1a15d9c6b2ec4d15a`; entregas posteriores às PRs #28–#34 incluem a evolução visual das PRs #38–#48, o dashboard das PRs #49–#52, os gerenciadores de imagem das PRs #53–#56 e a modal de serviços da PR #57. A branch `main` permanece no commit `49354a46863d5a5eb36ce32e450b975d4087fe3b`.  
+**Ambiente de demonstração:** Vercel Preview — `https://home-service-git-dev-kleber-goncalves-s-projects.vercel.app` (deployment verificado em 30/11/2026: `dpl_DYbjsM9akcGBf3FGiFXVtTJcih8A`, `READY`).
 
 > **Finalidade:** apresentar como o Conecta Local atende às oito etapas solicitadas na atividade integradora: investigação, dados, APS, LOO, PI, segurança, testes e viabilidade. O documento diferencia funcionalidades implementadas, decisões de projeto, evidências existentes e atividades ainda pendentes.
 
@@ -15,24 +15,26 @@
 
 O **Conecta Local** é uma plataforma web regional proposta para aproximar pessoas que procuram serviços locais de profissionais autônomos e pequenos empreendedores. A experiência principal é: **pesquisar → descobrir → conhecer → entrar em contato**. O sistema funciona como uma vitrine de serviços; o contato é realizado diretamente com o profissional, principalmente pelo WhatsApp divulgado no perfil.
 
-A análise do código atual da branch `dev` confirma uma homepage pública, interface de acesso/cadastro, confirmação demonstrativa, login, gerenciamento de sessão e operações básicas de serviços. Também confirma uma arquitetura com React/Vite no navegador, uma Vercel Function como gateway HTTP, Google Apps Script como autoridade de negócio e Google Sheets como armazenamento da demonstração.
+A análise da branch `dev` confirma uma aplicação pública com homepage, catálogo de serviços, páginas de categorias e detalhes, galeria de imagens, cadastro e login demonstrativos, gerenciamento de sessão, edição do perfil, foto de perfil, alteração demonstrativa de e-mail, ciclo de vida dos serviços e associação de cada serviço a uma ou mais cidades. A arquitetura utiliza React/Vite no navegador, uma Vercel Function como gateway HTTP, Google Apps Script como autoridade de negócio, Google Sheets como armazenamento e Google Drive para imagens.
 
-O projeto já possui implementação concreta de orientação a objetos, controles de segurança, testes automatizados e documentação de arquitetura e dados. Entretanto, **a necessidade específica do município ainda não foi comprovada por pesquisa de campo**. Os números públicos apresentados neste relatório dão contexto nacional e municipal, mas não substituem entrevistas ou questionários com moradores e profissionais locais.
+O projeto também possui implementação de orientação a objetos, controles de segurança, testes automatizados e documentação técnica. Além do núcleo funcional, a branch `dev` recebeu melhorias na interface pública e autenticação (PRs #38–#48), dashboard profissional com indicadores e gráficos (PRs #49–#52), editor/gestão de imagens (PRs #53–#56) e formulário de serviço em modal (PR #57). O responsável confirmou manualmente que criação e edição de serviços pela modal passaram no Preview. Em 30/11/2026 foi iniciada a auditoria e consolidação da identidade visual existente, registrada em `docs/AUDITORIA_VISUAL_PERFORMANCE_ACESSIBILIDADE.md`. A necessidade específica do município **ainda não foi comprovada por pesquisa de campo**; números públicos dão contexto, mas não substituem a coleta local.
 
 ### Situação das oito etapas
 
 | Etapa | Situação atual | Evidência ou pendência principal |
 |---|---|---|
-| 1. Investigação | Parcial | Problema e público definidos como hipótese; pesquisa local ainda necessária. |
-| 2. Dados | Parcial | Indicadores oficiais contextualizam o tema; faltam dados primários de Capelinha. |
-| 3. APS — Análise e Projeto de Sistemas | Desenvolvida | Requisitos, atores, regras, arquitetura e modelagem documentados. |
-| 4. LOO — Linguagem Orientada a Objetos | Implementada | Classes `Usuario`, `Profissional` e `Servico`, com herança e testes automatizados. |
-| 5. PI — Programação/Projeto de Interface | Implementada | Interface React/JSX, CSS/Tailwind e fluxos responsivos. |
-| 6. Segurança | Implementada em nível de protótipo | Hash de senha, sessão, CSRF, HMAC, validação de origem e auditoria; sem aprovação para produção. |
-| 7. Testes | Estruturada e parcialmente validada em integração | Suítes automatizadas e cenários manuais definidos; revalidar os fluxos reais no Preview após configuração. |
-| 8. Viabilidade | Análise preliminar | Custos de demonstração baixos; uso comercial exige plano e infraestrutura adequados. |
+| 1. Investigação | Parcial | Hipótese e instrumentos preparados; coleta com moradores e profissionais ainda não realizada. |
+| 2. Dados | Parcial | Indicadores públicos contextualizam o tema; faltam dados primários de Capelinha. |
+| 3. APS — Análise e Projeto de Sistemas | Desenvolvida e implementada no protótipo | Requisitos, regras, modelagem, arquitetura e jornadas principais documentadas e exercitadas. |
+| 4. LOO — Linguagem Orientada a Objetos | Implementada | Classes `Usuario`, `Profissional` e `Servico`, herança e testes automatizados. |
+| 5. PI — Programação/Projeto de Interface | Implementada funcionalmente; consolidação visual em andamento | Homepage, catálogo, categorias, detalhes, galeria, autenticação e dashboard profissional estão integrados. As PRs #38–#57 ampliaram a interface; a auditoria estática e a consolidação de tokens foram iniciadas, mas a homologação visual em múltiplos viewports e a medição de Web Vitals permanecem pendentes. |
+| 6. Segurança | Implementada em nível de protótipo | Argon2id, sessão, CSRF, HMAC, replay, validação de origem, autorização, proteção de imagens e auditoria; sem aprovação para produção. |
+| 7. Testes | CI aprovada e validações manuais específicas confirmadas | Testes automatizados passaram e o responsável confirmou diversos fluxos no Preview. Isso não equivale a auditoria independente, teste de carga ou homologação visual completa. |
+| 8. Viabilidade | Análise preliminar | Custos da demonstração são baixos; operação comercial exigiria revisão de infraestrutura, custos, privacidade e segurança. |
 
-**Critério de leitura:** “implementado” significa que há código ou estrutura versionada. Não significa, por si só, que todos os fluxos foram novamente testados em ambiente real, que houve auditoria independente ou que o sistema esteja liberado para produção.
+**Estado técnico de referência em 30/11/2026:** branch `dev` no commit `1fb6875fe18935c6def209b1a15d9c6b2ec4d15a`; Preview READY no deployment `dpl_DYbjsM9akcGBf3FGiFXVtTJcih8A`. Production (`main`) permanece no commit `49354a46863d5a5eb36ce32e450b975d4087fe3b`.
+
+**Critério de leitura:** “implementado” significa que há código integrado. Não significa, por si só, que todos os fluxos foram novamente testados em ambiente real, que houve auditoria independente ou que o sistema esteja liberado para produção.
 
 ## 1. Investigação — identificação do problema real
 
@@ -65,6 +67,7 @@ Recomenda-se uma pesquisa exploratória simples, com participação voluntária 
 - **Moradores:** meta inicial de 20 a 30 respostas.
 - **Profissionais:** meta inicial de 10 a 15 respostas.
 - **Instrumento:** questionário curto, entrevista semiestruturada ou formulário presencial/digital.
+- **Roteiro pronto para aplicação:** `docs/ROTEIRO_PESQUISA_EXPLORATORIA.md`, com dois questionários curtos, aviso de participação voluntária, minimização de dados e orientações para análise. O instrumento está preparado, mas ainda não foi aplicado.
 - **Período de referência:** perguntar sobre experiências dos últimos 3 a 6 meses, para reduzir respostas vagas.
 
 Perguntas sugeridas para moradores:
@@ -145,15 +148,16 @@ A autorização de operações protegidas deve ser validada no backend. O navega
 |---|---|---|
 | RF01 | Permitir acesso público à homepage e ao catálogo sem login. | Implementado. |
 | RF02 | Apresentar categorias e serviços públicos retornados pelo backend. | Implementado, com exemplos locais como conteúdo ilustrativo complementar. |
-| RF03 | Filtrar itens exibidos por texto, categoria e cidade informada. | Implementado no frontend; a filtragem é textual/local, não geoespacial. |
+| RF03 | Filtrar itens exibidos por texto, categoria e cidade informada. | Implementado no frontend sobre o catálogo carregado; a pesquisa considera todas as cidades vinculadas ao serviço, sem geolocalização ou distância. |
 | RF04 | Permitir cadastro de profissional com dados de demonstração. | Implementado no protótipo. |
 | RF05 | Gerar e validar um código demonstrativo de confirmação. | Implementado; código é mostrado na interface e não enviado por e-mail. |
-| RF06 | Permitir login e criação de sessão autenticada. | Implementado no código; revalidação manual no Preview após a última correção de ambiente permanece necessária. |
+| RF06 | Permitir login e criação de sessão autenticada. | Implementado e revalidado manualmente no Preview atualizado de `dev` em 20/11/2026. |
 | RF07 | Permitir consultar os dados do profissional e os seus serviços. | Implementado no fluxo autenticado. |
-| RF08 | Permitir criar serviço e alterar seu estado entre publicado e pausado. | Implementado no protótipo. |
-| RF09 | Exibir serviço publicado na vitrine pública, respeitando as condições de visibilidade do backend. | Implementado no fluxo de consulta; validar ponta a ponta no ambiente de demonstração. |
+| RF08 | Permitir criar, editar, pausar, publicar e remover logicamente os próprios serviços. | Implementado em `dev` pelas PRs #23 e #25; o responsável confirmou os testes manuais do ciclo de vida no Preview em 20/11/2026. |
+| RF09 | Exibir serviço publicado na vitrine pública, respeitando as condições de visibilidade do backend e as cidades atendidas. | Implementado e validado manualmente na homepage do Preview; o mesmo serviço foi encontrado pelas duas cidades vinculadas. |
 | RF10 | Permitir logout com revogação da sessão. | Implementado no código. |
 | RF11 | Permitir envio real de e-mail, recuperação de senha e gestão administrativa completa. | Fora do escopo atual. |
+| RF12 | Permitir associar uma ou mais cidades a cada serviço e pesquisar o serviço por qualquer cidade vinculada. | Implementado pela PR #25; persistência em `SERVICO_CIDADES` e pesquisa pública nas duas cidades confirmadas manualmente em 20/11/2026. |
 
 ### 3.5. Requisitos não funcionais
 
@@ -184,7 +188,7 @@ A modelagem lógica documenta **12 entidades e 102 campos** distribuídos em tr�
 - **Catálogo e serviços:** `SERVICOS`, `CATEGORIAS`, `CIDADES`, `SERVICO_CIDADES` e `IMAGENS`.
 - **Governança:** `DENUNCIAS` e `AUDITORIA`.
 
-A implementação atual do Apps Script utiliza diretamente as abas `USUARIOS`, `PROFISSIONAIS`, `SESSOES`, `CODIGOS_VERIFICACAO`, `SERVICOS`, `CATEGORIAS`, `CIDADES` e `AUDITORIA`. As demais entidades permanecem previstas na modelagem para evoluções futuras; não se deve dizer que todos os 12 módulos estão plenamente operacionais.
+A implementação atual do Apps Script utiliza diretamente nove abas: `USUARIOS`, `PROFISSIONAIS`, `SESSOES`, `CODIGOS_VERIFICACAO`, `SERVICOS`, `CATEGORIAS`, `CIDADES`, `SERVICO_CIDADES` e `AUDITORIA`. As abas `CONTROLE_AUTENTICACAO`, `IMAGENS` e `DENUNCIAS` permanecem previstas na modelagem para evoluções futuras; não se deve dizer que todos os 12 módulos estão plenamente operacionais.
 
 O Google Sheets é utilizado como persistência didática e não deve ser confundido com um banco de dados relacional. Integridade referencial, unicidade, propriedade, estados e validações precisam ser aplicadas pelo Apps Script. Para uma evolução comercial ou aumento relevante de volume, deve-se reavaliar o armazenamento e considerar um banco de dados próprio.
 
@@ -305,21 +309,23 @@ O projeto utiliza React com JavaScript e JSX. O JSX permite descrever a estrutur
 
 ### 5.2. Componentes e experiência do usuário
 
-A interface pública apresenta a proposta da plataforma, campo de busca, seleção de categorias, cards de serviços/profissionais ilustrativos, explicação de como funciona, perguntas frequentes e chamadas para ação. O fluxo de cadastro e acesso apresenta formulários com validação, etapas de confirmação e área autenticada.
+A interface pública inclui homepage, pesquisa, categorias, catálogo completo de serviços, cartões, página de detalhes, galeria de imagens, contato público e exemplos ilustrativos separados dos serviços cadastrados. A área autenticada inclui cadastro, confirmação demonstrativa, login, edição de perfil, foto de perfil, alteração demonstrativa de e-mail e gestão dos próprios serviços.
 
-A busca pública consulta serviços e categorias pelo gateway e combina os serviços retornados com exemplos visuais locais. A filtragem atual por texto/categoria/cidade é realizada no frontend sobre os itens carregados. O campo de cidade não realiza geocodificação nem uma pesquisa geográfica por distância. As fotografias e os perfis de exemplo não representam profissionais cadastrados.
+A navegação pública utiliza as rotas `/`, `/servicos`, `/categorias` e `/servicos/:serviceId`. O catálogo permite pesquisa textual e filtros por categoria e cidade; a busca considera os municípios vinculados em `SERVICO_CIDADES`. A página de detalhes apresenta as imagens ativas entregues pelo gateway same-origin. Os exemplos visuais não representam profissionais cadastrados e não entram na busca nem na contagem dos serviços reais.
 
 ### 5.3. Responsividade e usabilidade
 
-A interface foi construída com classes utilitárias e regras CSS para diferentes larguras de tela. A estrutura prioriza navegação compreensível, componentes consistentes, foco visível e respeito à configuração de movimento reduzido. O teste em aparelhos e navegadores reais continua importante, especialmente em telas pequenas e dispositivos de menor desempenho.
+A interface utiliza React/JSX, Tailwind CSS e estilos locais. Há regras para diferentes larguras de tela, navegação e estados de formulário; a validação responsiva e de acessibilidade precisa continuar sendo realizada em aparelhos e navegadores reais, especialmente em telas pequenas e dispositivos de menor desempenho.
 
 ### 5.4. Limites da interface atual
 
+- O responsável considera que a linguagem visual atual parece genérica e não diferencia suficientemente o Conecta Local de um template comum.
+- A estrutura funcional das páginas públicas e da área do profissional está integrada, mas a identidade visual, hierarquia, tipografia, composição, consistência dos componentes e tratamento das imagens precisam de revisão.
+- O redesign visual/UX é a próxima frente, ainda não iniciada; consultar `docs/PLANO_REDESIGN_INTERFACE.md`.
 - Não existe painel administrativo funcional.
-- A confirmação é demonstrativa e não envia mensagens de e-mail.
+- A confirmação de cadastro e a alteração de e-mail são demonstrativas e não enviam mensagens reais.
 - Não existe fluxo de recuperação de senha.
-- Upload de fotos para Google Drive não está implementado.
-- A pesquisa geográfica e a cobertura por distância não estão implementadas.
+- A busca por município é textual; geolocalização, cálculo de distância e ordenação por proximidade não estão implementados.
 - Cards e fotografias de exemplo são ilustrativos e não devem ser confundidos com prestadores reais.
 
 ## 6. Segurança — proteção dos dados
@@ -375,7 +381,7 @@ O Google Sheets não impõe chaves estrangeiras ou transações relacionais auto
 
 ## 7. Testes — situações e critérios de validação
 
-O repositório possui suítes automatizadas para comunicação (POC-01), assinatura HMAC/replay (POC-02), investigação de senhas (POC-03) e LOO. O workflow `.github/workflows/validate.yml` está configurado para executar testes, auditoria de dependências, verificação do registro de ocorrências, ESLint e build.
+O repositório possui suítes automatizadas para comunicação (POC-01), assinatura HMAC/replay (POC-02), investigação de senhas (POC-03), autorização/ownership, upload e entrega de imagens, catálogo público, POC-04 e LOO. O workflow `.github/workflows/validate.yml` executa as suítes, auditoria de dependências, verificação do registro de ocorrências, ESLint e build.
 
 A existência de um teste automatizado no repositório não significa que toda a jornada da aplicação tenha sido testada manualmente após cada alteração de configuração externa. Por isso, a tabela separa a evidência automatizada da validação ponta a ponta recomendada.
 
@@ -391,12 +397,20 @@ A existência de um teste automatizado no repositório não significa que toda a
 | T06 | Política de senha | Testar senha abaixo do mínimo, senha válida de 15+ caracteres, Unicode e limites de bytes. | Entradas inválidas são recusadas; entradas dentro da política podem ser processadas. | Testes automatizados POC-03 existentes. |
 | T07 | Hash de senha | Gerar hash Argon2id e comparar senha correta e incorreta. | Senha correta valida; senha diferente não autentica. | Testes isolados da POC-03; a suíte do produto não substitui ensaio de integração completo. |
 | T08 | Herança e operações LOO | Instanciar `Profissional`, verificar herança de `Usuario`, pausar e publicar um `Servico`. | Atributos e payloads corretos; estados `paused` e `published`. | Cinco casos automatizados em `tests/loo/domain-entities.test.js`. |
-| T09 | Cadastro e confirmação | Criar conta totalmente fictícia e usar o código exibido na interface. | Conta é registrada; código válido ativa o fluxo; código inválido/expirado é recusado. | Implementado no código; executar no Preview para validar integração atual. |
-| T10 | Login e restauração de sessão | Entrar com credencial fictícia e recarregar a página. | Sessão é reconhecida pelo backend; dados do profissional são carregados. | Implementado no código; revalidar manualmente após a correção das variáveis Preview. |
-| T11 | Criação e alteração de serviço | Criar um serviço, pausar e publicar novamente. | Estado é salvo no Sheets e refletido na área do profissional. | Implementado no código; validar ponta a ponta no Preview. |
-| T12 | Visibilidade pública e autorização | Publicar serviço e consultar homepage; tentar alterar serviço que não pertence ao usuário autenticado. | Serviço publicado elegível aparece; operação de outro proprietário é negada. | Regras presentes no backend; registrar evidência manual de ponta a ponta. |
-| T13 | Logout e revogação | Encerrar a sessão e tentar acessar uma operação protegida com a sessão anterior. | Sessão é revogada, cookie expirado e operação protegida recusada. | Implementado no código; revalidar manualmente no Preview. |
-| T14 | Origem externa | Enviar requisição com origem diferente da permitida. | Gateway responde com recusa; operação não chega ao backend de negócio. | Validação implementada em `server/app-gateway.js`; automatizar e registrar o teste específico de origem rejeitada ainda está pendente. |
+| T09 | Cadastro e confirmação | Criar conta totalmente fictícia e usar o código exibido na interface. | Conta é registrada; código válido ativa o fluxo; código inválido/expirado é recusado. | Responsável confirmou a validação do fluxo no Preview atualizado de `dev` em 20/11/2026, após as integrações recentes. |
+| T10 | Login e restauração de sessão | Entrar com credencial fictícia e recarregar a página. | Sessão é reconhecida pelo backend; dados do profissional são carregados. | Responsável confirmou a validação do fluxo no Preview atualizado de `dev` em 20/11/2026, após as integrações recentes. |
+| T11 | Ciclo de vida do serviço | Criar, editar, pausar, publicar e solicitar remoção lógica de serviço próprio. | Alterações são persistidas; remoção muda o estado para `removed` sem apagar o histórico. | PR #23 integrada em `dev`; o responsável confirmou os testes manuais do ciclo de vida no Preview em 20/11/2026. |
+| T12 | Visibilidade pública e cobertura por cidade | Consultar a homepage por uma cidade vinculada e repetir a busca por outra cidade do mesmo serviço. | Serviço publicado aparece nas duas pesquisas, sem login. | O responsável confirmou em 20/11/2026 que a homepage encontrou o mesmo serviço nas duas cidades após atualizar a aba `SERVICO_CIDADES`. |
+| T13 | Logout e revogação | Encerrar a sessão e tentar acessar uma operação protegida com a sessão anterior. | Sessão é revogada, cookie expirado e operação protegida recusada. | Responsável confirmou a validação do fluxo no Preview atualizado de `dev` em 20/11/2026. |
+| T14 | Origem externa | Enviar requisição com origem diferente da permitida. | Gateway responde com recusa; operação não chega ao backend de negócio. | Validação de Origin implementada no gateway. A evidência específica de rejeição manual no Preview atualizado de `dev` ainda precisa ser registrada. |
+| T15 | Acesso cruzado entre profissionais | Autenticar como profissional A e tentar alterar serviço de B usando o ID conhecido do serviço. | Operação é recusada e o registro de B permanece intacto, sem evento de sucesso indevido. | Teste manual confirmado pelo responsável em 20/11/2026: HTTP 404 / `SERVICE_NOT_FOUND`; serviço de B permaneceu publicado e a auditoria não registrou sucesso indevido. |
+| T16 | Papel não autorizado e mass assignment | Testar campos de identidade/papel enviados pelo cliente e executar ação profissional com conta cujo papel confiável não seja `professional`. | O navegador não altera identidade/proprietário; papel não autorizado é recusado. | Testes automatizados cobrem mass assignment; no Apps Script real, o responsável confirmou HTTP 403 / `ROLE_FORBIDDEN` ao executar ação profissional com a conta temporariamente marcada como `admin`. O papel foi restaurado para `professional`. |
+| T17 | Validação de cidades atendidas | Criar/editar serviço com lista vazia, ID inválido, cidade inativa ou cidade repetida; atualizar a cobertura de um serviço. | Entradas inválidas são recusadas; somente vínculos válidos do serviço em edição são mantidos ou substituídos. | Suíte automatizada da PR #25 cobre lista vazia, cidades inválidas/inativas, duplicidade e substituição dos vínculos do próprio serviço; CI do merge #44820409487 concluiu SUCCESS. A validação manual relatada focou persistência e pesquisa pública com duas cidades. |
+| T18 | Edição de perfil profissional | Editar nome completo, nome público, WhatsApp, apresentação e cidade principal da conta fictícia autenticada. | Os campos permitidos são persistidos, o contexto de autenticação é atualizado e a autorização continua no backend. | PR #32 integrada; o responsável confirmou os testes manuais no Preview em 23/11/2026 após sincronização/publicação do Apps Script. |
+| T19 | Foto de perfil | Enviar, substituir e remover a foto da conta fictícia; conferir avatar e acesso ao arquivo. | A foto fica vinculada ao profissional, armazenada no Drive privado e entregue pelo gateway após validação server-side. | PR #33 integrada; o responsável confirmou os testes manuais no Preview em 23/11/2026 após sincronização/publicação do Apps Script. |
+| T20 | Alteração de e-mail | Reautenticar com a senha atual, solicitar novo endereço, confirmar com código demonstrativo e tentar reutilizar sessão antiga. | O e-mail atual só muda após código válido; sessões antigas são revogadas; o novo login é exigido. Nenhuma mensagem real é enviada. | PR #34 integrada; CI #45434385314 e pós-merge #45434598519 SUCCESS; responsável confirmou os testes manuais no Preview em 24/11/2026. |
+| T21 | Entrega e revogação de imagens de serviço | Consultar imagens elegíveis, pausar/republicar serviço e remover uma imagem de teste. | Imagens elegíveis retornam conteúdo de imagem; a pausa bloqueia acesso; a republicação restaura; imagem removida deixa de ser entregue sem afetar as demais. | Validação manual integrada no Preview em 21/11/2026: cinco imagens HTTP 200, pausa 5/5 HTTP 404, republicação 5/5 HTTP 200 e remoção individual HTTP 404. Não equivale a teste de carga ou auditoria independente. |
+| T22 | Catálogo público e rotas | Abrir as rotas públicas de serviços, categorias e detalhes; verificar imagem principal e galeria de um serviço de teste. | As rotas resolvem e os dados disponíveis são apresentados; filtros/URLs, histórico, responsividade e fluxos adjacentes exigem homologação específica. | PRs #28/#29 integradas e CI #44937440114 SUCCESS. Integração de imagens validada manualmente; homologação visual e de navegação ampla permanece pendente para o redesign. |
 
 ### 7.2. Comandos de validação
 
@@ -407,6 +421,8 @@ npm ci
 npm run test:poc01
 npm run test:poc02
 npm run test:poc03
+npm run test:poc04
+npm run test:authorization
 npm run test:loo
 npm run check:occurrences
 npm run lint
@@ -414,7 +430,7 @@ npm run build
 npm audit --omit=dev --audit-level=high
 ```
 
-O workflow do GitHub Actions executa essas etapas de validação. A auditoria completa de dependências de desenvolvimento é informativa e não bloqueia a execução quando falha, conforme configuração do workflow; a auditoria de dependências de produção com severidade alta é bloqueante.
+O workflow `.github/workflows/validate.yml` executa POC-01/02/03/04, autorização e propriedade, LOO, verificação do registro de ocorrências, ESLint, build e auditoria bloqueante das dependências de produção. A auditoria completa de dependências de desenvolvimento é informativa e não bloqueia a execução quando falha. No merge da PR #25, o workflow [#44820409487](https://github.com/kleber-goncalves/home-service/actions/runs/44820409487) concluiu SUCCESS. A atualização documental deste relatório/README em 20/11 também passou na execução [#44825394280](https://github.com/kleber-goncalves/home-service/actions/runs/44825394280).
 
 ### 7.3. Roteiro de demonstração manual
 
@@ -427,7 +443,7 @@ O workflow do GitHub Actions executa essas etapas de validação. A auditoria co
 7. Abrir a homepage e verificar a visibilidade do serviço publicado e o canal de contato.
 8. Encerrar a sessão e verificar que o acesso protegido exige nova autenticação.
 
-**Estado de implantação em 17/11/2026:** a implantação Preview baseada no commit `90abaab` da branch `dev` foi concluída e ficou `READY`. Esse estado confirma que o build e a publicação foram concluídos; não comprova, isoladamente, que login, integração com Sheets e todos os cenários ponta a ponta passaram após a alteração de variáveis. A validação manual do fluxo real continua sendo necessária.
+**Estado de implantação em 20/11/2026:** a PR #25 está integrada exclusivamente em `dev` pelo merge commit `5003604a51def9bdf58df9845d36c2ec75a4452e`. A CI do merge concluiu SUCCESS. O Preview fixo da branch `dev` está READY no deployment `dpl_HxMw5f9zyTKFYbj9We6YbguNX58v`, URL de branch `https://home-service-git-dev-kleber-goncalves-s-projects.vercel.app/`. O responsável confirmou a sincronização/publicação do Apps Script e a validação manual de edição de serviço, persistência na aba `SERVICO_CIDADES` e busca pública do mesmo serviço nas duas cidades. O segundo município foi usado temporariamente e depois removido; a planilha permaneceu apenas com a cidade original. O deployment READY confirma build/publicação; os resultados funcionais acima são registrados separadamente como testes manuais relatados pelo responsável. `main` permanece inalterada no commit `49354a46863d5a5eb36ce32e450b975d4087fe3b`.
 
 ## 8. Viabilidade — custos e benefícios
 
@@ -495,18 +511,18 @@ A evolução responsável seria validar a necessidade local, medir o uso do prot
 
 ## Conclusão geral
 
-O Conecta Local cobre de forma concreta boa parte das exigências acadêmicas: possui uma proposta de solução, requisitos e modelagem, interface web, implementação de orientação a objetos, controles de segurança e uma estrutura de testes automatizados. A arquitetura separa a experiência do usuário, o gateway e o backend de negócio e documenta os limites da persistência em planilha.
+O Conecta Local cobre de forma concreta as principais exigências técnicas da atividade acadêmica: possui problema e público definidos como hipótese, requisitos e modelagem documentados, interface web, orientação a objetos, controles de segurança, testes automatizados e integração real entre React, Vercel Functions, Apps Script e Google Sheets. As PRs #22, #23 e #25 ampliaram a autorização, o ciclo de vida dos serviços e a descoberta por múltiplas cidades na branch `dev`.
 
-As duas lacunas mais importantes para fortalecer a apresentação acadêmica são **validar o problema com moradores e profissionais de Capelinha** e **registrar a execução manual completa dos fluxos no ambiente Preview**. Os números nacionais justificam investigar o tema, mas não substituem a pesquisa local. Do mesmo modo, um deploy `READY` não substitui o teste funcional da aplicação.
+Em 20/11/2026, além da CI aprovada, o responsável confirmou testes manuais no Preview atualizado: edição e remoção lógica de serviços, verificação de propriedade/papel, persistência de cidades atendidas e descoberta do mesmo serviço em duas localidades. Isso sustenta a conclusão funcional do núcleo demonstrativo. Permanecem fora desta evidência a auditoria independente, os testes de carga, a validação manual de todas as entradas inválidas e uma pesquisa de campo com moradores e profissionais.
 
-A conclusão adequada é que o Conecta Local é um **protótipo acadêmico funcional em evolução, com evidências de implementação e testes automatizados**, e não um marketplace comercial pronto. Essa delimitação torna a apresentação tecnicamente honesta e mostra consciência sobre o que foi construído, o que foi testado e o que ainda precisa ser validado.
+A principal lacuna acadêmica agora é **validar a hipótese do problema com moradores e profissionais de Capelinha**, caso o prazo e a atividade permitam. Os indicadores oficiais contextualizam o tema, mas não substituem dados primários. A conclusão adequada é que o Conecta Local é um **protótipo acadêmico funcional validado em Preview para os fluxos descritos**, e não um marketplace comercial pronto ou aprovado para produção.
 
 ## Referências externas
 
-1. **IBGE.** Cidades e Estados — Capelinha/MG. População do Censo 2022 e estimativa municipal de 2026. Disponível em: [IBGE — Cidades e Estados: Capelinha](https://www.ibge.gov.br/cidades-e-estados/mg/capelinha.html). Acesso em: 17 nov. 2026.
+1. **IBGE.** Cidades e Estados — Capelinha/MG. População do Censo 2022 e estimativa municipal de 2026. Disponível em: [IBGE — Cidades e Estados: Capelinha](https://www.ibge.gov.br/cidades-e-estados/mg/capelinha.html). Acesso em: 20 nov. 2026.
 2. **IBGE.** PNAD Contínua: em 2025, taxa anual de desocupação foi de 5,6% enquanto a taxa de subutilização foi de 14,5%. Dados de trabalhadores por conta própria. Disponível em: [IBGE — PNAD Contínua 2025](https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/45759-pnad-continua-em-2025-taxa-anual-de-desocupacao-foi-de-5-6-enquanto-taxa-de-subutilizacao-foi-14-5). Acesso em: 17 nov. 2026.
 3. **SEBRAE.** É recorde: 5,1 milhões de empresas foram abertas em 2025. Agência Sebrae de Notícias, 26 jan. 2026. Disponível em: [Sebrae — empresas abertas em 2025](https://agenciasebrae.com.br/economia-e-politica/e-recorde-51-milhoes-de-empresas-foram-abertas-em-2025/). Acesso em: 17 nov. 2026.
-4. **CGI.br / NIC.br / Cetic.br.** Pesquisa TIC Domicílios 2024. São Paulo, 2025. Dados de comunicação e divulgação/venda online, especialmente páginas impressas 70 e 86–87 do relatório. Disponível em: [Cetic.br — Pesquisa TIC Domicílios 2024 (PDF)](https://www.cetic.br/media/docs/publicacoes/2/20250512120132/tic_domicilios_2024_livro_eletronico.pdf). Acesso em: 17 nov. 2026.
+4. **CGI.br / NIC.br / Cetic.br.** Pesquisa TIC Domicílios 2024. São Paulo, 2025. Foram consultados os indicadores C5 (atividades de comunicação; 92% enviaram mensagens instantâneas) e H7A (divulgação/venda de produtos e serviços online; 16% no total, com 73% em redes sociais e 55% em aplicativos de mensagens entre quem divulgou/vendeu). Disponível em: [Cetic.br — Indicador C5](https://www.cetic.br/pt/tics/domicilios/2024/individuos/C5/expandido/) e [Cetic.br — Indicador H7A](https://www.cetic.br/pt/tics/domicilios/2024/individuos/H7A/expandido/). Acesso em: 20 nov. 2026.
 5. **Vercel.** Pricing — Hobby, Pro e Enterprise. Disponível em: [Vercel — Pricing](https://vercel.com/pricing). Acesso em: 17 nov. 2026.
 6. **Vercel.** Hobby Plan — condições de uso e limites do plano gratuito. Última atualização indicada pela documentação: 7 jan. 2026. Disponível em: [Vercel — Hobby Plan](https://vercel.com/docs/plans/hobby). Acesso em: 17 nov. 2026.
 7. **Google for Developers.** Cotas para serviços do Google Apps Script. Disponível em: [Google for Developers — Cotas do Apps Script](https://developers.google.com/apps-script/guides/services/quotas?hl=pt-br). Acesso em: 17 nov. 2026.
@@ -515,6 +531,8 @@ A conclusão adequada é que o Conecta Local é um **protótipo acadêmico funci
 
 - `README.md` — visão geral, tecnologias e execução local.
 - `docs/AI_CONTEXT.md` — contexto técnico e estado registrado do projeto.
+- `docs/ROADMAP_ESTUDOS.md` — prioridades e sequência das etapas.
+- `docs/PLANO_REDESIGN_INTERFACE.md` — próxima etapa de identidade visual e experiência.
 - `docs/ESPECIFICACAO_MVP.md` — requisitos, atores e regras funcionais.
 - `docs/MODELAGEM_DADOS.md` — modelo lógico e esquema das 12 entidades.
 - `docs/LOO_ORIENTACAO_OBJETOS.md` — implementação de classes e herança.
@@ -523,8 +541,10 @@ A conclusão adequada é que o Conecta Local é um **protótipo acadêmico funci
 - `docs/POC_01_COMUNICACAO.md` — comunicação entre frontend, Vercel e Apps Script.
 - `docs/POC_02_ASSINATURA_GATEWAY.md` — HMAC e proteção contra replay.
 - `docs/POC_03_ARMAZENAMENTO_SENHAS.md` — investigação e validação do armazenamento de senhas.
+- A POC-04 foi integrada à branch `dev` pela PR #14 em 20/11/2026, mas permanece independente e desabilitada; os limites e a decisão de não reativação estão registrados em `docs/POC_04_SESSOES.md`.
+- `docs/ROTEIRO_PESQUISA_EXPLORATORIA.md` — instrumento de pesquisa exploratória; coleta ainda pendente.
 - `docs/REGISTRO_DE_OCORRENCIAS.md` — histórico sanitizado de ocorrências.
 
 ---
 
-**Nota de atualização:** este relatório representa a leitura do código e da documentação disponível na branch `dev` no commit informado no cabeçalho. Alterações posteriores podem exigir revisão do status, dos requisitos, da arquitetura e das evidências de teste.
+**Nota de atualização:** versão 1.3 consolidada em 30/11/2026, com base na branch `dev` no commit `1fb6875fe18935c6def209b1a15d9c6b2ec4d15a`. Foram incorporadas as entregas das PRs #38–#57 e o início da auditoria/consolidação da interface. A confirmação manual da PR #57 está limitada aos cenários de criação e edição informados pelo responsável. Não foram inventados resultados de Lighthouse, Web Vitals ou testes visuais por viewport. A pesquisa comunitária permanece pendente.

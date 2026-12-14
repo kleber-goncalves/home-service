@@ -1,8 +1,8 @@
 # Especificação funcional do MVP — Conecta Local
 
-> **Status:** requisitos funcionais e modelos lógico e físico aprovados conceitualmente; validações técnicas e implementação pendentes  
-> **Versão:** 0.4  
-> **Data da consolidação:** 2026-11-10  
+> **Status:** versão 0.5 — requisitos e modelagem consolidados; demonstração acadêmica funcional integrada parcialmente em `dev`. Estado técnico revisado em 03/12/2026 na seção 2. Os requisitos das seções seguintes descrevem o escopo aprovado e não devem ser confundidos com funcionalidades já entregues.  
+> **Versão:** 0.5  
+> **Data da revisão:** 2026-12-03  
 > **Escopo:** requisitos funcionais, regras de negócio, dados demonstrativos e critérios técnicos para o MVP acadêmico.  
 > **Importante:** decisões registradas neste documento descrevem o comportamento desejado. Elas não significam que as funcionalidades já estejam implementadas.
 
@@ -16,30 +16,42 @@ O projeto é uma demonstração acadêmica. O sistema deverá simular fluxos coe
 
 O MVP não será um marketplace transacional: não intermediará pagamentos, contratos, agendamentos ou conversas internas. O contato ocorrerá diretamente entre visitante e profissional, principalmente pelo WhatsApp público informado no perfil.
 
-## 2. Estado atual do projeto
+## 2. Estado atual do projeto — 14/12/2026
 
-A branch `dev` contém uma homepage demonstrativa em React + Vite. A busca e os filtros atuais funcionam somente sobre dados ilustrativos no frontend; o campo de cidade ainda não realiza pesquisa geográfica.
+A branch `dev` contém a demonstração acadêmica funcional, com dados fictícios, frontend React/Vite, gateway Vercel Functions, Google Apps Script, Google Sheets e Google Drive. O HEAD é `ceab0420e9d2d6e46135962226bf94b33040c8eb`; o último commit de código é `03acb17e215807fc8d1063d3c91196dfe44090de`. O Preview correspondente está `READY` no deployment `dpl_8HVFKuyWQ8zFD43qFDUjRktmyEd2`: https://home-service-64091fhrv-kleber-goncalves-s-projects.vercel.app/. A branch `main` permanece no commit `49354a46863d5a5eb36ce32e450b975d4087fe3b`, sem backend de negócio habilitado.
 
-Ainda não estão implementados ou integrados em backend:
-- cadastro e autenticação reais de profissionais;
-- API de negócio operacional;
-- Google Sheets como armazenamento operacional;
-- Google Drive para uploads reais;
-- pesquisa remota;
-- perfis e serviços reais;
-- painel profissional ou administrativo conectado aos dados;
-- denúncias e moderação operacionais;
-- envio real de e-mails.
+**Área pública implementada:**
+- Homepage, catálogo `/servicos`, categorias `/categorias`, detalhe `/servicos/:serviceId`, diretório `/profissionais` e perfil individual `/profissionais/:professionalId`.
+- Busca lexical local nos campos de título, categoria, descrição, nome público do profissional e localidade; filtros por categoria e cidade. A busca não é semântica por IA.
+- O catálogo geral usa a resposta `public.services`, limitada atualmente a até 100 serviços. Busca/filtros são aplicados no frontend; não há paginação de backend para esse catálogo nem geolocalização.
+- O perfil público individual usa `public.professional`, devolve somente dados públicos sanitizados e pagina serviços em lotes de até 12 por chamada.
+- O diretório `/profissionais` deduplica profissionais identificados nos até 100 serviços do catálogo. Não equivale a listar toda a aba `PROFISSIONAIS` e não inclui perfis sem serviços publicados.
+- A página de perfil apresenta até três recomendações de outros profissionais depois dos serviços e antes do FAQ. O modelo atual não possui avaliações/notas/reviews; não são exibidas estrelas ou contagens simuladas.
+- Cartões públicos podem apresentar avatar do profissional usando metadados elegíveis e a entrega same-origin de imagens; URLs/IDs privados do Drive não são expostos.
+- PR #88 integrou polling compartilhado de 15 segundos em aba visível, suspensão em segundo plano, revalidação ao recuperar foco/visibilidade, single-flight e retry de 30 segundos. Não é atualização em tempo real.
 
-A branch `feat/prototipo-demo-profissional` contém a primeira implementação funcional do fluxo acadêmico com persistência: cadastro em `USUARIOS`/`PROFISSIONAIS`, confirmação usando `CODIGOS_VERIFICACAO`, login com hash Argon2id processado na Vercel Function, sessão em `SESSOES`, criação/pausa/publicação em `SERVICOS` e leitura de serviços na homepage. O Apps Script está em `apps-script/conecta-local/Code.gs`; a Function fica em `api/app.js` e `server/app-gateway.js`. A ativação depende de implantar esse Apps Script e configurar as variáveis Preview documentadas em `docs/ATIVAR-PROTOTIPO-GOOGLE-SHEETS.md`. A recuperação de senha, envio de e-mail, imagens/Drive e painel administrativo permanecem fora desta entrega.
+**Área profissional implementada:**
+- Cadastro e confirmação demonstrativa, login/logout e sessão por cookie HttpOnly; alteração de e-mail com reautenticação e código demonstrativo.
+- Edição do perfil, foto de perfil e gerenciamento dos próprios serviços e imagens.
+- Criação/edição de serviços, modalidades de preço, cidades atendidas, pausa/publicação e remoção lógica.
+- Filtros e pesquisa textual local em Meus serviços, sem requisição ao Apps Script por tecla.
+- Dashboard com indicadores de gestão do catálogo, distribuição por categoria/cidade, situação e cobertura de imagens. Não representa audiência ou desempenho comercial.
 
-A arquitetura da branch de protótipo é React/Vite → Vercel Function → Google Apps Script → Google Sheets. O código de integração foi implementado na branch de entrega, mas não está operacional até a configuração do Web App Apps Script e das variáveis de Preview. A homepage pública lê os serviços publicados pela API quando o backend está ativo; os exemplos locais permanecem como fallback enquanto não houver registros publicados.
+**Limitações e trabalho não integrado:**
+- Visualizações, cliques no WhatsApp e conversões não são coletados.
+- Envio real de e-mail, recuperação de senha, painel administrativo funcional, denúncias/moderação e gestão administrativa de categorias/cidades continuam pendentes.
+- A PR [#87 — arrastar imagens no painel](https://github.com/kleber-goncalves/home-service/pull/87) segue aberta e fora da `dev`. O seletor atual ainda usa seleção tradicional; a validação visual manual da área de arraste permanece pendente.
+- Agendamento, calendário, chat interno, pagamentos, contratação e avaliações continuam fora do MVP.
+
+**Persistência e limites:** o backend utiliza dez abas operacionais: `USUARIOS`, `PROFISSIONAIS`, `SESSOES`, `CODIGOS_VERIFICACAO`, `CATEGORIAS`, `CIDADES`, `SERVICOS`, `SERVICO_CIDADES`, `IMAGENS` e `AUDITORIA`. A modelagem de referência prevê 12 abas; `CONTROLE_AUTENTICACAO` e `DENUNCIAS` ainda não possuem fluxos operacionais integrados.
+
+A demonstração continua restrita ao Preview da `dev`, usa somente dados fictícios e não foi aprovada para Production, escala comercial ou recebimento de dados pessoais/credenciais reais.
 
 ## 3. Classificação e leitura dos requisitos
 
 - **Decisão funcional aprovada:** comportamento escolhido para o MVP nesta rodada de levantamento.
 - **Validação técnica pendente:** requisito aprovado conceitualmente, mas cuja viabilidade, segurança ou comportamento ainda precisa ser comprovado.
-- **Implementado no código da branch de protótipo:** funcionalidade presente no código. A ativação real ainda depende da implantação do Apps Script e configuração da Vercel Preview; não confundir código versionado com integração já ativada na conta Google.
+- **Implementado na demonstração integrada em `dev`:** funcionalidade presente no código e, quando indicado, validada manualmente no Preview. A evidência de validação é específica ao fluxo e à data informados; não presume que todas as alterações posteriores tenham sido retestadas.
 - **Fora do MVP:** funcionalidade explicitamente excluída da primeira entrega.
 
 A especificação deve ser usada como referência para a modelagem. Não transformar uma pendência técnica em decisão por conveniência nem apresentar propostas futuras como comportamento já existente.
@@ -78,10 +90,13 @@ A autorização deve ser verificada no Apps Script em toda operação protegida.
 - Ordenação por relevância (quando houver termo de pesquisa) e por data de publicação mais recente.
 - Não haverá filtro de preço obrigatório no escopo inicial.
 - Exibir somente serviços publicados e elegíveis: o profissional precisa estar ativo e o serviço não pode estar pausado, suspenso ou removido.
-- Perfis públicos devem mostrar somente os campos definidos como públicos.
+- Perfis públicos devem mostrar somente os campos definidos como públicos; nome completo, e-mail e telefone alternativo permanecem privados.
+- A consulta do perfil público retorna no máximo 12 serviços por página e permite carregar os seguintes sem ampliar indefinidamente a resposta do gateway.
 - O visitante poderá iniciar contato pelo WhatsApp do profissional. O sistema não deve inventar, completar ou divulgar um número alternativo não autorizado.
 
 ### 6.2. Perfil do profissional
+
+O visitante poderá abrir `/profissionais/:professionalId` a partir do nome público nos cartões e detalhes de serviços. A página apresenta somente os campos públicos definidos abaixo e a lista paginada de serviços publicados do profissional. A conta precisa estar ativa; serviços pausados, suspensos, removidos ou em rascunho não serão exibidos. A consulta retorna até 12 serviços por chamada.
 
 | Campo | Obrigatoriedade | Visibilidade |
 |---|---|---|
@@ -99,7 +114,7 @@ A conta poderá atender várias cidades e bairros. O endereço residencial compl
 
 ### 6.3. Cadastro, autenticação e conta
 
-**Modelo escolhido para a demonstração:** autenticação própria com e-mail e senha, implementada no Apps Script, sem Firebase ou outro provedor. A aprovação é funcional e acadêmica; os mecanismos criptográficos e o gerenciamento de sessão continuam bloqueados por validação técnica.
+**Modelo escolhido para a demonstração:** autenticação própria com e-mail e senha, usando Apps Script como autoridade de negócio e Vercel Function como gateway de confiança. A implementação foi integrada em `dev` pelo PR #15 e validada manualmente em Preview em 16/11/2026, com dados fictícios. Isso não representa aprovação para produção.
 
 **Cadastro e ativação**
 1. O visitante informa os dados exigidos e uma senha.
@@ -117,7 +132,7 @@ A conta poderá atender várias cidades e bairros. O endereço residencial compl
 - Rejeitar senhas comuns ou conhecidamente comprometidas.
 - Não exigir troca periódica sem motivo.
 - Nunca armazenar senha em texto puro, nem registrar senha em logs.
-- O algoritmo e os parâmetros de armazenamento ainda não foram aprovados tecnicamente.
+- A implementação da demonstração utiliza Argon2id via `hash-wasm@4.13.0` no gateway Node.js, com perfil `m=19456 KiB,t=2,p=1` investigado na POC-03 (mediana aproximada de 130 ms nas medições registradas). Hash, salt e identificador do algoritmo são enviados ao Apps Script; a comparação é feita no servidor com `timingSafeEqual`. Não tratar esses resultados como auditoria independente ou aprovação para produção.
 
 **Login e tentativas**
 - Respostas de erro genéricas, sem revelar se o e-mail está cadastrado.
@@ -131,27 +146,29 @@ A conta poderá atender várias cidades e bairros. O endereço residencial compl
 - Duração máxima de 8 horas.
 - Logout invalida a sessão imediatamente.
 - Alteração/recuperação de senha, suspensão ou encerramento da conta invalidam todas as sessões existentes.
-- A forma segura de transportar e armazenar o identificador de sessão no navegador permanece pendente de prova de conceito. A Vercel Function poderá emitir um cookie HttpOnly no domínio da aplicação e encaminhar o token ao Apps Script; isso ainda exige testes de XSS, CSRF, SameSite, Origin, redirecionamentos, expiração e revogação. Não escolher `localStorage`, `sessionStorage` ou cookie sem evidência técnica.
+- A demonstração principal utiliza o cookie `__Host-conecta_local_session` emitido pela Vercel Function com `HttpOnly; Secure; SameSite=Strict; Path=/`, sem `Domain`. O token original não é exposto ao React; o Apps Script recebe e valida seu hash. CSRF, Origin, HMAC, logout e revogação fazem parte do fluxo integrado. Em 20/11/2026, o responsável confirmou os testes do fluxo no Preview atualizado de `dev`. A POC-04 é outro experimento, independente e desabilitado; não participa dessa sessão.
 
-**Recuperação de senha**
+**Recuperação de senha — requisito futuro, ainda não implementado**
 - O profissional informa o e-mail; a resposta não deve permitir enumerar contas.
 - Código de 6 dígitos, validade de 10 minutos, até 5 tentativas, uso único e intervalo de 60 segundos entre solicitações.
 - Um novo código invalida o anterior.
 - Durante a demonstração, o código aparece na interface. No futuro, poderá ser enviado por e-mail.
 - Após validar o código, o profissional cadastra nova senha conforme a política aprovada; as sessões anteriores são invalidadas.
 
-**Alteração de senha**
+**Alteração de senha — requisito futuro, ainda não implementado**
 - Exigir senha atual, nova senha e confirmação.
 - Validar a nova senha no backend.
 - Invalidar todas as sessões anteriores.
 - Registrar o evento de auditoria sem armazenar senhas.
 
-**Alteração de e-mail**
-- O profissional solicita a mudança autenticado.
-- Verificar se o novo endereço já está em uso.
-- Enviar/gerar código de confirmação de 6 dígitos para o novo endereço; na demonstração, exibir o código na interface.
-- O e-mail antigo continua sendo o login até a confirmação do novo.
-- Registrar a alteração na auditoria.
+**Alteração de e-mail — integrada em `dev` pela PR #34**
+- Exigir reautenticação com a senha atual; a verificação Argon2id ocorre no gateway server-side.
+- Normalizar e validar o novo endereço e verificar unicidade e reserva concorrente no Apps Script.
+- Gerar código demonstrativo com HMAC vinculado ao usuário e ao destino, validade de 10 minutos, até cinco tentativas e intervalo mínimo de 60 segundos.
+- Manter o endereço atual até a confirmação válida.
+- No sucesso, consumir o código, atualizar o e-mail verificado, invalidar outros códigos, registrar auditoria e revogar todas as sessões; novo login é exigido.
+- A confirmação foi testada manualmente pelo responsável no Preview em 24/11/2026 após sincronização/publicação do Apps Script.
+- **Limite:** o código é exibido na interface e nenhum e-mail real é enviado.
 
 **Envio real de e-mail no futuro**
 - Não enviar e-mails nesta etapa.
@@ -161,6 +178,12 @@ A conta poderá atender várias cidades e bairros. O endereço residencial compl
 ### 6.4. Serviços
 
 Um profissional poderá cadastrar vários serviços, sem limite numérico fixo no MVP.
+
+**Estado de implementação em 03/12/2026:** o formulário atual recebe nome, categoria, descrição e municípios atendidos. A criação grava o serviço como `published`; embora o domínio aceite o estado `draft`, a interface não oferece salvar rascunho. Os campos de preço permanecem previstos no modelo, mas não são editáveis nem expostos publicamente (detalhe na seção 2).
+
+**Estado atual da demonstração em `dev`:** criação, edição, pausa, publicação e remoção lógica estão integradas ao Sheets. A PR #23 adicionou `service.update` e `service.remove`, com validação de sessão/papel/propriedade no Apps Script, preservação do registro na remoção e auditoria. Em 20/11/2026, após o responsável sincronizar e publicar a versão atualizada do Apps Script, ele confirmou que os testes manuais passaram no Preview fixo atualizado de `dev`.
+
+**Etapa 3 integrada e validada no Preview de `dev` pela PR #25 em 20/11/2026:** o fluxo usa `SERVICO_CIDADES` para múltiplos municípios, valida IDs/cidades no Apps Script e mantém fallback para serviços legados. O responsável confirmou sincronização/publicação do Apps Script, persistência do vínculo múltiplo e descoberta pública pelos dois municípios durante a validação manual registrada no roadmap. Os cenários manuais adicionais não compartilhados permanecem sem afirmação de teste.
 
 | Campo | Regra |
 |---|---|
@@ -226,18 +249,22 @@ O administrador poderá cadastrar, editar, desativar e reativar categorias. Cate
 
 ### 6.6. Imagens e visibilidade no Google Drive
 
-A decisão funcional é que o Apps Script altere as permissões dos arquivos conforme a elegibilidade:
-- serviço publicado e conta ativa: permitir visualização pública por link;
-- serviço pausado, suspenso ou removido: restringir o arquivo;
-- conta suspensa ou encerrada: restringir as imagens associadas.
+O fluxo de upload e gerenciamento de imagens no Drive está integrado em `dev` pela PR #26. A implementação aceita JPG/JPEG/PNG/WebP até 5.000.000 bytes, limita a cinco imagens ativas por serviço, utiliza upload retomável e mantém metadados em `IMAGENS`. A foto de perfil tem fluxo próprio integrado pela PR #33.
 
-O comportamento pretendido utiliza permissões equivalentes a `ANYONE_WITH_LINK`/visualização e `PRIVATE`, quando permitido pelas configurações da conta. O compartilhamento será individual por arquivo, com pasta raiz privada. A revogação será confirmada no Drive; permissões herdadas de pastas exigem atenção. O limite por arquivo é 5.000.000 bytes. Isso exige teste no Drive real antes de ser considerado implementado.
+- Serviço publicado e conta ativa: a imagem elegível pode ser visualizada pelo gateway público.
+- Serviço pausado, suspenso ou removido: a entrega é bloqueada.
+- Conta suspensa ou encerrada: as imagens associadas deixam de ser elegíveis.
+- Arquivos permanecem privados no Drive; o navegador recebe o conteúdo pela rota same-origin `/api/public-images?id=<imageId>`.
+- O token OAuth permanece no servidor; o Apps Script revalida a elegibilidade, MIME e tamanho do arquivo.
+- A validação manual no Preview de `dev` em 21/11/2026 confirmou cinco imagens elegíveis com HTTP 200, bloqueio durante pausa, recuperação após republicação e bloqueio individual após remoção.
+
+A integração foi confirmada pelo responsável com Apps Script, Sheets e Drive de teste. Isso não constitui auditoria independente, teste de carga ou aprovação para Production. A limitação permanece: revogar acesso no Drive não apaga cópias já baixadas ou capturadas.
 
 **Limitação conhecida:** uma pessoa pode copiar ou baixar uma imagem enquanto ela estiver pública. Revogar o acesso no Drive não apaga cópias já baixadas, capturas de tela ou arquivos redistribuídos. A mudança de permissão também deve ser verificada em testes de transição e falha parcial.
 
 ### 6.7. Denúncias
 
-Qualquer visitante poderá denunciar um perfil ou serviço sem criar conta.
+Qualquer visitante poderá denunciar um perfil ou serviço sem criar conta. **O recebimento e a gestão de denúncias ainda não estão implementados.**
 
 **Motivos**
 - Informações falsas.
@@ -392,30 +419,28 @@ As quantidades são uma base inicial para demonstração, não um limite de arqu
 - funcionamento offline para operações privadas ou administrativas;
 - limites de volume, analytics e relatórios avançados sem necessidade acadêmica.
 
-## 12. Validações técnicas obrigatórias antes da autenticação
+## 12. Estado das validações técnicas e pendências
 
-A escolha funcional por Apps Script + e-mail/senha próprios não encerra a análise técnica. A proposta arquitetural adota Vercel Functions como gateway HTTP e Apps Script como backend de negócio. O fluxo React/Vite → Vercel Function → Web App Apps Script, a assinatura servidor-servidor, o possível cookie HttpOnly emitido pela Vercel, os limites de Content Service/TextOutput e a ordem das provas de conceito estão detalhados em [ARQUITETURA_APPS_SCRIPT.md](./ARQUITETURA_APPS_SCRIPT.md). Antes de integrar autenticação, fazer provas de conceito isoladas com dados sintéticos para validar:
+As provas de conceito de transporte, assinatura, armazenamento de senha e o fluxo de autenticação principal foram executadas em ambiente controlado com dados sintéticos. A existência desses controles não equivale a auditoria independente, certificação ou aprovação para Production.
 
-1. **Hash de senha:** Apps Script não deve armazenar senha em texto puro nem usar um digest rápido isolado como substituto de um KDF de senha. A referência oficial de `Utilities` documenta digest e HMAC; não se deve presumir a existência de uma função nativa pronta para Argon2id, scrypt ou PBKDF2. Avaliar uma implementação PBKDF2-HMAC-SHA-256 revisada e testada, ou uma estratégia demonstrativa mais restrita que não seja confundida com segurança de produção. Validar salt individual, parâmetros, comparação segura e desempenho.
-2. **Sessão no navegador:** comprovar como token/sessão será transportado, persistido, renovado, expirado e revogado. A Vercel Function poderá emitir cookie HttpOnly no domínio da aplicação, enquanto o Apps Script permanece a autoridade da sessão. Validar atributos Secure/SameSite, CSRF, Origin, redirecionamentos, exposição a XSS, logout e revogação antes de aprovar a estratégia.
-3. **Concorrência e bloqueios:** validar contadores de tentativas, bloqueio de 15 minutos, limites de códigos e operações concorrentes. Evitar que um terceiro consiga bloquear uma conta indefinidamente por abuso da regra de tentativas.
-4. **Autorização:** testar que usuário comum não consegue alterar papel, proprietário ou estado enviando payload manipulado; testar acesso cruzado entre profissionais.
-5. **Google Drive:** validar a troca entre acesso por link e privado em arquivos individuais, falhas parciais e a política da conta. Confirmar que esconder a URL na interface não é tratado como controle de acesso.
-6. **Integração:** testar POST same-origin React→Vercel Function, POST form-urlencoded Vercel→Apps Script, assinatura da chamada servidor-servidor, redirecionamento, timeout, resposta JSON, quotas, limites de execução e tratamento de exceções. O navegador não deverá chamar o Apps Script diretamente nem depender de CORS com o domínio Google.
-7. **E-mail futuro:** quando for ativado, revisar permissões, remetente, quotas e tratamento de falha de envio. O fluxo demonstrativo não deve exibir códigos em produção.
+1. **Comunicação e HMAC — integrados:** POC-01 e POC-02 foram integradas a `dev`; assinatura HMAC-SHA-256, timestamp, nonce e proteção contra replay possuem ensaios automatizados e manuais registrados.
+2. **Armazenamento de senha — integrado à demonstração:** Argon2id via `hash-wasm@4.13.0`, perfil `m=19456 KiB,t=2,p=1`, e comparação no gateway com `timingSafeEqual`. O valor de desempenho da POC é uma medição pontual, não uma garantia de capacidade ou certificação.
+3. **Sessão principal — integrada:** cookie HttpOnly/Secure/SameSite, CSRF, Origin, hash de token no Sheets, logout e revogação fazem parte do fluxo principal. O responsável confirmou a revalidação manual do fluxo principal no Preview atualizado de `dev` em 20/11/2026.
+4. **POC-04 — sessão sintética independente:** integrada pela PR #14, mas permanece desabilitada e não integra o login principal. Os ensaios sintéticos foram concluídos; recursos temporários foram limpos. Dois pontos de hardening bloqueiam qualquer reativação: leitura de corpos/respostas limitada somente após leitura integral e ausência de rate limiting/limite de emissão. Não reativar.
+5. **Autorização — integrada e validada em `dev`:** a PR #22 integrou autorização por papel confiável e propriedade no Apps Script. A suíte `tests/authorization/` usa o `Code.gs` real em harness Node/VM com Sheets/Properties/LockService simulados. Validações manuais registraram recusa de acesso cruzado (`SERVICE_NOT_FOUND`, HTTP 404) e de papel inadequado (`ROLE_FORBIDDEN`, HTTP 403).
+6. **Ciclo de vida dos serviços — integrado:** a PR #23 integra `service.update` e `service.remove`; o proprietário é derivado da sessão, mass assignment é recusado e estados administrativos são protegidos. A remoção lógica preserva a linha em `SERVICOS` e registra evento em `AUDITORIA`. O responsável confirmou a validação manual no Preview em 20/11/2026.
+7. **Persistência e integridade:** Google Sheets é utilizado para a demonstração. Não presumir transação relacional ou atomicidade entre serviços distintos. As dez abas operacionais atuais estão listadas na seção 2; `CONTROLE_AUTENTICACAO` e `DENUNCIAS` permanecem sem fluxo integrado. Gravações de negócio e auditoria não devem ser descritas como atômicas sem evidência específica.
+8. **Google Drive — imagens integradas:** upload retomável e gerenciamento de até cinco imagens por serviço; foto de perfil com fluxo próprio. Arquivos privados são entregues por gateway same-origin, que mantém OAuth no servidor e revalida elegibilidade. O responsável confirmou os fluxos manuais principais de imagens de serviço e foto de perfil no Preview; a validação não representa teste de carga ou auditoria independente.
+9. **Conta e e-mail — alteração integrada de forma demonstrativa:** a PR #34 implementa reautenticação com senha atual, confirmação de novo endereço, unicidade, expiração/limite de tentativas, auditoria e revogação de sessões. O responsável confirmou os testes manuais em 24/11/2026 após atualização do Apps Script. O código é exibido na interface e não há envio real de e-mail. Recuperação de senha ainda não está implementada.
+10. **Catálogo público — integrado:** PRs #28 e #29 implementam homepage, catálogo, categorias, detalhes, galeria e entrega segura das imagens. A integração real de imagens foi validada manualmente no Preview em 21/11/2026. Os detalhes da evidência e os critérios de interface ainda não homologados estão em `docs/PLANO_CATALOGO_PUBLICO_E_NAVEGACAO.md`.
+11. **Design visual — em andamento:** a consolidação visual foi iniciada e recebeu code splitting, carregamento sob demanda, tokens semânticos, skeletons, cache, preenchimento radial e rolagem suave. A validação visual completa por viewport e as medições reais de Web Vitals continuam pendentes; consultar `docs/PLANO_REDESIGN_INTERFACE.md` e `docs/AUDITORIA_VISUAL_PERFORMANCE_ACESSIBILIDADE.md`.
+12. **Limites operacionais:** não há auditoria independente, teste de carga ou aprovação de segurança para produção. Antes de qualquer uso fora da demonstração, seriam necessárias revisões de cotas, latência, concorrência, backup, monitoramento, privacidade, retenção e resposta a incidentes.
+13. **Busca inteligente — integrada pela PR #70:** pesquisa lexical por relevância, sinônimos, prefixos e tolerância limitada a erros; testes automatizados foram incluídos. Não é IA semântica e opera sobre a lista pública carregada no cliente.
+14. **Rolagem entre rotas — integrada pela PR #69:** usa Lenis para rolar suavemente ao topo em navegação programática e mantém tratamento separado para âncoras, movimento reduzido e histórico do navegador.
+15. **Preço — implementação na branch `feat/service-pricing`, aguardando integração:** cinco modalidades, valores em centavos na fronteira da aplicação, validação server-side, persistência em `modalidade_preco`/`valor_preco`, leitura privada e exposição pública sanitizada foram adicionadas em código e testes. A conclusão operacional depende de CI, merge, sincronização/publicação da implantação Apps Script existente e validação manual integrada na `dev`.
 
-8. **Consistência Sheets + auditoria:** validar que atualização de negócio e inserção do evento utilizam o mesmo `spreadsheets.batchUpdate` no mesmo arquivo e falham em conjunto; testar a gravação separada de eventos de falha.
-9. **Permissões Drive + reconciliação:** testar etapas separadas, confirmação de revogação, falhas parciais e rotina idempotente que compare permissões reais com a elegibilidade calculada.
 
-**Critério de bloqueio:** se a prova de conceito não conseguir atender aos requisitos mínimos, não implementar autenticação, permissões ou transações por improviso. Registrar a limitação e reapresentar alternativas antes de prosseguir.
-
-Referências técnicas oficiais para a prova de conceito:
-- [Apps Script — Utilities](https://developers.google.com/apps-script/reference/utilities/utilities)
-- [Apps Script — TextOutput](https://developers.google.com/apps-script/reference/content/text-output)
-- [Apps Script — Drive Access](https://developers.google.com/apps-script/reference/drive/access)
-- [Apps Script — Cotas e limites](https://developers.google.com/apps-script/guides/services/quotas)
-- [OWASP — Password Storage Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html)
-- [NIST SP 800-63B-4](https://pages.nist.gov/800-63-4/sp800-63b.html)
+**Critério de bloqueio:** manter a demonstração restrita ao Preview, com dados fictícios. Não habilitar o backend em Production nem aceitar credenciais/dados pessoais reais. Registrar evidências por ambiente e data; não declarar testes manuais concluídos sem executá-los.
 
 ## 13. Pesquisa de campo e limitações acadêmicas
 
@@ -433,5 +458,5 @@ O esquema físico das 12 abas foi aprovado conceitualmente e também está docum
 
 A estrutura planejada contém um único arquivo Google Sheets com 12 abas. O arquivo estrutural foi criado pelo responsável pelo projeto e sua exportação foi conferida; as abas e cabeçalhos estão presentes. Isso não significa que os registros sintéticos, o backend Apps Script ou as integrações com Drive tenham sido implementados.
 
-**Próxima etapa:** revisar [ARQUITETURA_APPS_SCRIPT.md](./ARQUITETURA_APPS_SCRIPT.md) e executar as provas de conceito, começando pelo transporte entre Vercel e Apps Script. A criação inicial da planilha está concluída e não deve ser repetida. Provas de conceito de senha, transporte de sessão, códigos, concorrência, autorização, auditoria e permissões/reconciliação do Drive continuam obrigatórias antes de ativar esses fluxos.
+**Estado em 03/12/2026:** a modelagem estrutural de 12 abas está documentada; o fluxo operacional da demonstração utiliza dez abas: `USUARIOS`, `PROFISSIONAIS`, `SESSOES`, `CODIGOS_VERIFICACAO`, `CATEGORIAS`, `CIDADES`, `SERVICOS`, `SERVICO_CIDADES`, `IMAGENS` e `AUDITORIA`. As abas `CONTROLE_AUTENTICACAO` e `DENUNCIAS` ainda não têm fluxos operacionais integrados. O catálogo público, imagens, perfil e alteração demonstrativa de e-mail estão integrados em `dev`. A revisão funcional prioriza agora a integração de preço de ponta a ponta, a pesquisa textual em Meus serviços e a apresentação do preço nos detalhes. A Etapa 6 de redesign/consolidação visual continua em andamento; a pesquisa comunitária permanece pendente de orientação do professor/orientador. Consulte `docs/ROADMAP_ESTUDOS.md`.
 

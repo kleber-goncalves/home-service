@@ -69,7 +69,7 @@ export default function Poc01Page() {
                         className="inline-flex items-center gap-2 text-sm font-medium text-slate-600 transition hover:text-slate-950"
                     >
                         <ArrowLeft size={16} aria-hidden="true" />
-                        Voltar ao Conecta Local
+                        Voltar ao AgiPerto
                     </a>
 
                     <div className="space-y-3">

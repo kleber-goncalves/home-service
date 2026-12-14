@@ -56,8 +56,32 @@ jobs:
       - name: Run POC-03 password KDF compatibility tests
         run: npm run test:poc03
 
+      - name: Run POC-04 synthetic session tests
+        run: npm run test:poc04
+
+      - name: Run authorization and ownership tests
+        run: npm run test:authorization
+
+      - name: Run city search and CEP tests
+        run: npm run test:cities
+
+      - name: Run image upload gateway tests
+        run: npm run test:images
+
       - name: Run LOO domain entity tests
         run: npm run test:loo
+
+      - name: Run public catalog data tests
+        run: npm run test:public-catalog
+
+      - name: Run professional service card logic tests
+        run: npm run test:professional-services
+
+      - name: Run WhatsApp service quote tests
+        run: npm run test:service-quote
+
+      - name: Run UI interaction effect tests
+        run: npm run test:ui-effects
 
       - name: Validate occurrence register
         run: npm run check:occurrences
