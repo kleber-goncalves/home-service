@@ -717,9 +717,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** c22bda5c5d20a5adf591f214e5486cc18e26a976
-- **Data do commit:** 2026-12-14T17:08:49-03:00
-- **Mensagem do commit:** chore(auth): remove obsolete validation helper
+- **Commit de referência:** 4ab4efd381826c219830bedec3ce00bf5fb36ad8
+- **Data do commit:** 2026-12-14T17:26:08-03:00
+- **Mensagem do commit:** Implement feature X to enhance user experience and optimize performance
 - **Branch desta execução:** main
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 18
@@ -913,13 +913,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| 4ab4efd | 2026-12-14 | Implement feature X to enhance user experience and optimize performance |
+| e2729ae | 2026-12-14 | docs(ai-context): atualizar snapshot automaticamente |
 | c22bda5 | 2026-12-14 | chore(auth): remove obsolete validation helper |
 | 4a73d4e | 2026-12-14 | docs(ai-context): atualizar snapshot automaticamente |
 | 9911726 | 2026-12-14 | test(auth): align phone mask caret assertion |
 | fdb1c4d | 2026-12-14 | docs(ai-context): atualizar snapshot automaticamente |
 | 31015ca | 2026-12-14 | test(auth): correct phone mask cursor fixture |
 | 4d4ae56 | 2026-12-14 | docs(ai-context): atualizar snapshot automaticamente |
-| bd7a1dc | 2026-12-14 | feat(auth): mask phone and block invalid form actions |
-| efa4147 | 2026-12-14 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
