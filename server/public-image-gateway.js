@@ -2,6 +2,7 @@ import { randomBytes } from "node:crypto";
 import { Buffer } from "node:buffer";
 import process from "node:process";
 import { callAppsScript } from "./app-gateway.js";
+import { isApplicationRuntimeEnabled } from "./app-runtime-access.js";
 
 const IMAGE_ID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const DRIVE_FILE_ID_PATTERN = /^[A-Za-z0-9_-]{10,200}$/;
@@ -69,8 +70,8 @@ export function createPublicImageHandler({
         if (request.method !== "GET") {
             return responseError(405, "METHOD_NOT_ALLOWED", "Esta rota aceita somente GET.");
         }
-        if (env.VERCEL_ENV !== "preview") {
-            return responseError(404, "APP_DEMO_DISABLED", "A entrega de imagens está habilitada somente em Preview.");
+        if (!isApplicationRuntimeEnabled(env)) {
+            return responseError(404, "APP_DEMO_DISABLED", "A entrega de imagens não está habilitada neste ambiente.");
         }
 
         const allowedOrigin = parseAllowedOrigin(env.CONECTA_LOCAL_ALLOWED_ORIGIN);
