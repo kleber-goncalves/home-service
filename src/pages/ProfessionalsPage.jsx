@@ -31,7 +31,6 @@ export default function ProfessionalsPage() {
                         </AppLink>
                         <div className="professional-directory-heading">
                             <div>
-                                <span className="professional-recommendations-eyebrow">Encontre quem pode ajudar</span>
                                 <h1 id="professional-directory-title">Profissionais disponíveis no AgiPerto.</h1>
                             </div>
                             <p>Conheça os perfis que possuem serviços publicados no catálogo e acesse as informações de cada profissional.</p>

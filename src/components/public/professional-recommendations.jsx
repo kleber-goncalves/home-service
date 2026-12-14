@@ -10,7 +10,7 @@ export default function ProfessionalRecommendations({ professionals }) {
             <div className="w-full px-4 sm:px-6 lg:px-29">
                 <div className="professional-recommendations-heading">
                     <div>
-                        <span className="professional-recommendations-eyebrow">Conheça outros perfis</span>
+                         
                         <h2 id="professional-recommendations-title">Outros profissionais</h2>
                         <p>Veja outros profissionais que possuem serviços publicados no AgiPerto.</p>
                     </div>

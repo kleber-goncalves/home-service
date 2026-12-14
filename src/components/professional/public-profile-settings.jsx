@@ -131,7 +131,7 @@ export default function PublicProfileSettings({ currentUser, csrfToken, services
         <section className="demo-panel public-profile-settings-panel" aria-labelledby="public-profile-settings-title">
             <div className="demo-panel-heading">
                 <div>
-                    <span className="section-eyebrow">SUA VITRINE NO AgiPerto</span>
+
                     <h2 id="public-profile-settings-title">Como seus serviços aparecem</h2>
                     <p>Escolha quais serviços os clientes encontrarão quando visitarem seu perfil.</p>
                 </div>
