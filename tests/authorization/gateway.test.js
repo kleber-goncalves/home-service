@@ -3,6 +3,7 @@ import { createHash, createHmac } from "node:crypto";
 import test from "node:test";
 
 import { createAppHandler } from "../../server/app-gateway.js";
+import { isApplicationRuntimeEnabled } from "../../server/app-runtime-access.js";
 
 const ORIGIN = "https://conecta-local-preview.vercel.app";
 const SCRIPT_URL = "https://script.google.com/macros/s/AUTHORIZATION_TEST_DEPLOYMENT/exec";
@@ -42,16 +43,18 @@ function buildRequest(action, payload, options = {}) {
 }
 
 function createHarness(fetchImpl, options = {}) {
+    const { env: envOverrides = {}, ...handlerOptions } = options;
     return createAppHandler({
         env: {
             VERCEL_ENV: "preview",
             CONECTA_LOCAL_ALLOWED_ORIGIN: ORIGIN,
             CONECTA_LOCAL_APPS_SCRIPT_URL: SCRIPT_URL,
             CONECTA_LOCAL_HMAC_SECRET: SECRET,
+            ...envOverrides,
         },
         fetchImpl,
         now: () => Date.UTC(2026, 10, 20, 12, 0, 0),
-        ...options,
+        ...handlerOptions,
     });
 }
 
@@ -1040,4 +1043,80 @@ test("gateway registra timeout do upstream sem registrar a mensagem original do 
     assert.equal(metrics[0].outcome, "error");
     assert.equal(JSON.stringify(metrics[0]).includes("sensitive upstream diagnostic text"), false);
     assert.equal(JSON.stringify(metrics[0]).includes(SECRET), false);
+});
+
+
+test("acesso ao backend permanece fechado por padrão e exige opt-in explícito em Production", () => {
+    assert.equal(isApplicationRuntimeEnabled({ VERCEL_ENV: "preview" }), true);
+    assert.equal(isApplicationRuntimeEnabled({ VERCEL_ENV: "production" }), false);
+    assert.equal(isApplicationRuntimeEnabled({
+        VERCEL_ENV: "production",
+        CONECTA_LOCAL_PRODUCTION_ENABLED: "false",
+    }), false);
+    assert.equal(isApplicationRuntimeEnabled({
+        VERCEL_ENV: "production",
+        CONECTA_LOCAL_PRODUCTION_ENABLED: "TRUE",
+    }), false);
+    assert.equal(isApplicationRuntimeEnabled({
+        VERCEL_ENV: "production",
+        CONECTA_LOCAL_PRODUCTION_ENABLED: "true",
+    }), true);
+    assert.equal(isApplicationRuntimeEnabled({
+        VERCEL_ENV: "development",
+        CONECTA_LOCAL_PRODUCTION_ENABLED: "true",
+    }), false);
+});
+
+test("gateway só encaminha chamadas de Production após opt-in e valida a assinatura com a chave própria", async () => {
+    const productionSecret = "f".repeat(64);
+    let upstreamCalled = false;
+    const handler = createHarness(async (_url, options) => {
+        upstreamCalled = true;
+        const form = new URLSearchParams(options.body);
+        const serializedPayload = form.get("payload");
+        const canonical = [
+            "CONECTA_LOCAL_APP_GATEWAY",
+            "v1",
+            "POST",
+            form.get("timestamp"),
+            form.get("nonce"),
+            form.get("action"),
+            form.get("requestId"),
+            createHash("sha256").update(serializedPayload, "utf8").digest("hex"),
+        ].join("\n");
+        const expectedSignature = createHmac("sha256", Buffer.from(productionSecret, "utf8"))
+            .update(canonical, "utf8")
+            .digest("hex");
+        assert.equal(form.get("signature"), expectedSignature);
+        return upstreamResponse(form);
+    }, {
+        env: {
+            VERCEL_ENV: "production",
+            CONECTA_LOCAL_PRODUCTION_ENABLED: "true",
+            CONECTA_LOCAL_HMAC_SECRET: productionSecret,
+        },
+    });
+
+    const response = await handler(buildRequest("public.catalog", {}));
+    assert.equal(response.status, 200);
+    assert.equal(upstreamCalled, true);
+});
+
+test("gateway mantém Production bloqueado quando o opt-in explícito não existe", async () => {
+    let upstreamCalled = false;
+    const handler = createHarness(async () => {
+        upstreamCalled = true;
+        throw new Error("O Apps Script não deveria ser chamado.");
+    }, {
+        env: {
+            VERCEL_ENV: "production",
+            CONECTA_LOCAL_PRODUCTION_ENABLED: undefined,
+        },
+    });
+
+    const response = await handler(buildRequest("public.catalog", {}));
+    const body = await response.json();
+    assert.equal(response.status, 404);
+    assert.equal(body.error.code, "APP_DEMO_DISABLED");
+    assert.equal(upstreamCalled, false);
 });
