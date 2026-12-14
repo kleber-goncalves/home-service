@@ -714,9 +714,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** cb45b21acc1d9ac4cfdd63220716aa02f4abc0b9
-- **Data do commit:** 2026-12-14T16:21:08-03:00
-- **Mensagem do commit:** feat(home): atualizar introdução da visão geral dos serviços e adicionar estilo para telas ultracompactas
+- **Commit de referência:** f4a674b68fc18a220003cb98987d2ddd3ab8671e
+- **Data do commit:** 2026-12-14T16:35:25-03:00
+- **Mensagem do commit:** feat(auth): integrate password visibility and feedback
 - **Branch desta execução:** main
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 18
@@ -744,7 +744,7 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 | npm run test:images | node --test tests/images/upload-gateway.test.js tests/images/image-api.test.js tests/images/public-image-gateway.test.js tests/images/managed-image-gateway.test.js |
 | npm run test:public-catalog | node --test tests/public-catalog/public-catalog.test.js tests/public-catalog/public-catalog-cache.test.js tests/public-catalog/public-professionals.test.js |
 | npm run test:professional-services | node --test tests/professional-services/professional-service-utils.test.js tests/professional-services/service-pricing.test.js |
-| npm run test:ui-effects | node --test tests/ui/interactive-fill.test.js tests/ui/navigation-scroll.test.js tests/ui/auth-login-progress.test.js |
+| npm run test:ui-effects | node --test tests/ui/interactive-fill.test.js tests/ui/navigation-scroll.test.js tests/ui/auth-login-progress.test.js tests/ui/password-strength.test.js |
 | npm run test:service-quote | node --test tests/service-quote/service-quote.test.js |
 | npm run test:cities | node --test tests/cities/city-api.test.js |
 
@@ -847,6 +847,7 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 - src/components/ui/input.jsx
 - src/components/ui/interactive-fill-link.jsx
 - src/components/ui/morph-loading.jsx
+- src/components/ui/password-input.jsx
 - src/components/ui/scroll-reveal.jsx
 - src/components/ui/select.jsx
 - src/components/ui/skeleton.jsx
@@ -868,6 +869,7 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 - src/lib/home-featured-services.js
 - src/lib/interactive-fill.js
 - src/lib/navigation.js
+- src/lib/password-strength.js
 - src/lib/public-catalog.js
 - src/lib/public-professionals.js
 - src/lib/service-pricing.js
@@ -904,13 +906,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| f4a674b | 2026-12-14 | feat(auth): integrate password visibility and feedback |
+| e3372ec | 2026-12-14 | test(auth): cover password strength estimator |
+| 3e96295 | 2026-12-14 | feat(auth): add local password strength estimator |
+| ad481da | 2026-12-14 | feat(auth): add reusable password visibility control |
+| 744ca8c | 2026-12-14 | docs(ai-context): atualizar snapshot automaticamente |
 | cb45b21 | 2026-12-14 | feat(home): atualizar introdução da visão geral dos serviços e adicionar estilo para telas ultracompactas |
 | 0476de7 | 2026-12-14 | docs(ai-context): atualizar snapshot automaticamente |
 | 024ee51 | 2026-12-14 | docs(responsive): record compact pinned overview fix |
-| 60136d5 | 2026-12-14 | fix(responsive): fit pinned overview on short mobile screens |
-| 42816c0 | 2026-12-14 | docs(ai-context): atualizar snapshot automaticamente |
-| 007ebc8 | 2026-12-14 | fix(home): separate overview heading and description |
-| eece603 | 2026-12-14 | docs(ai-context): atualizar snapshot automaticamente |
-| 0601d45 | 2026-12-14 | docs(responsive): clarify historical audit scope |
 
 <!-- END AUTO-GENERATED SECTION -->
