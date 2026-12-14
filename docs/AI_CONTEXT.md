@@ -717,9 +717,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** 4ab4efd381826c219830bedec3ce00bf5fb36ad8
-- **Data do commit:** 2026-12-14T17:26:08-03:00
-- **Mensagem do commit:** Implement feature X to enhance user experience and optimize performance
+- **Commit de referência:** c412960378b2e788f2c74cee6c682a8eb7163f9f
+- **Data do commit:** 2026-12-14T17:28:54-03:00
+- **Mensagem do commit:** feat(seo): add route metadata and sharing previews
 - **Branch desta execução:** main
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 18
@@ -747,7 +747,7 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 | npm run test:images | node --test tests/images/upload-gateway.test.js tests/images/image-api.test.js tests/images/public-image-gateway.test.js tests/images/managed-image-gateway.test.js |
 | npm run test:public-catalog | node --test tests/public-catalog/public-catalog.test.js tests/public-catalog/public-catalog-cache.test.js tests/public-catalog/public-professionals.test.js |
 | npm run test:professional-services | node --test tests/professional-services/professional-service-utils.test.js tests/professional-services/service-pricing.test.js |
-| npm run test:ui-effects | node --test tests/ui/interactive-fill.test.js tests/ui/navigation-scroll.test.js tests/ui/auth-login-progress.test.js tests/ui/password-strength.test.js tests/ui/auth-schema.test.js tests/ui/phone-mask.test.js |
+| npm run test:ui-effects | node --test tests/ui/interactive-fill.test.js tests/ui/navigation-scroll.test.js tests/ui/auth-login-progress.test.js tests/ui/password-strength.test.js tests/ui/auth-schema.test.js tests/ui/phone-mask.test.js tests/seo/page-metadata.test.js |
 | npm run test:service-quote | node --test tests/service-quote/service-quote.test.js |
 | npm run test:cities | node --test tests/cities/city-api.test.js |
 
@@ -873,6 +873,7 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 - src/lib/home-featured-services.js
 - src/lib/interactive-fill.js
 - src/lib/navigation.js
+- src/lib/page-metadata.js
 - src/lib/password-strength.js
 - src/lib/phone-mask.js
 - src/lib/public-catalog.js
@@ -913,13 +914,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| c412960 | 2026-12-14 | feat(seo): add route metadata and sharing previews |
+| a269601 | 2026-12-14 | docs(ai-context): atualizar snapshot automaticamente |
 | 4ab4efd | 2026-12-14 | Implement feature X to enhance user experience and optimize performance |
 | e2729ae | 2026-12-14 | docs(ai-context): atualizar snapshot automaticamente |
 | c22bda5 | 2026-12-14 | chore(auth): remove obsolete validation helper |
 | 4a73d4e | 2026-12-14 | docs(ai-context): atualizar snapshot automaticamente |
 | 9911726 | 2026-12-14 | test(auth): align phone mask caret assertion |
 | fdb1c4d | 2026-12-14 | docs(ai-context): atualizar snapshot automaticamente |
-| 31015ca | 2026-12-14 | test(auth): correct phone mask cursor fixture |
-| 4d4ae56 | 2026-12-14 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
