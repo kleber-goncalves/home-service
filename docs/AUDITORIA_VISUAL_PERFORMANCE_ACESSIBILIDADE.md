@@ -158,3 +158,5 @@ A alteração foi baseada na inspeção estática dos estilos e passou pelo buil
 
 A validação complementar deve incluir a abertura do menu, resultados do seletor de cidades, cadastro nas três etapas, diretório de profissionais, dashboard e modais com teclado virtual. O deployment `READY` comprova publicação, não aprovação visual.
 
+
+**Nota de leitura histórica:** a seção 9 registra os limites e o estado da auditoria original de 30/11/2026. As referências daquela seção a alterações exclusivas em `dev`, integração apenas em Preview e ausência de mudanças em `main` não descrevem o estado posterior. Para a revisão responsiva de 14/12/2026, prevalecem o escopo e as evidências da seção 10.
