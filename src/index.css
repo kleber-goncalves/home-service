@@ -14379,3 +14379,11 @@ button.ui-button.ui-button--primary.ui-button--default.sair_minha_conta {
     .service-search-suggestion-copy strong { font-size: 0.76rem; }
     .service-search-suggestion-copy > span { font-size: 0.66rem; }
 }
+
+
+/* Keep autocomplete overlays visible when the mobile navigation is expanded. */
+@media (max-width: 960px) {
+    .site-header .mobile-nav.is-open {
+        overflow: visible;
+    }
+}

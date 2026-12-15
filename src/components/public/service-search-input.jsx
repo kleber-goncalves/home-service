@@ -59,6 +59,7 @@ export default function ServiceSearchInput({
             event.preventDefault();
             selectSuggestion(activeSuggestion);
         } else if (event.key === "Escape") {
+            event.preventDefault();
             setIsOpen(false);
             setActiveIndex(-1);
         }
