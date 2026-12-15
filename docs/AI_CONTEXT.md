@@ -717,9 +717,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** e5e82d77f82dc03df69e28770263655ea15fe696
-- **Data do commit:** 2026-12-15T15:08:52-03:00
-- **Mensagem do commit:** fix(search): keep mobile suggestions visible
+- **Commit de referência:** b2f5191e90b2d18dd52b08b2018f3f5adb84bfaa
+- **Data do commit:** 2026-12-15T15:27:37-03:00
+- **Mensagem do commit:** fix(search): ajustar camadas do autocomplete no hero
 - **Branch desta execução:** main
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 18
@@ -915,13 +915,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| b2f5191 | 2026-12-15 | fix(search): ajustar camadas do autocomplete no hero |
+| b62e76e | 2026-12-15 | docs(ai-context): atualizar snapshot automaticamente |
 | e5e82d7 | 2026-12-15 | fix(search): keep mobile suggestions visible |
 | d28935f | 2026-12-15 | docs(ai-context): atualizar snapshot automaticamente |
 | 6edcb36 | 2026-12-15 | feat(search): add shared intelligent service suggestions |
 | 297268b | 2026-12-14 | docs(ai-context): atualizar snapshot automaticamente |
 | e0c41ef | 2026-12-14 | fix(seo): handle unavailable public detail routes |
 | 8d30ed4 | 2026-12-14 | docs(ai-context): atualizar snapshot automaticamente |
-| e40ffaf | 2026-12-14 | fix(seo): correct route matching and phone parsing |
-| 132a22c | 2026-12-14 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
