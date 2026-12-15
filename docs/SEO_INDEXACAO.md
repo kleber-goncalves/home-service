@@ -21,7 +21,9 @@ As páginas de detalhe podem substituir título e descrição genéricos quando 
 
 ## Compartilhamento
 
-A imagem padrão é `/preview.png`, servida a partir de `public/preview.png`. A imagem atual mede 1848 × 910 px. Ela é usada em Open Graph e Twitter Cards, sem cópia ou alteração do arquivo.
+A imagem padrão de compartilhamento é o arquivo original `/Logo AgiPerto com Ícone de Localização-sm-fund-soz.png`, servido diretamente de `public/`, sem cópia, conversão ou alteração. Ela mede 739 × 448 px e é referenciada tanto em Open Graph quanto em Twitter Cards. O endereço absoluto nos metadados usa codificação de URL para os espaços e caracteres acentuados do nome do arquivo.
+
+O arquivo `public/preview.png` permanece no repositório, mas não é mais utilizado como imagem padrão de compartilhamento.
 
 Metadados sociais são atualizados no navegador. Robôs de compartilhamento que não executam JavaScript podem receber apenas os metadados estáticos do `index.html`; portanto, prévias exclusivas por serviço/profissional ainda dependem de pré-renderização/SSR ou de uma camada de entrega específica para crawlers.
 
