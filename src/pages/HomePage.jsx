@@ -25,12 +25,21 @@ export default function HomePage() {
         demoServices: catalog.demoServices,
     });
 
-    function submitSearch(event) {
-        event.preventDefault();
+    function submitSearch(event, queryOverride = query) {
+        event?.preventDefault();
         const params = new URLSearchParams();
-        if (query.trim()) params.set("q", query.trim());
+        const searchQuery = String(queryOverride || "").trim();
+        if (searchQuery) params.set("q", searchQuery);
         if (city.trim()) params.set("cidade", city.trim());
         navigateTo(params.toString() ? `/servicos?${params.toString()}` : "/servicos");
+    }
+
+    function selectHeroSuggestion(service) {
+        if (service.isDemo) {
+            submitSearch(undefined, service.title);
+            return;
+        }
+        navigateTo(`/servicos/${encodeURIComponent(service.id)}`);
     }
 
     return (
@@ -38,7 +47,17 @@ export default function HomePage() {
             <SiteHeader active="inicio" />
             <main id="conteudo" tabIndex="-1">
                 <section className="hero-section" id="inicio" aria-labelledby="hero-title">
-                    <HeroSearch query={query} city={city} onQueryChange={setQuery} onCityChange={setCity} onSubmit={submitSearch} />
+                    <HeroSearch
+                        query={query}
+                        city={city}
+                        services={catalog.services}
+                        loading={catalog.loading}
+                        onQueryChange={setQuery}
+                        onCityChange={setCity}
+                        onSubmit={submitSearch}
+                        onSelectService={selectHeroSuggestion}
+                        onViewAll={() => submitSearch()}
+                    />
                 </section>
 
                 <CategoryFeaturedServices categories={catalog.categories} services={catalog.services} loading={catalog.loading} error={catalog.error} />

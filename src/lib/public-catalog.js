@@ -411,3 +411,21 @@ export function filterPublicServices(services, { query = "", categoryId = "", ci
         )
         .map((entry) => entry.service);
 }
+
+
+/**
+ * Returns a short, relevance-ranked list for the public service autocomplete.
+ * Suggestions use the same lexical rules as the full catalog filter.
+ */
+export function getPublicServiceSuggestions(
+    services,
+    query,
+    { categoryId = "", city = "", limit = 5 } = {},
+) {
+    if (!Array.isArray(services) || normalizeSearch(query).length < 2) return [];
+
+    const safeLimit = Math.max(0, Math.min(8, Math.floor(Number(limit) || 0)));
+    if (safeLimit === 0) return [];
+
+    return filterPublicServices(services, { query, categoryId, city }).slice(0, safeLimit);
+}

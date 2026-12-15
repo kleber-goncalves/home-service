@@ -1,19 +1,35 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, ChevronDown, LogOut, Menu, Search, UserPlus, UserRound, X } from "lucide-react";
+import { ArrowRight, ChevronDown, LogOut, Menu, UserPlus, UserRound, X } from "lucide-react";
 import AppLink from "@/components/public/app-link";
 import InteractiveFillLink from "@/components/ui/interactive-fill-link";
-import { Input } from "@/components/ui/input";
+import ServiceSearchInput from "@/components/public/service-search-input";
+import usePublicCatalog from "@/hooks/use-public-catalog";
 import { useAuth } from "@/hooks/use-auth";
 import { navigateTo } from "@/lib/navigation";
 import { Button } from "../ui/button";
 
-function HeaderSearch({ id, className, query, onQueryChange, onSubmit }) {
+function HeaderSearch({
+    id, className, query, onQueryChange, onSubmit,
+    services, loading, onFocus, onSelectService,
+}) {
     return (
         <form className={className} role="search" aria-label="Buscar serviços no catálogo" onSubmit={onSubmit}>
-            <label className="header-search-field" htmlFor={id}>
-                <Search size={20} aria-hidden="true" />
-                <Input id={id} className="header-search-input" type="search" name="q" placeholder="Buscar serviços..." autoComplete="off" value={query} onChange={(event) => onQueryChange(event.target.value)} />
-            </label>
+            <ServiceSearchInput
+                id={id}
+                name="q"
+                query={query}
+                onQueryChange={onQueryChange}
+                services={services}
+                loading={loading}
+                placeholder="Buscar serviços..."
+                ariaLabel="Buscar serviços no catálogo"
+                className="header-search-autocomplete"
+                controlClassName="header-search-field"
+                inputClassName="header-search-input"
+                onFocus={onFocus}
+                onSelectService={onSelectService}
+                onViewAll={onSubmit}
+            />
         </form>
     );
 }
@@ -22,6 +38,8 @@ export default function SiteHeader({ active = "" }) {
     const { user, isLoading, logout } = useAuth();
     const [menuOpen, setMenuOpen] = useState(false);
     const [headerQuery, setHeaderQuery] = useState(() => new URLSearchParams(window.location.search).get("q") || "");
+    const [searchEnabled, setSearchEnabled] = useState(false);
+    const catalog = usePublicCatalog({ enabled: searchEnabled });
     const [accountMenuOpen, setAccountMenuOpen] = useState(false);
     const [logoutPending, setLogoutPending] = useState(false);
     const [logoutError, setLogoutError] = useState("");
@@ -30,6 +48,23 @@ export default function SiteHeader({ active = "" }) {
     const headerRef = useRef(null);
     const mobileMenuTriggerRef = useRef(null);
     const [isOverFooter, setIsOverFooter] = useState(false);
+
+    useEffect(() => {
+        function syncHeaderQuery() {
+            setHeaderQuery(new URLSearchParams(window.location.search).get("q") || "");
+        }
+
+        function syncHeaderQueryFromPage(event) {
+            if (typeof event.detail?.query === "string") setHeaderQuery(event.detail.query);
+        }
+
+        window.addEventListener("popstate", syncHeaderQuery);
+        window.addEventListener("conecta-local:search-query-change", syncHeaderQueryFromPage);
+        return () => {
+            window.removeEventListener("popstate", syncHeaderQuery);
+            window.removeEventListener("conecta-local:search-query-change", syncHeaderQueryFromPage);
+        };
+    }, []);
 
     useEffect(() => {
         const header = headerRef.current;
@@ -166,11 +201,11 @@ export default function SiteHeader({ active = "" }) {
         };
     }, [menuOpen]);
 
-    function submitHeaderSearch(event) {
-        event.preventDefault();
+    function submitHeaderSearch(event, queryOverride = headerQuery) {
+        event?.preventDefault();
 
         const params = new URLSearchParams();
-        const query = headerQuery.trim();
+        const query = String(queryOverride || "").trim();
         if (query) params.set("q", query);
 
         const currentUrl = new URL(window.location.href);
@@ -185,6 +220,15 @@ export default function SiteHeader({ active = "" }) {
         const search = params.toString();
         setMenuOpen(false);
         navigateTo(search ? `/servicos?${search}` : "/servicos");
+    }
+
+    function selectHeaderSuggestion(service) {
+        setMenuOpen(false);
+        if (service.isDemo) {
+            submitHeaderSearch(undefined, service.title);
+            return;
+        }
+        navigateTo(`/servicos/${encodeURIComponent(service.id)}`);
     }
 
     function closeMobileMenu() {
@@ -254,7 +298,13 @@ export default function SiteHeader({ active = "" }) {
                         </AppLink>
                     </nav>
 
-                    <HeaderSearch id="desktop-header-search" className="header-search desktop-header-search" query={headerQuery} onQueryChange={setHeaderQuery} onSubmit={submitHeaderSearch} />
+                    <HeaderSearch id="desktop-header-search" className="header-search desktop-header-search" query={headerQuery}
+                        onQueryChange={setHeaderQuery}
+                        onSubmit={submitHeaderSearch}
+                        services={catalog.services}
+                        loading={catalog.loading}
+                        onFocus={() => setSearchEnabled(true)}
+                        onSelectService={selectHeaderSuggestion} />
 
                     <div className="header-account-area">
                         {isLoading ? (
@@ -367,7 +417,13 @@ export default function SiteHeader({ active = "" }) {
 
                     <section className="mobile-nav-group mobile-nav-group--search" aria-label="Pesquisar">
                         <span className="mobile-nav-group-label">Pesquisar</span>
-                        <HeaderSearch id="mobile-header-search" className="header-search mobile-header-search" query={headerQuery} onQueryChange={setHeaderQuery} onSubmit={submitHeaderSearch} />
+                        <HeaderSearch id="mobile-header-search" className="header-search mobile-header-search" query={headerQuery}
+                        onQueryChange={setHeaderQuery}
+                        onSubmit={submitHeaderSearch}
+                        services={catalog.services}
+                        loading={catalog.loading}
+                        onFocus={() => setSearchEnabled(true)}
+                        onSelectService={selectHeaderSuggestion} />
                     </section>
 
                     {!isLoading && !user && (

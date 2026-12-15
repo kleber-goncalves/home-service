@@ -5,7 +5,7 @@ import {
     subscribeToPublicCatalog,
 } from "@/services/public-catalog-store";
 
-export default function usePublicCatalog() {
+export default function usePublicCatalog({ enabled = true } = {}) {
     const catalog = useSyncExternalStore(
         subscribeToPublicCatalog,
         getPublicCatalogSnapshot,
@@ -13,8 +13,8 @@ export default function usePublicCatalog() {
     );
 
     useEffect(() => {
-        void refreshPublicCatalogIfStale();
-    }, []);
+        if (enabled) void refreshPublicCatalogIfStale();
+    }, [enabled]);
 
     return catalog;
 }

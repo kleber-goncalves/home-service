@@ -56,10 +56,18 @@ export default function ServicesPage() {
 
     function updateFilter(name, value) {
         setFilters((current) => ({ ...current, [name]: value }));
+        if (name === "query") {
+            window.dispatchEvent(new CustomEvent("conecta-local:search-query-change", {
+                detail: { query: value },
+            }));
+        }
     }
 
     function clearFilters() {
         setFilters({ query: "", categoryId: "", city: "" });
+        window.dispatchEvent(new CustomEvent("conecta-local:search-query-change", {
+            detail: { query: "" },
+        }));
         setCityPickerResetKey((current) => current + 1);
     }
 

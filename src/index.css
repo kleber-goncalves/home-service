@@ -14203,3 +14203,179 @@ button.ui-button.ui-button--primary.ui-button--default.sair_minha_conta {
 .auth-demo-field .demo-auth-textarea[aria-invalid="true"] {
     border-color: #c74742;
 }
+
+
+/* Busca inteligente compartilhada — sugestões do catálogo público. */
+.service-search-autocomplete {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    min-width: 0;
+}
+
+.service-search-control {
+    display: flex;
+    width: 100%;
+    min-width: 0;
+    align-items: center;
+}
+
+.service-search-control > svg { flex: 0 0 auto; }
+.service-search-control .ui-input {
+    width: 100%;
+    min-width: 0;
+    flex: 1 1 auto;
+}
+
+.header-search-autocomplete { z-index: 70; }
+.header-search-autocomplete .header-search-field { position: relative; min-width: 0; }
+
+.service-search-dropdown {
+    position: absolute;
+    z-index: 10000;
+    top: calc(100% + 8px);
+    right: 0;
+    left: 0;
+    width: 100%;
+    max-height: min(360px, 48vh);
+    overflow-x: hidden;
+    overflow-y: auto;
+    padding: 7px;
+    color: #172b49;
+    background: #fff;
+    border: 1px solid #e1e8e9;
+    border-radius: 14px;
+    box-shadow: 0 18px 46px rgba(25, 55, 90, 0.18);
+    overscroll-behavior: contain;
+}
+
+.service-search-suggestions { display: grid; gap: 3px; }
+
+.service-search-suggestion {
+    display: flex;
+    width: 100%;
+    min-width: 0;
+    min-height: 54px;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 10px;
+    color: #172b49;
+    text-align: left;
+    background: transparent;
+    border: 0;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 140ms ease;
+}
+
+.service-search-suggestion:hover,
+.service-search-suggestion.is-active { background: #f0f6ff; }
+
+.service-search-suggestion-icon {
+    display: grid;
+    width: 34px;
+    height: 34px;
+    flex: 0 0 auto;
+    place-items: center;
+    color: #2563a8;
+    background: #eaf2fc;
+    border-radius: 10px;
+}
+
+.service-search-suggestion-copy {
+    display: grid;
+    min-width: 0;
+    flex: 1 1 auto;
+    gap: 3px;
+}
+
+.service-search-suggestion-copy strong {
+    overflow: hidden;
+    color: #172b49;
+    font-size: 0.82rem;
+    font-weight: 750;
+    line-height: 1.3;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.service-search-suggestion-copy > span {
+    overflow: hidden;
+    color: #6e7d90;
+    font-size: 0.7rem;
+    font-weight: 550;
+    line-height: 1.35;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.service-search-suggestion-arrow { flex: 0 0 auto; color: #8392a4; }
+
+.service-search-feedback {
+    margin: 0;
+    padding: 14px 12px;
+    color: #6e7d90;
+    font-size: 0.78rem;
+    line-height: 1.5;
+    text-align: left;
+}
+
+.service-search-view-all {
+    display: flex;
+    width: 100%;
+    min-height: 43px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 5px;
+    padding: 8px 11px;
+    color: #205b9f;
+    font-size: 0.78rem;
+    font-weight: 750;
+    text-align: left;
+    background: #f7faff;
+    border: 0;
+    border-top: 1px solid #edf1f6;
+    border-radius: 0 0 9px 9px;
+    cursor: pointer;
+}
+
+.service-search-view-all:hover { color: #123f76; background: #edf5ff; }
+
+.service-search-suggestion:focus-visible,
+.service-search-view-all:focus-visible {
+    outline: 3px solid rgba(37, 99, 235, 0.35);
+    outline-offset: 2px;
+}
+
+.hero-section {
+    position: relative;
+    z-index: 30;
+    overflow: visible;
+}
+
+.hero-service-search-autocomplete { width: 100%; }
+.hero-service-search-control { width: 100%; min-width: 0; }
+
+.hero-service-search-control .ui-input {
+    min-height: 38px;
+    padding: 0;
+    color: #202a35;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    box-shadow: none;
+}
+.hero-service-search-control .ui-input:focus { outline: 0; box-shadow: none; }
+
+@media (max-width: 960px) {
+    .site-header .mobile-nav .header-search-autocomplete { z-index: 80; }
+    .service-search-dropdown { max-height: min(320px, 44vh); border-radius: 12px; }
+}
+
+@media (max-width: 420px) {
+    .service-search-dropdown { padding: 5px; }
+    .service-search-suggestion { min-height: 50px; gap: 8px; padding: 8px; }
+    .service-search-suggestion-copy strong { font-size: 0.76rem; }
+    .service-search-suggestion-copy > span { font-size: 0.66rem; }
+}

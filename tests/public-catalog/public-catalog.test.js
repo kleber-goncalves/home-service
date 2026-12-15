@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { createDemoCategories, createDemoServices, filterPublicServices, mapPublicProfessional, mapPublicProfessionalServices, mapPublicService } from "../../src/lib/public-catalog.js";
+import { createDemoCategories, createDemoServices, filterPublicServices, getPublicServiceSuggestions, mapPublicProfessional, mapPublicProfessionalServices, mapPublicService } from "../../src/lib/public-catalog.js";
 import { selectHomeFeaturedServices } from "../../src/lib/home-featured-services.js";
 
 const imageIds = {
@@ -574,4 +574,56 @@ test("a Home mantém a grade vazia quando a origem escolhida não tem serviços"
         realServices: [{ id: "real-1", isDemo: false }],
         demoServices: [],
     }), []);
+});
+
+
+test("gera até cinco sugestões usando a mesma ordenação por relevância do catálogo", () => {
+    const services = Array.from({ length: 7 }, (_, index) => createService({
+        id: `cleaning-${index}`,
+        categoryId: "category-cleaning",
+        category: "Limpeza",
+        title: `Limpeza residencial ${index + 1}`,
+        description: "Serviços de limpeza para o lar.",
+    }));
+
+    const suggestions = getPublicServiceSuggestions(services, "limpeza");
+    assert.equal(suggestions.length, 5);
+    assert.deepEqual(
+        suggestions.map((service) => service.id),
+        filterPublicServices(services, { query: "limpeza" }).slice(0, 5).map((service) => service.id),
+    );
+    assert.equal(getPublicServiceSuggestions(services, "li").length, 0);
+    assert.equal(getPublicServiceSuggestions(services, "limpeza", { limit: 3 }).length, 3);
+});
+
+test("aplica cidade e categoria às sugestões e preserva exemplos como exemplos", () => {
+    const services = [
+        createService({
+            id: "cleaning-capelinha",
+            categoryId: "category-cleaning",
+            category: "Limpeza",
+            title: "Limpeza residencial",
+            cities: [{ id: "city-1", name: "Capelinha", state: "MG" }],
+        }),
+        createService({
+            id: "cleaning-ita",
+            categoryId: "category-cleaning",
+            category: "Limpeza",
+            title: "Limpeza comercial",
+            cities: [{ id: "city-2", name: "Itamarandiba", state: "MG" }],
+        }),
+    ];
+
+    assert.deepEqual(
+        getPublicServiceSuggestions(services, "limpeza", {
+            categoryId: "category-cleaning",
+            city: "Capelinha - MG",
+        }).map((service) => service.id),
+        ["cleaning-capelinha"],
+    );
+
+    const demoServices = createDemoServices([{ id: "category-cleaning", name: "Limpeza" }]);
+    const demoSuggestions = getPublicServiceSuggestions(demoServices, "limpar");
+    assert.ok(demoSuggestions.length > 0);
+    assert.ok(demoSuggestions.every((service) => service.isDemo === true));
 });

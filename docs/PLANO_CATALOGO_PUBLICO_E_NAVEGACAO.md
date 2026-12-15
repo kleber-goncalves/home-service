@@ -341,3 +341,23 @@ Ambiente: Preview fixo da branch `dev`, deployment `dpl_3me1dDL9tjaeQveKPFx8YXYf
 | Demais imagens após a remoção | As outras 4 imagens continuam entregues com HTTP 200 | PASS |
 
 Os testes exercitaram o gateway com IDs reais de metadados do catálogo e conteúdo real do Drive; o teste de remoção confirmou a revogação no servidor, não apenas o desaparecimento visual da miniatura. A validação foi executada pelo responsável e documentada como teste funcional manual. Não equivale a auditoria de segurança independente, teste de carga, ensaio de falhas distribuídas ou autorização para uso em produção.
+
+
+## 12. Busca inteligente com sugestões — 15/12/2026
+
+A busca do catálogo oferece sugestões no header (desktop e menu mobile) e no campo de serviço do hero. A implementação reutiliza o mecanismo de relevância existente em `src/lib/public-catalog.js`, sem IA, serviço externo ou novas chamadas por tecla.
+
+- Componente compartilhado: `src/components/public/service-search-input.jsx`.
+- Fonte: catálogo público mantido pelo store compartilhado de `usePublicCatalog`.
+- Motor: `getPublicServiceSuggestions()`, que delega a filtragem e ordenação a `filterPublicServices()` e limita a lista a cinco sugestões por padrão.
+- As sugestões aparecem após dois caracteres; sinônimos, prefixos, tolerância a pequenos erros e pesos de relevância continuam definidos pelo vocabulário explícito do catálogo.
+- Selecionar um serviço publicado abre seu detalhe. Selecionar exemplo ilustrativo encaminha para `/servicos?q=<título>`, sem criar rota de detalhe fictícia.
+- No hero, a cidade digitada restringe as sugestões; exemplos demonstrativos sem municípios reais não aparecem quando há filtro de cidade.
+- "Ver todos os resultados" abre `/servicos`; o header preserva categoria e cidade presentes na URL.
+- Teclado: setas percorrem opções, Enter seleciona opção ativa ou submete o formulário, Escape fecha.
+- O texto do header sincroniza com a pesquisa da página `/servicos`, inclusive ao limpar o campo.
+- O refresh do catálogo pelo header começa ao focar a busca; homepage e página de serviços reutilizam o mesmo store.
+- O protótipo segue limitado à resposta atual do catálogo (até 100 serviços). Não garante sugestões fora desse conjunto.
+- Alteração somente em frontend/documentação/testes: sem mudanças em Apps Script, Sheets, contratos públicos, autenticação ou armazenamento.
+
+Testes em `tests/public-catalog/public-catalog.test.js` cobrem limite, ordenação compartilhada, filtros por cidade/categoria e exemplos demonstrativos.
