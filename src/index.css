@@ -14355,6 +14355,11 @@ button.ui-button.ui-button--primary.ui-button--default.sair_minha_conta {
 }
 
 .hero-service-search-autocomplete { width: 100%; }
+
+/* Mantém as sugestões de serviços acima do CityPicker apenas durante a interação. */
+.hero-service-search-autocomplete:focus-within {
+    z-index: 31;
+}
 .hero-service-search-control { width: 100%; min-width: 0; }
 
 .hero-service-search-control .ui-input {

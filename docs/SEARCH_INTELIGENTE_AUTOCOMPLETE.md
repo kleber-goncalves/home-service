@@ -29,6 +29,12 @@ Oferecer sugestões relevantes durante a digitação no header (desktop e menu m
 8. Clique/foco fora fecha a lista.
 9. Header desktop/mobile compartilham o mesmo estado e acompanham a query aplicada em `/servicos`.
 
+## Camadas dos dropdowns no hero
+
+- O campo de localização mantém `z-index: 30` para que as sugestões do CityPicker tenham prioridade quando ele estiver em uso.
+- O autocomplete de serviços sobe para `z-index: 31` por meio de `:focus-within`, somente enquanto o usuário interage com o campo ou com suas sugestões.
+- Essa elevação contextual evita que a camada da localização cubra o dropdown de serviços, sem remover a prioridade do CityPicker quando o foco está na localização.
+
 ## Pesquisa e dados
 
 - Pesquisa local sobre `catalog.services`, que contém serviços publicados e exemplos demonstrativos.
