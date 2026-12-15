@@ -717,9 +717,9 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 > Gerado por scripts/update-ai-context.mjs. Não edite manualmente o conteúdo entre os marcadores.
 
-- **Commit de referência:** e0c41efa67009f78a2d2182116b43977f0c505e8
-- **Data do commit:** 2026-12-14T17:30:23-03:00
-- **Mensagem do commit:** fix(seo): handle unavailable public detail routes
+- **Commit de referência:** 6edcb364958c6aa1af35191b46e3b5c7b20335c2
+- **Data do commit:** 2026-12-15T15:07:46-03:00
+- **Mensagem do commit:** feat(search): add shared intelligent service suggestions
 - **Branch desta execução:** main
 - **Projeto declarado:** home-service@0.0.0
 - **Scripts npm:** 18
@@ -842,6 +842,7 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 - src/components/public/service-card.jsx
 - src/components/public/service-image.jsx
 - src/components/public/service-quote-dialog.jsx
+- src/components/public/service-search-input.jsx
 - src/components/public/site-footer.jsx
 - src/components/ui/badge.jsx
 - src/components/ui/button.jsx
@@ -914,13 +915,13 @@ A Vercel hospeda o frontend. O workflow de CI valida o código, mas não substit
 
 | Commit | Data | Mensagem |
 |---|---|---|
+| 6edcb36 | 2026-12-15 | feat(search): add shared intelligent service suggestions |
+| 297268b | 2026-12-14 | docs(ai-context): atualizar snapshot automaticamente |
 | e0c41ef | 2026-12-14 | fix(seo): handle unavailable public detail routes |
 | 8d30ed4 | 2026-12-14 | docs(ai-context): atualizar snapshot automaticamente |
 | e40ffaf | 2026-12-14 | fix(seo): correct route matching and phone parsing |
 | 132a22c | 2026-12-14 | docs(ai-context): atualizar snapshot automaticamente |
 | 95c5c3e | 2026-12-14 | fix(seo): normalize route paths and meta descriptions |
 | 31c83be | 2026-12-14 | docs(ai-context): atualizar snapshot automaticamente |
-| c412960 | 2026-12-14 | feat(seo): add route metadata and sharing previews |
-| a269601 | 2026-12-14 | docs(ai-context): atualizar snapshot automaticamente |
 
 <!-- END AUTO-GENERATED SECTION -->
